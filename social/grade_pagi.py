@@ -8,7 +8,7 @@ def grade(src, out, s=1.0, crop_bottom=0.0):
     im = ImageOps.exif_transpose(Image.open(R / src)).convert("RGB")
     if crop_bottom:  # buang cap tanggal/watermark di bawah
         im = im.crop((0, 0, im.width, int(im.height * (1 - crop_bottom))))
-    im.thumbnail((2000, 2000))
+    im.thumbnail((3200, 3200), Image.LANCZOS)  # resolusi tinggi agar tajam di 1080x1920
     a = np.asarray(im, float) / 255
     L = (0.299*a[..., 0] + 0.587*a[..., 1] + 0.114*a[..., 2])[..., None]
     a = a * (1 + s*np.array([0.05, 0.02, -0.05]))                       # white balance hangat
