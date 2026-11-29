@@ -1,0 +1,80 @@
+<!doctype html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet"><style>
+*{margin:0;padding:0;box-sizing:border-box}body{background:#bbb;font-family:Montserrat,sans-serif}
+.t{position:relative;overflow:hidden;width:1080px;height:1350px;margin:30px auto;background:#FBF4EC;color:#5A3E31}
+.t.s{height:1920px}
+i{font-style:italic}
+.dot{display:inline-block;width:16px;height:16px;border-radius:50%;background:linear-gradient(180deg,#FDB15D,#FF8A5C);margin-right:12px;vertical-align:-2px;flex:none}
+/* framed slide */
+.ph{position:absolute;left:72px;top:72px;width:936px;height:760px;overflow:hidden;outline:1.5px solid rgba(166,124,100,.6);outline-offset:10px}
+.ph img,.cov{width:100%;height:100%;object-fit:cover;display:block}
+.pg{position:absolute;right:96px;top:96px;font-weight:600;font-size:19px;letter-spacing:.2em;color:#FBF4EC;background:rgba(40,24,14,.5);padding:9px 16px;z-index:3}
+.kick{position:absolute;left:72px;font-weight:600;font-size:22px;letter-spacing:.26em;text-transform:uppercase;color:#7A5039}
+.ttl{position:absolute;left:72px;right:72px;font-family:'Playfair Display',serif;font-size:66px;line-height:1.08}
+.ttl i{color:#A67C64}
+.body{position:absolute;left:72px;right:72px;font-size:30px;line-height:1.45}
+.bt{position:absolute;left:72px;right:72px;bottom:44px;display:flex;justify-content:space-between;align-items:center;padding-top:16px;border-top:1px solid rgba(166,124,100,.45);font-weight:600;font-size:20px;letter-spacing:.2em;text-transform:uppercase;color:#7A5039}
+/* full-photo slide */
+.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(40,24,14,.62) 0%,rgba(40,24,14,.12) 38%,rgba(40,24,14,.1) 60%,rgba(40,24,14,.72) 100%)}
+.lg{position:absolute;left:72px;top:72px;width:230px;z-index:2}
+.s .lg{top:110px}
+.fk{position:absolute;left:72px;font-weight:600;font-size:24px;letter-spacing:.3em;text-transform:uppercase;color:#FDB15D;z-index:2}
+.fh{position:absolute;left:72px;right:72px;font-family:'Playfair Display',serif;font-size:82px;line-height:1.06;color:#FBF4EC;text-shadow:0 2px 18px rgba(40,24,14,.5);z-index:2}
+.fh i{color:#FDB15D}
+.fb{position:absolute;left:72px;right:72px;bottom:72px;display:flex;justify-content:space-between;align-items:flex-end;gap:30px;color:#FBF4EC;text-shadow:0 1px 10px rgba(40,24,14,.6);z-index:2}
+.fb p{font-size:30px;line-height:1.45;font-weight:500}
+.fb span{font-weight:600;font-size:22px;letter-spacing:.24em;text-transform:uppercase;white-space:nowrap}
+/* CTA card */
+.card{position:absolute;left:72px;right:72px;bottom:72px;background:rgba(251,244,236,.97);padding:44px 48px 40px;z-index:2}
+.card .ct{font-family:'Playfair Display',serif;font-size:56px;line-height:1.08}
+.card .ct i{color:#A67C64}
+.card ul{list-style:none;margin-top:22px;border-top:1px solid rgba(166,124,100,.45)}
+.card li{display:flex;align-items:center;font-size:28px;line-height:1.35;padding:15px 0;border-bottom:1px solid rgba(166,124,100,.3)}
+.card li b{font-weight:600}
+.card .note{font-size:26px;line-height:1.45;margin-top:18px}
+.cta{margin-top:24px;height:88px;background:#FF8A5C;display:flex;align-items:center;justify-content:center;gap:18px;font-weight:600;font-size:23px;letter-spacing:.16em;text-transform:uppercase;color:#5A3E31}
+.cta span{font-family:'Playfair Display',serif;font-weight:400;font-size:36px;letter-spacing:.02em;text-transform:none}
+/* question slide (kuis) */
+.opt{position:absolute;left:72px;right:72px;height:290px;display:flex;gap:40px;align-items:center}
+.opt .im{flex:none;width:440px;height:290px;overflow:hidden;outline:1.5px solid rgba(166,124,100,.6);outline-offset:8px}
+.opt .lt{display:flex;align-items:center;gap:18px}
+.opt .let{width:62px;height:62px;border-radius:50%;background:linear-gradient(180deg,#FDB15D,#FF8A5C);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:34px;color:#5A3E31;flex:none}
+.opt h3{font-family:'Playfair Display',serif;font-weight:400;font-size:44px;line-height:1.05}
+.opt p{font-size:26px;line-height:1.4;margin-top:14px}
+/* checklist */
+.chk{position:absolute;left:72px;right:72px;list-style:none;border-top:1px solid rgba(166,124,100,.45)}
+.chk li{display:flex;align-items:center;font-size:29px;line-height:1.3;padding:13px 0;border-bottom:1px solid rgba(166,124,100,.3)}
+/* phone mockup */
+.phone{position:absolute;border:13px solid #1d1611;border-radius:64px;overflow:hidden;background:#1d1611;box-shadow:0 30px 60px rgba(90,62,49,.28)}
+.phone img{width:100%;height:100%;object-fit:cover;display:block}
+.phone .isl{position:absolute;left:50%;top:16px;transform:translateX(-50%);width:30%;height:5.2%;max-height:34px;background:#000;border-radius:20px}
+.phone .lk{position:absolute;left:0;right:0;text-align:center;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+.phone .lk small{display:block;font-weight:500}
+.phone .lk b{display:block;font-weight:500;line-height:1}
+/* story sticker area */
+.stk{position:absolute;left:190px;right:190px;height:250px;border:3px dashed rgba(251,244,236,.9);background:rgba(40,24,14,.25);display:flex;align-items:center;justify-content:center;text-align:center;font-weight:600;font-size:20px;letter-spacing:.22em;text-transform:uppercase;color:#FBF4EC;z-index:2}
+.wm{position:absolute;left:0;right:0;bottom:330px;text-align:center;font-weight:600;font-size:20px;letter-spacing:.34em;text-transform:uppercase;color:rgba(251,244,236,.85);text-shadow:0 1px 8px rgba(0,0,0,.45)}
+</style></head><body><div class="t s" id="story-senja29-01"><img class="bg" src="../assets/photos/senja/86-senja-dibingkai-ketapang-pasangan-1751.jpg" style="object-position:33% 50%;" alt="">
+  <div class="sh" style="background:linear-gradient(180deg,rgba(40,24,14,.55) 0%,rgba(40,24,14,.15) 30%,rgba(40,24,14,0) 50%,rgba(40,24,14,.7) 88%)"></div>
+  <img class="lg" src="../assets/logo-sunari-color-dark.png" alt=""><div class="fk" style="top:400px">Minggu, 29 November 2026</div>
+  <div class="fh" style="top:444px;font-size:96px">Senja<br><i>tadi sore.</i></div>
+  <div class="fb" style="bottom:330px"><p>Lima menit di Pantai Sunari, 17.50–17.57 WITA.</p><span>Ketuk →</span></div></div><div class="t s" id="story-senja29-02"><img class="bg" src="../assets/photos/senja/85-dua-kursi-santai-bawah-ketapang-1750.jpg" style="object-position:22% 50%;" alt="">
+  <div class="sh" style="background:linear-gradient(180deg,rgba(40,24,14,.5) 0%,rgba(40,24,14,0) 22%,rgba(40,24,14,0) 58%,rgba(40,24,14,.75) 86%)"></div>
+  <img class="lg" src="../assets/logo-sunari-color-dark.png" alt="">
+  <div style="position:absolute;left:72px;right:72px;bottom:330px;color:#FBF4EC;text-shadow:0 2px 14px rgba(40,24,14,.6);z-index:2">
+    <div style="font-family:'Playfair Display',serif;font-size:96px;line-height:1;color:#FDB15D">17.50</div>
+    <div style="font-family:'Playfair Display',serif;font-size:52px;line-height:1.15;margin-top:12px">Dua kursi santai,<br><i>satu senja.</i></div></div></div><div class="t s" id="story-senja29-03"><img class="bg" src="../assets/photos/senja/87-pasangan-kano-kelapa-muda-1751.jpg" style="object-position:20% 50%;" alt="">
+  <div class="sh" style="background:linear-gradient(180deg,rgba(40,24,14,.5) 0%,rgba(40,24,14,0) 22%,rgba(40,24,14,0) 58%,rgba(40,24,14,.75) 86%)"></div>
+  <img class="lg" src="../assets/logo-sunari-color-dark.png" alt="">
+  <div style="position:absolute;left:72px;right:72px;bottom:330px;color:#FBF4EC;text-shadow:0 2px 14px rgba(40,24,14,.6);z-index:2">
+    <div style="font-family:'Playfair Display',serif;font-size:96px;line-height:1;color:#FDB15D">17.51</div>
+    <div style="font-family:'Playfair Display',serif;font-size:52px;line-height:1.15;margin-top:12px">Kano sudah menunggu<br><i>di pasir.</i></div></div></div><div class="t s" id="story-senja29-04" style="background:#FBF4EC">
+  <img class="lg" src="../assets/logo-sunari-color.png" alt="" style="top:110px">
+  <div class="ph" style="top:270px;height:620px"><img class="cov" src="../assets/photos/senja/91-meja-kopi-menghadap-senja-1757.jpg" style="object-position:50% 45%;" alt=""></div>
+  <div class="ph" style="top:926px;height:620px"><img class="cov" src="../assets/photos/senja/90-dua-pemuda-menatap-senja-1756.jpg" style="object-position:50% 40%;" alt=""></div>
+  <div style="position:absolute;left:72px;right:72px;top:1574px">
+    <div style="font-family:'Playfair Display',serif;font-size:44px;line-height:1.15">17.56 · <i style="color:#A67C64">ada yang menunggu dengan kopi, ada yang cukup diam.</i></div></div></div><div class="t s" id="story-senja29-05"><img class="bg" src="../assets/photos/senja/88-langit-luas-kano-di-air-1751.jpg" style="object-position:58% 50%;" alt="">
+  <div class="sh" style="background:linear-gradient(180deg,rgba(40,24,14,.5) 0%,rgba(40,24,14,.1) 34%,rgba(40,24,14,0) 52%,rgba(40,24,14,.72) 86%)"></div>
+  <img class="lg" src="../assets/logo-sunari-color-dark.png" alt=""><div class="fk" style="top:400px">Besok sore</div>
+  <div class="fh" style="top:444px;font-size:88px">Senja turun ±18.00.<br><i>Giliranmu?</i></div>
+  <div style="position:absolute;left:72px;right:72px;top:660px;font-size:30px;font-weight:500;line-height:1.45;color:#FBF4EC;text-shadow:0 1px 10px rgba(40,24,14,.6);z-index:2">Balas story ini, atau reservasi via<br>WhatsApp <b style="white-space:nowrap">0821-8903-3044</b></div></div></body></html>

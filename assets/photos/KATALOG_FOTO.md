@@ -98,13 +98,13 @@ Pasangan mirip (60/61, 66/67): pakai salah satu dalam satu seri, atau beda crop.
 **Ringkasan jam matahari menyentuh/dekat cakrawala (Jun–Sep 2026):** 29 Jun 17.47 · 7 Jul 17.51–17.52 · 13 Jul 17.56 · 10–11 Agu 17.55–17.58 · 24–28 Agu 17.43–17.51 · 3–4 Sep 17.51–17.53 · 19 Sep 17.51 · 11–19 Sep 17.48–17.54 (foto baru) · afterglow/blue hour 24 Agu 18.07, 11 Sep 18.14–18.15, 13 Sep 18.10.
 
 ### Senja 29 Nov 2026 (ditambahkan 29 Nov 2026, Galaxy S24 Ultra, jam dari EXIF)
-Diperkecil ke 2400 px, EXIF/GPS dihapus. Senja hari itu ±18.00 WITA (awan tebal di cakrawala).
+Diperkecil ke 2400 px, EXIF/GPS dihapus. Senja hari itu ±18.00 WITA (awan tebal di cakrawala). **Semua orang di foto ini tim/kenalan SunaRi: boleh tampil.**
 | File | Isi | Jam | Status |
 |---|---|---|---|
 | `senja/85-dua-kursi-santai-bawah-ketapang-1750.jpg` | Dua kursi santai kayu menghadap senja, bingkai daun ketapang, jalur cahaya | 17.50 | ✅ (anak kecil di kanan, sangat kecil; bisa di-crop) |
 | `senja/86-senja-dibingkai-ketapang-pasangan-1751.jpg` | Senja dibingkai dua pohon ketapang, pasangan berjalan di bibir pantai, meja & kursi, pelampung tergantung | 17.51 | ✅ (siluet) · ⚠️ power bank & kabel di meja (crop bawah) |
 | `senja/87-pasangan-kano-kelapa-muda-1751.jpg` | Pasangan berdiri dekat kano kuning & oranye, kelapa muda, rombongan di tepi air, matahari di balik awan | 17.51 | ✅ (dari belakang) |
-| `senja/88-langit-luas-kano-di-air-1751.jpg` | Langit luas, dua kano di air, rombongan & fotografer di pantai, Pulau Gusung di kanan | 17.51 | 👤 (wajah samping pasangan di depan) |
+| `senja/88-langit-luas-kano-di-air-1751.jpg` | Langit luas, dua kano di air, rombongan & fotografer di pantai, Pulau Gusung di kanan | 17.51 | ✅ (tim/kenalan, izin) |
 | `senja/89-dua-tamu-dan-anak-tepi-pantai-1751.jpg` | Matahari menyentuh awan, dua tamu di bibir pantai (kiri), anak bermain (kanan), daun ketapang | 17.51 | ✅ (siluet, anak sangat kecil) |
 | `senja/90-dua-pemuda-menatap-senja-1756.jpg` | Dua pemuda menatap laut senja, kano kuning di pasir | 17.56 | ✅ (siluet) · ⚠️ tulisan/logo kaus terlihat |
 | `senja/91-meja-kopi-menghadap-senja-1757.jpg` | Meja kayu & kopi saring menghadap laut senja, kursi kayu | 17.57 | ✅ · tas di meja (crop kanan) |
@@ -117,8 +117,8 @@ Diperkecil ke 2400 px, EXIF/GPS dihapus. Senja hari itu ±18.00 WITA (awan tebal
 | `pantai/03-pulau-di-seberang.jpg` | Laut biru & **Pulau Gusung** di seberang, bingkai daun | ✅ | Story/feed siang, promosi tur Pulau Gusung ("terlihat dari Pantai Sunari") |
 | `pantai/04-kursi-santai-bawah-pohon.jpg` | Kursi santai kayu ganda di bawah pohon ketapang, laut biru, pelampung & kayak | ✅ | OTA/Google (area pantai), Q&A "aman untuk anak", konten bersantai |
 | `pantai/05-kursi-santai-dan-kayak.jpg` | Kursi santai yang sama & kayak di pasir, format 9:16 | ✂️ (cap "25 Okt 2026 15.07") | Story sewa kayak, Q&A aktivitas |
-| `pantai/06-lumba-lumba-tamu-memotret-1748.jpg` | **Sirip lumba-lumba muncul dekat bibir pantai**, dua orang memotret dari air (29 Nov 17.48) | 👤 (wajah samping pria berkamera, tulisan kaus) ❓ jenis hewan & seberapa sering terlihat | Konten "tamu tak terduga" (setelah konfirmasi) |
-| `pantai/07-sore-kano-dan-tamu-1750.jpg` | Sore di pantai: tamu naik kano kuning & oranye, kano berjajar di pasir, Pulau Gusung di cakrawala (29 Nov 17.50) | 👤 anak kecil di tepi air · ⚠️ barang pribadi di meja (HP, power bank) | Konten aktivitas sore (crop meja) |
+| `pantai/06-sirip-di-laut-tamu-memotret-1748.jpg` | Sirip hewan laut muncul dekat bibir pantai, dua orang (tim/kenalan) memotret dari air (29 Nov 17.48) | ⚠️ **jenis hewan belum dipastikan**: jangan disebut lumba-lumba atau dijadikan konten hewan laut | Tidak dipakai untuk konten hewan laut |
+| `pantai/07-sore-kano-dan-tamu-1750.jpg` | Sore di pantai: tamu naik kano kuning & oranye, kano berjajar di pasir, Pulau Gusung di cakrawala (29 Nov 17.50) | ✅ (tim/kenalan, izin) · ⚠️ barang pribadi di meja (HP, power bank): crop | Konten aktivitas sore (crop meja) |
 | `taman/01-meja-di-taman.jpg` | Meja kayu di bawah palem, bunga bougainvillea | ✂️ | Konten taman / tempat santai |
 | `taman/02-bungalow-bougainvillea.jpg` | Atap A-frame & taman bunga | ✂️ | Cover highlight "SunaRi", OTA (eksterior) |
 

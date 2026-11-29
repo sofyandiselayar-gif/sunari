@@ -35,13 +35,13 @@ Status: ✅ siap upload · 🟡 dibuat di batch minggunya (foto sudah ada) · �
 ## Minggu 2 · 7–13 Des: Rencanakan liburanmu (konten yang disimpan)
 | Tgl | Senja | Feed | Story pendamping | Status |
 |---|---|---|---|---|
-| Sen 7 | 18.04 | Foto tunggal **"Pagi di Pantai Sunari"** (nelayan pagi: sisi lain yang jarang dilihat) | Polling "Tim pagi atau tim senja?" | 🟡 |
+| Sen 7 | 18.04 | Foto tunggal **"Kopi Menghadap Senja"** (foto baru `senja/91`) | Polling "Kopi atau teh saat senja?" | 🟡 |
 | Sel 8 | 18.04 | Carousel **"Packing List ke Selayar"** (checklist) | Kuis "Barang yang paling sering lupa dibawa?" | 🟡 |
 | Rab 9 | 18.05 | Foto tunggal **"Sewa Alat Snorkeling"** (4:5) | Story snorkeling + tautan katalog | 🔴 foto snorkeling lebih dekat (bila ada) |
 | Kam 10 | 18.05 | Carousel **"FAQ Libur Akhir Tahun"** (check-in/out, sarapan, antar-jemput, cara pesan) | Stiker pertanyaan "Tanya apa saja" | 🟡 |
 | Jum 11 | 18.05 | Carousel **"5 Fakta Unik Selayar"** (ditutup: "…dan senjanya di Pantai Sunari") | Kuis fakta Selayar | 🟡 fakta dicek ulang dulu |
 | Sab 12 | 18.06 | Carousel **"Bungalow Mana yang Cocok Untukmu?"** | Polling tipe kamar favorit | 🟡 |
-| Min 13 | 18.06 | Carousel **"Itinerary 3 Hari 2 Malam di SunaRi"** | Stiker "Mau itinerary versi apa?" | 🟡 |
+| Min 13 | 18.06 | Carousel **"Itinerary 3 Hari 2 Malam di SunaRi"** (pakai foto baru `senja/85–89`, `pantai/07`) | Stiker "Mau itinerary versi apa?" | 🟡 |
 
 ## Minggu 3 · 14–20 Des: Musim libur keluarga
 | Tgl | Senja | Feed | Story pendamping | Status |
@@ -74,6 +74,8 @@ Status: ✅ siap upload · 🟡 dibuat di batch minggunya (foto sudah ada) · �
 | Kam 31 | 18.15 | Carousel **"Senja Terakhir 2026"** (terima kasih untuk tamu setahun ini) | Foto senja hari itu + ucapan | 🟡 acara malam tahun baru: konfirmasi |
 
 ---
+
+**Foto baru 29 Nov** (`senja/85–91`, `pantai/07`, semua tim/kenalan, boleh tampil) dipakai di minggu 2 dan seterusnya. `pantai/06` (sirip di laut) **tidak** dipakai karena jenis hewannya belum dipastikan. Ide cadangan: "Pagi di Pantai Sunari" (`pantai/01`, perlu crop watermark).
 
 ## Yang masih perlu dikonfirmasi
 1. Konten yang **sudah** terposting (Kalender Desember, Sunset Today) agar tidak dobel.
