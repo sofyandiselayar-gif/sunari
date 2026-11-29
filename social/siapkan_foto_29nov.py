@@ -14,15 +14,16 @@ R = pathlib.Path(__file__).resolve().parent.parent / "assets/photos"
 ASLI = pathlib.Path("/root/.claude/uploads/e742c1fe-1dd5-51bc-b4d0-e841196f6d48")
 FEED, STORY = (1620, 2025), (1440, 2560)
 
-def grade(a, s, lift=0.0, warm=1.0):
-    """a: float RGB 0..1. s = kekuatan look SunaRi, lift = angkat eksposur bayangan/midtone."""
+def grade(a, s, lift=0.0, warm=1.0, osat=1.0):
+    """a: float RGB 0..1. s = kekuatan look SunaRi, lift = angkat eksposur bayangan/midtone,
+    warm = faktor white balance hangat, osat = faktor penguat jingga (negatif = jingga/kulit diredam untuk foto yang sudah terlalu oranye)."""
     if lift:
         a = 1 - (1 - a) ** (1 + lift)                                          # angkat bayangan & midtone, highlight aman
     a = np.clip(a * (1 + s * warm * np.array([0.05, 0.0, -0.10])), 0, 1)        # white balance hangat
     h, sat, v = rgb2hsv(a)
     g = (h > 0.17) & (h < 0.45); h = np.where(g, h - 0.035 * s, h); sat = np.where(g, sat * (1 - 0.22 * s), sat)
     bl = (h > 0.50) & (h < 0.72); sat = np.where(bl, sat * (1 - 0.30 * s), sat)
-    o = (h < 0.12) | (h > 0.95); sat = np.where(o, np.clip(sat * (1 + 0.08 * s), 0, 1), sat)
+    o = (h < 0.12) | (h > 0.95); sat = np.where(o, np.clip(sat * (1 + 0.08 * s * osat), 0, 1), sat)
     a = hsv2rgb(h % 1, sat, v)
     L = (0.299 * a[..., 0] + 0.587 * a[..., 1] + 0.114 * a[..., 2])[..., None]
     a = a - 0.10 * s * (a - a ** 2) * (2 * a - 1)                               # S-curve lembut
