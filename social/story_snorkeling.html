@@ -4,37 +4,37 @@
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:#bbb}
 .t{position:relative;width:1080px;height:1920px;overflow:hidden;background:#FBF4EC;color:#5A3E31;font-family:Montserrat,sans-serif}
-.hero{position:absolute;left:0;top:0;width:1080px;height:720px;overflow:hidden}
+.hero{position:absolute;left:0;top:0;width:1080px;height:660px;overflow:hidden}
 .hero img{position:absolute;left:-70px;top:-30px;width:1240px;height:930px;object-fit:cover}
 .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,44,58,.66) 0%,rgba(20,44,58,.3) 44%,rgba(20,44,58,0) 62%)}
 .logo{position:absolute;left:72px;top:92px;width:220px;z-index:2}
-.kick{position:absolute;left:72px;top:200px;z-index:2;font-weight:500;font-size:20px;letter-spacing:.4em;color:#FDB15D;text-transform:uppercase}
+.kick{position:absolute;left:72px;top:200px;z-index:2;font-weight:600;font-size:24px;letter-spacing:.32em;color:#FDB15D;text-transform:uppercase}
 h1{position:absolute;left:72px;top:238px;z-index:2;font-family:'Playfair Display',serif;font-weight:400;font-size:74px;line-height:1.04;color:#FBF4EC;text-shadow:0 2px 18px rgba(20,44,58,.5)}
 h1 i{color:#FDB15D}
-.sub{position:absolute;left:72px;top:418px;z-index:2;font-size:28px;color:#FBF4EC;text-shadow:0 1px 10px rgba(20,44,58,.6)}
-.spec{position:absolute;left:0;right:0;top:720px;height:200px;background:#E6C89B;padding:30px 72px;display:grid;grid-template-columns:1fr 1fr;gap:18px 48px}
+.sub{position:absolute;left:72px;top:418px;z-index:2;font-size:32px;font-weight:500;color:#FBF4EC;text-shadow:0 1px 10px rgba(20,44,58,.6)}
+.spec{position:absolute;left:0;right:0;top:660px;height:230px;background:#E6C89B;padding:30px 72px;display:grid;grid-template-columns:1fr 1fr;gap:18px 48px}
 .spec div{border-left:2px solid rgba(90,62,49,.35);padding-left:18px}
-.spec small,.lab{display:block;font-weight:500;font-size:18px;letter-spacing:.34em;text-transform:uppercase;color:#5A3E31;opacity:.8}
-.spec b{display:block;font-family:'Playfair Display',serif;font-weight:400;font-size:32px;margin-top:4px}
-.lab{position:absolute;left:72px;color:#A67C64;opacity:1}
-.pk{position:absolute;top:1000px;width:456px;height:250px;border:1px solid rgba(166,124,100,.45);padding:28px 30px;background:#FFFDF9;border-top:6px solid rgba(166,124,100,.25)}
+.spec small,.lab{display:block;font-weight:600;font-size:22px;letter-spacing:.26em;text-transform:uppercase;color:#5A3E31}
+.spec b{display:block;font-family:'Playfair Display',serif;font-weight:400;font-size:38px;margin-top:4px}
+.lab{position:absolute;left:72px;color:#7A5039}
+.pk{position:absolute;top:966px;width:456px;height:286px;border:1px solid rgba(166,124,100,.45);padding:28px 30px;background:#FFFDF9;border-top:6px solid rgba(166,124,100,.25)}
 .pk.hl{border-top:6px solid #FF8A5C}
-.pk h3{font-family:'Playfair Display',serif;font-weight:400;font-size:36px}
+.pk h3{font-family:'Playfair Display',serif;font-weight:400;font-size:40px}
 .pk h3 i{color:#A67C64}
-.pk p{font-size:21px;line-height:1.4;color:#5A3E31;margin-top:8px;opacity:.85}
-.pk .pr{position:absolute;left:30px;bottom:24px;font-family:'Playfair Display',serif;font-size:50px}
+.pk p{font-size:27px;line-height:1.35;color:#5A3E31;margin-top:8px}
+.pk .pr{position:absolute;left:30px;bottom:22px;font-family:'Playfair Display',serif;font-size:56px}
 .pk .pr span{font-family:Montserrat;font-size:19px;letter-spacing:.06em;color:#A67C64;margin-left:8px}
-.row{position:absolute;left:72px;right:72px;top:1310px;display:flex;align-items:baseline;gap:18px;padding:20px 0;border-top:1px solid rgba(166,124,100,.45);border-bottom:1px solid rgba(166,124,100,.45)}
-.row .n{font-family:'Playfair Display',serif;font-size:34px}
+.row{position:absolute;left:72px;right:72px;top:1316px;display:flex;align-items:baseline;gap:18px;padding:20px 0;border-top:1px solid rgba(166,124,100,.45);border-bottom:1px solid rgba(166,124,100,.45)}
+.row .n{font-family:'Playfair Display',serif;font-size:36px}
 .row .n i{color:#A67C64}
-.row .d{font-size:21px;color:#A67C64}
+.row .d{font-size:26px;font-weight:500;color:#7A5039}
 .row .dots{flex:1;border-bottom:2px dotted rgba(166,124,100,.45);transform:translateY(-8px)}
-.row .p{font-family:'Playfair Display',serif;font-size:40px}
-ol{position:absolute;left:72px;right:72px;top:1462px;list-style:none;counter-reset:k}
-ol li{counter-increment:k;display:flex;gap:16px;font-size:25px;line-height:1.35;padding:5px 0}
-ol li:before{content:counter(k);flex:none;width:34px;height:34px;border-radius:50%;background:linear-gradient(180deg,#FDB15D,#FF8A5C);color:#5A3E31;font-family:'Playfair Display',serif;font-size:20px;display:flex;align-items:center;justify-content:center;margin-top:1px}
-.cta{position:absolute;left:72px;right:72px;top:1676px;height:88px;background:#FF8A5C;display:flex;align-items:center;justify-content:center;gap:18px;font-weight:600;font-size:22px;letter-spacing:.2em;text-transform:uppercase;color:#5A3E31}
-.cta span{font-family:'Playfair Display',serif;font-weight:400;font-size:32px;letter-spacing:.02em;text-transform:none}
+.row .p{font-family:'Playfair Display',serif;font-size:44px}
+ol{position:absolute;left:72px;right:72px;top:1476px;list-style:none;counter-reset:k}
+ol li{counter-increment:k;display:flex;gap:16px;font-size:28px;line-height:1.3;padding:5px 0}
+ol li:before{content:counter(k);flex:none;width:36px;height:36px;border-radius:50%;background:linear-gradient(180deg,#FDB15D,#FF8A5C);color:#5A3E31;font-family:'Playfair Display',serif;font-size:20px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.cta{position:absolute;left:72px;right:72px;top:1700px;height:92px;background:#FF8A5C;display:flex;align-items:center;justify-content:center;gap:18px;font-weight:600;font-size:24px;letter-spacing:.16em;text-transform:uppercase;color:#5A3E31}
+.cta span{font-family:'Playfair Display',serif;font-weight:400;font-size:36px;letter-spacing:.02em;text-transform:none}
 </style></head><body>
 <div class="t" id="story-snorkeling">
   <div class="hero"><img src="../assets/photos/bahuluang/14-snorkeling-makam-karang.jpg" alt=""></div>
@@ -50,19 +50,19 @@ ol li:before{content:counter(k);flex:none;width:34px;height:34px;border-radius:5
     <div><small>Pelampung</small><b>Life jacket</b></div>
   </div>
 
-  <div class="lab" style="top:956px">Paket sewa · per set / hari</div>
+  <div class="lab" style="top:922px">Paket sewa · per set / hari</div>
   <div class="pk hl" style="left:72px"><h3>Paket <i>lengkap</i></h3><p>Snorkel, masker, fins<br>&amp; life jacket</p><div class="pr">Rp 50.000</div></div>
   <div class="pk" style="left:552px"><h3>Tanpa <i>life jacket</i></h3><p>Snorkel, masker<br>&amp; fins</p><div class="pr">Rp 40.000</div></div>
 
-  <div class="lab" style="top:1278px">Sewa satuan</div>
+  <div class="lab" style="top:1280px">Sewa satuan</div>
   <div class="row"><span class="n">Snorkel · masker · fins · <i>life jacket</i></span><span class="dots"></span><span class="p">Rp 15.000</span><span class="d">/ hari</span></div>
 
-  <div class="lab" style="top:1426px">Syarat &amp; ketentuan</div>
+  <div class="lab" style="top:1438px">Syarat &amp; ketentuan</div>
   <ol>
     <li>Pembayaran di awal, sebelum alat digunakan.</li>
-    <li>Kerusakan atau kehilangan alat dikenakan biaya penggantian.</li>
-    <li>Life jacket wajib bagi tamu yang belum mahir berenang.</li>
-    <li>Sewa mengikuti ketersediaan stok alat di lokasi.</li>
+    <li>Alat rusak/hilang dikenakan biaya penggantian.</li>
+    <li>Life jacket wajib bagi yang belum mahir berenang.</li>
+    <li>Sesuai ketersediaan stok alat di lokasi.</li>
   </ol>
 
   <div class="cta">Reservasi WA <span>0821-8903-3044</span></div>
