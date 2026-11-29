@@ -5,7 +5,7 @@ const { chromium } = require('playwright'); const path = require('path'); const 
   const p = await b.newPage({ viewport: { width: 1200, height: 2000 } });
   for (const f of ['hari_jadi_selayar.html', 'hari_jadi_selayar_story.html']) {
     await p.goto('file://' + path.join(__dirname, f)); await p.waitForLoadState('networkidle'); await p.evaluate(() => document.fonts.ready);
-    for (const id of await p.$$eval('.s', ts => ts.map(t => t.id))) { await p.locator('#' + id).screenshot({ path: path.join(out, id + '.png') }); console.log('saved', id); }
+    for (const id of await p.$$eval('.t', ts => ts.map(t => t.id))) { await p.locator('#' + id).screenshot({ path: path.join(out, id + '.png') }); console.log('saved', id); }
   }
   await b.close();
 })();
