@@ -51,7 +51,7 @@ S = [("senja/23-pohon-meranggas-senja.jpg", "50% 62%", "Januari sampai November"
      ("graded/malam__22-jalan-setapak-ke-pantai.jpg", "50% 55%", "Desember berbisik", "Sudah waktunya <i>pulang.</i>",
       "Bukan hanya ke rumah. Pulang ke dirimu yang dulu bisa tertawa lepas, sebelum semuanya terasa mendesak."),
      ("senja/33-payung-kelapa-senja-1749.jpg", "50% 55%", "Catat jamnya · Pantai Sunari", "Senja Desember turun sekitar <i>18.07 WITA.</i>",
-      "Langit menyala antara 18.01–18.13. Datanglah setengah jam lebih awal, dan tinggallah sedikit lebih lama."),
+      "Langit menyala antara 18.01–18.15. Datanglah setengah jam lebih awal, dan tinggallah sedikit lebih lama."),
      ("graded/senja__75-afterglow-dua-sahabat.jpg", "50% 55%", "Lalu kamu menoleh", "Ada yang berdiri <i>di sampingmu.</i>",
       "Orang-orang yang menemanimu melewati tahun ini. Senja tak pernah terasa sama, jika dilihat bersama mereka."),
      ("graded/senja__59-makan-senja-payung-1810.jpg", "40% 55%", "Dan meja ini", "Sudah lama <i>menunggu namamu.</i>",

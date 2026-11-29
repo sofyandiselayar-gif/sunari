@@ -17,7 +17,7 @@ Mungkin itu yang Desember ingin bisikkan: sudah waktunya pulang. Bukan hanya ke 
 
 Lalu kamu menoleh, dan ada yang berdiri di sampingmu. Orang-orang yang menemanimu melewati tahun ini. Senja tak pernah terasa sama jika dilihat bersama mereka.
 
-🕕 Senja Desember di Pantai Sunari: ±18.07 WITA (18.01–18.13). Datanglah setengah jam lebih awal, dan tinggallah sedikit lebih lama.
+🕕 Senja Desember di Pantai Sunari: ±18.07 WITA (18.01–18.15). Datanglah setengah jam lebih awal, dan tinggallah sedikit lebih lama.
 🍽️ Ada meja menghadap laut yang sudah lama menunggu namamu. Senja Dinner bisa dipesan H-1.
 
 Cerita ini tentang kamu. Biar senja yang menulis akhirnya. ✨
