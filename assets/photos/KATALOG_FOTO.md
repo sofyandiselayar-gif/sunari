@@ -168,7 +168,7 @@ Catatan crop: 86 story fokus ke pasangan (matahari & pasangan tidak muat bersama
 | `05-udara-pantai-dan-kapal` | Foto udara pantai kecil & kapal merah, 9:16 | ⚠️ resolusi kecil (459 px) | Story, e-book (ukuran kecil); dipakai di e-book hal. 15 |
 | `06-udara-dua-pantai` | Foto udara dua pantai & terumbu | ⚠️ resolusi kecil (640 px) | Story, e-book (ukuran kecil); dipakai di e-book hal. 15 |
 
-## Tur Pulau Bahuluang: `bahuluang/` (17 foto, ditambahkan 20 Nov 2026)
+## Tur Pulau Bahuluang: `bahuluang/` (21 foto, ditambahkan 20 Nov 2026; 18–21 ditambahkan 29 Nov 2026)
 | File | Isi | Status | Cocok untuk |
 |---|---|---|---|
 | `01-pasangan-pantai-pasir-putih` | Pasangan di pantai pasir putih, laut toska | 👤 | Promo tur, perlu izin tamu |
@@ -186,6 +186,12 @@ Catatan crop: 86 story fokus ke pasangan (matahari & pasangan tidak muat bersama
 | `15-makan-siang-lunchbox-rombongan` | Rombongan makan lunchbox di bawah tebing | 👤 | Bukti "lunchbox termasuk" (dengan izin) |
 | `16-makan-siang-di-pantai` | Tamu makan siang di pantai berpasir putih | 👤 (wajah samping) | Story tur |
 | `17-rombongan-di-gua` | Rombongan berpelampung bersama pemandu di gua | 👤 | Konten "tur dengan pemandu" (dengan izin) |
+| `18-berbaring-di-air-toska-pulau-kecil` | Orang berbaring di batang kayu di air toska, pulau karang kecil & awan (siang) | ✅ (wajah tertutup topi) · logo kecil di celana | Feed tur, story "slow living"; versi siap pakai: utuh + feed 4:5 (story 9:16 tidak dibuat: orang terlalu lebar) |
+| `19-memandang-laut-dari-bukit` | Pendaki memandang laut toska & gosong pasir dari bukit, pulau besar di latar | ✅ (dari belakang) | Sampul tur, story; versi siap pakai: utuh + feed + story |
+| `20-pantai-pasir-putih-dari-atas-tebing` | Pantai pasir putih & laut toska dilihat dari atas tebing, kapal di tepi, pendaki bertas merah | ⚠️ **resolusi kecil (720 px)** ❓ sumber | Hanya foto kecil/kolase; jangan dipakai layar penuh. Minta file asli bila ada |
+| `21-duduk-di-pasir-putih-teluk-karang` | Duduk di pasir putih menghadap teluk bertebing karang (siang) | ✅ (dari samping, wajah tertutup topi) · ⚠️ tulisan di celana | Feed/story tur dalam bingkai lanskap; cakrawala diluruskan 1,6° |
+
+**Versi siap pakai 18–21** (`social/siapkan_foto_bahuluang.py`, dari file asli) di `graded/bahuluang__<nama>…`: grading SunaRi versi siang (toska & biru dilembutkan, hijau ke zaitun, sedikit hangat). Crop feed/story hanya dibuat bila orangnya muat utuh; foto panorama lain pakai versi utuh dalam bingkai lanskap. Jam EXIF (26 Nov 2026) adalah waktu edit Lightroom, bukan waktu pemotretan.
 
 ## Tur Polassi & Tambolongan: `polassi-tambolongan/` (7 foto, ditambahkan 20 Nov 2026)
 | File | Isi | Status | Cocok untuk |
