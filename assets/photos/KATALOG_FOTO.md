@@ -99,6 +99,10 @@ Pasangan mirip (60/61, 66/67): pakai salah satu dalam satu seri, atau beda crop.
 
 ### Senja 29 Nov 2026 (ditambahkan 29 Nov 2026, Galaxy S24 Ultra, jam dari EXIF)
 Diperkecil ke 2400 px, EXIF/GPS dihapus. Senja hari itu ±18.00 WITA (awan tebal di cakrawala). **Semua orang di foto ini tim/kenalan SunaRi: boleh tampil.**
+
+**Versi siap pakai** (`social/siapkan_foto_29nov.py`, dari file asli 4000×3000) di `graded/`: cakrawala diluruskan (85: 2,9° · 86: 2,3° · 87: 3,1° · 88: 2,6° · 89 & 90: 1,2°), color grading tema SunaRi, dan crop terbaik per foto:
+`<folder>__<nama>.jpg` (utuh, lurus, 2400 px) · `-feed.jpg` (4:5, 1620×2025) · `-story.jpg` (9:16, 1440×2560). Crop menjaga objek utama dan membuang barang pribadi di meja.
+Catatan crop: 86 story fokus ke pasangan (matahari & pasangan tidak muat bersama tanpa ikut meja); 90 feed/story fokus ke pemuda yang berdiri (dua orang terlalu berjauhan untuk 4:5/9:16, pakai versi utuh untuk keduanya).
 | File | Isi | Jam | Status |
 |---|---|---|---|
 | `senja/85-dua-kursi-santai-bawah-ketapang-1750.jpg` | Dua kursi santai kayu menghadap senja, bingkai daun ketapang, jalur cahaya | 17.50 | ✅ (anak kecil di kanan, sangat kecil; bisa di-crop) |
