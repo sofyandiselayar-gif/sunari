@@ -7,7 +7,7 @@ Semua foto asli, sudah diputar sesuai orientasi dan diperkecil ke maks. 2400 px 
 ## Kamar (5 tipe)
 `superior-bungalow/` · `vip-superior-bungalow/` · `family-superior-bungalow/` · `standard-bungalow/` · `vip-standard-bungalow/` ✅
 
-## Senja: `senja/` (92 foto)
+## Senja: `senja/` (97 foto)
 ✅ kecuali 01–02 dan 26 ✂️ (cap tanggal). Wajah tidak terlihat (siluet), aman dipakai.
 
 Tambahan 20 Nov 2026:
@@ -227,6 +227,33 @@ Foto asal sudah diedit di Lightroom; salinan repo maks. 2400 px tanpa EXIF. **Pa
 | `baju-adat/10-senyum-di-teras-a-frame-1733.jpg` | Senyum perempuan bermahkota, pria dari belakang (latar depan) | ✅ (izin) |
 
 **Versi siap pakai** (`social/siapkan_foto_baju_adat.py`, dari file asli) di `graded/baju-adat__<nama>{,-feed,-story}.jpg`: sudah tegak (dicek, tidak diputar), grading SunaRi versi ringan (jingga & kulit diredam, biru langit dilembutkan), feed 4:5 (1620×2025) memuat kedua orang + mahkota/songkok utuh, story 9:16 (1440×2560) bingkai penuh.
+
+## Fasilitas & suasana resort, Oktober 2026 (20 foto, 21–31 Okt, Galaxy S24 Ultra, ditambahkan 29 Nov 2026)
+Foto tim SunaRi (portrait 9:16). Salinan repo maks. 2400 px **masih memuat cap "Sunari Beach Resort Selayar + tanggal" di kanan bawah (✂️)**: untuk konten pakai versi `graded/` yang sudah bebas cap.
+**Versi siap pakai** (`social/siapkan_foto_oktober.py`, dari file asli 2252×4000) di `graded/<folder>__<nama>{,-feed,-story}.jpg`: cakrawala diluruskan bila miring ≥ 0,3° lalu dicek ulang di kedua ujung garis laut, grading SunaRi (siang dihangatkan, sore keemasan ringan, kayu jati tidak dibuat makin oranye), feed 4:5 1620×2025 & story 9:16 1440×2560.
+Catatan isi: pasir pantai resort berwarna **abu-abu gelap** (jangan ditulis "pasir putih" untuk Pantai Sunari); foto pagi memperlihatkan **air surut** dengan hamparan karang.
+| File | Isi | Jam | Lurus | Status |
+|---|---|---|---|---|
+| `aktivitas/09-rak-alat-snorkeling-coco-bar-1016.jpg` | Rak putih berisi masker, snorkel & fins, dayung kuning SEAFLO, papan COCO, laut surut di jendela | 31 Okt 10.16 | – | ✅ · cocok untuk konten sewa snorkeling |
+| `pantai/08-dua-kursi-meja-bawah-ketapang-1015.jpg` | Dua kursi & meja bundar menghadap laut surut, dibingkai daun ketapang | 31 Okt 10.15 | 0,8° | ✅ |
+| `resto/06-meja-bar-coco-bar-1017.jpg` | Meja bar kayu panjang, lampu gantung, rak gelas | 31 Okt 10.17 | – | ✅ · ⚠️ botol minuman beralkohol di rak, mesin kartu & gelas di meja |
+| `taman/13-pohon-kelapa-dari-bawah-1018.jpg` | Pohon kelapa dari bawah, langit biru & awan | 31 Okt 10.18 | – | ✅ · latar teks/quote |
+| `pantai/09-meja-kursi-kano-pelampung-1015.jpg` | Meja & kursi di bawah ketapang, pelampung, dayung, kano, laut surut | 31 Okt 10.15 | 0,6° | ✅ |
+| `pantai/10-kursi-santai-dan-resto-tepi-pantai-1014.jpg` | Kursi santai jati di depan resto bertirai, laut surut | 31 Okt 10.14 | 0,7° | ✅ |
+| `senja/92-matahari-di-balik-ketapang-dayung-1649.jpg` | Matahari di balik ketapang, dayung & pelampung, kano di pasir | 31 Okt 16.49 | 0,5° | ✅ |
+| `senja/93-kelapa-muda-dan-ayunan-1649.jpg` | Kelapa muda di pasir, ayunan raksasa di antara pohon kelapa | 31 Okt 16.49 | 0,8° | ✅ |
+| `senja/94-ketapang-dayung-pelampung-kano-1649.jpg` | Ketapang dengan dayung & pelampung, jalur cahaya, meja kursi, kano | 31 Okt 16.49 | 0,4° | ✅ · 👤 orang kecil berkerudung di kiri |
+| `senja/95-meja-kursi-kano-matahari-1650.jpg` | Meja & kursi menghadap matahari, jalur cahaya, kano berjajar | 31 Okt 16.50 | 0,5° | ✅ |
+| `senja/96-dua-kursi-santai-menghadap-matahari-1650.jpg` | Dua kursi santai jati (bentuk V) menghadap matahari & laut | 31 Okt 16.50 | – | ✅ |
+| `resto/07-kursi-santai-dan-pendopo-tirai-1507.jpg` | Dua kursi santai jati di depan pendopo bertirai | 25 Okt 15.07 | – | ✅ |
+| (`pantai/05-kursi-santai-dan-kayak.jpg`) | Sudah ada; diunggah ulang beresolusi penuh → crop baru `graded/pantai__05-…-feed/-story.jpg` (versi utuh lama tidak diubah) | 25 Okt 15.07 | – | ✅ |
+| `resto/08-pendopo-atap-rumbia-meja-kayu-1452.jpg` | Pendopo besar beratap rumbia, rangka putih, meja bundar & bangku kayu | 24 Okt 14.52 | – | ✅ |
+| `resto/09-jalan-bintang-dan-meja-tepi-laut-1454.jpg` | Lantai berhias bintang batu, deretan meja & kursi bertirai menghadap laut | 24 Okt 14.54 | – | ✅ · orang kecil di kiri jauh |
+| `pantai/11-meja-bundar-dan-palem-tepi-pantai-1549.jpg` | Meja bundar & kursi di tepi pantai, palem dalam pot | 22 Okt 15.49 | 0,6° | ✅ |
+| `pantai/12-teras-coco-bar-menghadap-laut-1548.jpg` | Teras Coco Bar menghadap laut, meja kursi, rak alat snorkeling | 22 Okt 15.48 | 0,8° | ✅ · ⚠️ kamera CCTV & botol air di rak |
+| `pantai/13-pantai-pasir-dan-kelapa-muda-1548.jpg` | Pantai panjang, kelapa muda, deretan pohon kelapa, dibingkai daun | 22 Okt 15.48 | 0,8° | ✅ |
+| `resto/10-meja-panjang-tirai-menghadap-laut-1638.jpg` | Resto bertirai, meja panjang & kursi bar menghadap laut | 21 Okt 16.38 | 0,5° | ✅ |
+| `resto/11-meja-panjang-kayu-menuju-laut-1637.jpg` | Meja panjang kayu memanjang ke arah laut, ketapang & kelapa | 21 Okt 16.37 | – | ✅ |
 
 ## Desa & Warga Lokal
 | File | Isi | Status | Catatan |
