@@ -4,28 +4,52 @@
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:#bbb}
 .t{position:relative;width:1080px;height:1920px;overflow:hidden;background:#FBF4EC;color:#5A3E31;font-family:Montserrat,sans-serif}
-.logo{position:absolute;left:72px;top:96px;width:240px}
-.kick{position:absolute;right:72px;top:126px;font-weight:500;font-size:19px;letter-spacing:.4em;color:#A67C64;text-transform:uppercase}
-.ph{position:absolute;overflow:hidden;outline:1.5px solid rgba(166,124,100,.6);outline-offset:9px}
+.hero{position:absolute;left:0;top:0;width:1080px;height:1060px;overflow:hidden}
+.hero img{position:absolute;left:-90px;top:-6px;width:1260px;height:1260px;object-fit:cover}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(40,24,14,.55) 0%,rgba(40,24,14,.15) 34%,rgba(40,24,14,0) 52%,rgba(40,24,14,0) 80%,rgba(251,244,236,.0) 100%)}
+.logo{position:absolute;left:72px;top:96px;width:230px;z-index:2}
+.kick{position:absolute;left:72px;top:212px;z-index:2;font-weight:500;font-size:20px;letter-spacing:.4em;color:#FDB15D;text-transform:uppercase}
+h1{position:absolute;left:72px;top:252px;z-index:2;font-family:'Playfair Display',serif;font-weight:400;font-size:84px;line-height:1.02;color:#FBF4EC;text-shadow:0 2px 18px rgba(40,24,14,.45)}
+h1 i{color:#FDB15D}
+.ph{position:absolute;top:948px;width:444px;height:372px;background:#FBF4EC;padding:12px;z-index:3}
+.ph div{width:100%;height:100%;overflow:hidden}
 .ph img{width:100%;height:100%;object-fit:cover}
-.sun{position:absolute;right:52px;top:808px;width:84px;height:84px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#FDB15D,#FF8A5C)}
-h1{position:absolute;left:72px;top:1470px;font-family:'Playfair Display',serif;font-weight:400;font-size:78px;line-height:1.04}
-h1 i{color:#A67C64}
-.rule{position:absolute;left:72px;right:72px;top:1655px;height:1px;background:rgba(166,124,100,.45)}
-.price{position:absolute;left:72px;top:1682px;display:flex;gap:48px}
-.price div{font-family:'Playfair Display',serif;font-size:40px;line-height:1}
-.price small{display:block;font-family:Montserrat;font-weight:500;font-size:18px;letter-spacing:.34em;color:#A67C64;margin-bottom:10px;text-transform:uppercase}
-.cta{position:absolute;right:72px;top:1688px;background:#FF8A5C;color:#5A3E31;font-weight:600;font-size:21px;letter-spacing:.14em;padding:20px 28px;text-transform:uppercase}
+.cap{position:absolute;top:1334px;font-weight:500;font-size:18px;letter-spacing:.34em;color:#A67C64;text-transform:uppercase}
+.list{position:absolute;left:72px;right:72px;top:1400px}
+.row{display:flex;align-items:baseline;gap:18px;padding:20px 0;border-top:1px solid rgba(166,124,100,.45)}
+.row:last-child{border-bottom:1px solid rgba(166,124,100,.45)}
+.row .n{font-family:'Playfair Display',serif;font-size:40px}
+.row .n i{color:#A67C64}
+.row .d{font-size:22px;color:#A67C64;letter-spacing:.06em}
+.row .dots{flex:1;border-bottom:2px dotted rgba(166,124,100,.45);transform:translateY(-8px)}
+.row .p{font-family:'Playfair Display',serif;font-size:44px}
+.sunline{position:absolute;left:72px;top:1612px;display:flex;align-items:center;gap:22px;font-size:22px;letter-spacing:.04em}
+.sunline b{font-weight:600}
+.cta{position:absolute;left:72px;right:72px;top:1680px;height:88px;background:#FF8A5C;display:flex;align-items:center;justify-content:center;gap:18px;font-weight:600;font-size:22px;letter-spacing:.2em;text-transform:uppercase;color:#5A3E31}
+.cta span{font-family:'Playfair Display',serif;font-weight:400;font-size:32px;letter-spacing:.02em;text-transform:none}
 </style></head><body>
 <div class="t" id="story-kano">
-  <img class="logo" src="../assets/logo-sunari-color.png" alt="">
-  <div class="kick">Sewa Kano</div>
-  <div class="ph" style="left:72px;top:250px;width:936px;height:600px"><img src="../assets/photos/senja/09-kayak-pasangan.jpg" style="object-position:50% 68%" alt=""></div>
-  <div class="ph" style="left:72px;top:878px;width:456px;height:552px"><img src="../assets/photos/aktivitas/01-kayak-sore.jpg" style="object-position:62% 100%;transform:scale(1.18);transform-origin:56% 78%" alt=""></div>
-  <div class="ph" style="left:552px;top:878px;width:456px;height:552px"><img src="../assets/photos/senja/17-kayak-berdua.jpg" style="object-position:40% 75%" alt=""></div>
-  <div class="sun"></div>
-  <h1>Sendiri atau berdua,<br><i>mendayung ke senja.</i></h1>
-  <div class="rule"></div>
-  <div class="price"><div><small>Single</small>Rp 50.000</div><div><small>Double</small>Rp 100.000</div></div>
-  <div class="cta">WA 0821-8903-3044</div>
+  <div class="hero"><img src="../assets/photos/senja/09-kayak-pasangan.jpg" alt=""></div>
+  <img class="logo" src="../assets/logo-sunari-color-dark.png" alt="">
+  <div class="kick">Sewa Kano · Pantai Sunari</div>
+  <h1>Mendayung pelan,<br><i>pulang bersama senja.</i></h1>
+
+  <div class="ph" style="left:60px"><div><img src="../assets/photos/aktivitas/01-kayak-sore.jpg" style="object-position:55% 88%" alt=""></div></div>
+  <div class="ph" style="left:576px"><div><img src="../assets/photos/senja/17-kayak-berdua.jpg" style="object-position:50% 72%" alt=""></div></div>
+  <div class="cap" style="left:72px">Sendiri</div>
+  <div class="cap" style="left:588px">Berdua</div>
+
+  <div class="list">
+    <div class="row"><span class="n">Kano <i>single</i></span><span class="d">1 orang</span><span class="dots"></span><span class="p">Rp 50.000</span></div>
+    <div class="row"><span class="n">Kano <i>double</i></span><span class="d">2 orang</span><span class="dots"></span><span class="p">Rp 100.000</span></div>
+  </div>
+
+  <div class="sunline">
+    <svg width="64" height="40" viewBox="0 0 64 40"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FDB15D"/><stop offset="1" stop-color="#FF8A5C"/></linearGradient></defs>
+      <path d="M14 22a18 18 0 0 1 36 0z" fill="url(#g)"/><line x1="2" y1="24" x2="62" y2="24" stroke="#A67C64" stroke-width="1.5"/>
+      <line x1="18" y1="30" x2="46" y2="30" stroke="#7BA7B6" stroke-width="2"/><line x1="23" y1="35" x2="41" y2="35" stroke="#7BA7B6" stroke-width="2"/><line x1="28" y1="40" x2="36" y2="40" stroke="#7BA7B6" stroke-width="2"/></svg>
+    <span>Waktu terbaik <b>17.00 – 18.10</b>, tepat saat matahari tenggelam</span>
+  </div>
+
+  <div class="cta">Reservasi WA <span>0821-8903-3044</span></div>
 </div></body></html>
