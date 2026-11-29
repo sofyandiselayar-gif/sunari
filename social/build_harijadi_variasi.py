@@ -93,7 +93,7 @@ V.append(f'''<img class="full" src="{IMG}">
 <div class="k"><span class="dot"></span>29 November</div>
 <div class="pf" style="font-size:74px;line-height:1.05;margin-top:14px">{TT} <i style="color:#A0603E">Selayar</i></div>
 <div class="it" style="font-size:32px;margin-top:18px;color:#7A5039">Dari SunaRi, untuk Selayar</div></div>''')
-# 11 Hari Jadi ke-421 + tema (mengikuti desain kiriman pemilik)
+# 11 Hari Jadi ke-421 (mengikuti desain kiriman pemilik)
 V.append(f'''<img class="full" src="{IMG}" style="transform:scale(1.22)">
 <div class="abs" style="inset:0;background:rgba(255,130,60,.10)"></div>
 <div class="abs" style="left:0;right:0;top:0;height:820px;background:linear-gradient(180deg,rgba(20,9,3,.62),rgba(20,9,3,.3) 60%,rgba(20,9,3,0))"></div>
@@ -104,10 +104,8 @@ V.append(f'''<img class="full" src="{IMG}" style="transform:scale(1.22)">
 <div class="pf" style="font-size:74px;line-height:1.1;margin-top:12px">Selamat Hari Jadi</div>
 <div class="pf" style="font-size:210px;line-height:.92;font-weight:500">ke-<span style="color:#FDB15D">421</span></div>
 <div class="pf" style="font-size:54px;line-height:1.15;margin-top:4px">Kabupaten Kepulauan <i style="color:#FDB15D">Selayar</i></div></div>
-<div class="abs c sh" style="left:76px;right:76px;top:1230px;color:#FBF4EC">
-<div class="kl" style="font-size:24px">Tema</div>
-<div class="pf" style="font-size:54px;line-height:1.16;margin-top:14px">“Pangan Lokal Mendukung<br>Ketahanan Pangan Nasional”</div>
-<div style="font-size:30px;line-height:1.5;margin-top:22px;opacity:.95">Dari tepi Pantai SunaRi, kami turut merayakan 421 tahun Selayar. Semoga laut dan tanahnya terus memberi berkah untuk kita semua.</div>
+<div class="abs c sh" style="left:76px;right:76px;top:1400px;color:#FBF4EC">
+<div style="font-size:32px;line-height:1.5;opacity:.95">Dari tepi Pantai SunaRi, kami turut merayakan 421 tahun Selayar. Semoga laut dan tanahnya terus memberi berkah untuk kita semua.</div>
 <div style="font-weight:700;font-size:20px;letter-spacing:.14em;color:#FDB15D;margin-top:30px">#sunarisunsetmoment · #HariJadiSelayar421</div></div>''')
 html = "".join(f'<div class="s" id="v{i:02d}">{b}</div>' for i, b in enumerate(V, 1))
 (H / "harijadi_variasi.html").write_text(f'<!doctype html><html lang="id"><head><meta charset="utf-8">{FONTS}<style>{CSS}</style></head><body>{html}</body></html>')
