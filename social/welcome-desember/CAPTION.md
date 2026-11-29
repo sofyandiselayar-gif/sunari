@@ -4,20 +4,24 @@ Desain: `social/welcome-desember/desember-01…09.png` (1080×1350). Buat ulang:
 Saat upload: tambahkan lagu yang tenang/akustik yang sedang tren.
 
 ```
-Selamat datang, Desember. 🌅
+Baca pelan-pelan. Cerita ini tentang kamu. 🌅
 
-Sebelas bulan kita berlari. Mengejar target, tenggat, dan pesan yang tak pernah habis. Tak apa, kamu hebat sudah sampai sejauh ini.
+Sebelas bulan sudah kamu lewati. Ribuan notifikasi, tenggat yang datang bergantian, dan malam-malam yang selalu terasa terlalu pendek. Tapi lihat, kamu masih di sini. Masih bertahan.
 
-Tapi Desember datang membawa pertanyaan sederhana: kapan terakhir kali kamu berhenti? Bukan untuk menyerah, hanya duduk, bernapas, dan melihat matahari turun pelan-pelan.
+Sekarang, pejamkan mata sebentar.
+Bayangkan ponselmu diam. Angin laut menyentuh pipi. Pasir hangat di telapak kaki. Di depanmu, matahari turun pelan, seolah sengaja menunggumu sempat melihatnya.
 
-Laut di Selayar mengajarkan itu setiap sore. Ia tidak pernah terburu-buru. Perahu nelayan pulang membawa secukupnya, dan itu sudah lebih dari cukup.
+Di kejauhan, sebuah perahu nelayan pulang. Tidak terburu-buru. Membawa secukupnya, tanpa menyesali apa pun yang tertinggal di laut.
 
-Mungkin Desember memang bulan untuk pulang. Bukan hanya ke rumah, tapi ke dirimu sendiri. 🤍
+Mungkin itu yang Desember ingin bisikkan: sudah waktunya pulang. Bukan hanya ke rumah, tapi ke dirimu yang dulu bisa tertawa lepas. 🤍
 
-🕕 Senja Desember di Pantai Sunari: ±18.07 WITA (18.01–18.13). Datang 30 menit lebih awal, jangan buru-buru pulang setelahnya.
-🍽️ Senja Dinner bisa dipesan H-1, biar kami siapkan mejanya.
+Lalu kamu menoleh, dan ada yang berdiri di sampingmu. Orang-orang yang menemanimu melewati tahun ini. Senja tak pernah terasa sama jika dilihat bersama mereka.
 
-Simpan untuk liburan akhir tahunmu, dan tag orang yang ingin kamu ajak pulang ke senja. ✨
+🕕 Senja Desember di Pantai Sunari: ±18.07 WITA (18.01–18.13). Datanglah setengah jam lebih awal, dan tinggallah sedikit lebih lama.
+🍽️ Ada meja menghadap laut yang sudah lama menunggu namamu. Senja Dinner bisa dipesan H-1.
+
+Cerita ini tentang kamu. Biar senja yang menulis akhirnya. ✨
+Simpan untuk Desembermu, dan tag dia yang ingin kamu ajak pulang ke senja.
 
 📍 SunaRi Beach Resort · Pantai Sunari, Kepulauan Selayar
 💬 Info & reservasi: WhatsApp 0821-8903-3044

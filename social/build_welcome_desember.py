@@ -39,23 +39,23 @@ T = []
 T.append(f'''<div class="t full" id="desember-01"><img class="bg" src="{P}senja/28-matahari-di-bawah-daun.jpg" style="object-position:50% 45%" alt=""><div class="sh"></div>
   <img class="lg" src="{LOGO_D}" alt="">
   <div class="fk">Welcome Desember</div>
-  <div class="fh">Sebelum tahun ini selesai,<br><i>ada satu hal yang belum kamu lakukan.</i></div>
-  <div class="fb"><p>Sebuah cerita kecil untuk menyambut bulan terakhir.</p><span>Geser pelan →</span></div></div>''')
+  <div class="fh">Baca pelan&#8209;pelan.<br><i>Cerita ini tentang kamu.</i></div>
+  <div class="fb"><p>Tarik napas sebentar. Biarkan bahumu turun. Lalu geser.</p><span>Geser pelan →</span></div></div>''')
 # (foto, posisi, kicker, judul, isi)
-S = [("senja/23-pohon-meranggas-senja.jpg", "50% 62%", "Januari sampai November", "Sebelas bulan kamu <i>berlari.</i>",
-      "Mengejar target, tenggat, dan pesan yang tak pernah habis. Kamu hebat sudah sampai sejauh ini."),
-     ("senja/21-siluet-tamu-tepi-pantai.jpg", "50% 60%", "Lalu, Desember datang", "Kapan terakhir kali kamu <i>berhenti?</i>",
-      "Bukan untuk menyerah. Hanya duduk, bernapas, dan melihat matahari turun pelan-pelan."),
-     ("graded/senja__70-perahu-nelayan-daun-kelapa.jpg", "50% 55%", "Pelajaran dari laut", "Laut tidak pernah <i>terburu&#8209;buru.</i>",
-      "Setiap sore, perahu nelayan pulang membawa secukupnya. Dan itu sudah lebih dari cukup."),
-     ("graded/malam__22-jalan-setapak-ke-pantai.jpg", "50% 55%", "Makna Desember", "Desember adalah bulan untuk <i>pulang.</i>",
-      "Bukan hanya ke rumah, tapi ke dirimu sendiri, yang lama tertinggal di antara kesibukan."),
-     ("senja/33-payung-kelapa-senja-1749.jpg", "50% 55%", "Senja Desember · Pantai Sunari", "Matahari turun sekitar <i>18.07 WITA.</i>",
-      "Rentangnya 18.01–18.13. Datanglah 30 menit lebih awal, dan jangan buru-buru pulang setelahnya."),
-     ("graded/senja__75-afterglow-dua-sahabat.jpg", "50% 55%", "Untuk yang menemanimu", "Ajak mereka yang membuat tahunmu <i>bertahan.</i>",
-      "Sahabat, pasangan, keluarga. Senja selalu terasa lebih hangat jika dilihat bersama."),
-     ("graded/senja__59-makan-senja-payung-1810.jpg", "40% 55%", "Biar kami yang siapkan", "Meja menghadap laut, <i>senja di depan mata.</i>",
-      "Kamu cukup datang. Senja Dinner bisa dipesan sehari sebelumnya, sisanya biar kami yang urus.")]
+S = [("senja/23-pohon-meranggas-senja.jpg", "50% 62%", "Januari sampai November", "Kamu sudah berjalan <i>sejauh ini.</i>",
+      "Sebelas bulan, ribuan notifikasi, dan malam-malam yang selalu terasa terlalu pendek. Tapi kamu tetap bertahan."),
+     ("senja/21-siluet-tamu-tepi-pantai.jpg", "50% 60%", "Sekarang, bayangkan", "Ponselmu diam. <i>Angin laut menyentuh pipi.</i>",
+      "Pasir hangat di telapak kaki. Matahari turun pelan, seolah sengaja menunggumu sempat melihatnya."),
+     ("graded/senja__70-perahu-nelayan-daun-kelapa.jpg", "50% 55%", "Perhatikan perahu itu", "Ia pulang tanpa <i>terburu&#8209;buru.</i>",
+      "Membawa secukupnya, tanpa menyesali apa pun yang tertinggal di laut. Mungkin itu yang sejak lama kamu cari."),
+     ("graded/malam__22-jalan-setapak-ke-pantai.jpg", "50% 55%", "Desember berbisik", "Sudah waktunya <i>pulang.</i>",
+      "Bukan hanya ke rumah. Pulang ke dirimu yang dulu bisa tertawa lepas, sebelum semuanya terasa mendesak."),
+     ("senja/33-payung-kelapa-senja-1749.jpg", "50% 55%", "Catat jamnya · Pantai Sunari", "Senja Desember turun sekitar <i>18.07 WITA.</i>",
+      "Langit menyala antara 18.01–18.13. Datanglah setengah jam lebih awal, dan tinggallah sedikit lebih lama."),
+     ("graded/senja__75-afterglow-dua-sahabat.jpg", "50% 55%", "Lalu kamu menoleh", "Ada yang berdiri <i>di sampingmu.</i>",
+      "Orang-orang yang menemanimu melewati tahun ini. Senja tak pernah terasa sama, jika dilihat bersama mereka."),
+     ("graded/senja__59-makan-senja-payung-1810.jpg", "40% 55%", "Dan meja ini", "Sudah lama <i>menunggu namamu.</i>",
+      "Lampu temaram, ikan bakar, laut tepat di depan mata. Senja Dinner bisa dipesan sehari sebelumnya.")]
 for i, (img, pos, k, ttl, body) in enumerate(S, start=2):
     T.append(f'''<div class="t" id="desember-{i:02d}"><div class="ph"><img src="{P}{img}" style="object-position:{pos}" alt=""></div>
   <div class="pg">{i:02d} / {N:02d}</div>
@@ -65,9 +65,9 @@ for i, (img, pos, k, ttl, body) in enumerate(S, start=2):
 T.append(f'''<div class="t full" id="desember-09"><img class="bg" src="{P}graded/malam__18-kelapa-dan-bintang.jpg" style="object-position:50% 40%" alt=""><div class="sh" style="background:linear-gradient(180deg,rgba(10,16,30,.55),rgba(10,16,30,.1) 40%)"></div>
   <img class="lg" src="{LOGO_D}" alt="">
   <div class="fk">Selamat datang, Desember</div>
-  <div class="card"><div class="ttl">Tahun boleh berganti.<br><i>Senja ini tetap menunggumu.</i></div>
-    <ul><li><span class="dot"></span><span><b>Simpan</b> untuk liburan akhir tahunmu</span></li>
-        <li><span class="dot"></span><span><b>Tag</b> orang yang ingin kamu ajak pulang ke senja</span></li></ul>
+  <div class="card"><div class="ttl">Cerita ini tentang kamu.<br><i>Biar senja yang menulis akhirnya.</i></div>
+    <ul><li><span class="dot"></span><span><b>Simpan</b> cerita ini untuk Desembermu</span></li>
+        <li><span class="dot"></span><span><b>Tag</b> dia yang ingin kamu ajak pulang ke senja</span></li></ul>
     <div class="cta">Info &amp; reservasi WA <span>{WA}</span></div></div></div>''')
 (H / "welcome_desember.html").write_text(f'<!doctype html><html><head><meta charset="utf-8">{FONTS}<style>{CSS}</style></head><body>{"".join(T)}</body></html>', encoding="utf-8")
 print(len(T), "slides")
