@@ -27,12 +27,16 @@ def wide(n, img, top, kick, ttl, sub, extra=""):
     return f'''<div class="s" id="story-{n:02d}"><img class="blur" src="{P}{img}" alt=""><img class="lg" src="{LOGO_D}" alt="">
   <img class="wide" src="{P}{img}" style="top:{top}px" alt="">
   <div class="tx" style="top:{top+850}px;bottom:auto"><div class="kick">{kick}</div><div class="ttl">{ttl}</div>{f'<div class="sub">{sub}</div>' if sub else ""}</div>{extra}</div>'''
-T = [wide(1, "senja/59-siluet-tamu-pantai-senja-b.jpg", 400, "29 November", '<span style="font-size:116px;line-height:1.02;display:block">Selamat Hari Jadi <em>Selayar.</em></span>', "",
-  '<div style="position:absolute;left:76px;bottom:300px;font-weight:600;font-size:22px;letter-spacing:.38em;text-transform:uppercase;color:#FBF4EC">Ketuk untuk lanjut &nbsp;→</div>'),
+T = [f'''<div class="s" id="story-01"><img class="bg" src="{P}senja/60-tamu-meja-bawah-daun-1742.jpg" style="transform:scale(1.1);transform-origin:50% 0" alt="">
+  <div class="vt" style="height:520px"></div><div class="vb" style="height:1000px"></div><img class="lg" src="{LOGO_D}" alt="">
+  <div class="tx" style="bottom:380px"><div class="kick">29 November</div>
+    <div class="ttl" style="font-size:124px;line-height:1.02">Selamat Hari Jadi <em>Selayar.</em></div></div>
+  <div style="position:absolute;left:76px;bottom:300px;font-weight:600;font-size:22px;letter-spacing:.38em;text-transform:uppercase;color:#FBF4EC">Ketuk untuk lanjut &nbsp;→</div></div>''',
  fr(2, "pantai/02-perahu-nelayan-biru.jpg", "50% 50%", "Untuk Selayar", "Laut yang <em>jernih</em>", "Tempat nelayan pulang membawa cerita, dan kami belajar sabar."),
  fr(3, "pantai/03-pulau-di-seberang.jpg", "50% 50%", "Untuk Selayar", "Pulau-pulau yang <em>setia</em>", "Dari pantai kami, Pulau Gusung selalu terlihat menunggu."),
  wide(4, "senja/58-siluet-tamu-pantai-senja-a.jpg", 400, "Untuk Selayar", "Senja yang selalu <em>pulang</em>", "Setiap sore, kita berhenti sejenak untuk menyaksikannya."),
- f'''<div class="s" id="story-05" style="background:#FBF4EC;color:#45301F"><div style="position:absolute;left:40px;right:40px;top:200px;bottom:200px;border:1.5px solid rgba(138,95,72,.4)"></div>
+ wide(5, "senja/59-siluet-tamu-pantai-senja-b.jpg", 400, "Untuk Selayar", "Bersama, menghadap <em>laut</em>", "Keluarga, sahabat, dan tamu, semua menunggu matahari yang sama."),
+ f'''<div class="s" id="story-06" style="background:#FBF4EC;color:#45301F"><div style="position:absolute;left:40px;right:40px;top:200px;bottom:200px;border:1.5px solid rgba(138,95,72,.4)"></div>
   <img src="{LOGO}" style="position:absolute;left:50%;transform:translateX(-50%);top:330px;width:420px" alt="">
   <div style="position:absolute;left:100px;right:100px;top:760px;text-align:center">
     <div style="font-weight:600;font-size:24px;letter-spacing:.4em;text-transform:uppercase;color:#7A5039">Dari SunaRi, untuk</div>
