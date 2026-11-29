@@ -39,3 +39,12 @@ html = f'''<div class="s" id="hari-jadi-feed"><img class="bg" src="{P}" alt="">
     <div class="cap" style="margin-top:22px;font-size:18px;letter-spacing:.4em">SunaRi Beach Resort Selayar</div>
     <div class="cg" style="font-size:46px;margin-top:4px;font-style:italic;color:{GOLD}">#sunarisunsetmoment</div></div></div>'''
 (H / "hari_jadi_selayar.html").write_text(f'<!doctype html><html lang="id"><head><meta charset="utf-8">{FONTS}<style>{CSS}</style></head><body>{html}</body></html>')
+
+# ---- versi story 9:16 (1080x1920)
+CSSS = CSS.replace("height:1440px", "height:1920px").replace("object-position:50% 100%", "object-position:50% 100%") \
+          .replace("height:520px;background:linear-gradient(180deg", "height:640px;background:linear-gradient(180deg") \
+          .replace("height:760px;background:linear-gradient(0deg", "height:900px;background:linear-gradient(0deg") \
+          .replace("inset:34px", "inset:46px").replace("inset:46px;border:1px solid rgba(233,196,138,.22)", "inset:58px;border:1px solid rgba(233,196,138,.22)") \
+          .replace("top:88px;width:200px;", "top:250px;width:220px;")
+story = html.replace('id="hari-jadi-feed"', 'id="hari-jadi-story"').replace('top:196px">', 'top:372px">').replace('top:752px">', 'top:1170px">')
+(H / "hari_jadi_selayar_story.html").write_text(f'<!doctype html><html lang="id"><head><meta charset="utf-8">{FONTS}<style>{CSSS}</style></head><body>{story}</body></html>')
