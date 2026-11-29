@@ -16,19 +16,22 @@ CSS = """
 .ttl{font-family:'Playfair Display',serif;font-size:96px;line-height:1.06;margin-top:20px}
 .sub{font-size:36px;line-height:1.45;margin-top:22px;opacity:.95}
 em{color:#FDB15D}
+.blur{position:absolute;inset:-60px;width:calc(100% + 120px);height:calc(100% + 120px);object-fit:cover;filter:blur(38px) brightness(.55) saturate(1.15)}
+.wide{position:absolute;left:0;width:1080px;height:810px;object-fit:cover;-webkit-mask-image:linear-gradient(180deg,transparent,#000 9%,#000 91%,transparent)}
 """
 def fr(n, img, pos, kick, ttl, sub):
     return f'''<div class="s" id="story-{n:02d}"><img class="bg" src="{P}{img}" style="object-position:{pos}" alt="">
   <div class="vt"></div><div class="vb"></div><img class="lg" src="{LOGO_D}" alt="">
   <div class="tx"><div class="kick">{kick}</div><div class="ttl">{ttl}</div><div class="sub">{sub}</div></div></div>'''
-T = [f'''<div class="s" id="story-01"><img class="bg" src="{P}senja/59-siluet-tamu-pantai-senja-b.jpg" style="object-position:37% 50%" alt="">
-  <div class="vt" style="height:600px"></div><div class="vb"></div><img class="lg" src="{LOGO_D}" alt="">
-  <div class="tx" style="bottom:380px"><div class="kick">29 November</div>
-    <div class="ttl" style="font-size:132px;line-height:1.02">Selamat Hari Jadi <em>Selayar.</em></div></div>
-  <div style="position:absolute;left:76px;bottom:300px;font-weight:600;font-size:22px;letter-spacing:.38em;text-transform:uppercase;color:#FBF4EC">Ketuk untuk lanjut &nbsp;→</div></div>''',
+def wide(n, img, top, kick, ttl, sub, extra=""):
+    return f'''<div class="s" id="story-{n:02d}"><img class="blur" src="{P}{img}" alt=""><img class="lg" src="{LOGO_D}" alt="">
+  <img class="wide" src="{P}{img}" style="top:{top}px" alt="">
+  <div class="tx" style="top:{top+850}px;bottom:auto"><div class="kick">{kick}</div><div class="ttl">{ttl}</div>{f'<div class="sub">{sub}</div>' if sub else ""}</div>{extra}</div>'''
+T = [wide(1, "senja/59-siluet-tamu-pantai-senja-b.jpg", 400, "29 November", '<span style="font-size:116px;line-height:1.02;display:block">Selamat Hari Jadi <em>Selayar.</em></span>', "",
+  '<div style="position:absolute;left:76px;bottom:300px;font-weight:600;font-size:22px;letter-spacing:.38em;text-transform:uppercase;color:#FBF4EC">Ketuk untuk lanjut &nbsp;→</div>'),
  fr(2, "pantai/02-perahu-nelayan-biru.jpg", "50% 50%", "Untuk Selayar", "Laut yang <em>jernih</em>", "Tempat nelayan pulang membawa cerita, dan kami belajar sabar."),
  fr(3, "pantai/03-pulau-di-seberang.jpg", "50% 50%", "Untuk Selayar", "Pulau-pulau yang <em>setia</em>", "Dari pantai kami, Pulau Gusung selalu terlihat menunggu."),
- fr(4, "senja/58-siluet-tamu-pantai-senja-a.jpg", "34.6% 50%", "Untuk Selayar", "Senja yang selalu <em>pulang</em>", "Setiap sore, kita berhenti sejenak untuk menyaksikannya."),
+ wide(4, "senja/58-siluet-tamu-pantai-senja-a.jpg", 400, "Untuk Selayar", "Senja yang selalu <em>pulang</em>", "Setiap sore, kita berhenti sejenak untuk menyaksikannya."),
  f'''<div class="s" id="story-05" style="background:#FBF4EC;color:#45301F"><div style="position:absolute;left:40px;right:40px;top:200px;bottom:200px;border:1.5px solid rgba(138,95,72,.4)"></div>
   <img src="{LOGO}" style="position:absolute;left:50%;transform:translateX(-50%);top:330px;width:420px" alt="">
   <div style="position:absolute;left:100px;right:100px;top:760px;text-align:center">
