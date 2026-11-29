@@ -205,20 +205,20 @@ Catatan crop: 86 story fokus ke pasangan (matahari & pasangan tidak muat bersama
 | `acara/02-acara-malam-taman.jpg` | Acara malam di taman, lampu gantung | 👤 | Cocok untuk promosi **venue gathering/acara kantor**, jika tersedia |
 
 ## Sesi Busana Adat: `baju-adat/` (10 foto, 19 Jun 2023, 17.22–17.33, ditambahkan 29 Nov 2026)
-Pasangan berbusana adat Sulawesi Selatan (baju bodo kuning, mahkota emas, songkok emas, lipa' sabbe hitam bermotif). Lima foto di pantai bertebing karang (17.22–17.26), lima di teras bungalow kayu A-frame (17.30–17.33).
-Foto asal sudah diedit di Lightroom; salinan repo maks. 2400 px tanpa EXIF. **Wajah terlihat jelas: status izin & lokasi pantai menunggu konfirmasi.**
+Pasangan berbusana adat Sulawesi Selatan (baju bodo kuning, mahkota emas, songkok emas, lipa' sabbe hitam bermotif). Lima foto di **Pantai Sunari** (bagian bertebing karang, 17.22–17.26), lima di teras bungalow kayu A-frame (17.30–17.33).
+Foto asal sudah diedit di Lightroom; salinan repo maks. 2400 px tanpa EXIF. **Pasangan sudah setuju fotonya dipakai di Instagram SunaRi (dikonfirmasi pemilik, 29 Nov 2026): wajah boleh tampil.** Apakah sesi foto busana adat ditawarkan sebagai layanan: belum dikonfirmasi ❓ (jangan ditulis sebagai layanan/paket).
 | File | Isi | Status |
 |---|---|---|
-| `baju-adat/01-bergandengan-di-tebing-karang-1722.jpg` | Bergandengan tangan sambil tertawa di depan tebing karang | 👤 ❓ |
-| `baju-adat/02-salam-di-depan-tebing-karang-1723.jpg` | Berdua mengatupkan tangan (salam) di depan tebing karang | 👤 ❓ |
-| `baju-adat/03-duduk-di-batu-karang-pandan-1724.jpg` | Duduk/berdiri di batu karang, pohon pandan & kelapa, langit biru | 👤 ❓ · orang kecil di latar kanan |
-| `baju-adat/04-berlutut-menggenggam-tangan-1725.jpg` | Pria berlutut menggenggam tangan perempuan yang duduk di batu karang | 👤 ❓ |
-| `baju-adat/05-berdiri-di-pantai-pasir-putih-1726.jpg` | Berdiri di pantai pasir putih, laut tenang, tebing & deretan kelapa | 👤 ❓ · langit luas (ruang teks) |
-| `baju-adat/06-duduk-di-tangga-bungalow-1730.jpg` | Duduk di tangga teras bungalow, pintu kaca kayu | 👤 ❓ |
-| `baju-adat/07-kecup-kening-depan-pintu-1731.jpg` | Kecupan di kening, berpegangan tangan di depan pintu bungalow | 👤 ❓ |
-| `baju-adat/08-mahkota-emas-di-bawah-atap-a-frame-1732.jpg` | Perempuan bermahkota emas di bawah atap A-frame, daun palem | 👤 ❓ |
-| `baju-adat/09-saling-menatap-di-teras-1733.jpg` | Saling menatap & tersenyum di teras, pantulan kelapa di kaca | 👤 ❓ |
-| `baju-adat/10-senyum-di-teras-a-frame-1733.jpg` | Senyum perempuan bermahkota, pria dari belakang (latar depan) | 👤 ❓ |
+| `baju-adat/01-bergandengan-di-tebing-karang-1722.jpg` | Bergandengan tangan sambil tertawa di depan tebing karang | ✅ (izin) |
+| `baju-adat/02-salam-di-depan-tebing-karang-1723.jpg` | Berdua mengatupkan tangan (salam) di depan tebing karang | ✅ (izin) |
+| `baju-adat/03-duduk-di-batu-karang-pandan-1724.jpg` | Duduk/berdiri di batu karang, pohon pandan & kelapa, langit biru | ✅ (izin) · orang kecil di latar kanan |
+| `baju-adat/04-berlutut-menggenggam-tangan-1725.jpg` | Pria berlutut menggenggam tangan perempuan yang duduk di batu karang | ✅ (izin) |
+| `baju-adat/05-berdiri-di-pantai-pasir-putih-1726.jpg` | Berdiri di pantai pasir putih, laut tenang, tebing & deretan kelapa | ✅ (izin) · langit luas (ruang teks) |
+| `baju-adat/06-duduk-di-tangga-bungalow-1730.jpg` | Duduk di tangga teras bungalow, pintu kaca kayu | ✅ (izin) |
+| `baju-adat/07-kecup-kening-depan-pintu-1731.jpg` | Kecupan di kening, berpegangan tangan di depan pintu bungalow | ✅ (izin) |
+| `baju-adat/08-mahkota-emas-di-bawah-atap-a-frame-1732.jpg` | Perempuan bermahkota emas di bawah atap A-frame, daun palem | ✅ (izin) |
+| `baju-adat/09-saling-menatap-di-teras-1733.jpg` | Saling menatap & tersenyum di teras, pantulan kelapa di kaca | ✅ (izin) |
+| `baju-adat/10-senyum-di-teras-a-frame-1733.jpg` | Senyum perempuan bermahkota, pria dari belakang (latar depan) | ✅ (izin) |
 
 **Versi siap pakai** (`social/siapkan_foto_baju_adat.py`, dari file asli) di `graded/baju-adat__<nama>{,-feed,-story}.jpg`: sudah tegak (dicek, tidak diputar), grading SunaRi versi ringan (jingga & kulit diredam, biru langit dilembutkan), feed 4:5 (1620×2025) memuat kedua orang + mahkota/songkok utuh, story 9:16 (1440×2560) bingkai penuh.
 
