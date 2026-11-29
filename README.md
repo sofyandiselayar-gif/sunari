@@ -18,7 +18,8 @@ Aset brand untuk resort tepi pantai di Kepulauan Selayar dengan pemandangan mata
 | `social/SEWA_KANO_SNORKELING.md` | Caption IG, teks pendek & balasan WhatsApp sewa kano dan alat snorkeling + desain `feed-kano.png`, `story-kano.png`, `story-snorkeling.png` |
 | `social/welcome-desember/` | Carousel cerita "Welcome Desember" 9 slide (soft selling) + `CAPTION.md` (`social/build_welcome_desember.py`) |
 | `social/RENCANA_DESEMBER_2026.md` | Kalender konten Desember 2026: feed 5×/minggu + story harian, pilar konten, status bahan |
-| `social/upload/` | **File siap upload** JPG tepat 1080 px (`feed/` 1080×1350, `story/` 1080×1920). Buat dari PNG: `python3 social/export_1080.py <png…>` |
+| `social/upload/2026-12-DD/` | **Siap posting per hari**: `feed/` (JPG 1080×1350), `story/` (JPG 1080×1920) & `CAPTION.md`. Buat: `python3 social/export_1080.py --tanggal 2026-12-DD <png…>` |
+| `social/ig_kit.py` | Kit gaya Instagram bersama (font, warna, bingkai, area aman story) untuk konten baru; render `node social/render_ig.js <html> <folder>` · batch minggu 1 Des: `social/build_minggu1_des.py` |
 | `social/KAYAK_TIPS.md` | Carousel 20 slide "Tips Kano/Kayak Saat Senja" (`social/kayak-tips/`) |
 | `social/SUNSET_GUIDE.md` | Seri "Panduan Senja": carousel 10 slide + 6 story, waktu terbaik, jam tiba, spot & tips foto sunset (`social/sunset-guide/`) |
 | `social/STORY_QNA.md` | Story Q&A "Tanya SunaRi": 16 pertanyaan tamu sebelum menginap + sampul, penutup & template stiker (`social/story-qna/`) |

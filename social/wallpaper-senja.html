@@ -1,0 +1,91 @@
+<!doctype html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet"><style>
+*{margin:0;padding:0;box-sizing:border-box}body{background:#bbb;font-family:Montserrat,sans-serif}
+.t{position:relative;overflow:hidden;width:1080px;height:1350px;margin:30px auto;background:#FBF4EC;color:#5A3E31}
+.t.s{height:1920px}
+i{font-style:italic}
+.dot{display:inline-block;width:16px;height:16px;border-radius:50%;background:linear-gradient(180deg,#FDB15D,#FF8A5C);margin-right:12px;vertical-align:-2px;flex:none}
+/* framed slide */
+.ph{position:absolute;left:72px;top:72px;width:936px;height:760px;overflow:hidden;outline:1.5px solid rgba(166,124,100,.6);outline-offset:10px}
+.ph img,.cov{width:100%;height:100%;object-fit:cover;display:block}
+.pg{position:absolute;right:96px;top:96px;font-weight:600;font-size:19px;letter-spacing:.2em;color:#FBF4EC;background:rgba(40,24,14,.5);padding:9px 16px;z-index:3}
+.kick{position:absolute;left:72px;font-weight:600;font-size:22px;letter-spacing:.26em;text-transform:uppercase;color:#7A5039}
+.ttl{position:absolute;left:72px;right:72px;font-family:'Playfair Display',serif;font-size:66px;line-height:1.08}
+.ttl i{color:#A67C64}
+.body{position:absolute;left:72px;right:72px;font-size:30px;line-height:1.45}
+.bt{position:absolute;left:72px;right:72px;bottom:44px;display:flex;justify-content:space-between;align-items:center;padding-top:16px;border-top:1px solid rgba(166,124,100,.45);font-weight:600;font-size:20px;letter-spacing:.2em;text-transform:uppercase;color:#7A5039}
+/* full-photo slide */
+.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(40,24,14,.62) 0%,rgba(40,24,14,.12) 38%,rgba(40,24,14,.1) 60%,rgba(40,24,14,.72) 100%)}
+.lg{position:absolute;left:72px;top:72px;width:230px;z-index:2}
+.s .lg{top:110px}
+.fk{position:absolute;left:72px;font-weight:600;font-size:24px;letter-spacing:.3em;text-transform:uppercase;color:#FDB15D;z-index:2}
+.fh{position:absolute;left:72px;right:72px;font-family:'Playfair Display',serif;font-size:82px;line-height:1.06;color:#FBF4EC;text-shadow:0 2px 18px rgba(40,24,14,.5);z-index:2}
+.fh i{color:#FDB15D}
+.fb{position:absolute;left:72px;right:72px;bottom:72px;display:flex;justify-content:space-between;align-items:flex-end;gap:30px;color:#FBF4EC;text-shadow:0 1px 10px rgba(40,24,14,.6);z-index:2}
+.fb p{font-size:30px;line-height:1.45;font-weight:500}
+.fb span{font-weight:600;font-size:22px;letter-spacing:.24em;text-transform:uppercase;white-space:nowrap}
+/* CTA card */
+.card{position:absolute;left:72px;right:72px;bottom:72px;background:rgba(251,244,236,.97);padding:44px 48px 40px;z-index:2}
+.card .ct{font-family:'Playfair Display',serif;font-size:56px;line-height:1.08}
+.card .ct i{color:#A67C64}
+.card ul{list-style:none;margin-top:22px;border-top:1px solid rgba(166,124,100,.45)}
+.card li{display:flex;align-items:center;font-size:28px;line-height:1.35;padding:15px 0;border-bottom:1px solid rgba(166,124,100,.3)}
+.card li b{font-weight:600}
+.card .note{font-size:26px;line-height:1.45;margin-top:18px}
+.cta{margin-top:24px;height:88px;background:#FF8A5C;display:flex;align-items:center;justify-content:center;gap:18px;font-weight:600;font-size:23px;letter-spacing:.16em;text-transform:uppercase;color:#5A3E31}
+.cta span{font-family:'Playfair Display',serif;font-weight:400;font-size:36px;letter-spacing:.02em;text-transform:none}
+/* question slide (kuis) */
+.opt{position:absolute;left:72px;right:72px;height:290px;display:flex;gap:40px;align-items:center}
+.opt .im{flex:none;width:440px;height:290px;overflow:hidden;outline:1.5px solid rgba(166,124,100,.6);outline-offset:8px}
+.opt .lt{display:flex;align-items:center;gap:18px}
+.opt .let{width:62px;height:62px;border-radius:50%;background:linear-gradient(180deg,#FDB15D,#FF8A5C);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:34px;color:#5A3E31;flex:none}
+.opt h3{font-family:'Playfair Display',serif;font-weight:400;font-size:44px;line-height:1.05}
+.opt p{font-size:26px;line-height:1.4;margin-top:14px}
+/* checklist */
+.chk{position:absolute;left:72px;right:72px;list-style:none;border-top:1px solid rgba(166,124,100,.45)}
+.chk li{display:flex;align-items:center;font-size:29px;line-height:1.3;padding:13px 0;border-bottom:1px solid rgba(166,124,100,.3)}
+/* phone mockup */
+.phone{position:absolute;border:13px solid #1d1611;border-radius:64px;overflow:hidden;background:#1d1611;box-shadow:0 30px 60px rgba(90,62,49,.28)}
+.phone img{width:100%;height:100%;object-fit:cover;display:block}
+.phone .isl{position:absolute;left:50%;top:16px;transform:translateX(-50%);width:30%;height:5.2%;max-height:34px;background:#000;border-radius:20px}
+.phone .lk{position:absolute;left:0;right:0;text-align:center;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+.phone .lk small{display:block;font-weight:500}
+.phone .lk b{display:block;font-weight:500;line-height:1}
+/* story sticker area */
+.stk{position:absolute;left:190px;right:190px;height:250px;border:3px dashed rgba(251,244,236,.9);background:rgba(40,24,14,.25);display:flex;align-items:center;justify-content:center;text-align:center;font-weight:600;font-size:20px;letter-spacing:.22em;text-transform:uppercase;color:#FBF4EC;z-index:2}
+.wm{position:absolute;left:0;right:0;bottom:330px;text-align:center;font-weight:600;font-size:20px;letter-spacing:.34em;text-transform:uppercase;color:rgba(251,244,236,.85);text-shadow:0 1px 8px rgba(0,0,0,.45)}
+</style></head><body><div class="t" id="wallpaper-01"><div class="kick" style="top:80px">Gratis dari Pantai Sunari</div>
+  <div class="ttl" style="top:120px;font-size:72px">5 wallpaper senja <i>untuk layar HP-mu.</i></div>
+  <div class="phone" style="left:70px;top:440px;width:323px;height:700px;z-index:1"><img class="cov" src="../assets/photos/aktivitas/06-ayunan-gaun-merah-senja.jpg" style="object-position:50% 50%;" alt=""><div class="isl"></div>
+  <div class="lk" style="top:63px"><small style="font-size:15px">Minggu, 6 Desember</small><b style="font-size:66px;margin-top:4px">18.03</b></div></div><div class="phone" style="left:687px;top:440px;width:323px;height:700px;z-index:1"><img class="cov" src="../assets/photos/senja/68-kayak-pelampung-jalur-cahaya-1748.jpg" style="object-position:50% 50%;" alt=""><div class="isl"></div>
+  <div class="lk" style="top:63px"><small style="font-size:15px">Minggu, 6 Desember</small><b style="font-size:66px;margin-top:4px">18.03</b></div></div><div class="phone" style="left:334px;top:360px;width:397px;height:860px;z-index:2"><img class="cov" src="../assets/photos/senja/65-kayak-single-matahari-terbenam-1753.jpg" style="object-position:50% 50%;" alt=""><div class="isl"></div>
+  <div class="lk" style="top:77px"><small style="font-size:19px">Minggu, 6 Desember</small><b style="font-size:82px;margin-top:5px">18.03</b></div></div>
+  <div class="bt"><span><span class="dot"></span>Simpan &amp; pasang</span><span>Pilih favoritmu →</span></div></div><div class="t" id="wallpaper-02"><div class="phone" style="left:327px;top:64px;width:415px;height:900px;z-index:2"><img class="cov" src="../assets/photos/senja/65-kayak-single-matahari-terbenam-1753.jpg" style="object-position:50% 50%;" alt=""><div class="isl"></div>
+  <div class="lk" style="top:81px"><small style="font-size:20px">Minggu, 6 Desember</small><b style="font-size:86px;margin-top:5px">18.03</b></div></div>
+  <div class="kick" style="top:1018px">Wallpaper 01 / 05</div><div class="ttl" style="top:1056px;font-size:58px">Kano di ujung hari</div>
+  <div class="body" style="top:1136px;font-size:26px">Versi layar penuh ada di story kami hari ini.</div>
+  <div class="bt"><span><span class="dot"></span>Wallpaper senja · SunaRi</span><span>Geser →</span></div></div><div class="t" id="wallpaper-03"><div class="phone" style="left:327px;top:64px;width:415px;height:900px;z-index:2"><img class="cov" src="../assets/photos/aktivitas/06-ayunan-gaun-merah-senja.jpg" style="object-position:50% 50%;" alt=""><div class="isl"></div>
+  <div class="lk" style="top:81px"><small style="font-size:20px">Minggu, 6 Desember</small><b style="font-size:86px;margin-top:5px">18.03</b></div></div>
+  <div class="kick" style="top:1018px">Wallpaper 02 / 05</div><div class="ttl" style="top:1056px;font-size:58px">Ayunan &amp; langit jingga</div>
+  <div class="body" style="top:1136px;font-size:26px">Versi layar penuh ada di story kami hari ini.</div>
+  <div class="bt"><span><span class="dot"></span>Wallpaper senja · SunaRi</span><span>Geser →</span></div></div><div class="t" id="wallpaper-04"><div class="phone" style="left:327px;top:64px;width:415px;height:900px;z-index:2"><img class="cov" src="../assets/photos/senja/68-kayak-pelampung-jalur-cahaya-1748.jpg" style="object-position:50% 50%;" alt=""><div class="isl"></div>
+  <div class="lk" style="top:81px"><small style="font-size:20px">Minggu, 6 Desember</small><b style="font-size:86px;margin-top:5px">18.03</b></div></div>
+  <div class="kick" style="top:1018px">Wallpaper 03 / 05</div><div class="ttl" style="top:1056px;font-size:58px">Jalur cahaya</div>
+  <div class="body" style="top:1136px;font-size:26px">Versi layar penuh ada di story kami hari ini.</div>
+  <div class="bt"><span><span class="dot"></span>Wallpaper senja · SunaRi</span><span>Geser →</span></div></div><div class="t" id="wallpaper-05"><div class="phone" style="left:327px;top:64px;width:415px;height:900px;z-index:2"><img class="cov" src="../assets/photos/senja/52-pohon-kelapa-bungalow-1747.jpg" style="object-position:50% 50%;" alt=""><div class="isl"></div>
+  <div class="lk" style="top:81px"><small style="font-size:20px">Minggu, 6 Desember</small><b style="font-size:86px;margin-top:5px">18.03</b></div></div>
+  <div class="kick" style="top:1018px">Wallpaper 04 / 05</div><div class="ttl" style="top:1056px;font-size:58px">Kelapa &amp; matahari</div>
+  <div class="body" style="top:1136px;font-size:26px">Versi layar penuh ada di story kami hari ini.</div>
+  <div class="bt"><span><span class="dot"></span>Wallpaper senja · SunaRi</span><span>Geser →</span></div></div><div class="t" id="wallpaper-06"><div class="phone" style="left:327px;top:64px;width:415px;height:900px;z-index:2"><img class="cov" src="../assets/photos/senja/60-berdua-bawah-payung-kelapa-1753.jpg" style="object-position:50% 50%;" alt=""><div class="isl"></div>
+  <div class="lk" style="top:81px"><small style="font-size:20px">Minggu, 6 Desember</small><b style="font-size:86px;margin-top:5px">18.03</b></div></div>
+  <div class="kick" style="top:1018px">Wallpaper 05 / 05</div><div class="ttl" style="top:1056px;font-size:58px">Berdua di bawah payung</div>
+  <div class="body" style="top:1136px;font-size:26px">Versi layar penuh ada di story kami hari ini.</div>
+  <div class="bt"><span><span class="dot"></span>Wallpaper senja · SunaRi</span><span>Satu lagi →</span></div></div><div class="t" id="wallpaper-07"><img class="bg" src="../assets/photos/graded/senja__56-drone-kelapa-payung-1749.jpg" style="object-position:50% 50%;" alt=""><div class="sh" style="background:linear-gradient(180deg,rgba(40,24,14,.35),rgba(40,24,14,0) 30%)"></div>
+  <img class="lg" src="../assets/logo-sunari-color-dark.png" alt="">
+  <div class="card" style="top:190px;bottom:auto"><div style="font-weight:600;font-size:21px;letter-spacing:.26em;text-transform:uppercase;color:#7A5039;margin-bottom:14px">Wallpaper senja</div><div class="ct">Pasang yang mana?<br><i>Tulis nomornya di komentar.</i></div><ul><li><span class="dot"></span><span><b>Simpan</b> postingan ini</span></li><li><span class="dot"></span><span><b>Bagikan</b> ke teman yang butuh senja di layarnya</span></li></ul><div class="note">Kalau suatu hari ingin melihatnya langsung, senja ini menunggumu di Pantai Sunari.</div>
+    <div class="cta">Info &amp; reservasi WA <span>0821-8903-3044</span></div></div></div><div class="t s" id="story-wallpaper-00"><img class="bg" src="../assets/photos/aktivitas/06-ayunan-gaun-merah-senja.jpg" style="object-position:50% 50%;" alt=""><div class="sh"></div><img class="lg" src="../assets/logo-sunari-color-dark.png" alt="">
+  <div class="fk" style="top:440px">Gratis untukmu</div><div class="fh" style="top:484px">5 wallpaper senja.<br><i>Pilih, lalu pasang.</i></div>
+  <div class="card" style="bottom:330px"><ul style="margin-top:0;border-top:none">
+    <li><span class="dot"></span><span><b>Tahan layar</b> agar tampilan story bersih</span></li>
+    <li><span class="dot"></span><span><b>Screenshot</b>, lalu jadikan wallpaper</span></li>
+    <li style="border-bottom:none"><span class="dot"></span><span>Geser untuk melihat kelima wallpaper</span></li></ul></div></div><div class="t s" id="story-wallpaper-01"><img class="bg" src="../assets/photos/senja/65-kayak-single-matahari-terbenam-1753.jpg" style="object-position:50% 50%;" alt=""><div class="wm">SunaRi · Pantai Sunari, Selayar</div></div><div class="t s" id="story-wallpaper-02"><img class="bg" src="../assets/photos/aktivitas/06-ayunan-gaun-merah-senja.jpg" style="object-position:50% 50%;" alt=""><div class="wm">SunaRi · Pantai Sunari, Selayar</div></div><div class="t s" id="story-wallpaper-03"><img class="bg" src="../assets/photos/senja/68-kayak-pelampung-jalur-cahaya-1748.jpg" style="object-position:50% 50%;" alt=""><div class="wm">SunaRi · Pantai Sunari, Selayar</div></div><div class="t s" id="story-wallpaper-04"><img class="bg" src="../assets/photos/senja/52-pohon-kelapa-bungalow-1747.jpg" style="object-position:50% 50%;" alt=""><div class="wm">SunaRi · Pantai Sunari, Selayar</div></div><div class="t s" id="story-wallpaper-05"><img class="bg" src="../assets/photos/senja/60-berdua-bawah-payung-kelapa-1753.jpg" style="object-position:50% 50%;" alt=""><div class="wm">SunaRi · Pantai Sunari, Selayar</div></div></body></html>
