@@ -9,10 +9,13 @@ G = "../assets/photos/graded/"
 src = (H / "grade_senja_cerita.py").read_text().split("# kekuatan per foto")[0]
 src = src.replace("im.thumbnail((1800, 1800))", "im.thumbnail((2600, 2600))")
 ns = {"__file__": str(H / "grade_senja_cerita.py")}; exec(src, ns)
-TO_GRADE = {"senja/45-dua-kayak-matahari-1751.jpg": .45, "senja/35-matahari-cakrawala-1751.jpg": .45,
-            "senja/41-kayak-single-belakang-b-1753.jpg": .45, "aktivitas/05-ayunan-raksasa-senja.jpg": .5,
-            "senja/69-meja-berdua-matahari-merah.jpg": .4, "senja/53-afterglow-lampu-gantung-1807.jpg": .4}
-for f, s in TO_GRADE.items(): ns["grade"](f, s)
+TO_GRADE = {"senja/63-kayak-single-jalur-cahaya-1748.jpg": .45, "senja/67-matahari-setengah-kayak-b-1754.jpg": .45,
+            "senja/62-dua-kayak-memotret-1748.jpg": .45, "senja/61-berdua-bawah-payung-dekat-1753.jpg": .4,
+            "senja/78-dua-tamu-tepi-pantai.jpg": .45, "senja/43-teras-bingkai-daun-b-1743.jpg": .45, "taman/05-meja-taman-view-laut-gazebo.jpg": .8}
+for f, s_ in TO_GRADE.items(): ns["grade"](f, s_)
+msrc = (H / "grade_malam.py").read_text().split("JOBS")[0].replace("im.thumbnail((1800, 1800))", "im.thumbnail((2600, 2600))")
+mns = {"__file__": str(H / "grade_malam.py")}; exec(msrc, mns)
+for f in ["17-tepi-pantai-lampu-gantung.jpg", "11-teras-samping-bungalow-lampu.jpg"]: mns["grade"](f, .9)
 
 LOGO = "../assets/logo-sunari-color.png"; LOGO_D = "../assets/logo-sunari-color-dark.png"
 WA = "0821-8903-3044"; TAG = "#sunarisunsetmoment"
@@ -20,25 +23,25 @@ FONTS = '<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:i
 CSS = (H / "build_senja_cerita.py").read_text().split('CSS = """')[1].split('"""')[0]
 
 # (foto, posisi, kicker, judul, keterangan)
-SL = [("senja__35-matahari-cakrawala-1751.jpg", "50% 42%", "Jam senja Desember", 'Pukul <em>18.01–18.15</em>',
+SL = [("senja__67-matahari-setengah-kayak-b-1754.jpg", "50% 80%", "Jam senja Desember", 'Pukul <em>18.01–18.15</em>',
        "Matahari terbenam tepat di depan Pantai Sunari, setiap sore sepanjang bulan. Datanglah 30 menit lebih awal."),
-      ("senja__41-kayak-single-belakang-b-1753.jpg", "50% 88%", "01 · Mendayung", 'Kayak menuju <em>matahari</em>',
-       "Laut sore yang tenang, jalur cahaya di depan dayung. Kayak bisa disewa di tepi pantai."),
-      ("senja__05-ayunan-raksasa-senja.jpg", "50% 55%", "02 · Berayun", 'Sejenak di <em>udara</em>',
-       "Ayunan raksasa di bibir pantai, gratis untuk tamu. Tim kami siap membantu."),
-      ("senja__69-meja-berdua-matahari-merah.jpg", "50% 72%", "03 · Berdua", 'Meja untuk <em>berdua</em>',
-       "Tidak perlu rencana apa-apa. Duduk, diam, biarkan langit berganti warna."),
-      ("senja__59-makan-senja-payung-1810.jpg", "50% 55%", "04 · Makan malam", 'Senja di meja <em>makan</em>',
-       "Ikan bakar dan minuman dingin di Bajoy Beach Resto, ditemani lampu gantung dan suara ombak."),
-      ("senja__53-afterglow-lampu-gantung-1807.jpg", "50% 42%", "05 · Afterglow", 'Langit belum <em>selesai</em>',
-       "Matahari sudah tenggelam, tapi jingga dan merah muda masih bertahan. Jangan buru-buru pulang."),
-      ("malam__18-kelapa-dan-bintang.jpg", "50% 50%", "06 · Malam", 'Bintang di atas <em>kelapa</em>',
-       "Jauh dari lampu kota, langit malam Selayar terlihat lebih jernih."),
-      ("pantai__01-nelayan-pagi.jpg", "50% 55%;transform:scale(1.7);transform-origin:60% 66%", "07 · Pagi", 'Bangun bersama <em>nelayan</em>',
-       "Pagi yang pelan di pantai, perahu pulang melaut, kopi hangat di teras."),
+      ("senja__62-dua-kayak-memotret-1748.jpg", "50% 68%", "01 · Mendayung", 'Memotret dari <em>tengah laut</em>',
+       "Dayung pelan ke jalur cahaya, lalu abadikan senjanya. Kayak bisa disewa di tepi pantai."),
+      ("senja__61-berdua-bawah-payung-dekat-1753.jpg", "50% 58%", "02 · Berdua", 'Satu payung, <em>dua cerita</em>',
+       "Matahari turun tepat di bawah payung. Obrolan pelan, minuman dingin, laut di depan mata."),
+      ("senja__78-dua-tamu-tepi-pantai.jpg", "50% 55%", "03 · Duduk", 'Menghadap <em>laut</em>',
+       "Di bawah dahan pohon, tanpa jadwal. Biarkan langit berganti warna."),
+      ("senja__43-teras-bingkai-daun-b-1743.jpg", "50% 30%", "04 · Dari kamar", 'Senja dari <em>teras</em>',
+       "Matahari terlihat dari sela daun, tanpa perlu beranjak dari teras bungalow."),
+      ("malam__17-tepi-pantai-lampu-gantung.jpg", "50% 60%", "05 · Makan malam", 'Meja di tepi <em>pantai</em>',
+       "Lampu gantung menyala, suara ombak menemani makan malam dari Bajoy Beach Resto."),
+      ("malam__11-teras-samping-bungalow-lampu.jpg", "40% 55%", "06 · Malam", 'Teras yang <em>tenang</em>',
+       "Lampu teras menyala, angin laut masuk pelan. Malam di Selayar tidak perlu terburu-buru."),
+      ("senja__05-meja-taman-view-laut-gazebo.jpg", "50% 60%", "07 · Pagi", 'Kopi di <em>taman</em>',
+       "Meja kayu, bunga kamboja, laut biru di ujung taman. Awal hari yang pelan."),
       ]
 N = len(SL) + 2
-T = [f'''<div class="t fc" id="wd-01"><img class="bgf" src="{G}senja__45-dua-kayak-matahari-1751.jpg" style="object-position:50% 100%" alt="">
+T = [f'''<div class="t fc" id="wd-01"><img class="bgf" src="{G}senja__63-kayak-single-jalur-cahaya-1748.jpg" style="object-position:50% 72%" alt="">
   <div class="vt"></div><div class="vb"></div>
   <div class="fk">Halo Desember · Pantai Sunari</div>
   <div class="fh">Desember sudah <em>datang.</em><br>Mau ke mana?</div>
