@@ -2,7 +2,9 @@
 
 1 post feed (1080×1350) + 1 story (1080×1920), JPG kualitas tinggi (q95, 4:4:4).
 Ketentuan: pesan & menginap 1–31 Des 2026, minimal 2 malam, semua tipe bungalow. Reservasi via WhatsApp.
-Foto: vip-superior-bungalow/01 (eksterior A-frame).
+Desain: versi CERIA (build_promo_akhir_tahun_ceria.py), palet Sunset Beach, latar krem terang, konfeti, stiker 15%.
+Foto: family-superior-bungalow/01 (eksterior taman) + vip-standard-bungalow/04 (teras view laut).
+Versi elegan gelap sebelumnya: build_promo_akhir_tahun.py (riwayat git).
 File upload: `UPLOAD/Promo-Akhir-Tahun-Feed.jpg`, `UPLOAD/Promo-Akhir-Tahun-Story.jpg`.
 
 ## Caption feed
