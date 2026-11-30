@@ -10,7 +10,7 @@ G = "../assets/photos/graded/"
 src = (H / "grade_senja_cerita.py").read_text().split("# kekuatan per foto")[0]
 src = src.replace("im.thumbnail((1800, 1800))", "im.thumbnail((2600, 2600))")
 ns = {"__file__": str(H / "grade_senja_cerita.py")}; exec(src, ns)
-PH = {"vip-standard-bungalow/02-teras-view-pantai.jpg": .35, "family-superior-bungalow/01-eksterior-taman.jpg": .45,
+PH = {"family-superior-bungalow/02-teras-samping.jpg": .4, "family-superior-bungalow/01-eksterior-taman.jpg": .45,
       "family-superior-bungalow/05-kamar-bawah-depan.jpg": .4, "family-superior-bungalow/09-lantai-atas-4-kasur.jpg": .4,
       "family-superior-bungalow/03-teras-sofa.jpg": .4, "vip-standard-bungalow/01-eksterior-rumah-panggung.jpg": .45,
       "vip-standard-bungalow/06-kamar-depan.jpg": .4, "vip-standard-bungalow/04-teras-view-laut.jpg": .35}
@@ -35,7 +35,7 @@ SL = [("senja__01-eksterior-taman.jpg", "50% 55%", "Sekeluarga · Family Superio
       ("senja__04-teras-view-laut.jpg", "50% 55%", "Berdua · VIP Standard", 'Senja dari <em>teras</em>',
        "Di unit tepi pantai, matahari terbenam tepat di depan mata. Cukup duduk, tidak perlu ke mana-mana.")]
 N = len(SL) + 2
-T = [f'''<div class="t fc" id="pk-01"><img class="bgf" src="{G}senja__02-teras-view-pantai.jpg" style="object-position:50% 50%" alt="">
+T = [f'''<div class="t fc" id="pk-01"><img class="bgf" src="{G}senja__02-teras-samping.jpg" style="object-position:62% 50%" alt="">
   <div class="vt"></div><div class="vb"></div>
   <div class="fk">Libur akhir tahun · SunaRi</div>
   <div class="fh">Berdua atau <em>sekeluarga?</em></div>

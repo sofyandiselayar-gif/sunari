@@ -1,6 +1,6 @@
 # Berdua atau Sekeluarga?: carousel 9 slide (1080×1350)
 
-Gaya carousel SunaRi lama. Foto kamar terbaik (foto kamar boleh dipakai ulang): vip-standard-bungalow/02, 01, 06, 04 · family-superior-bungalow/01, 05, 09, 03.
+Gaya carousel SunaRi lama. Foto kamar terbaik (foto kamar boleh dipakai ulang): family-superior-bungalow/02 (hook), 01, 05, 09, 03 · vip-standard-bungalow/01, 06, 04.
 Fakta dari ota/DESKRIPSI_OTA_GOOGLE.md. Tanpa harga.
 File upload: `UPLOAD_FEED/Berdua-atau-Sekeluarga-01.jpg` … `-09.jpg` (urut).
 
