@@ -27,8 +27,7 @@ CSS = """
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:#ddd;font-family:Montserrat,sans-serif;color:#45301F;font-variant-numeric:lining-nums tabular-nums;-webkit-font-smoothing:antialiased}
 .page{width:794px;height:1123px;background:#FFFFFF;position:relative;overflow:hidden;margin:20px auto}
-.hero{height:196px;position:relative;background:url(img/hero.jpg) center 58%/cover}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(40,24,14,.42) 0%,rgba(40,24,14,0) 45%,rgba(255,255,255,0) 78%,#FFFFFF 100%)}
+.hero{height:196px;position:relative;background:url(img/hero-baked.jpg) center/100% 100% no-repeat}
 .hero img{position:absolute;left:40px;top:22px;width:170px;z-index:1;filter:drop-shadow(0 2px 6px rgba(0,0,0,.35))}
 .hero .tag{position:absolute;right:44px;top:30px;z-index:1;color:#fff;font-size:10px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;text-shadow:0 1px 4px rgba(0,0,0,.4);text-align:right;line-height:1.9}
 .body{padding:2px 48px 0}
