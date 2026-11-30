@@ -1,20 +1,29 @@
-# Welcome Desember: carousel 3 slide (1080×1350)
+# Welcome Desember: carousel 10 slide (1080×1350)
 
-Template (panduan feed SunaRi): 1 garis-tipis · 2 lengkung · 3 panorama.
-File upload: `wd-01-1080.jpg`, `wd-02-1080.jpg`, `wd-03-1080.jpg` (urut). PNG 2x untuk arsip.
+Gaya carousel SunaRi (seperti "Senja Hari Ini"), bukan 6 template feed baru (permintaan pemilik akun).
+File upload: `wd-01-1080.jpg` … `wd-10-1080.jpg` (urut). PNG 2x untuk arsip. Tambahkan lagu tren saat upload.
 
-Foto: senja/64 (dua kayak), senja/29 (dua kursi), senja/32 (payung & lampu), siluet, aman tanpa wajah.
+1. Hook: "Desember sudah datang. Mau ke mana?" (18.01 WITA, 1 Des)
+2. Jam senja Desember 18.01–18.15
+3. Kayak menuju matahari
+4. Ayunan raksasa (gratis)
+5. Meja untuk berdua
+6. Makan malam di Bajoy Beach Resto
+7. Afterglow
+8. Bintang di atas kelapa
+9. Pagi bersama nelayan
+10. CTA: simpan, tag, WhatsApp
 
 ## Caption
-Selamat datang, Desember. 🌅
+Desember sudah datang. Mau ke mana? 🌅
 
-Bulan terakhir di tahun ini, dan senja di Pantai Sunari masih setia datang tiap sore, sekitar pukul 18.00 WITA (18.01 di awal bulan, 18.15 di malam tahun baru).
+Bulan terakhir di tahun ini, dan senja di Pantai Sunari masih setia datang tiap sore, sekitar pukul 18.01–18.15 WITA.
 
-Kalau tahun ini terasa panjang, mungkin yang kamu butuhkan cuma satu sore yang tidak terburu-buru: dua kursi, laut yang tenang, dan langit jingga di depan mata.
+Kami kumpulkan 7 cara pelan untuk menikmati Desember di SunaRi: mendayung ke arah matahari, berayun di ayunan raksasa, makan malam ditemani ombak, sampai bangun pagi bersama nelayan. Geser sampai habis, ya. 👉
 
-Tutup tahun ini di tepi pantai. Kami simpan satu senja untukmu. 🤍
+Simpan dulu untuk rencana libur akhir tahunmu, dan tag orang yang mau kamu ajak menutup tahun di tepi pantai. 🤍
 
 📍 SunaRi Beach Resort, Selayar
-💬 Reservasi: WhatsApp 0821-8903-3044 (link di bio)
+💬 Info & reservasi: WhatsApp 0821-8903-3044 (link di bio)
 
 #WelcomeDesember #HaloDesember #sunarisunsetmoment #SunaRiSelayar #PantaiSunari #Selayar #KepulauanSelayar #SunsetSelayar #LiburAkhirTahun #WisataSulawesiSelatan #BeachResortIndonesia
