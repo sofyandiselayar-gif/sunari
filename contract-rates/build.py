@@ -9,7 +9,7 @@ BERLAKU = "1 Januari – 31 Desember 2026"
 WA = ["0813-4150-4973", "0821-8903-3044"]
 ROOMS = [  # (nama, foto, [(kapasitas, publish, agent)])
     ("Standard Bungalow", "standard", [("2 orang", 900000, 750000), ("3 orang", 1050000, 900000)]),
-    ("VIP Standard Bungalow", "vip-standard", [("2 orang", 1000000, 850000), ("3 orang", 1050000, 1000000)]),
+    ("VIP Standard Bungalow", "vip-standard", [("2 orang", 1000000, 850000), ("3 orang", 1150000, 1000000)]),
     ("Superior Bungalow", "superior", [("1 – 2 orang", 1500000, 1200000), ("3 orang", 1650000, 1350000)]),
     ("VIP Superior Bungalow", "vip-superior", [("1 – 2 orang", 2500000, 1950000), ("3 orang", 2650000, 2100000)]),
     ("Family Superior Bungalow", "family", [("4 – 6 orang", 2500000, 1800000), ("7 orang", 2650000, 1950000), ("8 orang", 2800000, 2100000)]),
@@ -67,8 +67,8 @@ tr.first td.ag{}
 .term b{font-weight:700}
 .info{display:flex;gap:6px}
 .noterow{display:flex;justify-content:space-between;align-items:center;margin-top:7px}
-.noterow .note{margin-top:0}
-.pill{background:#7FA3B5;color:#fff;font-size:9.5px;font-weight:600;padding:4px 11px;border-radius:20px}
+.noterow .note{margin-top:0;white-space:nowrap}
+.pill{white-space:nowrap;background:#7FA3B5;color:#fff;font-size:9.5px;font-weight:600;padding:4px 11px;border-radius:20px}
 .close{display:flex;justify-content:space-between;align-items:flex-end;margin-top:14px;gap:30px}
 .close p{font-size:11.5px;line-height:1.6;flex:1}
 .sign{text-align:right;white-space:nowrap}
@@ -107,8 +107,8 @@ html = f"""<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Sun
 
   <h2><span class="n">01</span>Tarif <span class="it">akomodasi</span></h2>
   <table><tr><th>Tipe bungalow</th><th class="c">Kapasitas</th><th class="r">Harga publish</th><th class="r ag">Harga agent</th></tr>{rows}</table>
-  <div class="noterow"><div class="note">Tarif dalam Rupiah (IDR), <b>per bungalow per malam</b>, dan <b>sudah termasuk pajak</b>.</div>
-   <div class="info"><span class="pill">Check-in 14.00 WITA</span><span class="pill">Check-out 12.00 WITA</span></div></div>
+  <div class="noterow"><div class="note">Tarif dalam Rupiah (IDR), <b>per bungalow per malam</b>, <b>sudah termasuk pajak &amp; sarapan</b>.</div>
+   <div class="info"><span class="pill">Check-in 14.00 · Check-out 12.00 WITA</span></div></div>
 
   <h2><span class="n">02</span>Pembayaran &amp; <span class="it">pembatalan</span></h2>
   <div class="terms">{terms}</div>
