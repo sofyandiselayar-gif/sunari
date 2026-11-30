@@ -7,13 +7,13 @@ File upload: `wd-01-1080.jpg` … `wd-10-1080.jpg` (urut). PNG 2x untuk arsip. T
 2. Jam senja Desember 18.01–18.15
 3. Memotret dari tengah laut (kayak)
 4. Satu payung, dua cerita
-5. Menghadap laut
+5. Kaki di air, mata ke senja
 6. Senja dari teras
 7. Meja di tepi pantai (Bajoy Beach Resto)
 8. Teras yang tenang (malam)
 9. Kopi di taman (pagi)
 
-Semua foto belum pernah dipakai di konten sebelumnya: senja/63, 67, 62, 61, 78, 43 · malam/17, 11 · taman/05.
+Semua foto belum pernah dipakai di konten sebelumnya: senja/63, 67, 62, 61, 01 (cap tanggal terpotong), 43 · malam/17, 11 · taman/05.
 10. CTA: simpan, tag, WhatsApp
 
 ## Caption

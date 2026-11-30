@@ -11,7 +11,7 @@ src = src.replace("im.thumbnail((1800, 1800))", "im.thumbnail((2600, 2600))")
 ns = {"__file__": str(H / "grade_senja_cerita.py")}; exec(src, ns)
 TO_GRADE = {"senja/63-kayak-single-jalur-cahaya-1748.jpg": .45, "senja/67-matahari-setengah-kayak-b-1754.jpg": .45,
             "senja/62-dua-kayak-memotret-1748.jpg": .45, "senja/61-berdua-bawah-payung-dekat-1753.jpg": .4,
-            "senja/78-dua-tamu-tepi-pantai.jpg": .45, "senja/43-teras-bingkai-daun-b-1743.jpg": .45, "taman/05-meja-taman-view-laut-gazebo.jpg": .8}
+            "senja/01-siluet-tamu-di-air.jpg": .4, "senja/43-teras-bingkai-daun-b-1743.jpg": .45, "taman/05-meja-taman-view-laut-gazebo.jpg": .8}
 for f, s_ in TO_GRADE.items(): ns["grade"](f, s_)
 msrc = (H / "grade_malam.py").read_text().split("JOBS")[0].replace("im.thumbnail((1800, 1800))", "im.thumbnail((2600, 2600))")
 mns = {"__file__": str(H / "grade_malam.py")}; exec(msrc, mns)
@@ -29,8 +29,8 @@ SL = [("senja__67-matahari-setengah-kayak-b-1754.jpg", "50% 80%", "Jam senja Des
        "Dayung pelan ke jalur cahaya, lalu abadikan senjanya. Kayak bisa disewa di tepi pantai."),
       ("senja__61-berdua-bawah-payung-dekat-1753.jpg", "50% 58%", "02 · Berdua", 'Satu payung, <em>dua cerita</em>',
        "Matahari turun tepat di bawah payung. Obrolan pelan, minuman dingin, laut di depan mata."),
-      ("senja__78-dua-tamu-tepi-pantai.jpg", "50% 55%", "03 · Duduk", 'Menghadap <em>laut</em>',
-       "Di bawah dahan pohon, tanpa jadwal. Biarkan langit berganti warna."),
+      ("senja__01-siluet-tamu-di-air.jpg", "50% 50%", "03 · Bermain air", 'Kaki di air, <em>mata ke senja</em>',
+       "Laut sore yang hangat dan tenang, kayak di sisi, matahari tepat di depan."),
       ("senja__43-teras-bingkai-daun-b-1743.jpg", "50% 30%", "04 · Dari kamar", 'Senja dari <em>teras</em>',
        "Matahari terlihat dari sela daun, tanpa perlu beranjak dari teras bungalow."),
       ("malam__17-tepi-pantai-lampu-gantung.jpg", "50% 60%", "05 · Makan malam", 'Meja di tepi <em>pantai</em>',
