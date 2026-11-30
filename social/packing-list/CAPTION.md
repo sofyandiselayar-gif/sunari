@@ -1,6 +1,6 @@
 # Packing List ke Selayar: carousel 8 slide (1080×1350)
 
-Gaya carousel SunaRi lama. Foto hanya yang belum pernah dipakai: bahuluang/13, bahuluang/06, malam/13.
+Gaya carousel SunaRi lama. Foto hanya yang belum pernah dipakai: bahuluang/13, senja/02 (cap tanggal terpotong), bahuluang/06, malam/13, family-superior-bungalow/08, superior-bungalow/08, vip-superior-bungalow/10.
 Fakta "sudah tersedia": handuk, perlengkapan mandi, set kopi/teh, sarapan (ota/DESKRIPSI_OTA_GOOGLE.md);
 alat snorkeling, pelampung, lunchbox + air mineral di tur pulau (services/build_docs_id.py).
 File upload: `UPLOAD_FEED/Packing-List-01.jpg` … `-08.jpg` (urut). Tambahkan lagu ceria/santai saat upload.
