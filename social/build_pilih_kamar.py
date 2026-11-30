@@ -1,5 +1,5 @@
-"""Carousel "Berdua atau Sekeluarga?" (7 slide, 1080x1350), gaya carousel SunaRi (seperti "Senja Hari Ini"):
-bantu memilih kamar libur akhir tahun: Family Superior vs VIP Standard. Foto kamar yang belum pernah dipakai.
+"""Carousel "Berdua atau Sekeluarga?" (9 slide, 1080x1350), gaya carousel SunaRi (seperti "Senja Hari Ini"):
+bantu memilih kamar libur akhir tahun: Family Superior vs VIP Standard. Foto kamar terbaik (foto kamar boleh dipakai ulang, izin pemilik akun 30 Nov 2026).
 Fakta dari ota/DESKRIPSI_OTA_GOOGLE.md. Tanpa harga (aturan media sosial).
 Run: python3 social/build_pilih_kamar.py && node social/render_pilih_kamar.js -> social/pilih-kamar/"""
 import pathlib
@@ -10,28 +10,32 @@ G = "../assets/photos/graded/"
 src = (H / "grade_senja_cerita.py").read_text().split("# kekuatan per foto")[0]
 src = src.replace("im.thumbnail((1800, 1800))", "im.thumbnail((2600, 2600))")
 ns = {"__file__": str(H / "grade_senja_cerita.py")}; exec(src, ns)
-PH = {"family-superior-bungalow/04-kamar-bawah-samping.jpg": .45, "family-superior-bungalow/07-lorong-pintu.jpg": .45,
-      "family-superior-bungalow/13-toilet.jpg": .35, "vip-standard-bungalow/05-kamar-sudut.jpg": .45, "vip-standard-bungalow/09-toilet.jpg": .35}
+PH = {"vip-standard-bungalow/02-teras-view-pantai.jpg": .35, "family-superior-bungalow/01-eksterior-taman.jpg": .45,
+      "family-superior-bungalow/05-kamar-bawah-depan.jpg": .4, "family-superior-bungalow/09-lantai-atas-4-kasur.jpg": .4,
+      "family-superior-bungalow/03-teras-sofa.jpg": .4, "vip-standard-bungalow/01-eksterior-rumah-panggung.jpg": .45,
+      "vip-standard-bungalow/06-kamar-depan.jpg": .4, "vip-standard-bungalow/04-teras-view-laut.jpg": .35}
 for f, st in PH.items(): ns["grade"](f, st)   # -> graded/senja__<nama>
-msrc = (H / "grade_malam.py").read_text().split("JOBS")[0].replace("im.thumbnail((1800, 1800))", "im.thumbnail((2600, 2600))")
-mns = {"__file__": str(H / "grade_malam.py")}; exec(msrc, mns); mns["grade"]("16-tangga-kayu-lantai-2.jpg", .9)
 
 LOGO = "../assets/logo-sunari-color.png"; LOGO_D = "../assets/logo-sunari-color-dark.png"
 WA = "0821-8903-3044"; TAG = "#sunarisunsetmoment"
 FONTS = '<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">'
 CSS = (H / "build_senja_cerita.py").read_text().split('CSS = """')[1].split('"""')[0]
-SL = [("senja__04-kamar-bawah-samping.jpg", "50% 55%", "Sekeluarga · Family Superior", 'Lantai 1, <em>tempat tidur besar</em>',
-       "Untuk 2–3 orang, dengan jendela lebar dan cahaya pagi yang lembut. Satu rumah, dua lantai, semua bersama."),
-      ("senja__07-lorong-pintu.jpg", "50% 55%", "Sekeluarga · Family Superior", 'Ruang untuk <em>semua</em>',
-       "Lantai 2 untuk 4–5 orang dengan empat kasur. Kapasitas 6 orang, maksimal 8 dengan 2 extra bed."),
-      ("senja__13-toilet.jpg", "50% 55%", "Sekeluarga · Family Superior", 'Dua <em>kamar mandi</em>',
-       "Satu di setiap lantai, jadi tidak perlu antre pagi-pagi. Perlengkapan mandi dan handuk bersih untuk setiap tamu."),
-      ("senja__05-kamar-sudut.jpg", "45% 55%", "Berdua · VIP Standard", 'Untuk <em>berdua</em>',
-       "King bed, lampu dinding temaram, tirai blackout, dan teras pribadi. Untuk 2 dewasa, maksimal 3."),
-      ("senja__09-toilet.jpg", "50% 55%", "Berdua · VIP Standard", 'Kamar mandi <em>dalam</em>',
-       "Shower, toilet duduk, perlengkapan mandi lengkap, dan handuk bersih. Semua sudah siap saat kamu datang.")]
+SL = [("senja__01-eksterior-taman.jpg", "50% 55%", "Sekeluarga · Family Superior", 'Satu rumah, <em>dua lantai</em>',
+       "Bungalow terbesar di SunaRi, di tengah taman tropis. Untuk 6 orang, maksimal 8 dengan 2 extra bed."),
+      ("senja__05-kamar-bawah-depan.jpg", "50% 60%", "Sekeluarga · Lantai 1", 'Tempat tidur <em>besar</em>',
+       "Untuk 2–3 orang, dengan kamar mandi sendiri. Cocok untuk orang tua atau pasangan."),
+      ("senja__09-lantai-atas-4-kasur.jpg", "50% 55%", "Sekeluarga · Lantai 2", 'Empat kasur, <em>satu atap</em>',
+       "Untuk 4–5 orang di bawah atap kayu yang tinggi. Ada kamar mandi juga, jadi tidak perlu antre."),
+      ("senja__03-teras-sofa.jpg", "50% 60%", "Sekeluarga · Teras", 'Tempat <em>berkumpul</em>',
+       "Teras pribadi dengan kursi santai, pas untuk berkumpul sebelum senja."),
+      ("senja__01-eksterior-rumah-panggung.jpg", "50% 55%", "Berdua · VIP Standard", 'Rumah <em>panggung</em>',
+       "Beratap rumbia di tepi Pantai Sunari, lebih luas dari Standard. Untuk 2 dewasa, maksimal 3."),
+      ("senja__06-kamar-depan.jpg", "50% 60%", "Berdua · VIP Standard", 'King bed, <em>lampu temaram</em>',
+       "Kamar bernuansa kayu, tirai blackout, AC, dan set kopi/teh. Tidur nyenyak setelah seharian di pantai."),
+      ("senja__04-teras-view-laut.jpg", "50% 55%", "Berdua · VIP Standard", 'Senja dari <em>teras</em>',
+       "Di unit tepi pantai, matahari terbenam tepat di depan mata. Cukup duduk, tidak perlu ke mana-mana.")]
 N = len(SL) + 2
-T = [f'''<div class="t fc" id="pk-01"><img class="bgf" src="{G}malam__16-tangga-kayu-lantai-2.jpg" style="object-position:50% 50%" alt="">
+T = [f'''<div class="t fc" id="pk-01"><img class="bgf" src="{G}senja__02-teras-view-pantai.jpg" style="object-position:50% 50%" alt="">
   <div class="vt"></div><div class="vb"></div>
   <div class="fk">Libur akhir tahun · SunaRi</div>
   <div class="fh">Berdua atau <em>sekeluarga?</em></div>
