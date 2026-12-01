@@ -11,40 +11,40 @@ H = pathlib.Path(__file__).parent
 F = "Kuis liburan Desember"
 N = 9
 A = [full("pilih-01", "graded/senja__72-ayunan-di-antara-kelapa.jpg", "50% 55%",
-          "Kuis liburan · 5 pertanyaan", 'Liburan Desember yang <i>paling kamu banget.</i>',
-          "Pilih A, B, atau C di setiap slide. Ingat jawabanmu.", "Mulai →"),
-     question("pilih-02", f"02 / {N:02d}", "Pertanyaan 1 dari 5", 'Kamu datang <i>bersama siapa?</i>', [
-         ("A", "Berdua", "VIP Superior: A-frame dengan bathtub semi-outdoor.", "vip-superior-bungalow/06-bathtub-semi-outdoor.jpg", "50% 55%"),
-         ("B", "Keluarga", "Family Superior: satu rumah dua lantai, hingga 8 orang.", "family-superior-bungalow/01-eksterior-taman.jpg", "50% 55%"),
-         ("C", "Sendiri", "VIP Standard: rumah panggung, teras menghadap laut.", "vip-standard-bungalow/04-teras-view-laut.jpg", "50% 55%")], F),
-     question("pilih-03", f"03 / {N:02d}", "Pertanyaan 2 dari 5", 'Pagi pertama, <i>kamu memilih…</i>', [
-         ("A", "Bangun lebih awal", "Melihat perahu nelayan pulang di laut yang tenang.", "pantai/02-perahu-nelayan-biru.jpg", "50% 60%"),
-         ("B", "Sarapan di teras", "Kopi hangat, laut tepat di depan mata.", "vip-standard-bungalow/02-teras-view-pantai.jpg", "50% 55%"),
-         ("C", "Tidur sedikit lagi", "Tirai blackout &amp; kasur empuk, tak ada alarm.", "superior-bungalow/05-kamar-tempat-tidur.jpg", "50% 55%")], F),
-     question("pilih-04", f"04 / {N:02d}", "Pertanyaan 3 dari 5", 'Siang hari, <i>kamu ingin…</i>', [
-         ("A", "Menjelajah pulau", "Snorkeling &amp; pasir timbul, kembali sebelum senja.", "bahuluang/10-air-dangkal-toska.jpg", "50% 60%"),
-         ("B", "Main di pantai", "Pantai landai &amp; tenang di depan bungalow.", "pantai/05-kursi-santai-dan-kayak.jpg", "50% 60%"),
-         ("C", "Tidak ke mana&#8209;mana", "Meja di taman, buku, dan angin laut.", "taman/05-meja-taman-view-laut-gazebo.jpg", "50% 55%")], F),
-     question("pilih-05", f"05 / {N:02d}", "Pertanyaan 4 dari 5", 'Saat matahari <i>mulai turun…</i>', [
-         ("A", "Mendayung kano", "Single Rp&nbsp;50.000 · double Rp&nbsp;100.000.", "senja/39-kayak-single-samping-1753.jpg", "50% 72%"),
-         ("B", "Naik ayunan raksasa", "Gratis, dibantu tim kami.", "aktivitas/05-ayunan-raksasa-senja.jpg", "50% 60%"),
-         ("C", "Duduk di bawah payung", "Minuman dingin, lampu gantung menyala.", "senja/32-payung-lampu-senja-1751.jpg", "50% 60%")], F),
-     question("pilih-06", f"06 / {N:02d}", "Pertanyaan 5 dari 5", 'Dan makan <i>malamnya?</i>', [
-         ("A", "Bakaran seafood", "Ikan, cumi &amp; ayam dari panggangan Bajoy.", "resto/02-bakar-cumi-ayam.jpg", "50% 50%"),
-         ("B", "Senja Dinner", "Meja di taman tepi laut, pesan H-1.", "resto/05-makan-malam-taman.jpg", "50% 55%"),
-         ("C", "Santai di resto", "Lampu bambu &amp; obrolan panjang.", "resto/03-resto-malam.jpg", "50% 50%")], F),
-     question("pilih-07", f"07 / {N:02d}", "Hasil kuis · hitung jawabanmu", 'Paling banyak <i>A, B, atau C?</i>', [
-         ("A", "Si Penjelajah", "Harimu penuh cerita: pulau, kano, ikan bakar.", "bahuluang/12-berjalan-di-pasir-timbul.jpg", "50% 55%"),
-         ("B", "Si Pencari Tawa", "Pantai landai, ayunan, dan meja yang ramai.", "senja/99-keluarga-dan-anak-di-tepi-laut-emas.jpg", "50% 88%"),
-         ("C", "Si Pelambat", "Kopi, teras, dan senja tanpa terburu&#8209;buru.", "senja/154-payung-dan-kursi-kosong-menghadap-matahari-1751.jpg", "50% 62%")], F),
-     full("pilih-08", "graded/senja__74-matahari-menyentuh-laut-kapal.jpg", "55% 50%", "Apa pun tipemu", 'Harimu selalu<br><i>ditutup senja.</i>',
-          "Awal Desember, matahari turun ±18.02 WITA tepat di depan Pantai Sunari.", f"08 / {N:02d}"),
-     cta("pilih-09", "graded/malam__20-gazebo-berlampu-kelapa.jpg", "50% 40%", "Kirim jawabanmu",
-         'Misalnya A–B–A–C–B.<br><i>Biar kami siapkan sisanya.</i>',
-         ["<b>Tulis</b> tipemu di komentar", "<b>Kirim</b> jawabanmu ke WhatsApp kami", "<b>Tag</b> teman yang akan liburan bersamamu"], top=True),
+          "Kuis kecil · 5 pertanyaan", 'Liburan kayak apa sih<br><i>yang kamu banget?</i>',
+          "Jawab jujur ya. Catat A, B, atau C di tiap slide.", "Mulai →"),
+     question("pilih-02", f"02 / {N:02d}", "Pertanyaan 1 dari 5", 'Ke sini <i>bareng siapa?</i>', [
+         ("A", "Berdua aja", "VIP Superior, mandi berendam sambil lihat langit.", "vip-superior-bungalow/06-bathtub-semi-outdoor.jpg", "50% 55%"),
+         ("B", "Satu keluarga", "Family Superior, dua lantai, muat sampai 8 orang.", "family-superior-bungalow/01-eksterior-taman.jpg", "50% 55%"),
+         ("C", "Sendirian", "Rumah panggung VIP Standard, terasnya langsung ke laut.", "vip-standard-bungalow/04-teras-view-laut.jpg", "50% 55%")], F),
+     question("pilih-03", f"03 / {N:02d}", "Pertanyaan 2 dari 5", 'Pagi pertama, <i>kamu ngapain?</i>', [
+         ("A", "Bangun subuh", "Lihat nelayan pulang, lautnya masih tenang banget.", "pantai/02-perahu-nelayan-biru.jpg", "50% 60%"),
+         ("B", "Ngopi di teras", "Sarapan santai, laut pas di depan mata.", "vip-standard-bungalow/02-teras-view-pantai.jpg", "50% 55%"),
+         ("C", "Lanjut tidur", "Nggak ada alarm. Tirainya gelap, kasurnya empuk.", "superior-bungalow/05-kamar-tempat-tidur.jpg", "50% 55%")], F),
+     question("pilih-04", f"04 / {N:02d}", "Pertanyaan 3 dari 5", 'Siangnya, <i>maunya ke mana?</i>', [
+         ("A", "Nyebrang ke pulau", "Snorkeling, jalan di pasir timbul, balik sebelum senja.", "bahuluang/10-air-dangkal-toska.jpg", "50% 60%"),
+         ("B", "Main di pantai", "Pantainya landai, aman buat anak&#8209;anak.", "pantai/05-kursi-santai-dan-kayak.jpg", "50% 60%"),
+         ("C", "Nggak ke mana&#8209;mana", "Duduk di taman, baca buku, kena angin laut.", "taman/05-meja-taman-view-laut-gazebo.jpg", "50% 55%")], F),
+     question("pilih-05", f"05 / {N:02d}", "Pertanyaan 4 dari 5", 'Matahari <i>mulai turun…</i>', [
+         ("A", "Dayung kano", "Single 50&nbsp;ribu, double 100&nbsp;ribu.", "senja/39-kayak-single-samping-1753.jpg", "50% 72%"),
+         ("B", "Naik ayunan raksasa", "Gratis, nanti tim kami yang bantu.", "aktivitas/05-ayunan-raksasa-senja.jpg", "50% 60%"),
+         ("C", "Duduk di bawah payung", "Pesan es, tunggu lampu gantungnya nyala.", "senja/32-payung-lampu-senja-1751.jpg", "50% 60%")], F),
+     question("pilih-06", f"06 / {N:02d}", "Pertanyaan 5 dari 5", 'Makan malamnya <i>apa nih?</i>', [
+         ("A", "Bakar&#8209;bakaran", "Ikan, cumi, ayam, langsung dari panggangan Bajoy.", "resto/02-bakar-cumi-ayam.jpg", "50% 50%"),
+         ("B", "Senja Dinner", "Meja di taman pinggir laut. Pesan sehari sebelumnya ya.", "resto/05-makan-malam-taman.jpg", "50% 55%"),
+         ("C", "Nongkrong di resto", "Lampu bambu, ngobrol sampai lupa jam.", "resto/03-resto-malam.jpg", "50% 50%")], F),
+     question("pilih-07", f"07 / {N:02d}", "Hasilnya · hitung jawabanmu", 'Paling banyak <i>A, B, atau C?</i>', [
+         ("A", "Si Penjelajah", "Nggak betah diam. Pulau, kano, ikan bakar.", "bahuluang/12-berjalan-di-pasir-timbul.jpg", "50% 55%"),
+         ("B", "Si Pencari Tawa", "Yang penting rame&#8209;rame dan semua senang.", "senja/99-keluarga-dan-anak-di-tepi-laut-emas.jpg", "50% 88%"),
+         ("C", "Si Pelambat", "Kopi, teras, senja. Udah, itu cukup.", "senja/154-payung-dan-kursi-kosong-menghadap-matahari-1751.jpg", "50% 62%")], F),
+     full("pilih-08", "graded/senja__74-matahari-menyentuh-laut-kapal.jpg", "55% 50%", "Apa pun tipemu", 'Ujung&#8209;ujungnya,<br><i>semua nunggu senja.</i>',
+          "Awal Desember, mataharinya tenggelam sekitar jam 18.02, pas di depan Pantai Sunari.", f"08 / {N:02d}"),
+     cta("pilih-09", "graded/malam__20-gazebo-berlampu-kelapa.jpg", "50% 40%", "Kamu yang mana?",
+         'Tulis tipemu di komentar.<br><i>Sisanya biar kami yang siapin.</i>',
+         ["<b>Komen</b> A, B, atau C di bawah", "<b>Chat</b> kami di WhatsApp kalau mau langsung diatur", "<b>Tag</b> teman liburanmu"], top=True),
      ]
 A_story = [full("story-pilih", "graded/senja__72-ayunan-di-antara-kelapa.jpg", "50% 55%", "Kuis liburan Desember",
-                'Kamu tipe liburan <i>yang mana?</i>', "Jawab 5 pertanyaan di postingan terbaru kami.", "Lihat feed", story=True)
+                'Kamu tim<br><i>A, B, atau C?</i>', "Coba kuisnya di postingan terbaru kami.", "Lihat feed", story=True)
 ]
 (H / "pilih-liburan.html").write_text(page(A + A_story), encoding="utf-8")
 
