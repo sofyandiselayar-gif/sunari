@@ -35,7 +35,7 @@ Status: ✅ siap upload · 🟡 dibuat di batch minggunya (foto sudah ada) · �
 ## Minggu 2 · 7–13 Des: Rencanakan liburanmu (konten yang disimpan)
 | Tgl | Senja | Feed | Story pendamping | Status |
 |---|---|---|---|---|
-| Sen 7 | 18.04 | Foto tunggal **"Kopi Menghadap Senja"** (foto baru `senja/91`) | Polling "Kopi atau teh saat senja?" | 🟡 |
+| Sen 7 | 18.04 | Foto tunggal **"Kopi Menghadap Senja"** (`senja/91`) | Story polling "Kopi atau teh?" | ✅ `upload/2026-12-07/` |
 | Sel 8 | 18.04 | Carousel **"Packing List ke Selayar"** (checklist) | Kuis "Barang yang paling sering lupa dibawa?" | 🟡 |
 | Rab 9 | 18.05 | Foto tunggal **"Sewa Alat Snorkeling"** (4:5) | Story snorkeling + tautan katalog | 🔴 foto snorkeling lebih dekat (bila ada) |
 | Kam 10 | 18.05 | Carousel **"FAQ Libur Akhir Tahun"** (check-in/out, sarapan, antar-jemput, cara pesan) | Stiker pertanyaan "Tanya apa saja" | 🟡 |
