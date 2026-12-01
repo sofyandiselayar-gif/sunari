@@ -7,7 +7,7 @@ Semua foto asli, sudah diputar sesuai orientasi dan diperkecil ke maks. 2400 px 
 ## Kamar (5 tipe)
 `superior-bungalow/` · `vip-superior-bungalow/` · `family-superior-bungalow/` · `standard-bungalow/` · `vip-standard-bungalow/` ✅
 
-## Senja: `senja/` (129 foto)
+## Senja: `senja/` (149 foto)
 ✅ kecuali 01–02 dan 26 ✂️ (cap tanggal). Wajah tidak terlihat (siluet), aman dipakai.
 
 Tambahan 20 Nov 2026:
@@ -323,6 +323,31 @@ Foto pemilik, disimpan maks. 2400 px tanpa EXIF; jam dari nama file asli. Sudah 
 | `senja/126-dua-orang-dan-dayung-di-kayak-1754.jpg` | Dua orang & dayung di kayak, matahari & pantulan | 8 Agu 17.54 | ✅ (siluet) · mirip 124 |
 | `senja/127-berdua-di-bawah-payung-matahari-bulat-1755.jpg` | Berdua di bawah payung, matahari bulat tepat di bawah payung (landscape) | 8 Agu 17.55 | ✅ (siluet) |
 | `senja/128-berdua-di-bawah-payung-dan-kelapa-1756.jpg` | Berdua di bawah payung diapit dua batang kelapa, langit berawan | 8 Agu 17.56 | ✅ (siluet) |
+
+## Senja Agu 2025 (20 foto, ditambahkan 1 Des 2026)
+Foto pemilik, maks. 2400 px tanpa EXIF; jam dari nama file asli. Banyak foto di meja tepi pantai memperlihatkan **botol bir**: crop atau pilih foto lain bila audiensnya sensitif.
+| File | Isi | Tanggal & jam | Status |
+|---|---|---|---|
+| `senja/129-berdua-di-bawah-payung-diapit-kelapa-1756.jpg` | Berdua di bawah payung diapit dua kelapa tinggi, langit berawan keemasan, matahari di bawah payung | 8 Agu 17.56 | ✅ (siluet) · mirip 128 |
+| `senja/130-dua-tamu-di-meja-langit-kuning-1744.jpg` | Dua tamu di meja, langit kuning polos, kamboja & lampu gantung, perahu di cakrawala | 12 Agu 17.44 | ✅ (siluet) · ruang teks luas |
+| `senja/131-dua-tamu-berjalan-dan-lampu-gantung-1757.jpg` | Dua perempuan berjalan, lampu gantung, payung, matahari di kiri | 8 Agu 17.57 | ✅ (siluet) |
+| `senja/132-deretan-kelapa-ayunan-dan-matahari-1747.jpg` | Deretan kelapa, ayunan raksasa dengan tamu, matahari di cakrawala, langit biru-jingga | 15 Agu 17.47 | ✅ · bagian bawah gelap (crop) |
+| `senja/133-deretan-kelapa-ayunan-dan-matahari-b-1748.jpg` | Variasi 132, lebih banyak langit | 15 Agu 17.48 | ✅ · mirip 132 |
+| `senja/134-tamu-di-bawah-payung-matahari-kanan-1749.jpg` | Tamu di meja bawah payung, lampu gantung, matahari besar di kanan, awan gelap | 15 Agu 17.49 | ✅ (siluet) |
+| `senja/135-tamu-di-bawah-payung-matahari-kanan-b-1749.jpg` | Variasi 134, staf berdiri di tengah | 15 Agu 17.49 | ✅ (siluet) · mirip 134 |
+| `senja/136-matahari-setengah-dibingkai-daun-1758.jpg` | Matahari setengah tenggelam, daun ketapang di atas, langit merah | 15 Agu 17.58 | ✅ · ruang teks luas |
+| `senja/137-meja-dan-matahari-dibingkai-ketapang-1755.jpg` | Meja menghadap matahari & jalur cahaya, dibingkai ketapang & palem | 19 Agu 17.55 | ⚠️ botol bir hijau di meja & kantong plastik (crop bawah) |
+| `senja/138-empat-tamu-bawah-payung-dan-lampu-1756.jpg` | Empat tamu di meja bawah payung, lampu gantung, matahari bulat | 19 Agu 17.56 | ✅ (siluet) · ⚠️ botol bir hijau di meja |
+| `senja/139-empat-tamu-bawah-payung-dan-lampu-b-1756.jpg` | Variasi 138, batang kelapa di kanan | 19 Agu 17.56 | ✅ (siluet) · ⚠️ botol bir hijau di meja · mirip 138 |
+| `senja/140-empat-tamu-bawah-payung-dan-lampu-c-1756.jpg` | Variasi 138, langit lebih luas | 19 Agu 17.56 | ✅ (siluet) · ⚠️ botol bir hijau di meja · mirip 138 |
+| `senja/141-empat-tamu-bawah-payung-matahari-kiri-1757.jpg` | Empat tamu bawah payung, matahari di kiri tiang payung | 19 Agu 17.57 | ✅ (siluet) · ⚠️ botol bir hijau di meja |
+| `senja/142-matahari-dibingkai-ketapang-dan-tamu-1757.jpg` | Matahari di cakrawala dibingkai ketapang, tamu di meja dari belakang | 19 Agu 17.57 | ✅ · ⚠️ botol bir hijau di meja & kantong plastik |
+| `senja/143-empat-tamu-bawah-payung-matahari-kiri-b-1757.jpg` | Variasi 141 | 19 Agu 17.57 | ✅ (siluet) · mirip 141 |
+| `senja/144-pasangan-bergandengan-di-air-surut-1753.jpg` | Pasangan bergandengan tangan menghadap matahari di air surut | 22 Agu 17.53 | ✅ (siluet, wajah samping gelap) · cocok konten pasangan |
+| `senja/145-rombongan-di-meja-bawah-payung-1755.jpg` | Rombongan di meja bawah payung, matahari merah, lampu gantung | 22 Agu 17.55 | ✅ (siluet) · cocok konten gathering |
+| `senja/146-pasangan-berjalan-di-tepi-pantai-1756.jpg` | Pasangan berjalan di tepi pantai, matahari merah, air surut berkilau | 22 Agu 17.56 | ✅ (siluet) |
+| `senja/147-matahari-merah-menyentuh-laut-dan-perahu-1757.jpg` | Matahari merah menyentuh laut, deretan perahu di cakrawala | 22 Agu 17.57 | ✅ · ruang teks luas |
+| `senja/148-afterglow-jingga-lampu-dan-kelapa-1807.jpg` | Afterglow jingga menyala, kelapa, payung, lampu gantung menyala, tamu di meja | 24 Agu 18.07 | ✅ (siluet) · foto unggulan |
 
 ## Desa & Warga Lokal
 | File | Isi | Status | Catatan |
