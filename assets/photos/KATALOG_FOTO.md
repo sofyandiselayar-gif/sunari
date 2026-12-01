@@ -7,7 +7,7 @@ Semua foto asli, sudah diputar sesuai orientasi dan diperkecil ke maks. 2400 px 
 ## Kamar (5 tipe)
 `superior-bungalow/` · `vip-superior-bungalow/` · `family-superior-bungalow/` · `standard-bungalow/` · `vip-standard-bungalow/` ✅
 
-## Senja: `senja/` (149 foto)
+## Senja: `senja/` (159 foto)
 ✅ kecuali 01–02 dan 26 ✂️ (cap tanggal). Wajah tidak terlihat (siluet), aman dipakai.
 
 Tambahan 20 Nov 2026:
@@ -348,6 +348,21 @@ Foto pemilik, maks. 2400 px tanpa EXIF; jam dari nama file asli. Banyak foto di 
 | `senja/146-pasangan-berjalan-di-tepi-pantai-1756.jpg` | Pasangan berjalan di tepi pantai, matahari merah, air surut berkilau | 22 Agu 17.56 | ✅ (siluet) |
 | `senja/147-matahari-merah-menyentuh-laut-dan-perahu-1757.jpg` | Matahari merah menyentuh laut, deretan perahu di cakrawala | 22 Agu 17.57 | ✅ · ruang teks luas |
 | `senja/148-afterglow-jingga-lampu-dan-kelapa-1807.jpg` | Afterglow jingga menyala, kelapa, payung, lampu gantung menyala, tamu di meja | 24 Agu 18.07 | ✅ (siluet) · foto unggulan |
+
+## Senja Agu–Sep 2025 (10 foto, ditambahkan 1 Des 2026)
+Foto pemilik, maks. 2400 px tanpa EXIF. Dua foto kiriman yang sama dengan `senja/148` dan `senja/53` tidak disimpan ulang.
+| File | Isi | Tanggal & jam | Status |
+|---|---|---|---|
+| `senja/149-berdua-di-meja-diapit-kelapa-matahari-merah-1753.jpg` | Berdua di meja diapit dua batang kelapa, matahari merah & jalur cahaya, awan kelabu | 26 Agu 17.53 | ✅ (siluet) · ⚠️ botol bir di meja |
+| `senja/150-tamu-di-meja-payung-dan-awan-besar-1750.jpg` | Tamu & staf di meja bawah payung, awan besar dramatis, lampu gantung, matahari di kiri | 28 Agu 17.50 | ✅ (siluet) |
+| `senja/151-matahari-di-cakrawala-dan-awan-kecil-1754.jpg` | Matahari bulat di cakrawala, jalur cahaya, satu awan kecil (langit polos, ruang teks) | 30 Agu 17.54 | ✅ |
+| `senja/152-matahari-di-cakrawala-dan-awan-kecil-b-1754.jpg` | Variasi 151 | 30 Agu 17.54 | ✅ · mirip 151 |
+| `senja/153-matahari-di-cakrawala-dan-awan-kecil-c-1754.jpg` | Variasi 151 | 30 Agu 17.54 | ✅ · mirip 151 |
+| `senja/154-payung-dan-kursi-kosong-menghadap-matahari-1751.jpg` | Payung & kursi kosong menghadap matahari, perahu pinisi di laut | 4 Sep 17.51 | ✅ (tanpa orang) · cocok konten "meja menunggumu" |
+| `senja/155-dua-tamu-di-meja-lampu-gantung-matahari-kanan-1754.jpg` | Dua tamu di meja, lampu gantung, matahari di kanan dekat pohon, dua orang duduk di pasir | 6 Sep 17.54 | ✅ (siluet) |
+| `senja/156-empat-tamu-bawah-payung-matahari-setengah-1751.jpg` | Empat tamu berkerudung di bawah payung, matahari setengah, lampu gantung | 3 Sep 17.51 | ✅ (siluet) |
+| `senja/157-dua-tamu-di-meja-lampu-gantung-matahari-kanan-b-1755.jpg` | Variasi 155 | 6 Sep 17.55 | ✅ (siluet) · mirip 155 |
+| `senja/158-tamu-duduk-di-bawah-payung-bali-dan-ketapang-1746.jpg` | Tamu duduk dari belakang di bawah payung Bali & ketapang, matahari & jalur cahaya | 7 Sep 17.46 | ✅ (siluet) |
 
 ## Desa & Warga Lokal
 | File | Isi | Status | Catatan |
