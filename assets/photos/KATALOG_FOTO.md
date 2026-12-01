@@ -7,7 +7,7 @@ Semua foto asli, sudah diputar sesuai orientasi dan diperkecil ke maks. 2400 px 
 ## Kamar (5 tipe)
 `superior-bungalow/` · `vip-superior-bungalow/` · `family-superior-bungalow/` · `standard-bungalow/` · `vip-standard-bungalow/` ✅
 
-## Senja: `senja/` (97 foto)
+## Senja: `senja/` (109 foto)
 ✅ kecuali 01–02 dan 26 ✂️ (cap tanggal). Wajah tidak terlihat (siluet), aman dipakai.
 
 Tambahan 20 Nov 2026:
@@ -259,6 +259,26 @@ Catatan isi: pasir pantai resort berwarna **abu-abu gelap** (jangan ditulis "pas
 | `pantai/13-pantai-pasir-dan-kelapa-muda-1548.jpg` | Pantai panjang, kelapa muda, deretan pohon kelapa, dibingkai daun | 22 Okt 15.48 | 0,8° | ✅ |
 | `resto/10-meja-panjang-tirai-menghadap-laut-1638.jpg` | Resto bertirai, meja panjang & kursi bar menghadap laut | 21 Okt 16.38 | 0,5° | ✅ |
 | `resto/11-meja-panjang-kayu-menuju-laut-1637.jpg` | Meja panjang kayu memanjang ke arah laut, ketapang & kelapa | 21 Okt 16.37 | – | ✅ |
+
+## Kiriman 1 Des 2026: senja, pantai & makan malam (15 foto, sudah diedit di aplikasi KOLORO)
+Foto dari pemilik, sudah diberi warna di KOLORO, jadi **jangan di-grading ulang dengan kuat** (cukup crop). Tanggal di nama file asli adalah waktu edit (Jul 2025 – Apr 2026), bukan waktu pemotretan. Disimpan maks. 2400 px; `senja/102` diputar 90° (file asli tersimpan miring).
+| File | Isi | Status |
+|---|---|---|
+| `senja/97-tiga-tamu-bawah-payung-siluet.jpg` | Siluet tiga tamu di meja bawah payung putih, kelapa muda, langit jingga polos & laut (landscape) | ✅ (siluet) · ruang teks luas di langit |
+| `senja/98-kayak-double-berpelampung-menuju-senja.jpg` | Dua orang berpelampung oranye di kayak merah, dari belakang, matahari di balik awan, pulau di kanan | ✅ (dari belakang) · cocok konten sewa kano |
+| `senja/99-keluarga-dan-anak-di-tepi-laut-emas.jpg` | Siluet keluarga (dua dewasa & anak kecil bergandengan) di tepi laut keemasan, 9:16 | ✅ (siluet, anak tidak dikenali) |
+| `senja/100-dua-kursi-dan-sinar-matahari.jpg` | Dua kursi kayu & meja di rumput tepi laut, sinar matahari menembus awan biru, 9:16 | ✅ · latar quote/teks |
+| `senja/101-payung-dan-lampu-gantung-afterglow.jpg` | Payung, lampu gantung menyala, tamu di meja, langit afterglow jingga-biru, diapit kelapa | 👤 (wajah kecil) |
+| `pantai/14-awan-merah-muda-dan-perahu-nelayan.jpg` | Awan sisik merah muda, laut tenang, perahu nelayan di cakrawala, ombak kecil di pasir | ✅ |
+| `senja/102-matahari-merah-di-balik-daun.jpg` | Matahari merah tepat di cakrawala, pantulan, daun di kiri, pulau di kanan (landscape) | ✅ |
+| `senja/103-dua-orang-di-air-surut-berpantulan.jpg` | Dua orang berjalan di air surut dengan pantulan, langit jingga-kelabu, pulau di kanan, 9:16 | ✅ (siluet) |
+| `senja/104-matahari-di-cakrawala-dan-dua-pemuda.jpg` | Matahari bulat di cakrawala, ranting kamboja, lampu gantung, meja putih & dua pemuda siluet, 9:16 | ✅ (siluet) |
+| `senja/105-kayak-dan-jalur-cahaya-matahari.jpg` | Satu orang di kayak, jalur cahaya matahari panjang di laut jingga, 9:16 | ✅ (siluet) · cocok konten sewa kano |
+| `senja/106-deretan-kelapa-dan-matahari-dari-taman.jpg` | Deretan pohon kelapa, matahari, payung & meja di tepi laut, bunga bougenvil di pot, 9:16 | ✅ (orang sangat kecil) |
+| `resto/12-makan-malam-pergola-bambu-berlampu.jpg` | Tamu makan malam di pergola bambu berlampu, laut biru senja (landscape) | 👤 **wajah terlihat**: perlu izin untuk konten publik |
+| `resto/13-makan-malam-pergola-tanaman-rambat.jpg` | Rombongan makan malam di pergola bertanaman rambat & lampu, laut biru (landscape) | 👤 **wajah terlihat**: perlu izin untuk konten publik |
+| `senja/107-meja-kayu-dan-ayunan-menghadap-senja.jpg` | Dua pemuda di meja kayu di bawah pergola, ayunan & tamu siluet, matahari di cakrawala (landscape) | ✅ (siluet) |
+| `senja/108-dua-kayak-dan-perahu-nelayan.jpg` | Dua perempuan berkerudung di kayak, perahu nelayan, awan jingga dramatis, 9:16 | ✅ (siluet) · ⚠️ **resolusi kecil (1040 px)**, kemungkinan tangkapan layar video: pakai ukuran kecil/story saja |
 
 ## Desa & Warga Lokal
 | File | Isi | Status | Catatan |
