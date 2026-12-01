@@ -280,6 +280,25 @@ Foto dari pemilik, sudah diberi warna di KOLORO, jadi **jangan di-grading ulang 
 | `senja/107-meja-kayu-dan-ayunan-menghadap-senja.jpg` | Dua pemuda di meja kayu di bawah pergola, ayunan & tamu siluet, matahari di cakrawala (landscape) | ✅ (siluet) |
 | `senja/108-dua-kayak-dan-perahu-nelayan.jpg` | Dua perempuan berkerudung di kayak, perahu nelayan, awan jingga dramatis, 9:16 | ✅ (siluet) · ⚠️ **resolusi kecil (1040 px)**, kemungkinan tangkapan layar video: pakai ukuran kecil/story saja |
 
+## Bunga di taman SunaRi (14 foto, Agu–Sep 2025, ditambahkan 1 Des 2026)
+Foto pemilik, siang hari, semua tanpa orang ✅. Disimpan maks. 2400 px (9:16), EXIF dihapus. Cocok untuk konten "taman tropis", latar quote, story pagi/siang, highlight Taman.
+| File | Isi |
+|---|---|
+| `taman/14-jalan-setapak-batu-dan-kelapa.jpg` | Jalan setapak batu di rumput, pandan & deretan kelapa, langit biru berawan (2 Agu 2025) |
+| `taman/15-bougenvil-merah-dalam-pot.jpg` | Bougenvil merah-salem di pot berukir mawar, taman hijau |
+| `taman/16-bougenvil-ungu-dan-bungalow-a-frame.jpg` | Bougenvil ungu di pot, bungalow A-frame beratap rumbia di latar |
+| `taman/17-bougenvil-putih-ungu-dan-kamboja.jpg` | Bougenvil putih & ungu di pot, cabang kamboja, rumah panggung di latar · ⚠️ pot biru dari galon bekas di kiri |
+| `taman/18-bougenvil-oranye-dan-kamboja-merah.jpg` | Bougenvil oranye di pot putih berukir, kamboja merah, pagar batu |
+| `taman/19-bunga-tabebuya-kuning-langit-biru.jpg` | Bunga tabebuya kuning, langit biru polos (ruang teks luas di atas) |
+| `taman/20-deretan-bougenvil-dan-payung-bali-merah.jpg` | Deretan bougenvil warna-warni di polybag, payung Bali merah berumbai |
+| `taman/21-kamboja-merah-muda-dan-kelapa.jpg` | Kamboja merah muda dekat, kelapa buram & langit biru |
+| `taman/22-deretan-pot-bougenvil-dan-bungalow.jpg` | Deretan pot bougenvil merah muda, kelopak berjatuhan, atap A-frame di latar |
+| `taman/23-bunga-agave-menjulang.jpg` | Tangkai bunga agave menjulang, langit biru |
+| `taman/24-bunga-agave-dekat.jpg` | Bunga agave dari dekat, latar buram (bokeh) |
+| `taman/25-tabebuya-kuning-dan-pohon-kelapa.jpg` | Tabebuya kuning & pohon kelapa, langit berawan |
+| `taman/26-tabebuya-kuning-lebat.jpg` | Tabebuya kuning lebat, langit kelabu & kelapa |
+| `taman/27-jembatan-kayu-dan-payung-bali.jpg` | Jembatan kayu melengkung, dua payung Bali putih-kuning, taman tropis rimbun (28 Sep 2025) |
+
 ## Desa & Warga Lokal
 | File | Isi | Status | Catatan |
 |---|---|---|---|
