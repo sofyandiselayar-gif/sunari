@@ -7,7 +7,7 @@ Semua foto asli, sudah diputar sesuai orientasi dan diperkecil ke maks. 2400 px 
 ## Kamar (5 tipe)
 `superior-bungalow/` · `vip-superior-bungalow/` · `family-superior-bungalow/` · `standard-bungalow/` · `vip-standard-bungalow/` ✅
 
-## Senja: `senja/` (109 foto)
+## Senja: `senja/` (129 foto)
 ✅ kecuali 01–02 dan 26 ✂️ (cap tanggal). Wajah tidak terlihat (siluet), aman dipakai.
 
 Tambahan 20 Nov 2026:
@@ -298,6 +298,31 @@ Foto pemilik, siang hari, semua tanpa orang ✅. Disimpan maks. 2400 px (9:16), 
 | `taman/25-tabebuya-kuning-dan-pohon-kelapa.jpg` | Tabebuya kuning & pohon kelapa, langit berawan |
 | `taman/26-tabebuya-kuning-lebat.jpg` | Tabebuya kuning lebat, langit kelabu & kelapa |
 | `taman/27-jembatan-kayu-dan-payung-bali.jpg` | Jembatan kayu melengkung, dua payung Bali putih-kuning, taman tropis rimbun (28 Sep 2025) |
+
+## Senja Jul–Agu 2025 (20 foto, ditambahkan 1 Des 2026)
+Foto pemilik, disimpan maks. 2400 px tanpa EXIF; jam dari nama file asli. Sudah bagus warnanya, cukup crop saat dipakai.
+| File | Isi | Tanggal & jam | Status |
+|---|---|---|---|
+| `senja/109-dua-orang-angkat-dayung-di-kayak-1748.jpg` | Dua orang mengangkat dayung di kayak merah, awan dramatis, langit jingga | 11 Jul 17.48 | 👤 wajah perempuan cukup terlihat · cocok konten kano |
+| `senja/110-deretan-kelapa-dan-matahari-terbenam-1752.jpg` | Siluet deretan kelapa tinggi, matahari kecil di cakrawala, payung & tamu kecil | 12 Jul 17.52 | ✅ · bagian bawah gelap (crop) |
+| `senja/111-tamu-di-meja-dan-matahari-merah-1753.jpg` | Tamu di meja, matahari merah di atas laut, langit berawan jingga | 12 Jul 17.53 | ✅ (siluet) |
+| `senja/112-tamu-di-taman-dan-lampu-gantung-1757.jpg` | Tamu berdiri di taman tepi laut, lampu gantung, payung, langit jingga | 30 Jul 17.57 | ✅ (siluet) |
+| `senja/113-dua-anak-berjalan-di-jalur-cahaya-1751.jpg` | Dua anak berjalan di tepi pantai, matahari & jalur cahaya | 1 Agu 17.51 | ✅ (siluet, anak tidak dikenali) |
+| `senja/114-matahari-merah-menyentuh-laut-1756.jpg` | Matahari merah tepat di atas cakrawala, jalur cahaya, langit polos (ruang teks luas) | 1 Agu 17.56 | ✅ |
+| `senja/115-tiga-orang-di-pantai-saat-afterglow-1754.jpg` | Tiga orang di pasir pantai, afterglow pastel, pulau di seberang | 2 Agu 17.54 | ✅ (dari belakang) · ⚠️ tulisan kaus EIGER |
+| `senja/116-tiga-tamu-di-meja-golden-hour-1741.jpg` | Tiga tamu di meja, langit kuning keemasan, lampu gantung, perahu | 3 Agu 17.41 | ✅ (siluet) |
+| `senja/117-matahari-di-cakrawala-dan-lampu-gantung-1758.jpg` | Matahari di cakrawala, lampu gantung, tamu siluet di depan | 3 Agu 17.58 | ✅ (siluet) · ⚠️ ada kotak rokok di tangan |
+| `senja/118-matahari-setengah-dan-daun-palem-1758.jpg` | Matahari setengah tenggelam, daun palem siluet | 3 Agu 17.58 | ✅ |
+| `senja/119-kayak-di-laut-merah-muda-dibingkai-daun-1822.jpg` | Kayak di laut merah muda, dibingkai daun ketapang | 6 Agu 18.22 | ✅ (siluet) · cocok konten kano |
+| `senja/120-kayak-di-laut-merah-muda-1822.jpg` | Kayak di laut merah muda tanpa bingkai daun | 6 Agu 18.22 | ✅ (siluet) · mirip 119 |
+| `senja/121-empat-tamu-di-bawah-payung-matahari-terbenam-1758.jpg` | Empat tamu di bawah payung, matahari setengah di cakrawala | 7 Agu 17.58 | ✅ (siluet) |
+| `senja/122-siluet-tamu-dan-matahari-di-air-surut-1757.jpg` | Siluet tamu di depan, matahari & pantulan di air surut | 7 Agu 17.57 | ✅ (siluet) |
+| `senja/123-dua-orang-dan-kayak-di-air-surut-1754.jpg` | Dua orang dengan kayak di air surut, langit luas, matahari di cakrawala | 8 Agu 17.54 | ✅ (siluet) · cocok konten kano |
+| `senja/124-mendorong-kayak-ke-arah-matahari-1754.jpg` | Siluet dua orang di kayak, matahari bulat & jalur cahaya | 8 Agu 17.54 | ✅ (siluet) · cocok konten kano |
+| `senja/125-memotret-kayak-di-jalur-cahaya-1754.jpg` | Satu orang memotret teman di kayak dalam jalur cahaya | 8 Agu 17.54 | ✅ (siluet) · cocok konten kano |
+| `senja/126-dua-orang-dan-dayung-di-kayak-1754.jpg` | Dua orang & dayung di kayak, matahari & pantulan | 8 Agu 17.54 | ✅ (siluet) · mirip 124 |
+| `senja/127-berdua-di-bawah-payung-matahari-bulat-1755.jpg` | Berdua di bawah payung, matahari bulat tepat di bawah payung (landscape) | 8 Agu 17.55 | ✅ (siluet) |
+| `senja/128-berdua-di-bawah-payung-dan-kelapa-1756.jpg` | Berdua di bawah payung diapit dua batang kelapa, langit berawan | 8 Agu 17.56 | ✅ (siluet) |
 
 ## Desa & Warga Lokal
 | File | Isi | Status | Catatan |
