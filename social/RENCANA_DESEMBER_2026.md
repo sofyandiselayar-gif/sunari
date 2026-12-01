@@ -29,7 +29,7 @@ Status: ✅ siap upload · 🟡 dibuat di batch minggunya (foto sudah ada) · �
 | Rab 2 | 18.01 | Foto tunggal **"Sewa Kano"** | Story Sewa Kano | ✅ `upload/2026-12-02/` |
 | Kam 3 | 18.02 | Foto tunggal **Kalender Senja Desember** | Story "Senja Okt–Des" + polling | ✅ `upload/2026-12-03/` |
 | Jum 4 | 18.02 | Carousel kuis **"Pilih Liburan Desembermu"** (9 slide) | Story kuis + stiker polling | ✅ `upload/2026-12-04/` |
-| Sab 5 | 18.03 | Carousel **"3 Pulau, 1 Hari dari SunaRi"** (8 slide) | Story polling pulau + story Sewa Snorkeling | ✅ `upload/2026-12-05/` |
+| Sab 5 | 18.03 | Carousel **"First Time Traveling? Start Here"** (10 slide, teks dari referensi pemilik) | Sunset Today + story Sewa Snorkeling | ✅ `upload/2026-12-05/` |
 | Min 6 | 18.03 | Carousel **"Wallpaper Senja Gratis"** (7 slide) | 6 story wallpaper → highlight "Wallpaper" | ✅ `upload/2026-12-06/` |
 
 ## Minggu 2 · 7–13 Des: Rencanakan liburanmu (konten yang disimpan)

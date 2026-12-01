@@ -1,22 +1,23 @@
-# Sab 5 Des 2026 · Carousel “3 Pulau, 1 Hari dari SunaRi” (8 slide)
+# Sab 5 Des 2026 · Carousel "First Time Traveling? Start Here" (10 slide)
 
-**Feed (19.00–21.00 WITA):** `pulau-01.jpg`, `pulau-02.jpg`, `pulau-03.jpg`, `pulau-04.jpg`, `pulau-05.jpg`, `pulau-06.jpg`, `pulau-07.jpg`, `pulau-08.jpg` (urut sesuai nomor)
+**Feed (19.00–21.00 WITA):** `travel-01.jpg` … `travel-10.jpg` (urut sesuai nomor)
 
-**Caption:**
+**Caption** (hanya kata dari gambar referensi):
 ```
-3 pulau yang bisa kamu jelajahi dalam sehari. 🏝️
+First Time Traveling? Start Here 🌍✈️
 
-🏝️ Pulau Gusung: pulau yang kamu lihat setiap senja dari pantai kami. Snorkeling di Liang Kareta & Jekneia, lalu jelajah Gua Balojaha.
-🏝️ Pulau Bahuluang: snorkeling di Makam Karang, berjalan di Pasir Timbul saat air surut, lalu masuk ke Gua Lipang.
-🏝️ Polassi & Tambolongan: 15 menit mendaki Bukit Nane, laut di segala arah, lalu snorkeling di Tambolongan.
+Beginner Travel Guide 💼
+📍 Choose a safe destination
+💸 Plan your budget
+✈️ Book flights & stay early
+🎒 Pack light & smart
+📄 Keep documents ready
+💬 Learn basic local phrases
+📱 Download maps & apps
+👀 Stay aware & trust your instincts
+✨ Don't overplan — enjoy the moment
 
-Kapal sewa privat, perlengkapan snorkeling & pelampung, lunchbox, tiket masuk, serta kapten & kru sudah disiapkan. Kamu cukup membawa diri.
-
-Pagi menjelajah, sore pulang ke senja. 🌅
-Simpan untuk rencana liburanmu & tag teman yang suka petualangan.
-
-💬 Tanya jadwal tur: WhatsApp 0821-8903-3044
-#sunarisunsetmoment #SunaRiSelayar #PantaiSunari #Selayar #KepulauanSelayar #PulauGusung #PulauBahuluang #BukitNane #SnorkelingSelayar #IslandHopping
+Your Journey Starts Here 💛
 ```
 
 **Story (urut):**
@@ -25,3 +26,5 @@ Simpan untuk rencana liburanmu & tag teman yang suka petualangan.
 3. `story-snorkeling.jpg` + stiker tautan katalog snorkeling `https://wa.me/p/28508148958779838/6282189033044`
 
 **Catatan:** Pasir timbul tergantung pasang-surut; jangan menjanjikan jadwal tertentu di komentar.
+
+**Catatan:** feed 5 Des diganti dari "3 Pulau" ke panduan perjalanan ini. Story `story-pulau.jpg` masih tentang 3 pulau; story Sunset Today & sewa snorkeling tetap bisa dipakai.
