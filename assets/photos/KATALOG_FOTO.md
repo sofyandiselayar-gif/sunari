@@ -205,10 +205,15 @@ Catatan crop: 86 story fokus ke pasangan (matahari & pasangan tidak muat bersama
 | `07-punggung-bukit-nane-dan-teluk` | Punggung bukit hijau, teluk & pantai, tanpa orang | ✅ | E-book, feed, OTA (aktivitas), sampul tur |
 
 ## Acara
+Foto 03–06 (ditambahkan 1 Des 2026) dari pemilik, hanya 720 px: tampilkan maks. ±450 px lebar; versi grading SunaRi ringan di `graded/acara__…`. Dipakai untuk materi WhatsApp ke calon tamu; untuk feed/story publik, pastikan dulu izin klien (wajah & logo organisasi terlihat).
 | File | Isi | Status | Catatan |
 |---|---|---|---|
 | `acara/01-live-music.jpg` | Live music akustik di bawah tenda bambu | 👤 ❓ | Ada logo sponsor (BRI); cocok untuk konten "venue acara". Apakah ada live music rutin? |
 | `acara/02-acara-malam-taman.jpg` | Acara malam di taman, lampu gantung | 👤 | Cocok untuk promosi **venue gathering/acara kantor**, jika tersedia |
+| `acara/03-pendopo-meja-tertata-acara-kantor.jpg` | Pendopo beratap rumbia, meja bertaplak emas & rok merah marun tertata untuk rapat kerja, peserta kecil dengan laptop | 👤 (wajah kecil) · spanduk acara klien | **Dipakai: paket meeting & paket seafood (WA)** |
+| `acara/04-pendopo-penuh-tamu-prasmanan.jpg` | Pendopo penuh peserta berseragam (tulisan PGRI), meja prasmanan di kiri | 👤 · logo organisasi klien | Paket seafood (WA) |
+| `acara/05-makan-bersama-menghadap-laut.jpg` | Rombongan berseragam biru (tulisan BRI) makan bersama di resto kayu menghadap laut | 👤 wajah terlihat · logo klien | Paket meeting & seafood (WA) |
+| `acara/06-rapat-di-pendopo.jpg` | Rapat di pendopo, meja pimpinan & layar proyektor | 👤 · spanduk acara klien | Paket meeting & seafood (WA) |
 
 ## Sesi Busana Adat: `baju-adat/` (10 foto, 19 Jun 2023, 17.22–17.33, ditambahkan 29 Nov 2026)
 Pasangan berbusana adat Sulawesi Selatan (baju bodo kuning, mahkota emas, songkok emas, lipa' sabbe hitam bermotif). Lima foto di **Pantai Sunari** (bagian bertebing karang, 17.22–17.26), lima di teras bungalow kayu A-frame (17.30–17.33).
