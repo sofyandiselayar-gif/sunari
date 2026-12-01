@@ -4,23 +4,23 @@
 
 **Caption:**
 ```
-Liburan kayak apa sih yang kamu banget? 🤔
+Liburan Desember yang paling kamu banget. ✨
 
-Iseng-iseng jawab 5 pertanyaan ini, catat A, B, atau C di tiap slide:
-1️⃣ Ke sini bareng siapa?
-2️⃣ Pagi pertama, ngapain?
-3️⃣ Siangnya mau ke mana?
-4️⃣ Pas matahari mulai turun?
-5️⃣ Makan malamnya apa?
+Jawab 5 pertanyaan kecil di carousel ini:
+1️⃣ Kamu datang bersama siapa?
+2️⃣ Pagi pertama, kamu memilih…
+3️⃣ Siang hari, kamu ingin apa?
+4️⃣ Saat matahari mulai turun…
+5️⃣ Dan makan malamnya?
 
-Udah? Hitung deh paling banyak yang mana 👀
-A = Si Penjelajah, B = Si Pencari Tawa, C = Si Pelambat
+Lalu hitung jawabanmu: paling banyak A, B, atau C? Kamu Si Penjelajah, Si Pencari Tawa, atau Si Pelambat?
 
-Jujur, admin sendiri tim C. Ngopi di teras sambil nunggu senja itu susah ditolak 😄
+Apa pun jawabanmu, harinya selalu ditutup senja di depan Pantai Sunari (awal Desember ±18.02 WITA).
 
-Tulis tipemu di komentar ya! Kalau mau langsung diatur liburannya, chat kami aja di WhatsApp 0821-8903-3044.
+Tulis tipemu di komentar, atau kirim jawabanmu (misalnya A–B–A–C–B) ke WhatsApp kami. Biar kami siapkan sisanya. 🤍
 
-📍 SunaRi Beach Resort · Pantai Sunari, Selayar
+📍 SunaRi Beach Resort · Pantai Sunari, Kepulauan Selayar
+💬 WhatsApp 0821-8903-3044
 
 #sunarisunsetmoment #SunaRiSelayar #PantaiSunari #Selayar #KepulauanSelayar #LiburanAkhirTahun #KuisLiburan
 ```

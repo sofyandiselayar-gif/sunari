@@ -6,10 +6,10 @@ Isi paket:
 |---|---|
 | `feed/pilih-01.jpg` … `pilih-09.jpg` | Feed carousel 9 slide |
 | `story/1-sunset-today.jpg` | Story 1: jam senja hari ini |
-| `story/2-teaser-kuis.jpg` | Story 2: "Ada kuis kecil buat kamu" (pengingat sebelum feed) |
-| `story/3-polling-tim.jpg` | Story 3: "Kamu tim A, B, atau C?" + polling |
+| `story/2-teaser-kuis.jpg` | Story 2: "Sebuah kuis kecil, untuk liburanmu" (pengingat sebelum feed) |
+| `story/3-polling-tim.jpg` | Story 3: "Kamu tipe liburan yang mana?" + polling |
 | `story/4-hasil-tipe.jpg` | Story 4: arti tipe A, B, C + kuis/emoji slider |
-| `story/5-ajakan-wa.jpg` | Story 5: "Sore kayak gini, siapa yang nolak?" + tautan WA |
+| `story/5-ajakan-wa.jpg` | Story 5: "Senja ini menunggumu." + tautan WA |
 | `CAPTION_FEED.txt` | Caption feed, tinggal salin |
 
 Urutan hari itu:
@@ -65,8 +65,8 @@ Urutan hari itu:
 ## 4. Upload story ajakan kuis + polling (setelah feed tayang)
 1. Buka story baru, pilih `3-polling-tim.jpg`.
 2. Ketuk ikon **stiker** ☺ → **Polling** (POLL).
-   - Pertanyaan: *Kamu tim apa?*
-   - Ketuk **+ Tambah opsi** supaya jadi 3: **Tim A** · **Tim B** · **Tim C**
+   - Pertanyaan: *Kamu tipe liburan yang mana?*
+   - Ketuk **+ Tambah opsi** supaya jadi 3: **A · Penjelajah** · **B · Pencari Tawa** · **C · Pelambat**
 3. Geser stiker polling ke **area kosong di tengah**, di bawah judul dan di atas ayunan. Jangan menutupi judul atau orang di ayunan.
 4. Tambah stiker kedua: ☺ → **Tautan** (LINK) → isi `https://wa.me/6282189033044`, teks stiker: *Chat SunaRi*. Taruh di bawah polling (jangan terlalu dekat tepi bawah layar).
 5. Ketuk **Cerita Anda**.
@@ -74,7 +74,7 @@ Urutan hari itu:
 ## 5. Bagikan feed ke story (biar yang lihat story pindah ke feed)
 1. Buka postingan kuis yang tadi diunggah.
 2. Ketuk ikon **pesawat kertas** ✈ di bawah foto → **Tambahkan postingan ke cerita**.
-3. (Opsional) tulis teks kecil: *Kamu tipe yang mana? 👀*
+3. (Opsional) tulis teks kecil: *Kamu tipe liburan yang mana?*
 4. Ketuk **Cerita Anda**.
 
 ## 5b. Story 4: hasil tipe (`4-hasil-tipe.jpg`)
@@ -89,7 +89,7 @@ Urutan hari itu:
 4. **Cerita Anda**.
 
 ## 6. Setelahnya
-- Balas komentar yang menulis tipe A/B/C, misalnya: *"Wah tim C juga! Kopinya sudah kami siapkan 😄"*. Balasan cepat bikin postingan lebih sering muncul.
+- Balas komentar yang menulis tipe A/B/C, misalnya: *"Si Pelambat, senja di teras sudah menunggu 🤍"*. Balasan cepat bikin postingan lebih sering muncul.
 - Besok pagi, cek hasil polling: buka story → geser ke atas → lihat siapa memilih apa.
 - Simpan story 3–5 ke **Sorotan** (highlight), misalnya "Kuis" atau "Liburan".
 
