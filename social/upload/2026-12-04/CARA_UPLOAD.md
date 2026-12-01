@@ -5,6 +5,23 @@ Isi paket:
 | File | Untuk |
 |---|---|
 | `feed/pilih-01.jpg` … `pilih-09.jpg` | Feed carousel 9 slide |
+| `story/1-sunset-today.jpg` | Story 1: jam senja hari ini |
+| `story/2-teaser-kuis.jpg` | Story 2: "Ada kuis kecil buat kamu" (pengingat sebelum feed) |
+| `story/3-polling-tim.jpg` | Story 3: "Kamu tim A, B, atau C?" + polling |
+| `story/4-hasil-tipe.jpg` | Story 4: arti tipe A, B, C + kuis/emoji slider |
+| `story/5-ajakan-wa.jpg` | Story 5: "Sore kayak gini, siapa yang nolak?" + tautan WA |
+| `CAPTION_FEED.txt` | Caption feed, tinggal salin |
+
+Urutan hari itu:
+| Jam (WITA) | Yang diposting |
+|---|---|
+| 12.00–13.00 | Story 1 (Sunset Today) |
+| 16.00–17.00 | Story 2 (teaser kuis) + stiker **Hitung Mundur** ke 19.00 |
+| 19.00–21.00 | Feed carousel |
+| Langsung setelah feed | Story 3 (polling) → bagikan feed ke story → Story 4 → Story 5 |
+
+---|---|
+| `feed/pilih-01.jpg` … `pilih-09.jpg` | Feed carousel 9 slide |
 | `story/senja-2026-12-04.jpg` | Story 1: Sunset Today |
 | `story/story-pilih.jpg` | Story 2: ajakan ikut kuis + polling |
 | `CAPTION_FEED.txt` | Caption feed, tinggal salin |
@@ -25,9 +42,15 @@ Urutan hari itu:
 
 ## 2. Upload story Sunset Today (siang)
 1. Buka Instagram, ketuk **foto profil kamu** di kiri atas (atau geser layar beranda ke kanan).
-2. Pilih gambar `senja-2026-12-04.jpg` dari galeri.
+2. Pilih gambar `1-sunset-today.jpg` dari galeri.
 3. (Opsional) Ketuk ikon **stiker** ☺ → **Musik** → pilih lagu santai/akustik.
 4. Ketuk **Cerita Anda** di kiri bawah. Selesai.
+
+## 2b. Upload story teaser (sore, 16.00–17.00)
+1. Story baru → pilih `2-teaser-kuis.jpg`.
+2. Ketuk ☺ → **Hitung Mundur** (COUNTDOWN). Judul: *Kuis liburan*, atur ke hari ini jam **19.00**.
+3. Taruh stiker di area laut di bawah teks (jangan menutupi matahari).
+4. **Cerita Anda**. Orang yang mengetuk "ingatkan saya" akan dapat notifikasi saat jam 19.00.
 
 ## 3. Upload feed carousel (malam, 19.00–21.00)
 1. Ketuk **+** di bawah tengah → pilih **Postingan**.
@@ -40,7 +63,7 @@ Urutan hari itu:
 8. Ketuk **Bagikan**.
 
 ## 4. Upload story ajakan kuis + polling (setelah feed tayang)
-1. Buka story baru, pilih `story-pilih.jpg`.
+1. Buka story baru, pilih `3-polling-tim.jpg`.
 2. Ketuk ikon **stiker** ☺ → **Polling** (POLL).
    - Pertanyaan: *Kamu tim apa?*
    - Ketuk **+ Tambah opsi** supaya jadi 3: **Tim A** · **Tim B** · **Tim C**
@@ -54,9 +77,20 @@ Urutan hari itu:
 3. (Opsional) tulis teks kecil: *Kamu tipe yang mana? 👀*
 4. Ketuk **Cerita Anda**.
 
+## 5b. Story 4: hasil tipe (`4-hasil-tipe.jpg`)
+1. Story baru → pilih `4-hasil-tipe.jpg`.
+2. Ketuk ☺ → **Slider Emoji**, pertanyaan: *Seberapa pengen liburan bulan ini?* emoji 🏝️. Taruh di ruang kosong paling bawah, di atas batas bawah layar (jangan menutupi foto C).
+3. **Cerita Anda**.
+
+## 5c. Story 5: ajakan (`5-ajakan-wa.jpg`)
+1. Story baru → pilih `5-ajakan-wa.jpg`.
+2. Ketuk ☺ → **Tautan** → `https://wa.me/6282189033044`, teks: *Chat SunaRi*. Taruh di area laut, di atas meja (jangan menutupi orang).
+3. (Opsional) ☺ → **Musik**, lagu santai.
+4. **Cerita Anda**.
+
 ## 6. Setelahnya
 - Balas komentar yang menulis tipe A/B/C, misalnya: *"Wah tim C juga! Kopinya sudah kami siapkan 😄"*. Balasan cepat bikin postingan lebih sering muncul.
 - Besok pagi, cek hasil polling: buka story → geser ke atas → lihat siapa memilih apa.
-- Simpan story polling ke **Sorotan** (highlight), misalnya "Kuis" atau "Liburan".
+- Simpan story 3–5 ke **Sorotan** (highlight), misalnya "Kuis" atau "Liburan".
 
 **Tips:** jangan unggah ulang gambar dari WhatsApp karena kualitasnya turun. Pakai file dari zip ini.

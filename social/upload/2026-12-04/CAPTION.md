@@ -25,6 +25,4 @@ Tulis tipemu di komentar ya! Kalau mau langsung diatur liburannya, chat kami aja
 #sunarisunsetmoment #SunaRiSelayar #PantaiSunari #Selayar #KepulauanSelayar #LiburanAkhirTahun #KuisLiburan
 ```
 
-**Story (urut):**
-1. `senja-2026-12-04.jpg` (Sunset Today, 12.00–15.00)
-2. `story-pilih.jpg` setelah feed tayang: tempel stiker **kuis/polling** di area kosong antara judul dan ayunan (opsi: Tim A / Tim B / Tim C), + stiker “Postingan baru”
+**Story (urut):** 5 story, lihat `CARA_UPLOAD.md` untuk jam & stiker tiap story.
