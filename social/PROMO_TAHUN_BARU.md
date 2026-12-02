@@ -29,6 +29,17 @@ Kekuatan jualan: **Rp70 ribu itu terjangkau**. Sasaran utamanya **warga Selayar 
 
 ---
 
+## Konsep sudut konten: [Topik] + [Audience State] + [Konteks] (2 Des 2026)
+
+| Feed | Topik | Audience state | Konteks | Hook |
+|---|---|---|---|---|
+| Carousel 10 slide (`bbq-tahun-baru/`) | BBQ Party malam tahun baru | Keluarga & sahabat di Selayar | Ingin ngumpul tapi tidak mau repot masak & beres-beres | "Tahun baru mau ngumpul, *tapi nggak mau repot?*" → slide 2 "Nggak perlu masak, *nggak perlu beres-beres.*" |
+| Feed 2 slide ceria (`bbq-ceria/`) | BBQ Party malam tahun baru | Anak muda & geng sahabat | Ingin tahun baru seru tapi budget pas-pasan | "Tahun baru seru, *nggak harus mahal!*" → "Patungan bareng geng? Bisa banget" |
+
+Dua audiens berbeda = dua feed tidak saling mengulang. Postingan berikutnya (story, Last Call) bisa memakai sudut lain, mis. *pasangan yang ingin malam tahun baru tenang, jauh dari keramaian kota*.
+
+---
+
 ## 1. Langkah-langkah
 
 | # | Langkah | Status |

@@ -45,9 +45,9 @@ T.append(f'''<div class="t" id="ceria-01" style="background:#2a160c">
   {confetti(7, 26, (40, 40, 1030, 300), ["#FDB15D", "#FBF4EC", "#F7A7A1", "#FFD9A0"], 6, 13)}
   <img src="{LOGO_D}" style="position:absolute;left:50%;transform:translateX(-50%);top:62px;width:210px;filter:drop-shadow(0 2px 8px rgba(0,0,0,.45))" alt="">
   <div class="sh" style="position:absolute;left:60px;right:60px;top:170px;text-align:center;color:#FBF4EC">
-    <div style="display:inline-block;background:#FBF4EC;color:#C0592C;font-weight:800;font-size:21px;letter-spacing:.26em;text-transform:uppercase;padding:12px 24px;border-radius:999px;text-shadow:none">BBQ Party · 31 Desember 🎉</div>
-    <div style="font-family:'Playfair Display',serif;font-size:84px;line-height:1.05;margin-top:26px">Tahun baru,<br><em style="color:#FFE2B0;white-space:nowrap">ramai-ramai di pantai!</em></div></div>
-  <div class="sh" style="position:absolute;left:80px;right:80px;bottom:150px;text-align:center;color:#FBF4EC;font-size:31px;line-height:1.5">BBQ, api unggun, lalu hitung mundur bareng orang-orang tersayang. Yuk, ikut seru-seruan bersama kami.</div>
+    <div style="display:inline-block;background:#FBF4EC;color:#C0592C;font-weight:800;font-size:21px;letter-spacing:.26em;text-transform:uppercase;padding:12px 24px;border-radius:999px;text-shadow:none">Buat kamu &amp; geng · 31 Desember 🎉</div>
+    <div style="font-family:'Playfair Display',serif;font-size:84px;line-height:1.05;margin-top:26px">Tahun baru seru,<br><em style="color:#FFE2B0;white-space:nowrap">nggak harus mahal!</em></div></div>
+  <div class="sh" style="position:absolute;left:80px;right:80px;bottom:150px;text-align:center;color:#FBF4EC;font-size:31px;line-height:1.5">BBQ Party, api unggun, dan hitung mundur di tepi pantai, cukup Rp70 ribu. Yuk, ajak gengmu ikut seru-seruan.</div>
   <div class="bt" style="color:#FBF4EC;border-top-color:rgba(251,244,236,.4)"><span>SunaRi · Selayar</span><span class="h" style="color:#FDB15D">Geser, ada kabar baik →</span><span>01 / {N:02d}</span></div></div>''')
 
 # 02 · info + CTA, cream ceria dengan kolase foto lama
@@ -59,7 +59,7 @@ T.append(f'''<div class="t" id="ceria-02">
     <img src="{LOGO_D}" style="position:absolute;left:24px;top:22px;width:170px;height:auto;filter:drop-shadow(0 2px 8px rgba(0,0,0,.55))" alt=""></div>
   <div class="ph" style="left:684px;top:84px;width:336px;height:248px"><img src="{P['teman']}" style="object-position:40% 70%" alt=""></div>
   <div class="ph" style="left:684px;top:356px;width:336px;height:248px"><img src="{P['ikan']}" style="object-position:50% 62%" alt=""></div>
-  <div style="position:absolute;left:64px;right:64px;top:640px;font-weight:800;font-size:21px;letter-spacing:.3em;text-transform:uppercase;color:#C0592C">Ajak keluarga &amp; sahabatmu</div>
+  <div style="position:absolute;left:64px;right:64px;top:640px;font-weight:800;font-size:21px;letter-spacing:.3em;text-transform:uppercase;color:#C0592C">Patungan bareng geng? Bisa banget</div>
   <div class="emb" style="position:absolute;left:64px;right:64px;top:678px;font-family:'Playfair Display',serif;font-size:66px;line-height:1.08">Cukup Rp70.000,<br><em style="font-style:italic;color:#A0603E">sudah bisa ikut seru-seruan.</em></div>
   <div style="position:absolute;left:64px;right:64px;top:845px;display:flex;flex-wrap:wrap;gap:14px">{"".join(f'<span class="chip" style="background:{b}">{e} {t}</span>' for e, t, b in chips)}</div>
   <div style="position:absolute;left:64px;right:64px;top:1000px;font-size:25px;line-height:1.5;color:#4A3426">Kamis, 31 Desember · 20.00–01.00 WITA · dewasa &amp; anak harganya sama · terbuka untuk umum</div>

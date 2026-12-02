@@ -4,9 +4,9 @@ Upload: `bbq-01.jpg` … `bbq-10.jpg` (urut). Kirim ke HP sebagai dokumen, aktif
 
 ---
 
-Malam terakhir 2026, mau ngumpul di mana? 🌅
+Tahun baru mau ngumpul bareng keluarga, tapi nggak mau repot masak dan beres-beres? 🌅
 
-Kalau belum ada rencana, kami sudah siapkan satu malam yang hangat di tepi pantai Sunari: BBQ di tepi pantai, api unggun di pasir, dan hitung mundur bersama deburan ombak. 🔥🌊
+Biar kami yang urus. Kami sudah siapkan satu malam yang hangat di tepi pantai Sunari: BBQ di tepi pantai, api unggun di pasir, dan hitung mundur bersama deburan ombak. 🔥🌊
 
 Datang lebih sore, nikmati senja terakhir tahun ini. Setelah itu, cukup duduk, bercerita, dan biarkan kami yang menjaga baranya.
 

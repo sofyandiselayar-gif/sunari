@@ -4,9 +4,9 @@ Upload: `ceria-01.jpg`, `ceria-02.jpg` (urut). Kirim ke HP sebagai dokumen, akti
 
 ---
 
-Tahun baru, ramai-ramai di pantai! 🎉🌴
+Tahun baru seru, nggak harus mahal! 🎉🌴
 
-Malam 31 Desember nanti, yuk tutup 2026 bareng keluarga, sahabat, atau orang terkasih di tepi pantai Sunari. Nikmati BBQ, duduk dekat api unggun, lalu hitung mundur bersama sambil ditemani deburan ombak. 🔥🌊
+Buat kamu dan geng yang pengen malam tahun baru rame-rame tapi budget-nya pas-pasan: malam 31 Desember nanti, yuk tutup 2026 di tepi pantai Sunari, cukup Rp70 ribu per orang. Nikmati BBQ, duduk dekat api unggun, lalu hitung mundur bersama sambil ditemani deburan ombak. 🔥🌊
 
 🍢 BBQ + air mineral
 🔥 Api unggun & hitung mundur 2027

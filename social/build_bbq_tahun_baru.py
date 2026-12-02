@@ -91,26 +91,28 @@ def card(k, img, pos, kick, ttl, body, tag=""):
   <div class="kick">{kick}</div><div class="ttl emb">{ttl}</div><div class="sub">{body}</div>{foot(k)}</div>'''
 
 
-def full(k, img, pos, kick, ttl, body, mid, top=150):
+def full(k, img, pos, kick, ttl, body, mid, top=150, size=84):
     return f'''<div class="t fc" id="bbq-{k:02d}"><img class="bgf" src="{img}" style="object-position:{pos}" alt=""><div class="vt"></div><div class="vb"></div>
   <img src="{LOGO_D}" style="position:absolute;left:50%;transform:translateX(-50%);top:64px;width:210px;filter:drop-shadow(0 2px 8px rgba(0,0,0,.5))" alt="">
   <div class="sh" style="position:absolute;left:70px;right:70px;top:{top}px;text-align:center;color:#FBF4EC">
     <div style="font-weight:800;font-size:21px;letter-spacing:.32em;text-transform:uppercase;color:#FDB15D">{kick}</div>
-    <div style="font-family:'Playfair Display',serif;font-size:84px;line-height:1.06;margin-top:18px">{ttl}</div></div>
+    <div style="font-family:'Playfair Display',serif;font-size:{size}px;line-height:1.06;margin-top:18px">{ttl}</div></div>
   <div class="sh" style="position:absolute;left:90px;right:90px;bottom:150px;text-align:center;font-size:30px;line-height:1.5;color:#FBF4EC">{body}</div>
   {foot(k, mid)}</div>'''
 
 
 T = []
-# 01 · hook (foto penuh): bara & ikan, pertanyaan lembut
-T.append(full(1, P["hook"], "50% 70%", "31 Desember · Pantai Sunari",
-              'Malam terakhir 2026,<br><em style="color:#FDB15D">mau ngumpul di mana?</em>',
-              "Kami sudah siapkan BBQ dan api unggun di tepi pantai. Geser pelan-pelan, ya.",
-              "Geser →"))
+# Konsep: [Topik] BBQ Party malam tahun baru + [Audience state] keluarga & sahabat di Selayar
+#         + [Konteks] ingin ngumpul tapi tidak mau repot masak & beres-beres
+# 01 · hook (foto penuh): masalah audiens, ditanya dengan lembut
+T.append(full(1, P["hook"], "50% 70%", "Untuk keluarga &amp; sahabat di Selayar",
+              'Tahun baru mau ngumpul,<br><em style="color:#FDB15D">tapi nggak mau repot?</em>',
+              "Biar kami yang siapkan BBQ, api unggun, dan tempatnya di tepi pantai. Kamu tinggal datang.",
+              "Geser →", top=178, size=76))
 # 02 · sama kuatnya dengan slide 1: suasana ramai yang hangat
-T.append(full(2, P["ramai"], "50% 58%", "BBQ Party Malam Tahun Baru",
-              'Setahun penuh cerita,<br><em style="color:#FDB15D">tutup bersama mereka.</em>',
-              "Keluarga, sahabat, atau orang terkasih. Satu malam yang hangat di tepi pantai Selayar.",
+T.append(full(2, P["ramai"], "50% 58%", "BBQ Party Malam Tahun Baru · 31 Des",
+              'Nggak perlu masak,<br><em style="color:#FDB15D">nggak perlu beres-beres.</em>',
+              "Malam ini cukup untuk ngumpul. Keluarga, sahabat, atau orang terkasih, semua duduk di satu meja.",
               "#sunarisunsetmoment", top=170))
 T.append(card(3, P["senja"], "50% 55%", "Datang lebih sore",
               'Senja terakhir 2026<br><em>menunggumu di sini.</em>',
