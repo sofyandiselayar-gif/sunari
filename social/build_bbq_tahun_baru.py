@@ -105,7 +105,7 @@ T = []
 # 01 · hook (foto penuh): bara & ikan, pertanyaan lembut
 T.append(full(1, P["hook"], "50% 70%", "31 Desember · Pantai Sunari",
               'Malam terakhir 2026,<br><em style="color:#FDB15D">mau ngumpul di mana?</em>',
-              "Kami sudah siapkan bara, ikan bakar, dan api unggun di tepi pantai. Geser pelan-pelan, ya.",
+              "Kami sudah siapkan BBQ dan api unggun di tepi pantai. Geser pelan-pelan, ya.",
               "Geser →"))
 # 02 · sama kuatnya dengan slide 1: suasana ramai yang hangat
 T.append(full(2, P["ramai"], "50% 58%", "BBQ Party Malam Tahun Baru",
@@ -116,8 +116,8 @@ T.append(card(3, P["senja"], "50% 55%", "Datang lebih sore",
               'Senja terakhir 2026<br><em>menunggumu di sini.</em>',
               "Lihat matahari terakhir tahun ini tenggelam di laut. Setelah itu, pukul 20.00, bara mulai menyala."))
 T.append(card(4, P["ikan"], "50% 62%", "Di atas bara",
-              'Ikan &amp; ayam bakar,<br><em>langsung dari arang.</em>',
-              "Ikan segar khas Selayar dan ayam bakar, dibakar pelan di tepi pantai. Air mineral juga sudah kami siapkan."))
+              'BBQ di tepi pantai,<br><em>langsung dari arang.</em>',
+              "Menu BBQ-nya ikan segar khas Selayar dan ayam, dimasak pelan di atas arang. Air mineral juga sudah kami siapkan."))
 T.append(card(5, P["bara"], "50% 52%", "Dibakar dengan sabar",
               'Aroma asap arang,<br><em>dari jauh sudah tercium.</em>',
               "Kamu cukup duduk dan bercerita. Biar kami yang menjaga baranya tetap menyala."))
@@ -128,7 +128,7 @@ T.append(card(7, P["unggun"], "40% 46%", "Pukul 23.59",
               'Api unggun menyala,<br><em>hitung mundur bersama.</em>',
               "Duduk melingkar di pasir, hangat api di depan, lalu sambut 2027 bersama deburan ombak.", tag="Api unggun"))
 # 08 · info lengkap, tetap lembut
-items = [("🐟", "Ikan &amp; ayam bakar, air mineral"), ("🔥", "Api unggun &amp; hitung mundur di tepi pantai"),
+items = [("🍢", "BBQ &amp; air mineral"), ("🔥", "Api unggun &amp; hitung mundur di tepi pantai"),
          ("🕗", "Kamis, 31 Desember · 20.00–01.00 WITA"), ("👨‍👩‍👧", "Dewasa &amp; anak, harganya sama"),
          ("🌴", "Terbuka untuk umum, tidak harus menginap")]
 T.append(f'''<div class="t" id="bbq-08"><div style="position:absolute;inset:36px;border:1.5px solid rgba(138,95,72,.4)"></div>

@@ -6,11 +6,11 @@ Upload: `bbq-01.jpg` … `bbq-10.jpg` (urut). Kirim ke HP sebagai dokumen, aktif
 
 Malam terakhir 2026, mau ngumpul di mana? 🌅
 
-Kalau belum ada rencana, kami sudah siapkan satu malam yang hangat di tepi pantai Sunari: bara yang menyala, ikan & ayam bakar, api unggun di pasir, dan hitung mundur bersama deburan ombak. 🔥🌊
+Kalau belum ada rencana, kami sudah siapkan satu malam yang hangat di tepi pantai Sunari: BBQ di tepi pantai, api unggun di pasir, dan hitung mundur bersama deburan ombak. 🔥🌊
 
 Datang lebih sore, nikmati senja terakhir tahun ini. Setelah itu, cukup duduk, bercerita, dan biarkan kami yang menjaga baranya.
 
-🐟 Ikan & ayam bakar + air mineral
+🍢 BBQ + air mineral
 🔥 Api unggun & hitung mundur menyambut 2027
 🕗 Kamis, 31 Desember 2026 · 20.00–01.00 WITA
 🎟️ Rp70.000/orang, dewasa & anak sama

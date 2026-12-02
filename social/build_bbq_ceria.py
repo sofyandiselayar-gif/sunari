@@ -47,11 +47,11 @@ T.append(f'''<div class="t" id="ceria-01" style="background:#2a160c">
   <div class="sh" style="position:absolute;left:60px;right:60px;top:170px;text-align:center;color:#FBF4EC">
     <div style="display:inline-block;background:#FBF4EC;color:#C0592C;font-weight:800;font-size:21px;letter-spacing:.26em;text-transform:uppercase;padding:12px 24px;border-radius:999px;text-shadow:none">BBQ Party · 31 Desember 🎉</div>
     <div style="font-family:'Playfair Display',serif;font-size:84px;line-height:1.05;margin-top:26px">Tahun baru,<br><em style="color:#FFE2B0;white-space:nowrap">ramai-ramai di pantai!</em></div></div>
-  <div class="sh" style="position:absolute;left:80px;right:80px;bottom:150px;text-align:center;color:#FBF4EC;font-size:31px;line-height:1.5">Bakar ikan &amp; ayam, api unggun, lalu hitung mundur bareng orang-orang tersayang. Yuk, ikut seru-seruan bersama kami.</div>
+  <div class="sh" style="position:absolute;left:80px;right:80px;bottom:150px;text-align:center;color:#FBF4EC;font-size:31px;line-height:1.5">BBQ, api unggun, lalu hitung mundur bareng orang-orang tersayang. Yuk, ikut seru-seruan bersama kami.</div>
   <div class="bt" style="color:#FBF4EC;border-top-color:rgba(251,244,236,.4)"><span>SunaRi · Selayar</span><span class="h" style="color:#FDB15D">Geser, ada kabar baik →</span><span>01 / {N:02d}</span></div></div>''')
 
 # 02 · info + CTA, cream ceria dengan kolase foto lama
-chips = [("🐟", "Ikan &amp; ayam bakar", "#FFE3D3"), ("💧", "Air mineral", "#DCEBF0"),
+chips = [("🍢", "BBQ", "#FFE3D3"), ("💧", "Air mineral", "#DCEBF0"),
          ("🔥", "Api unggun", "#FFE9C9"), ("⏳", "Hitung mundur 2027", "#FBE0DD")]
 T.append(f'''<div class="t" id="ceria-02">
   {confetti(3, 18, (30, 30, 1040, 70), BRAND)}{confetti(5, 10, (30, 1150, 1040, 1190), BRAND)}
