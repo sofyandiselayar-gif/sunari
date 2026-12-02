@@ -8,7 +8,7 @@ Yang masih **[placeholder]**: jam acara, kuota, batas pemesanan, kebijakan batal
 | Hal | Isi |
 |---|---|
 | Acara | **BBQ Party Malam Tahun Baru**, 31 Desember 2026, tepi pantai SunaRi |
-| Menu | **Seafood & ayam** bakar |
+| Menu | **Ikan & ayam** bakar (tanpa cumi) |
 | Harga | **Rp70.000 / orang** (tidak termasuk bungalow) |
 | Siapa boleh ikut | **Semua orang**: tamu menginap maupun tidak menginap |
 | Reservasi | WhatsApp 0821-8903-3044, **DP 50%** |
@@ -73,10 +73,10 @@ Palet malam: dasar Driftwood Deep #5A3E31, aksen Golden Hour #FDB15D / Coral Glo
 - **Caption:** Tanpa hiruk-pikuk kota. Ombak, langit jingga, dan orang-orang tersayang.
 
 ### 03 · MENU
-- **Foto:** `resto/02-bakar-cumi-ayam.jpg` (bakaran cumi & ayam, subjek besar)
+- **Foto:** **[FOTO BARU: ikan & ayam di atas panggangan]**: belum ada di katalog. Foto `resto/02-bakar-cumi-ayam.jpg` **tidak dipakai** karena ada cuminya.
 - **Kicker:** `DI ATAS BARA`
-- **Judul:** Seafood & ayam bakar, / *langsung dari arang.*
-- **Caption:** Ikan, cumi, dan ayam bakar khas Selayar. Kaki di pasir, laut di depan mata.
+- **Judul:** Ikan & ayam bakar, / *langsung dari arang.*
+- **Caption:** Ikan segar dan ayam bakar khas Selayar. Kaki di pasir, laut di depan mata.
 
 ### 04 · NGUMPUL BARENG
 - **Foto:** `resto/05-makan-malam-taman.jpg` (makan bersama di taman tepi laut, wajah kecil); alternatif `malam/01-makan-malam-bersama.jpg` (hanya dengan izin tamu)
@@ -95,7 +95,7 @@ Palet malam: dasar Driftwood Deep #5A3E31, aksen Golden Hour #FDB15D / Coral Glo
 - **Kicker:** `TIKET BBQ PARTY`
 - **Judul:** Cukup / *Rp70.000 per orang.*
 - **Rincian:**
-  - BBQ seafood & ayam
+  - BBQ ikan & ayam
   - Ngumpul & hitung mundur di tepi pantai
   - Terbuka untuk umum, tidak harus menginap
   - Jam: [18.30 – 00.30 WITA]
@@ -127,7 +127,7 @@ Caption: "Simpan tanggal 31 Desember. Detailnya Selasa ini. 🔥🌙"
 Judul: Datang berlima, / *pulang bawa cerita.*
 Contoh hitungan besar: **5 orang = Rp350.000**, DP cukup Rp175.000.
 
-**C. Last Call (26 Des):** foto `resto/02-bakar-cumi-ayam.jpg`
+**C. Last Call (26 Des):** [foto baru ikan & ayam bakar]
 Judul: Tinggal [x] kursi / *untuk malam terakhir.* + nomor WA besar.
 
 **D. Terima kasih (1 Jan):** foto asli malam 31 Des (minta tim memotret suasana, siluet/tanpa wajah jelas).
@@ -139,9 +139,9 @@ Judul: Terima kasih sudah / *pulang bersama kami.* Tanpa jualan.
 
 > Malam terakhir 2026, mau ngumpul di mana? 🔥🌊
 >
-> SunaRi mengundangmu ke **BBQ Party Malam Tahun Baru**: bakar-bakar seafood & ayam di tepi pantai, ngumpul bareng keluarga, teman, atau orang terkasih, lalu hitung mundur bersama deburan ombak.
+> SunaRi mengundangmu ke **BBQ Party Malam Tahun Baru**: bakar-bakar ikan & ayam di tepi pantai, ngumpul bareng keluarga, teman, atau orang terkasih, lalu hitung mundur bersama deburan ombak.
 >
-> 🍢 Seafood & ayam bakar
+> 🐟 Ikan & ayam bakar 🍗
 > 🌅 Senja terakhir 2026 di tepi pantai
 > ⏳ Hitung mundur menyambut 2027
 > 🎟️ Rp70.000 / orang, terbuka untuk umum
@@ -157,14 +157,14 @@ Judul: Terima kasih sudah / *pulang bersama kami.* Tanpa jualan.
 >
 > SunaRi Beach Resort Selayar, *Tempat senja pulang.*
 >
-> #SunaRiSelayar #BBQPartyTahunBaru #TahunBaruDiSelayar #MalamTahunBaru2027 #Selayar #PantaiSelayar #KepulauanSelayar #WisataSelayar #KulinerSelayar #SeafoodSelayar #LiburanAkhirTahun #SulawesiSelatan
+> #SunaRiSelayar #BBQPartyTahunBaru #TahunBaruDiSelayar #MalamTahunBaru2027 #Selayar #PantaiSelayar #KepulauanSelayar #WisataSelayar #KulinerSelayar #IkanBakarSelayar #LiburanAkhirTahun #SulawesiSelatan
 
 ---
 
 ## 6. Story pendukung
 
 1. **Launch:** slide 01 + stiker "Lihat postingan baru".
-2. **Menu:** foto/video bakaran + polling "Tim cumi 🦑 atau tim ayam 🍗?"
+2. **Menu:** foto/video bakaran + polling "Tim ikan 🐟 atau tim ayam 🍗?"
 3. **Ajak siapa?:** stiker pertanyaan "Tahun baru ini mau ngumpul sama siapa?" (repost jawaban).
 4. **Hitungan rombongan:** "Berempat? Cukup Rp280.000. DP Rp140.000."
 5. **Countdown IG:** stiker "BBQ Party Tahun Baru SunaRi" (pengikut bisa set pengingat).
@@ -184,7 +184,7 @@ Judul: Terima kasih sudah / *pulang bersama kami.* Tanpa jualan.
 
 **Balasan admin:**
 > Halo Kak, terima kasih! 🙏 BBQ Party Malam Tahun Baru SunaRi, 31 Desember 2026, mulai [18.30 WITA].
-> Menu: seafood & ayam bakar. Harga Rp70.000/orang.
+> Menu: ikan & ayam bakar. Harga Rp70.000/orang.
 > Untuk [x] orang totalnya Rp[ … ], DP 50% Rp[ … ] untuk mengamankan kursi.
 > Transfer ke: [bank / no. rekening / a.n.]
 > Setelah transfer, kirim bukti ya Kak. Sampai jumpa di tepi pantai! 🌅
@@ -200,3 +200,4 @@ Judul: Terima kasih sudah / *pulang bersama kami.* Tanpa jualan.
 5. **Anak-anak:** harga sama, ada harga anak, atau gratis di bawah usia tertentu?
 6. **Minuman:** termasuk, atau beli terpisah?
 7. **Rekening** untuk DP (untuk template WA).
+8. **Foto ikan & ayam bakar**: satu-satunya foto panggangan di katalog berisi cumi. Mohon kirim foto ikan & ayam di atas bara (lebih baik lagi: foto malam dengan asap & nyala arang).
