@@ -228,3 +228,32 @@ Pasangan mirip (60/61, 66/67): pakai salah satu dalam satu seri, atau beda crop.
 | `malam/22-jalan-setapak-ke-pantai.jpg` | Jalan batu berkelok menuju pantai, resto di kiri | ✅ (orang kecil) | Reels POV |
 | `malam/23-jalan-setapak-taman-senja.jpg` | Jalan setapak taman saat blue hour | ✅ | Story transisi senja → malam |
 | `malam/24-family-superior-bulan.jpg` | Family Superior Bungalow menyala di bawah bulan purnama | ✅ | Room tour Family Superior, sampul |
+
+## BBQ, malam & api unggun (ditambahkan 2 Des 2026, untuk promo BBQ Party Tahun Baru)
+
+### BBQ: `bbq/`
+| File | Isi | Status | Cocok untuk |
+|---|---|---|---|
+| `bbq/01-panggangan-tim-tusuk-cumi.jpg` | Tim membakar di tepi pantai, tusuk cumi di panggangan, lampu gantung & paviliun di belakang | 👤 wajah tim jelas · ⚠️ ada cumi | Hindari untuk promo ikan & ayam; story behind the scene (dengan izin tim) |
+| `bbq/02-panggangan-tim-tusuk-cumi-2.jpg` | Sama, sudut lain, asap tebal | 👤 · ⚠️ ada cumi | Sama seperti di atas |
+| `bbq/03-potongan-ikan-di-bara.jpg` | Potongan ikan besar di atas bara merah menyala, tangan membalik | ✅ | Menu "ikan bakar", story |
+| `bbq/04-ikan-di-bara-asap-kelapa.jpg` | Potongan ikan di atas bara merah muda, asap, daun kelapa | ✅ | **Promo BBQ Tahun Baru: slide 01 (hook)** |
+| `bbq/05-panggangan-tim-square.jpg` | Versi 1:1 dari panggangan tim | 👤 · ⚠️ ada cumi | Hindari untuk promo ikan & ayam |
+| `bbq/06-ikan-utuh-berjajar-asap.jpg` | Deretan ikan utuh di atas bara, asap, tim di belakang (punggung) | ✅ | **Promo BBQ Tahun Baru: slide 03 (menu)** |
+
+### Malam tambahan: `malam/`
+| File | Isi | Status | Cocok untuk |
+|---|---|---|---|
+| `malam/25-kelapa-bintang-a-frame.jpg` | Tiga kelapa tinggi di bawah langit berbintang, deretan bungalow A-frame & bunga | ✅ (daun kelapa sedikit blur karena angin) | **Promo BBQ: slide 07 (menginap)** |
+| `malam/26-pantai-malam-senter.jpg` | Pantai malam, tiga orang (punggung) dengan senter, resto menyala di bawah kelapa | ✅ | Story suasana malam |
+| `malam/27-bulan-gazebo-taman.jpg` | Bulan purnama di atas gazebo beratap jerami berlampu, jalan taman | ✅ | **Promo BBQ: slide 08 (CTA)** |
+| `malam/28-paviliun-tepi-laut-blue-hour.jpg` | Paviliun bambu berlampu gantung di tepi laut saat blue hour, rombongan makan bersama | 👤 wajah tamu cukup terlihat | **Promo BBQ: slide 04 (ngumpul)**, dengan izin tamu |
+| `malam/29-paviliun-tamu-malam.jpg` | Paviliun berlampu malam, rombongan makan, kelapa di atas | ✅ (wajah kecil) | **Promo BBQ: slide 06 (harga)**, story |
+| `malam/30-halaman-lampu-gantung-laut.jpg` | Halaman rumput, lampu gantung, meja kecil di tepi laut, kelapa tinggi | ✅ (orang kecil) | **Promo BBQ: slide 05 (hitung mundur)** |
+
+### Acara tambahan: `acara/`
+| File | Isi | Status | Cocok untuk |
+|---|---|---|---|
+| `acara/03-api-unggun-percikan.jpg` | Api unggun besar dengan percikan api, satu orang duduk di peti kayu | ✂️ cap tanggal kanan bawah · 👤 | Story/feed api unggun (crop cap) |
+| `acara/04-api-unggun-dua-orang.jpg` | Api unggun di pasir, dua orang menata kayu | ✂️ cap tanggal · 👤 | Story (crop cap) |
+| `acara/05-api-unggun-paviliun.jpg` | Api unggun di kiri, paviliun berlampu & tamu di kejauhan | ✅ (orang kecil) | Story |

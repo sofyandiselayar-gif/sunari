@@ -1,7 +1,7 @@
 # Promo Malam Tahun Baru 2027 — BBQ Party SunaRi Beach Resort Selayar
 
 Script & rencana feed Instagram (belum ada gambar). Gaya: **carousel SunaRi**.
-Semua fakta sudah dikonfirmasi. Yang masih kurang: **foto ikan & ayam bakar** (slide 03 & feed Last Call).
+Semua fakta & foto sudah lengkap (foto baru 2 Des 2026: `bbq/`, `malam/25–30`, `acara/03–05`).
 
 ## Fakta promo (sudah dikonfirmasi)
 
@@ -67,7 +67,7 @@ Gaya carousel SunaRi: bingkai foto membulat, kicker kecil huruf kapital berjarak
 Palet malam: dasar Driftwood Deep #5A3E31, aksen Golden Hour #FDB15D / Coral Glow #FF8A5C (nyala arang), teks Shell Cream #FBF4EC.
 
 ### 01 · HOOK (foto penuh)
-- **Foto:** `malam/20-gazebo-berlampu-kelapa.jpg` (gazebo berlampu di bawah kelapa); alternatif `malam/19-taman-bulan-jembatan.jpg`
+- **Foto:** `bbq/04-ikan-di-bara-asap-kelapa.jpg` (ikan di atas bara merah menyala, asap, daun kelapa). Bara jadi pusat perhatian; teks di area asap gelap bagian atas.
 - **Kicker:** `31 DESEMBER 2026 · SELAYAR`
 - **Judul:** BBQ Party / *malam tahun baru.*
 - **Teks kecil:** Geser, ajak rombonganmu →
@@ -79,25 +79,25 @@ Palet malam: dasar Driftwood Deep #5A3E31, aksen Golden Hour #FDB15D / Coral Glo
 - **Caption:** Datang lebih sore, nikmati senja terakhir 2026 di tepi pantai. Pukul 20.00, bara mulai menyala.
 
 ### 03 · MENU
-- **Foto:** **[FOTO BARU: ikan & ayam di atas panggangan]**: belum ada di katalog. Foto `resto/02-bakar-cumi-ayam.jpg` **tidak dipakai** karena ada cuminya.
+- **Foto:** `bbq/06-ikan-utuh-berjajar-asap.jpg` (deretan ikan utuh di atas bara, asap). Foto kecil kedua: `bbq/03-potongan-ikan-di-bara.jpg`. Foto yang ada tusuk cumi (`bbq/01`, `02`, `05`, `resto/02`) **tidak dipakai**.
 - **Kicker:** `DI ATAS BARA`
 - **Judul:** Ikan & ayam bakar, / *langsung dari arang.*
 - **Caption:** Ikan segar dan ayam bakar khas Selayar. Kaki di pasir, laut di depan mata.
 
 ### 04 · NGUMPUL BARENG
-- **Foto:** `resto/05-makan-malam-taman.jpg` (makan bersama di taman tepi laut, wajah kecil); alternatif `malam/01-makan-malam-bersama.jpg` (hanya dengan izin tamu)
+- **Foto:** `malam/28-paviliun-tepi-laut-blue-hour.jpg` (paviliun berlampu gantung di tepi laut, rombongan makan bersama). Wajah tamu cukup terlihat: pakai dengan izin, atau ganti `malam/29-paviliun-tamu-malam.jpg` (wajah kecil).
 - **Kicker:** `KELUARGA · SAHABAT · ORANG TERKASIH`
 - **Judul:** Satu meja panjang, / *semua orang tersayang.*
 - **Caption:** Ngumpul, cerita setahun penuh, tertawa sampai lupa jam.
 
 ### 05 · HITUNG MUNDUR
-- **Foto:** `malam/17-tepi-pantai-lampu-gantung.jpg` (meja tepi pantai, lampu gantung, siluet)
+- **Foto:** `malam/30-halaman-lampu-gantung-laut.jpg` (halaman rumput, lampu gantung, meja di tepi laut, kelapa tinggi)
 - **Kicker:** `PUKUL 23.59`
 - **Judul:** Hitung mundur, / *bersama deburan ombak.*
 - **Caption:** Sambut 2027 di tepi pantai, di bawah lampu gantung dan langit Selayar.
 
 ### 06 · HARGA
-- **Latar:** cream (Shell Cream), foto kecil `resto/04-resto-malam-pohon-kelapa.jpg`
+- **Latar:** cream (Shell Cream), foto kecil `malam/29-paviliun-tamu-malam.jpg`
 - **Kicker:** `TIKET BBQ PARTY`
 - **Judul:** Cukup / *Rp70.000 per orang.*
 - **Rincian:**
@@ -109,13 +109,13 @@ Palet malam: dasar Driftwood Deep #5A3E31, aksen Golden Hour #FDB15D / Coral Glo
 - **Catatan kecil:** Dewasa & anak harga sama. Belum termasuk bungalow.
 
 ### 07 · MAU SEKALIAN MENGINAP?
-- **Foto:** `malam/24-family-superior-bulan.jpg` (bungalow menyala di bawah bulan); alternatif `vip-superior-bungalow/01-eksterior-a-frame.jpg`
+- **Foto:** `malam/25-kelapa-bintang-a-frame.jpg` (deretan A-frame di bawah kelapa & langit berbintang); alternatif `malam/24-family-superior-bulan.jpg`
 - **Kicker:** `OPSIONAL`
 - **Judul:** Pesta selesai, / *tinggal jalan ke bungalow.*
 - **Caption:** Bangun di pagi pertama 2027 dengan laut tenang di depan teras. Bungalow dipesan terpisah, tanya ketersediaan via WhatsApp.
 
 ### 08 · CTA
-- **Latar:** `malam/18-kelapa-dan-bintang.jpg` digelapkan, atau cream polos
+- **Latar:** `malam/27-bulan-gazebo-taman.jpg` (bulan purnama di atas gazebo berlampu), digelapkan di area teks
 - **Kicker:** `KURSI TERBATAS · HANYA 100 ORANG`
 - **Judul:** Amankan kursimu / *sekarang.*
 - **Info:** Rp70.000/orang · **DP 50%** mengamankan kursi, sisanya bayar di lokasi · Pesan paling lambat 29 Des 2026
@@ -134,7 +134,7 @@ Caption: "Simpan tanggal 31 Desember. Detailnya Selasa ini. 🔥🌙"
 Judul: Datang berlima, / *pulang bawa cerita.*
 Contoh hitungan besar: **5 orang = Rp350.000**, DP cukup Rp175.000.
 
-**C. Last Call (26 Des):** [foto baru ikan & ayam bakar]
+**C. Last Call (26 Des):** `bbq/03-potongan-ikan-di-bara.jpg`
 Judul: Tinggal [x] kursi / *untuk malam terakhir.* (angka nyata dari daftar reservasi) + nomor WA besar.
 
 **D. Terima kasih (1 Jan):** foto asli malam 31 Des (minta tim memotret suasana, siluet/tanpa wajah jelas).
@@ -171,13 +171,14 @@ Judul: Terima kasih sudah / *pulang bersama kami.* Tanpa jualan.
 ## 6. Story pendukung
 
 1. **Launch:** slide 01 + stiker "Lihat postingan baru".
-2. **Menu:** foto/video bakaran + polling "Tim ikan 🐟 atau tim ayam 🍗?"
+2. **Menu:** `bbq/06` / `bbq/03` + polling "Tim ikan 🐟 atau tim ayam 🍗?"
 3. **Ajak siapa?:** stiker pertanyaan "Tahun baru ini mau ngumpul sama siapa?" (repost jawaban).
 4. **Hitungan rombongan:** "Berempat? Cukup Rp280.000. DP Rp140.000."
 5. **Countdown IG:** stiker "BBQ Party Tahun Baru SunaRi" (pengikut bisa set pengingat).
 6. **Sisa kursi:** update angka nyata tiap 2–3 hari.
 7. **Tombol link WA** dengan pesan otomatis (lihat bagian 7).
-8. **31 Des:** behind the scene persiapan arang, meja, lampu.
+8. **31 Des:** behind the scene persiapan arang, meja, lampu (`bbq/01`, `bbq/02` boleh dipakai di story jika cumi tidak terlihat / dengan izin tim).
+9. **Suasana:** `acara/05-api-unggun-paviliun.jpg`, `malam/26-pantai-malam-senter.jpg`.
 
 ---
 
@@ -221,4 +222,6 @@ Judul: Terima kasih sudah / *pulang bersama kami.* Tanpa jualan.
 
 ## 8. Yang masih perlu dikonfirmasi
 
-1. **Foto ikan & ayam bakar**: satu-satunya foto panggangan di katalog berisi cumi. Mohon kirim foto ikan & ayam di atas bara (lebih baik lagi: foto malam dengan asap & nyala arang).
+1. **Api unggun:** apakah ada api unggun di malam 31 Des? Jika ya, `acara/03-api-unggun-percikan.jpg` bisa jadi slide/story tambahan dan disebut di caption.
+2. **Izin wajah tamu** di `malam/28-paviliun-tepi-laut-blue-hour.jpg` (slide 04).
+3. **Foto ayam bakar:** belum ada foto ayam yang jelas; ayam cukup disebut di teks, atau kirim foto ayam di atas bara.
