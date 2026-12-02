@@ -11,7 +11,7 @@ Semua fakta & foto sudah lengkap (foto baru 2 Des 2026: `bbq/`, `malam/25–30`,
 | Jam | **20.00 – 01.00 WITA** |
 | Menu | **Ikan & ayam** bakar (tanpa cumi) |
 | Harga | **Rp70.000 / orang**, dewasa & anak sama (tidak termasuk bungalow) |
-| Termasuk | BBQ ikan & ayam + **air mineral** |
+| Termasuk | BBQ ikan & ayam + **air mineral** + **api unggun** di tepi pantai |
 | Kuota | **100 orang** |
 | Batas pemesanan | **29 Desember 2026** |
 | Siapa boleh ikut | **Semua orang**: tamu menginap maupun tidak menginap |
@@ -23,7 +23,7 @@ Semua fakta & foto sudah lengkap (foto baru 2 Des 2026: `bbq/`, `malam/25–30`,
 ## Konsep
 
 **"Bakar-bakar terakhir 2026, ramai-ramai di tepi pantai."**
-Ngumpul bareng keluarga, teman, atau orang terkasih. Satu meja panjang, asap arang, senja terakhir tahun ini, lalu hitung mundur bersama deburan ombak. Bukan pesta DJ yang bising: hangat, santai, khas SunaRi (*Pantai · Senja · Tenang · Pulang*).
+Ngumpul bareng keluarga, teman, atau orang terkasih. Satu meja panjang, asap arang, senja terakhir tahun ini, api unggun di pasir, lalu hitung mundur bersama deburan ombak. Bukan pesta DJ yang bising: hangat, santai, khas SunaRi (*Pantai · Senja · Tenang · Pulang*).
 
 Kekuatan jualan: **Rp70 ribu itu terjangkau**. Sasaran utamanya **warga Selayar & rombongan** (keluarga, geng kantor, komunitas), bukan hanya wisatawan. Ajakan intinya: *"ajak rombonganmu"*.
 
@@ -85,24 +85,24 @@ Palet malam: dasar Driftwood Deep #5A3E31, aksen Golden Hour #FDB15D / Coral Glo
 - **Caption:** Ikan segar dan ayam bakar khas Selayar. Kaki di pasir, laut di depan mata.
 
 ### 04 · NGUMPUL BARENG
-- **Foto:** `malam/28-paviliun-tepi-laut-blue-hour.jpg` (paviliun berlampu gantung di tepi laut, rombongan makan bersama). Wajah tamu cukup terlihat: pakai dengan izin, atau ganti `malam/29-paviliun-tamu-malam.jpg` (wajah kecil).
+- **Foto:** `malam/29-paviliun-tamu-malam.jpg` (paviliun berlampu malam, rombongan makan bersama, wajah kecil). `malam/28` tidak dipakai (wajah tamu terlalu jelas).
 - **Kicker:** `KELUARGA · SAHABAT · ORANG TERKASIH`
 - **Judul:** Satu meja panjang, / *semua orang tersayang.*
 - **Caption:** Ngumpul, cerita setahun penuh, tertawa sampai lupa jam.
 
-### 05 · HITUNG MUNDUR
-- **Foto:** `malam/30-halaman-lampu-gantung-laut.jpg` (halaman rumput, lampu gantung, meja di tepi laut, kelapa tinggi)
+### 05 · API UNGGUN & HITUNG MUNDUR
+- **Foto:** `acara/03-api-unggun-percikan.jpg` (api unggun besar, percikan api naik ke langit malam). Crop cap tanggal di kanan bawah; orang yang duduk dibiarkan kecil/siluet.
 - **Kicker:** `PUKUL 23.59`
-- **Judul:** Hitung mundur, / *bersama deburan ombak.*
-- **Caption:** Sambut 2027 di tepi pantai, di bawah lampu gantung dan langit Selayar.
+- **Judul:** Api unggun menyala, / *hitung mundur bersama.*
+- **Caption:** Duduk melingkar di pasir, hangat api unggun, lalu sambut 2027 bersama deburan ombak.
 
 ### 06 · HARGA
-- **Latar:** cream (Shell Cream), foto kecil `malam/29-paviliun-tamu-malam.jpg`
+- **Latar:** cream (Shell Cream), foto kecil `malam/30-halaman-lampu-gantung-laut.jpg`
 - **Kicker:** `TIKET BBQ PARTY`
 - **Judul:** Cukup / *Rp70.000 per orang.*
 - **Rincian:**
   - BBQ ikan & ayam
-  - Ngumpul & hitung mundur di tepi pantai
+  - Api unggun & hitung mundur di tepi pantai
   - Terbuka untuk umum, tidak harus menginap
   - Termasuk air mineral
   - Jam: 20.00 – 01.00 WITA
@@ -146,10 +146,11 @@ Judul: Terima kasih sudah / *pulang bersama kami.* Tanpa jualan.
 
 > Malam terakhir 2026, mau ngumpul di mana? 🔥🌊
 >
-> SunaRi mengundangmu ke **BBQ Party Malam Tahun Baru**: bakar-bakar ikan & ayam di tepi pantai, ngumpul bareng keluarga, teman, atau orang terkasih, lalu hitung mundur bersama deburan ombak.
+> SunaRi mengundangmu ke **BBQ Party Malam Tahun Baru**: bakar-bakar ikan & ayam di tepi pantai, ngumpul bareng keluarga, teman, atau orang terkasih, duduk di dekat api unggun, lalu hitung mundur bersama deburan ombak.
 >
 > 🐟 Ikan & ayam bakar 🍗
 > 💧 Termasuk air mineral
+> 🔥 Api unggun di tepi pantai
 > ⏳ Hitung mundur menyambut 2027
 > 🎟️ Rp70.000 / orang (dewasa & anak sama), terbuka untuk umum
 >
@@ -178,7 +179,8 @@ Judul: Terima kasih sudah / *pulang bersama kami.* Tanpa jualan.
 6. **Sisa kursi:** update angka nyata tiap 2–3 hari.
 7. **Tombol link WA** dengan pesan otomatis (lihat bagian 7).
 8. **31 Des:** behind the scene persiapan arang, meja, lampu (`bbq/01`, `bbq/02` boleh dipakai di story jika cumi tidak terlihat / dengan izin tim).
-9. **Suasana:** `acara/05-api-unggun-paviliun.jpg`, `malam/26-pantai-malam-senter.jpg`.
+9. **Suasana:** `acara/05-api-unggun-paviliun.jpg`, `acara/04-api-unggun-dua-orang.jpg` (crop cap tanggal), `malam/26-pantai-malam-senter.jpg`.
+10. **Video pendek api unggun** saat persiapan 31 Des (percikan api) untuk story/Reels.
 
 ---
 
@@ -192,7 +194,7 @@ Judul: Terima kasih sudah / *pulang bersama kami.* Tanpa jualan.
 
 **Balasan admin:**
 > Halo Kak, terima kasih! 🙏 BBQ Party Malam Tahun Baru SunaRi, Kamis 31 Desember 2026, pukul 20.00 – 01.00 WITA.
-> Menu: ikan & ayam bakar + air mineral. Harga Rp70.000/orang (dewasa & anak sama).
+> Menu: ikan & ayam bakar + air mineral, plus api unggun di tepi pantai. Harga Rp70.000/orang (dewasa & anak sama).
 > Untuk [x] orang totalnya Rp[ … ], DP 50% Rp[ … ] untuk mengamankan kursi. Pelunasan di lokasi.
 >
 > *INFORMASI PEMBAYARAN*
@@ -222,6 +224,4 @@ Judul: Terima kasih sudah / *pulang bersama kami.* Tanpa jualan.
 
 ## 8. Yang masih perlu dikonfirmasi
 
-1. **Api unggun:** apakah ada api unggun di malam 31 Des? Jika ya, `acara/03-api-unggun-percikan.jpg` bisa jadi slide/story tambahan dan disebut di caption.
-2. **Izin wajah tamu** di `malam/28-paviliun-tepi-laut-blue-hour.jpg` (slide 04).
-3. **Foto ayam bakar:** belum ada foto ayam yang jelas; ayam cukup disebut di teks, atau kirim foto ayam di atas bara.
+1. **Foto ayam bakar:** belum ada foto ayam yang jelas; ayam cukup disebut di teks, atau kirim foto ayam di atas bara.
