@@ -61,6 +61,8 @@ Jam tayang: **18.30–20.00 WITA** atau 11.30–12.30.
 
 ---
 
+> **Versi final (2 Des 2026): 10 slide, soft selling** → `social/bbq-tahun-baru/bbq-01.jpg … bbq-10.jpg` + `CAPTION.md` (build: `social/build_bbq_tahun_baru.py`). Script 8 slide di bawah ini adalah draf awal.
+
 ## 3. Script carousel utama: "BBQ Party Malam Tahun Baru" (8 slide, 4:5)
 
 Gaya carousel SunaRi: bingkai foto membulat, kicker kecil huruf kapital berjarak, judul Playfair Display dengan baris kedua *miring*, garis caption Montserrat, footer bar dengan logo & nomor halaman (01/08). Slide 1 foto penuh (hook), slide 8 CTA.
