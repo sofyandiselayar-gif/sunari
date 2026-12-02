@@ -1,17 +1,23 @@
 # Promo Malam Tahun Baru 2027 — BBQ Party SunaRi Beach Resort Selayar
 
 Script & rencana feed Instagram (belum ada gambar). Gaya: **carousel SunaRi**.
-Yang masih **[placeholder]**: jam acara, kuota, batas pemesanan, kebijakan batal.
+Semua fakta sudah dikonfirmasi. Yang masih kurang: **foto ikan & ayam bakar** (slide 03 & feed Last Call).
 
 ## Fakta promo (sudah dikonfirmasi)
 
 | Hal | Isi |
 |---|---|
-| Acara | **BBQ Party Malam Tahun Baru**, 31 Desember 2026, tepi pantai SunaRi |
+| Acara | **BBQ Party Malam Tahun Baru**, Kamis 31 Desember 2026, tepi pantai SunaRi |
+| Jam | **20.00 – 01.00 WITA** |
 | Menu | **Ikan & ayam** bakar (tanpa cumi) |
-| Harga | **Rp70.000 / orang** (tidak termasuk bungalow) |
+| Harga | **Rp70.000 / orang**, dewasa & anak sama (tidak termasuk bungalow) |
+| Termasuk | BBQ ikan & ayam + **air mineral** |
+| Kuota | **100 orang** |
+| Batas pemesanan | **29 Desember 2026** |
 | Siapa boleh ikut | **Semua orang**: tamu menginap maupun tidak menginap |
 | Reservasi | WhatsApp 0821-8903-3044, **DP 50%** |
+| Pembayaran | BRI 025701011852534 a.n. A A Gede Eka Putra |
+| Pembatalan | Oleh pelanggan: **DP hangus**. Oleh penyelenggara: **DP kembali 100%** |
 | Menginap | Opsional, bungalow dipesan terpisah |
 
 ## Konsep
@@ -30,7 +36,7 @@ Kekuatan jualan: **Rp70 ribu itu terjangkau**. Sasaran utamanya **warga Selayar 
 | 1 | Kunci penawaran: harga, menu, DP | ✅ |
 | 2 | Momen andalan: BBQ Party, ngumpul bareng | ✅ |
 | 3 | Script carousel + caption + story (dokumen ini) | ✅ |
-| 4 | Lengkapi: jam acara, kuota orang, batas pesan, kebijakan batal | ⏳ pemilik |
+| 4 | Lengkapi: jam acara, kuota orang, batas pesan, kebijakan batal | ✅ |
 | 5 | Pilih foto final (subjek jelas, tanpa wajah jelas/anak tanpa izin) | saya |
 | 6 | Desain carousel 1080×1350 + versi story 1080×1920 | saya |
 | 7 | Cek kualitas: subjek tidak tertutup teks, terbaca di HP, safe zone | saya |
@@ -47,7 +53,7 @@ Kekuatan jualan: **Rp70 ribu itu terjangkau**. Sasaran utamanya **warga Selayar 
 | **Selasa 8 Des** | **Carousel utama (8 slide)** + story launch | Peluncuran |
 | 8–20 Des | Story: menu, polling, "ajak siapa?", sisa kursi | Interaksi |
 | **Sab 19 Des** | Feed tunggal *Ajak Rombongan* | Dorong pesanan grup |
-| **Sab 26 Des** | Feed tunggal *Last Call*: "Tinggal [x] kursi." | Urgensi |
+| **Sab 26 Des** | Feed tunggal *Last Call*: "Tinggal [x] kursi dari 100." (isi angka nyata) | Urgensi |
 | 29–31 Des | Story countdown IG + persiapan BBQ (behind the scene) | FOMO |
 | **Jumat 1 Jan 2027** | Feed *Terima kasih* (foto asli BBQ Party) | Brand |
 
@@ -70,7 +76,7 @@ Palet malam: dasar Driftwood Deep #5A3E31, aksen Golden Hour #FDB15D / Coral Glo
 - **Foto:** `senja/35-matahari-cakrawala-1751.jpg` (matahari menyentuh cakrawala)
 - **Kicker:** `SENJA TERAKHIR 2026`
 - **Judul:** Setahun penuh cerita, / *kita tutup bersama.*
-- **Caption:** Tanpa hiruk-pikuk kota. Ombak, langit jingga, dan orang-orang tersayang.
+- **Caption:** Datang lebih sore, nikmati senja terakhir 2026 di tepi pantai. Pukul 20.00, bara mulai menyala.
 
 ### 03 · MENU
 - **Foto:** **[FOTO BARU: ikan & ayam di atas panggangan]**: belum ada di katalog. Foto `resto/02-bakar-cumi-ayam.jpg` **tidak dipakai** karena ada cuminya.
@@ -98,8 +104,9 @@ Palet malam: dasar Driftwood Deep #5A3E31, aksen Golden Hour #FDB15D / Coral Glo
   - BBQ ikan & ayam
   - Ngumpul & hitung mundur di tepi pantai
   - Terbuka untuk umum, tidak harus menginap
-  - Jam: [18.30 – 00.30 WITA]
-- **Catatan kecil:** Harga belum termasuk bungalow.
+  - Termasuk air mineral
+  - Jam: 20.00 – 01.00 WITA
+- **Catatan kecil:** Dewasa & anak harga sama. Belum termasuk bungalow.
 
 ### 07 · MAU SEKALIAN MENGINAP?
 - **Foto:** `malam/24-family-superior-bulan.jpg` (bungalow menyala di bawah bulan); alternatif `vip-superior-bungalow/01-eksterior-a-frame.jpg`
@@ -109,9 +116,9 @@ Palet malam: dasar Driftwood Deep #5A3E31, aksen Golden Hour #FDB15D / Coral Glo
 
 ### 08 · CTA
 - **Latar:** `malam/18-kelapa-dan-bintang.jpg` digelapkan, atau cream polos
-- **Kicker:** `KURSI TERBATAS · [x] ORANG`
+- **Kicker:** `KURSI TERBATAS · HANYA 100 ORANG`
 - **Judul:** Amankan kursimu / *sekarang.*
-- **Info:** Rp70.000/orang · **DP 50%** mengamankan kursi · Pesan sampai [29 Des 2026]
+- **Info:** Rp70.000/orang · **DP 50%** mengamankan kursi · Pesan paling lambat 29 Des 2026
 - **CTA besar:** Reservasi via WhatsApp **0821-8903-3044**
 - **Kecil:** Link di bio · Sebutkan nama & jumlah orang
 
@@ -128,7 +135,7 @@ Judul: Datang berlima, / *pulang bawa cerita.*
 Contoh hitungan besar: **5 orang = Rp350.000**, DP cukup Rp175.000.
 
 **C. Last Call (26 Des):** [foto baru ikan & ayam bakar]
-Judul: Tinggal [x] kursi / *untuk malam terakhir.* + nomor WA besar.
+Judul: Tinggal [x] kursi / *untuk malam terakhir.* (angka nyata dari daftar reservasi) + nomor WA besar.
 
 **D. Terima kasih (1 Jan):** foto asli malam 31 Des (minta tim memotret suasana, siluet/tanpa wajah jelas).
 Judul: Terima kasih sudah / *pulang bersama kami.* Tanpa jualan.
@@ -142,16 +149,16 @@ Judul: Terima kasih sudah / *pulang bersama kami.* Tanpa jualan.
 > SunaRi mengundangmu ke **BBQ Party Malam Tahun Baru**: bakar-bakar ikan & ayam di tepi pantai, ngumpul bareng keluarga, teman, atau orang terkasih, lalu hitung mundur bersama deburan ombak.
 >
 > 🐟 Ikan & ayam bakar 🍗
-> 🌅 Senja terakhir 2026 di tepi pantai
+> 💧 Termasuk air mineral
 > ⏳ Hitung mundur menyambut 2027
-> 🎟️ Rp70.000 / orang, terbuka untuk umum
+> 🎟️ Rp70.000 / orang (dewasa & anak sama), terbuka untuk umum
 >
-> 📅 Kamis, 31 Desember 2026 · [18.30 WITA]
-> 💳 DP 50% untuk mengamankan kursi
+> 📅 Kamis, 31 Desember 2026 · 20.00 – 01.00 WITA
+> 💳 DP 50% untuk mengamankan kursi · pesan paling lambat 29 Desember
 > 🏡 Mau sekalian menginap? Bungalow bisa dipesan terpisah.
 >
 > 📲 Reservasi: WhatsApp 0821-8903-3044 (link di bio). Sebutkan nama & jumlah orang.
-> Kursi terbatas.
+> Kursi terbatas, hanya 100 orang.
 >
 > Tag rombongan yang mau kamu ajak bakar-bakar di sini 👇
 >
@@ -183,21 +190,36 @@ Judul: Terima kasih sudah / *pulang bersama kami.* Tanpa jualan.
 > Menginap juga? ya / tidak
 
 **Balasan admin:**
-> Halo Kak, terima kasih! 🙏 BBQ Party Malam Tahun Baru SunaRi, 31 Desember 2026, mulai [18.30 WITA].
-> Menu: ikan & ayam bakar. Harga Rp70.000/orang.
-> Untuk [x] orang totalnya Rp[ … ], DP 50% Rp[ … ] untuk mengamankan kursi.
-> Transfer ke: [bank / no. rekening / a.n.]
+> Halo Kak, terima kasih! 🙏 BBQ Party Malam Tahun Baru SunaRi, Kamis 31 Desember 2026, pukul 20.00 – 01.00 WITA.
+> Menu: ikan & ayam bakar + air mineral. Harga Rp70.000/orang (dewasa & anak sama).
+> Untuk [x] orang totalnya Rp[ … ], DP 50% Rp[ … ] untuk mengamankan kursi. Pelunasan di lokasi.
+>
+> *INFORMASI PEMBAYARAN*
+> -------------------------
+> *BANK*: BRI
+> *NO. REKENING*: 025701011852534
+> *A/N*: A A Gede Eka Putra
+> -------------------------
+>
+> Catatan: pembatalan oleh pelanggan, DP hangus. Pembatalan oleh penyelenggara, DP dikembalikan 100%.
 > Setelah transfer, kirim bukti ya Kak. Sampai jumpa di tepi pantai! 🌅
+
+**Tabel hitung cepat untuk admin:**
+
+| Orang | Total | DP 50% |
+|---|---|---|
+| 1 | Rp70.000 | Rp35.000 |
+| 2 | Rp140.000 | Rp70.000 |
+| 3 | Rp210.000 | Rp105.000 |
+| 4 | Rp280.000 | Rp140.000 |
+| 5 | Rp350.000 | Rp175.000 |
+| 6 | Rp420.000 | Rp210.000 |
+| 8 | Rp560.000 | Rp280.000 |
+| 10 | Rp700.000 | Rp350.000 |
 
 ---
 
 ## 8. Yang masih perlu dikonfirmasi
 
-1. **Jam acara:** mulai & selesai jam berapa?
-2. **Kuota:** maksimal berapa orang?
-3. **Batas pemesanan:** sampai tanggal berapa?
-4. **Kebijakan batal:** DP hangus atau bisa dikembalikan/dipindah?
-5. **Anak-anak:** harga sama, ada harga anak, atau gratis di bawah usia tertentu?
-6. **Minuman:** termasuk, atau beli terpisah?
-7. **Rekening** untuk DP (untuk template WA).
-8. **Foto ikan & ayam bakar**: satu-satunya foto panggangan di katalog berisi cumi. Mohon kirim foto ikan & ayam di atas bara (lebih baik lagi: foto malam dengan asap & nyala arang).
+1. **Pelunasan:** sisa 50% dibayar di lokasi saat datang, atau transfer sebelum 31 Des? (template WA sementara: di lokasi)
+2. **Foto ikan & ayam bakar**: satu-satunya foto panggangan di katalog berisi cumi. Mohon kirim foto ikan & ayam di atas bara (lebih baik lagi: foto malam dengan asap & nyala arang).
