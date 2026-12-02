@@ -15,7 +15,7 @@ Semua fakta sudah dikonfirmasi. Yang masih kurang: **foto ikan & ayam bakar** (s
 | Kuota | **100 orang** |
 | Batas pemesanan | **29 Desember 2026** |
 | Siapa boleh ikut | **Semua orang**: tamu menginap maupun tidak menginap |
-| Reservasi | WhatsApp 0821-8903-3044, **DP 50%** |
+| Reservasi | WhatsApp 0821-8903-3044, **DP 50%**, **pelunasan 50% di lokasi** |
 | Pembayaran | BRI 025701011852534 a.n. A A Gede Eka Putra |
 | Pembatalan | Oleh pelanggan: **DP hangus**. Oleh penyelenggara: **DP kembali 100%** |
 | Menginap | Opsional, bungalow dipesan terpisah |
@@ -118,7 +118,7 @@ Palet malam: dasar Driftwood Deep #5A3E31, aksen Golden Hour #FDB15D / Coral Glo
 - **Latar:** `malam/18-kelapa-dan-bintang.jpg` digelapkan, atau cream polos
 - **Kicker:** `KURSI TERBATAS · HANYA 100 ORANG`
 - **Judul:** Amankan kursimu / *sekarang.*
-- **Info:** Rp70.000/orang · **DP 50%** mengamankan kursi · Pesan paling lambat 29 Des 2026
+- **Info:** Rp70.000/orang · **DP 50%** mengamankan kursi, sisanya bayar di lokasi · Pesan paling lambat 29 Des 2026
 - **CTA besar:** Reservasi via WhatsApp **0821-8903-3044**
 - **Kecil:** Link di bio · Sebutkan nama & jumlah orang
 
@@ -154,7 +154,7 @@ Judul: Terima kasih sudah / *pulang bersama kami.* Tanpa jualan.
 > 🎟️ Rp70.000 / orang (dewasa & anak sama), terbuka untuk umum
 >
 > 📅 Kamis, 31 Desember 2026 · 20.00 – 01.00 WITA
-> 💳 DP 50% untuk mengamankan kursi · pesan paling lambat 29 Desember
+> 💳 DP 50% untuk mengamankan kursi, sisanya bayar di lokasi · pesan paling lambat 29 Desember
 > 🏡 Mau sekalian menginap? Bungalow bisa dipesan terpisah.
 >
 > 📲 Reservasi: WhatsApp 0821-8903-3044 (link di bio). Sebutkan nama & jumlah orang.
@@ -206,20 +206,19 @@ Judul: Terima kasih sudah / *pulang bersama kami.* Tanpa jualan.
 
 **Tabel hitung cepat untuk admin:**
 
-| Orang | Total | DP 50% |
-|---|---|---|
-| 1 | Rp70.000 | Rp35.000 |
-| 2 | Rp140.000 | Rp70.000 |
-| 3 | Rp210.000 | Rp105.000 |
-| 4 | Rp280.000 | Rp140.000 |
-| 5 | Rp350.000 | Rp175.000 |
-| 6 | Rp420.000 | Rp210.000 |
-| 8 | Rp560.000 | Rp280.000 |
-| 10 | Rp700.000 | Rp350.000 |
+| Orang | Total | DP 50% (transfer) | Sisa (di lokasi) |
+|---|---|---|---|
+| 1 | Rp70.000 | Rp35.000 | Rp35.000 |
+| 2 | Rp140.000 | Rp70.000 | Rp70.000 |
+| 3 | Rp210.000 | Rp105.000 | Rp105.000 |
+| 4 | Rp280.000 | Rp140.000 | Rp140.000 |
+| 5 | Rp350.000 | Rp175.000 | Rp175.000 |
+| 6 | Rp420.000 | Rp210.000 | Rp210.000 |
+| 8 | Rp560.000 | Rp280.000 | Rp280.000 |
+| 10 | Rp700.000 | Rp350.000 | Rp350.000 |
 
 ---
 
 ## 8. Yang masih perlu dikonfirmasi
 
-1. **Pelunasan:** sisa 50% dibayar di lokasi saat datang, atau transfer sebelum 31 Des? (template WA sementara: di lokasi)
-2. **Foto ikan & ayam bakar**: satu-satunya foto panggangan di katalog berisi cumi. Mohon kirim foto ikan & ayam di atas bara (lebih baik lagi: foto malam dengan asap & nyala arang).
+1. **Foto ikan & ayam bakar**: satu-satunya foto panggangan di katalog berisi cumi. Mohon kirim foto ikan & ayam di atas bara (lebih baik lagi: foto malam dengan asap & nyala arang).
