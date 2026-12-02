@@ -3,7 +3,7 @@
 Script & rencana feed Instagram (belum ada gambar). Semua angka harga, isi paket, dan acara masih **[placeholder]** sampai dikonfirmasi.
 
 Konsep besar: **"Senja terakhir 2026, pulang ke SunaRi."**
-Bukan pesta ramai — tapi malam pergantian tahun yang hangat, tenang, di tepi pantai. Ini yang membedakan SunaRi dari promo tahun baru lain (kembang api, DJ, diskon besar). Nada tetap soft selling sesuai brand: *Pantai · Senja · Tenang · Pulang.*
+Momen andalan: **BBQ Party tepi pantai** — ngumpul bareng keluarga, teman, atau orang terkasih. Bukan pesta DJ yang bising, tapi bakar-bakar hangat di tepi laut, satu meja panjang, tawa, lalu hitung mundur bersama. Ini yang membedakan SunaRi dari promo tahun baru lain. Nada tetap soft selling sesuai brand: *Pantai · Senja · Tenang · Pulang.*
 
 ---
 
@@ -12,7 +12,7 @@ Bukan pesta ramai — tapi malam pergantian tahun yang hangat, tenang, di tepi p
 | # | Langkah | Hasil | Siapa |
 |---|---|---|---|
 | 1 | **Kunci penawaran** — harga paket, isi paket, kuota kamar, periode pesan & menginap, syarat DP | Lembar fakta promo | Pemilik |
-| 2 | **Pilih satu "momen andalan"** yang jadi jualan utama (mis. makan malam tepi pantai + hitung mundur di gazebo) | 1 kalimat janji | Pemilik + saya |
+| 2 | ✅ **Momen andalan: BBQ Party** — ngumpul bareng keluarga, teman, orang terkasih | "Bakar-bakar terakhir 2026, ramai-ramai di tepi pantai." | Pemilik (sudah) |
 | 3 | **Tulis script** (dokumen ini) — hook, alur slide, caption, CTA | Script final | Saya |
 | 4 | **Pilih foto** — subjek jelas, suasana malam/senja, tanpa wajah jelas/anak tanpa izin | Daftar foto final | Saya |
 | 5 | **Desain** feed 1080×1350 + versi story 1080×1920, gaya & palet SunaRi | File JPG siap upload | Saya |
@@ -56,7 +56,7 @@ Palet malam: dasar Driftwood Deep #5A3E31 / hampir hitam hangat, aksen Golden Ho
 - **Foto:** `senja/35-matahari-cakrawala-1751.jpg` (matahari menyentuh cakrawala)
 - **Kicker:** `SENJA TERAKHIR`
 - **Judul:** Satu tahun penuh cerita, / *kita tutup dengan senja.*
-- **Caption slide:** Tanpa hiruk-pikuk kota. Hanya ombak, langit jingga, dan orang-orang tersayang.
+- **Caption slide:** Tanpa hiruk-pikuk kota. Hanya ombak, langit jingga, dan orang-orang tersayang — keluarga, sahabat, atau dia.
 
 ### Slide 3 — ISI PAKET
 - **Foto kecil:** `vip-superior-bungalow/01-eksterior-a-frame.jpg` atau `malam/24-family-superior-bulan.jpg`
@@ -65,21 +65,21 @@ Palet malam: dasar Driftwood Deep #5A3E31 / hampir hitam hangat, aksen Golden Ho
 - **Daftar (ikon garis tipis):**
   - [2 malam] menginap di bungalow pilihan (30 Des – 1 Jan)
   - Sarapan setiap pagi
-  - Makan malam tepi pantai 31 Desember
-  - [Hitung mundur di gazebo / api unggun / kembang api kecil]
+  - **BBQ Party tepi pantai** malam 31 Desember
+  - Hitung mundur bersama di tepi pantai
   - [Antar-jemput pelabuhan/bandara — opsional]
 
-### Slide 4 — MOMEN ANDALAN: DINNER
-- **Foto:** `malam/17-tepi-pantai-lampu-gantung.jpg` (meja tepi pantai, lampu gantung, siluet dua tamu)
-- **Kicker:** `BAJOY BEACH RESTO`
-- **Judul:** Makan malam terakhir tahun ini, / *di bawah lampu gantung.*
-- **Caption slide:** [Menu BBQ seafood khas Selayar] — kaki di pasir, laut di depan mata.
+### Slide 4 — MOMEN ANDALAN: BBQ PARTY
+- **Foto:** `resto/02-bakar-cumi-ayam.jpg` (bakaran cumi & ayam — subjek makanan besar, menggugah selera)
+- **Kicker:** `BBQ PARTY · 31 DESEMBER`
+- **Judul:** Bakar-bakar terakhir 2026, / *ramai-ramai.*
+- **Caption slide:** [Cumi, ikan, ayam bakar khas Selayar] — asap arang, kaki di pasir, laut di depan mata.
 
-### Slide 5 — HITUNG MUNDUR
-- **Foto:** `malam/20-gazebo-berlampu-kelapa.jpg` (gazebo berlampu di bawah kelapa)
-- **Kicker:** `PUKUL 23.59`
-- **Judul:** Hitung mundur, / *bersama deburan ombak.*
-- **Caption slide:** [Acara: musik akustik / api unggun / lentera harapan] — sesuaikan dengan yang benar-benar ada.
+### Slide 5 — NGUMPUL BARENG
+- **Foto:** `resto/05-makan-malam-taman.jpg` (makan malam bersama di taman tepi laut, wajah kecil) — alternatif `malam/01-makan-malam-bersama.jpg` (hanya dengan izin tamu) atau `malam/17-tepi-pantai-lampu-gantung.jpg` (siluet, untuk sisi "orang terkasih").
+- **Kicker:** `KELUARGA · SAHABAT · ORANG TERKASIH`
+- **Judul:** Satu meja panjang, / *semua orang tersayang.*
+- **Caption slide:** Ngumpul, cerita setahun penuh, lalu hitung mundur bersama deburan ombak pukul 23.59.
 
 ### Slide 6 — PILIHAN KAMAR & HARGA
 - **Foto kecil (grid 2×2):** eksterior Standard, Superior, VIP Superior, Family Superior
@@ -130,13 +130,13 @@ Palet malam: dasar Driftwood Deep #5A3E31 / hampir hitam hangat, aksen Golden Ho
 
 > Malam terakhir 2026, kamu mau di mana? 🌅
 >
-> Di SunaRi, kami menutup tahun dengan cara yang paling kami suka: senja di bibir pantai, makan malam di bawah lampu gantung, dan hitung mundur bersama deburan ombak.
+> Di SunaRi, kami menutup tahun dengan cara yang paling kami suka: senja di bibir pantai, BBQ Party di tepi laut, ngumpul bareng keluarga, teman, atau orang terkasih — lalu hitung mundur bersama deburan ombak. 🔥🌊
 >
 > ✨ Paket Malam Tahun Baru
 > • [2 malam] menginap di bungalow pilihan
 > • Sarapan setiap pagi
-> • Makan malam tepi pantai 31 Desember
-> • [Acara hitung mundur]
+> • BBQ Party tepi pantai 31 Desember
+> • Hitung mundur bersama di tepi pantai
 >
 > Mulai Rp [ … ] / paket
 > Pesan: [8–28 Des] · Menginap: [30 Des – 1 Jan 2027]
@@ -144,11 +144,11 @@ Palet malam: dasar Driftwood Deep #5A3E31 / hampir hitam hangat, aksen Golden Ho
 >
 > 📲 Reservasi: WhatsApp 0821-8903-3044 (link di bio)
 >
-> Tag orang yang ingin kamu ajak menutup tahun di sini 👇
+> Tag keluarga, sahabat, atau orang terkasih yang mau kamu ajak bakar-bakar di sini 👇
 >
 > SunaRi Beach Resort Selayar — *Tempat senja pulang.*
 >
-> #SunaRiSelayar #TahunBaruDiSelayar #MalamTahunBaru2027 #Selayar #PantaiSelayar #KepulauanSelayar #WisataSelayar #ResortSelayar #LiburanAkhirTahun #StaycationTahunBaru #SulawesiSelatan #ExploreSelayar
+> #SunaRiSelayar #TahunBaruDiSelayar #MalamTahunBaru2027 #Selayar #PantaiSelayar #KepulauanSelayar #WisataSelayar #ResortSelayar #LiburanAkhirTahun #StaycationTahunBaru #BBQPartyTahunBaru #SulawesiSelatan #ExploreSelayar
 
 ---
 
@@ -157,7 +157,8 @@ Palet malam: dasar Driftwood Deep #5A3E31 / hampir hitam hangat, aksen Golden Ho
 1. **Launch** — slide 1 carousel + stiker "Lihat postingan baru".
 2. **Polling** — "Tahun baru: pesta ramai 🎆 atau tenang di pantai 🌅?"
 3. **Room tour malam** — `malam/11`, `malam/13`, `malam/14` (teras berlampu).
-4. **Bocoran menu dinner** — foto `resto/02-bakar-cumi-ayam.jpg`.
+4. **Bocoran menu BBQ** — video/foto bakaran (`resto/02-bakar-cumi-ayam.jpg`), polling "Tim cumi 🦑 atau tim ikan 🐟?"
+4b. **"Ajak siapa?"** — stiker pertanyaan: "Tahun baru ini mau ngumpul sama siapa?" (repost jawaban).
 5. **Stiker countdown IG** "Malam Tahun Baru di SunaRi" (pengikut bisa set pengingat).
 6. **Sisa kamar** — update angka nyata tiap beberapa hari.
 7. **Tombol link** ke WhatsApp dengan pesan otomatis: "Halo SunaRi, saya mau paket Malam Tahun Baru…"
@@ -167,10 +168,10 @@ Palet malam: dasar Driftwood Deep #5A3E31 / hampir hitam hangat, aksen Golden Ho
 ## 7. Yang perlu dikonfirmasi sebelum saya buat gambar
 
 1. **Harga & isi paket** — berapa malam, harga per tipe bungalow, sudah termasuk apa saja?
-2. **Acara malam 31 Des** — apa yang benar-benar ada? (dinner BBQ, musik, api unggun, kembang api, lentera?)
+2. ✅ **Acara malam 31 Des: BBQ Party** — ngumpul bareng keluarga, teman, orang terkasih. Sisa yang perlu dipastikan: menu BBQ (seafood/ayam?), jam mulai, dan ada tambahan (musik/api unggun/kembang api) atau tidak?
 3. **Kuota** — berapa bungalow dialokasikan untuk promo ini?
 4. **Periode** — tanggal pesan & tanggal menginap; ada harga early bird?
 5. **Syarat** — DP berapa, kebijakan batal/refund?
-6. **Tamu non-menginap** — boleh ikut dinner saja (tiket dinner)? Jika ya, bisa jadi slide/feed terpisah.
+6. **Tamu non-menginap** — boleh ikut BBQ Party saja (tiket per orang / per meja grup)? Jika ya, ini bisa jadi feed terpisah "Tiket BBQ Party" — cocok untuk warga Selayar yang ingin ngumpul tanpa menginap.
 7. **Gaya desain** — pakai gaya carousel SunaRi seperti biasa, atau salah satu dari 6 template feed (garis-tipis, sudut, bingkai, lengkung, editorial, panorama)?
 8. **Jumlah slide** — 8 slide sesuai script ini, atau mau 10 slide?
