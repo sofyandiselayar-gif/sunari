@@ -12,7 +12,7 @@ Tujuan: akun tumbuh lewat ritme posting yang **konsisten**, konten yang **disimp
 
 **Pilar konten (bergilir):** 🌅 Senja & cerita · 🛶 Aktivitas & layanan · 🛏️ Kamar & fasilitas (tanpa harga) · 📌 Info yang disimpan · 🎄 Momen akhir tahun · 💬 Interaksi & tamu
 
-**Siap posting per hari:** `social/upload/2026-12-DD/` berisi `feed/`, `story/` (JPG tepat 1080 px) dan `CAPTION.md` (caption siap tempel + urutan story + saran stiker).
+**Siap posting per hari:** `social/upload/2026-12-DD/` berisi `feed/`, `story/` (1080 px: PNG untuk desain berteks, JPG kualitas maksimal untuk foto; feed 4:5 dan story 9:16) dan `CAPTION.md` (caption siap tempel + urutan story + saran stiker).
 
 **Konsistensi desain:** konten baru dibuat dengan `social/ig_kit.py` (font, warna, bingkai, posisi teks & area aman story yang sama), render `node social/render_ig.js`, ekspor `python3 social/export_1080.py --tanggal 2026-12-DD …`.
 
