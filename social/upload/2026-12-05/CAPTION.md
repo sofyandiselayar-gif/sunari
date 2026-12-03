@@ -1,6 +1,6 @@
-# Sab 5 Des 2026 · Carousel "First Time Traveling? Start Here" (10 slide)
+# Sab 5 Des 2026 · Carousel "First Time Traveling? Start Here" (5 slide)
 
-**Feed (19.00–21.00 WITA):** `travel-01.jpg` … `travel-10.jpg` (urut sesuai nomor)
+**Feed (19.00–21.00 WITA):** `travel-01.jpg` … `travel-05.jpg` (urut sesuai nomor)
 
 **Caption** (hanya kata dari gambar referensi):
 ```
