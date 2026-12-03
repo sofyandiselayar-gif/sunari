@@ -1,23 +1,28 @@
-# Sab 5 Des 2026 · Carousel "Pertama Kali Bepergian? Mulai dari Sini" (5 slide)
+# Sab 5 Des 2026 · Carousel "Liburan Pertama Kali? Awali dari Sini" (5 slide)
 
 **Feed (19.00–21.00 WITA):** `travel-01.jpg` … `travel-05.jpg` (urut sesuai nomor)
 
-**Caption** (terjemahan kata dari gambar referensi):
+**Caption** (bahasa pariwisata, dari isi gambar referensi):
 ```
-Pertama Kali Bepergian? Mulai dari Sini 🌍✈️
+Liburan pertama kali? Awali dari sini 🌍✈️
 
-Panduan Perjalanan untuk Pemula 💼
-📍 Pilih destinasi yang aman
-💸 Rencanakan anggaran perjalananmu
-✈️ Pesan tiket pesawat dan penginapan lebih awal
-🎒 Berkemas ringan dan cerdas
-📄 Siapkan dokumen penting
-💬 Pelajari kalimat dasar bahasa setempat
-📱 Unduh peta dan aplikasi
-👀 Tetap waspada dan percayai instingmu
-✨ Jangan terlalu banyak rencana, nikmati momennya
+Panduan Wisata Perdana 💼
+📍 Pilih destinasi wisata yang aman dan nyaman
+💸 Susun anggaran liburan sejak awal
+✈️ Pesan tiket dan akomodasi lebih awal
+🎒 Bawa perlengkapan secukupnya
+📄 Siapkan dokumen perjalanan
+💬 Kenali sapaan dan budaya lokal
+📱 Unduh peta dan aplikasi perjalanan
+👀 Tetap waspada selama berwisata
+✨ Nikmati setiap momen liburanmu
 
-Perjalananmu Dimulai dari Sini 💛
+Petualanganmu dimulai di sini. Selamat berlibur, selamat menjelajah 💛
+
+📍 SunaRi Beach Resort · Pantai Sunari, Kepulauan Selayar
+💬 Info dan reservasi: WhatsApp 0821-8903-3044
+
+#sunarisunsetmoment #SunaRiSelayar #PantaiSunari #Selayar #WisataSelayar #PanduanWisata #LiburanAkhirTahun
 ```
 
 **Story (urut):**
