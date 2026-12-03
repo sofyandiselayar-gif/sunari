@@ -129,19 +129,20 @@ CSS = """
 .lg{width:190px;filter:drop-shadow(0 2px 8px rgba(0,0,0,.35))}
 .date{margin-top:22px;display:flex;align-items:center;gap:14px;font-weight:600;font-size:20px;letter-spacing:.34em;text-transform:uppercase}
 .date i{display:block;width:44px;height:1px;background:#FBF4EC;opacity:.85}
-.card{position:absolute;left:70px;right:70px;bottom:270px;background:rgba(251,244,236,.94);border-radius:34px;
-  padding:46px 56px 40px;text-align:center;box-shadow:0 18px 50px rgba(40,28,20,.28)}
-.card:before{content:"";position:absolute;inset:12px;border:1px solid rgba(166,124,100,.45);border-radius:26px;pointer-events:none}
-.sun{display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:20px}
-.sun i{display:block;width:70px;height:1px;background:#FDB15D}
-.sun svg{width:34px;height:34px}
-.lb{font-weight:600;font-size:19px;letter-spacing:.32em;text-transform:uppercase;color:#A67C64;margin-bottom:20px}
-.l1{font-family:'Playfair Display',serif;font-size:52px;line-height:1.18;color:#5A3E31}
-.l2{font-family:'Playfair Display',serif;font-style:italic;font-size:48px;line-height:1.22;color:#A67C64;margin-top:6px}
-.vb{position:absolute;left:0;right:0;bottom:0;height:640px;background:linear-gradient(0deg,rgba(40,28,20,.58),rgba(40,28,20,0))}
+.card{position:absolute;left:60px;right:60px;bottom:270px;text-align:center;color:#FBF4EC;
+  text-shadow:0 2px 4px rgba(20,12,6,.55),0 4px 22px rgba(20,12,6,.75)}
+.tg{position:absolute;left:0;right:0;bottom:0;height:1150px;background:linear-gradient(0deg,rgba(32,20,12,.86) 0%,rgba(32,20,12,.74) 38%,rgba(32,20,12,.35) 68%,rgba(32,20,12,0) 100%)}
+.atas .tg{bottom:auto;top:0;background:linear-gradient(180deg,rgba(32,20,12,.86) 0%,rgba(32,20,12,.74) 38%,rgba(32,20,12,.35) 68%,rgba(32,20,12,0) 100%)}
+.sun{display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:22px}
+.sun i{display:block;width:80px;height:2px;background:#FDB15D}
+.sun svg{width:40px;height:40px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))}
+.lb{font-weight:700;font-size:21px;letter-spacing:.32em;text-transform:uppercase;color:#FDB15D;margin-bottom:20px}
+.l1{font-family:'Playfair Display',serif;font-weight:500;font-size:62px;line-height:1.16;color:#FBF4EC}
+.l2{font-family:'Playfair Display',serif;font-style:italic;font-weight:500;font-size:56px;line-height:1.2;color:#FDB15D;margin-top:6px}
+.ss{margin:28px auto 0;max-width:860px;padding-top:26px;border-top:1px solid rgba(251,244,236,.55);font-weight:600;font-size:31px;line-height:1.45;color:#FBF4EC}
+.vb{position:absolute;left:0;right:0;bottom:0;height:640px;background:linear-gradient(0deg,rgba(40,28,20,.6),rgba(40,28,20,0))}
 .atas .card{bottom:auto;top:250px}.atas .top{top:auto;bottom:270px}
-.ss{margin:24px auto 0;max-width:780px;padding-top:22px;border-top:1px solid rgba(166,124,100,.35);font-weight:500;font-size:27px;line-height:1.5;color:#5A3E31}
-.ht{margin-top:20px;font-weight:700;font-size:18px;letter-spacing:.18em;color:#FF8A5C}
+.ht{margin-top:22px;font-weight:700;font-size:21px;letter-spacing:.18em;color:#FDB15D}
 """
 SUN = ('<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="7" fill="#FDB15D"/>'
        + "".join(f'<line x1="20" y1="4" x2="20" y2="9" stroke="#FDB15D" stroke-width="2.2" stroke-linecap="round" transform="rotate({k*45} 20 20)"/>' for k in range(8))
@@ -153,11 +154,12 @@ for d, day, img, pos, lay, lb, a, b, ss in F:
     src = grade_siang(img, STRENGTH.get(img, 1.0))
     extra = ""
     if d in CTA:
-        extra = ('<div style="margin-top:22px;font-weight:600;font-size:18px;letter-spacing:.34em;color:#A67C64">RESERVASI VIA WHATSAPP</div>'
-                 '<div style="font-family:\'Playfair Display\',serif;font-size:50px;margin-top:6px;color:#5A3E31">0821-8903-3044</div>')
+        extra = ('<div style="margin-top:22px;font-weight:600;font-size:18px;letter-spacing:.34em;color:#FDB15D">RESERVASI VIA WHATSAPP</div>'
+                 '<div style="font-family:\'Playfair Display\',serif;font-size:58px;margin-top:6px;color:#FBF4EC">0821-8903-3044</div>')
     T.append(f'''<div class="s{' atas' if atas else ''}" id="siang-{int(d):02d}des"><img class="bg" src="{src}" style="object-position:{pos}" alt="">
   <div class="{'vb' if atas else 'vt'}"></div>
   <div class="top"><img class="lg" src="{LOGO}" alt=""><div class="date"><i></i>{day} · {d} Des<i></i></div></div>
+  <div class="tg"></div>
   <div class="card"><div class="sun"><i></i>{SUN}<i style="transform:scaleX(-1)"></i></div>
     <div class="lb">{lb}</div><div class="l1">{a}</div><div class="l2">{b}</div><div class="ss">{ss}</div>{extra}
     <div class="ht">#siangdisunari</div></div></div>''')
