@@ -31,6 +31,16 @@ JOBS = [("pantai/02-perahu-nelayan-biru.jpg", .5, .5), ("taman/05-meja-taman-vie
         ("superior-bungalow/03-teras.jpg", .5, .5), ("pantai/04-kursi-santai-bawah-pohon.jpg", .35, .5),
         ("vip-superior-bungalow/01-eksterior-a-frame.jpg", .3, .5), ("taman/12-meja-taman-portrait.jpg", .5, .5),
         ("family-superior-bungalow/03-teras-sofa.jpg", .45, .5), ("pantai/03-pulau-di-seberang.jpg", .7, .5),
-        ("taman/03-taman-dari-teras-bungalow.jpg", .45, .5), ("vip-superior-bungalow/04-kamar-tempat-tidur.jpg", .5, .5)]
+        ("taman/03-taman-dari-teras-bungalow.jpg", .45, .5), ("vip-superior-bungalow/04-kamar-tempat-tidur.jpg", .5, .5),
+        # 16 → 31 Desember (foto berbeda dari seri 4–15)
+        ("superior-bungalow/02-eksterior-depan.jpg", .5, .5), ("standard-bungalow/02-kamar-sudut.jpg", .6, .5),
+        ("vip-standard-bungalow/04-teras-view-laut.jpg", .72, .5), ("taman/07-meja-taman-bougenvil-a.jpg", .45, .5),
+        ("family-superior-bungalow/09-lantai-atas-4-kasur.jpg", .35, .5), ("family-superior-bungalow/01-eksterior-taman.jpg", .5, .5),
+        ("vip-superior-bungalow/06-bathtub-semi-outdoor.jpg", .5, .5), ("standard-bungalow/01-teras-view-laut.jpg", .3, .5),
+        ("superior-bungalow/04-kamar-loteng.jpg", .75, .5), ("taman/10-meja-taman-a-frame-langit.jpg", .5, .5),
+        ("vip-superior-bungalow/10-teras-depan-pintu-kaca.jpg", .5, .5), ("superior-bungalow/01-eksterior-samping.jpg", .5, .5),
+        ("vip-standard-bungalow/06-kamar-depan.jpg", .55, .5), ("family-superior-bungalow/02-teras-samping.jpg", .5, .5),
+        ("vip-standard-bungalow/01-eksterior-rumah-panggung.jpg", .45, .5), ("vip-superior-bungalow/03-kamar-loteng.jpg", .5, .5)]
+assert len({j[0] for j in JOBS}) == len(JOBS)  # tidak ada foto berulang dalam seri
 if __name__ == "__main__":
     for j in JOBS: print(*grade(*j))
