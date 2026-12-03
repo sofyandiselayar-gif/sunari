@@ -1,4 +1,4 @@
-"""Story Instagram "Siang di SunaRi", 13 frame untuk 3-15 Desember 2026 (1080x1920, satu story per hari).
+"""Story Instagram "Siang di SunaRi", 29 frame untuk 3-31 Desember 2026 (1080x1920, satu story per hari).
 Run: python3 social/build_siang_story.py && node social/render_siang_story.js && python3 social/export_siang_story.py
 -> social/siang-story/ (PNG 2x) dan social/siang-story/upload/ (JPG 1080x1920 siap upload)"""
 from PIL import Image, ImageEnhance, ImageOps
@@ -54,6 +54,42 @@ F = [
     ("15", "Selasa", "vip-standard-bungalow/04-teras-view-laut.jpg", "62% 50%", "Sampai jumpa",
      "Siang yang tenang", "sedang menunggumu."),
 ]
+# 16-31 Des. Kolom ke-8: "atas" = kartu teks di atas, logo & tanggal di bawah (untuk foto yang objeknya di bagian bawah).
+F += [
+    ("16", "Rabu", "vip-superior-bungalow/02-teras.jpg", "68% 50%", "VIP Superior Bungalow",
+     "Teras kayu yang teduh,", "tempat siang beristirahat.", "atas"),
+    ("17", "Kamis", "bahuluang/11-berjalan-ke-laut-dan-kapal.jpg", "50% 50%", "Tur Pulau Bahuluang",
+     "Kapal menunggu di air jernih,", "pulau berikutnya memanggil.", "atas"),
+    ("18", "Jumat", "taman/03-taman-dari-teras-bungalow.jpg", "45% 50%", "Taman SunaRi",
+     "Turun dari teras,", "taman sudah menyapa."),
+    ("19", "Sabtu", "vip-standard-bungalow/01-eksterior-rumah-panggung.jpg", "42% 50%", "VIP Standard Bungalow",
+     "Rumah panggung tepi laut,", "angin masuk dari segala arah."),
+    ("20", "Minggu", "bahuluang/05-kapal-menuju-pulau.jpg", "50% 50%", "Menuju Pulau Bahuluang",
+     "Di atas kapal,", "laut perlahan berubah toska.", "atas"),
+    ("21", "Senin", "superior-bungalow/05-kamar-tempat-tidur.jpg", "38% 50%", "Superior Bungalow",
+     "Tidur siang yang panjang,", "tanpa alarm, tanpa buru-buru.", "atas"),
+    ("22", "Selasa", "family-superior-bungalow/03-teras-sofa.jpg", "40% 50%", "Family Superior Bungalow",
+     "Teras luas untuk keluarga,", "cerita siang tak habis-habis.", "atas"),
+    ("23", "Rabu", "bahuluang/08-gua-lipang-lebar.jpg", "58% 50%", "Gua Lipang · Bahuluang",
+     "Masuk ke gua karang,", "sejuk di tengah siang.", "atas"),
+    ("24", "Kamis", "vip-superior-bungalow/06-bathtub-semi-outdoor.jpg", "50% 50%", "VIP Superior Bungalow",
+     "Berendam di bawah langit,", "ditemani hijau taman.", "atas"),
+    ("25", "Jumat", "taman/07-meja-taman-bougenvil-a.jpg", "62% 50%", "25 Desember",
+     "Selamat Hari Natal", "bagi yang merayakan.", "atas"),
+    ("26", "Sabtu", "resto/02-bakar-cumi-ayam.jpg", "50% 50%", "Bajoy Beach Resto",
+     "Cumi dan ayam di bara,", "makan siang ala pesisir."),
+    ("27", "Minggu", "vip-standard-bungalow/06-kamar-depan.jpg", "52% 50%", "VIP Standard Bungalow",
+     "Kamar kayu yang hangat,", "seprai putih yang dingin.", "atas"),
+    ("28", "Senin", "standard-bungalow/02-kamar-sudut.jpg", "50% 50%", "Standard Bungalow",
+     "Sederhana dan bersih,", "cukup untuk istirahat terbaik.", "atas"),
+    ("29", "Selasa", "superior-bungalow/03-teras.jpg", "50% 50%", "Superior Bungalow",
+     "Dari bawah atap A,", "siang terlihat berbingkai."),
+    ("30", "Rabu", "vip-superior-bungalow/10-teras-depan-pintu-kaca.jpg", "50% 50%", "VIP Superior Bungalow",
+     "Pintu kaca terbuka,", "angin pantai boleh masuk.", "atas"),
+    ("31", "Kamis", "vip-standard-bungalow/02-teras-view-pantai.jpg", "50% 50%", "Terima kasih, 2026",
+     "Sampai jumpa", "di siang-siang 2027.", "atas"),
+]
+CTA = {"15", "31"}
 STRENGTH = {"pantai/02-perahu-nelayan-biru.jpg": 0.6, "pantai/03-pulau-di-seberang.jpg": 0.6}
 
 FONTS = '<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">'
@@ -75,6 +111,8 @@ CSS = """
 .lb{font-weight:600;font-size:19px;letter-spacing:.32em;text-transform:uppercase;color:#A67C64;margin-bottom:20px}
 .l1{font-family:'Playfair Display',serif;font-size:56px;line-height:1.18;color:#5A3E31}
 .l2{font-family:'Playfair Display',serif;font-style:italic;font-size:52px;line-height:1.22;color:#A67C64;margin-top:6px}
+.vb{position:absolute;left:0;right:0;bottom:0;height:640px;background:linear-gradient(0deg,rgba(40,28,20,.58),rgba(40,28,20,0))}
+.atas .card{bottom:auto;top:250px}.atas .top{top:auto;bottom:270px}
 .ht{margin-top:26px;font-weight:700;font-size:18px;letter-spacing:.18em;color:#FF8A5C}
 """
 SUN = ('<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="7" fill="#FDB15D"/>'
@@ -82,14 +120,15 @@ SUN = ('<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="7" fill="#FDB15D"/>'
        + '</svg>')
 LOGO = "../assets/logo-sunari-cream.png"
 T = []
-for k, (d, day, img, pos, lb, a, b) in enumerate(F, 1):
+for d, day, img, pos, lb, a, b, *lay in F:
+    atas = lay == ["atas"]
     src = grade_siang(img, STRENGTH.get(img, 1.0))
     extra = ""
-    if k == len(F):
+    if d in CTA:
         extra = ('<div style="margin-top:28px;font-weight:600;font-size:18px;letter-spacing:.34em;color:#A67C64">RESERVASI VIA WHATSAPP</div>'
                  '<div style="font-family:\'Playfair Display\',serif;font-size:50px;margin-top:6px;color:#5A3E31">0821-8903-3044</div>')
-    T.append(f'''<div class="s" id="siang-{int(d):02d}des"><img class="bg" src="{src}" style="object-position:{pos}" alt="">
-  <div class="vt"></div>
+    T.append(f'''<div class="s{' atas' if atas else ''}" id="siang-{int(d):02d}des"><img class="bg" src="{src}" style="object-position:{pos}" alt="">
+  <div class="{'vb' if atas else 'vt'}"></div>
   <div class="top"><img class="lg" src="{LOGO}" alt=""><div class="date"><i></i>{day} · {d} Des<i></i></div></div>
   <div class="card"><div class="sun"><i></i>{SUN}<i style="transform:scaleX(-1)"></i></div>
     <div class="lb">{lb}</div><div class="l1">{a}</div><div class="l2">{b}</div>{extra}
