@@ -28,6 +28,6 @@ HTML = f'''<!doctype html><html lang="id"><head><meta charset="utf-8">{FONTS}<st
 <div class="lb">Pantai · Senja · Tenang</div>
 <div class="tx">
 <div class="l1">Tempat senja</div><div class="l2">pulang.</div>
-<div class="orn" style="margin:36px 0 0"><i></i><b></b><i></i></div><div class="sub">Lampu mulai menyala, matahari turun pelan.<br>Sore yang tak perlu terburu-buru.</div>
+<div class="orn" style="margin:36px 0 0"><i></i><b></b><i></i></div><div class="sub">Lampu gantung mulai menyala<br>saat matahari turun ke laut Selayar.</div>
 </div><div class="ft"><div class="tag">SunaRi Beach Resort · Selayar</div></div></div></body></html>'''
 (H / "story_senja_satu.html").write_text(HTML)
