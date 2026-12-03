@@ -7,7 +7,7 @@ Semua foto asli, sudah diputar sesuai orientasi dan diperkecil ke maks. 2400 px 
 ## Kamar (5 tipe)
 `superior-bungalow/` · `vip-superior-bungalow/` · `family-superior-bungalow/` · `standard-bungalow/` · `vip-standard-bungalow/` ✅
 
-## Senja: `senja/` (103 foto)
+## Senja: `senja/` (119 foto)
 ✅ kecuali 01–02 dan 26 ✂️ (cap tanggal). Wajah tidak terlihat (siluet), aman dipakai.
 
 Tambahan 20 Nov 2026:
@@ -116,11 +116,34 @@ Jam dari EXIF kamera. Versi siap pakai (horizon lurus, warna SunaRi, crop 4:5 & 
 | `senja/101-makan-senja-lampu-gantung-b.jpg` | 18.02 | Seperti 98, beda gerak | 👤 perlu izin · pasangan mirip 98/101 |
 | `senja/102-kursi-santai-afterglow.jpg` | 18.03 | Dua kursi santai menghadap afterglow, tamu memotret di bibir pantai | ✅ (siluet) |
 
-Bukti jam: 3 Des 2026 matahari di atas laut pukul 17.51–17.55, menyentuh cakrawala sekitar 17.58, afterglow 18.01–18.04.
+### Afterglow 3 Des 2026, 18.09–18.15 WITA (ditambahkan 3 Des 2026, seri kedua)
+Versi siap pakai di `graded/` dengan `social/prep_foto_3des_b.py`. Horizon 103, 104, 106 dan 110 sudah diluruskan. Dua foto lain di unggahan ini sama persis dengan 100 dan 102, jadi tidak disimpan ulang.
+| File | Jam | Isi | Status |
+|---|---|---|---|
+| `senja/103-afterglow-daun-langit-jingga.jpg` | 18.09 | Langit jingga bergaris penuh, laut keemasan, siluet daun di kiri | ✅ latar quote |
+| `senja/104-pelampung-siluet-senja.jpg` | 18.10 | Siluet pelampung (ring buoy) di tiang, daun ketapang, laut jingga | ✅ cocok untuk konten keamanan/kayak |
+| `senja/105-meja-bundar-afterglow-laut.jpg` | 18.09 | Meja bundar basah memantulkan langit, sandaran kursi, langit jingga-biru | ✅ |
+| `senja/106-kursi-santai-langit-jingga.jpg` | 18.09 | Dua kursi santai kayu menghadap laut, langit jingga pekat | ✅ |
+| `senja/107-pandan-laut-bingkai-senja.jpg` | 18.12 | Pohon pandan laut membingkai langit jingga & laut | ✅ |
+| `senja/108-ketapang-pandan-dua-tamu.jpg` | 18.11 | Pohon ketapang & pandan, langit merah muda, dua tamu duduk di bangku kanan | ✅ (siluet) · versi crop tanpa tamu |
+| `senja/109-kayak-berjajar-langit-jingga.jpg` | 18.10 | Kayak kuning & oranye berjajar di pasir, langit jingga, dua tamu kecil di kiri | ✅ · cocok untuk sewa kayak |
+| `senja/110-langit-merah-tepi-pantai.jpg` | 18.12 | Langit merah menyala, ombak kecil, tepi pantai | ✅ tanpa orang |
+| `senja/111-gazebo-pagar-pandan-senja.jpg` | 18.12 | Dari dalam gazebo: pagar kayu, pandan & ketapang, langit merah muda | ✅ (gelap, suasana) |
+| `senja/112-gazebo-pandan-laut-jingga.jpg` | 18.12 | Dari gazebo: pandan laut di tengah, laut & langit jingga | ✅ |
+| `senja/113-teras-meja-asbak-senja.jpg` | 18.14 | Teras bungalow beratap ijuk: meja, pagar, kelapa, langit merah | ⚠️ asbak berisi puntung di meja: pakai versi crop |
+| `senja/114-teras-a-frame-meja-laut.jpg` | 18.13 | Teras bungalow dari dalam, atap kayu melengkung, laut merah muda | ✅ (asbak sangat kecil di meja kiri) |
+| `senja/115-teras-gelap-pagar-senja.jpg` | 18.13 | Teras yang sama lebih gelap, siluet pagar | ✅ |
+| `senja/116-teras-pagar-kelapa-senja.jpg` | 18.15 | Teras, pagar kayu, dua batang kelapa, langit merah | ✅ |
+| `senja/117-teras-meja-langit-merah.jpg` | 18.14 | Meja kayu di teras memantulkan langit merah | ⚠️ asbak di tengah meja: hapus dulu sebelum posting |
+| `senja/118-teras-asbak-kelapa-merah.jpg` | 18.14 | Kelapa & daun menjuntai, langit merah menyala, meja di depan | ⚠️ asbak di depan: pakai versi crop |
+
+Catatan teras (113–118): tipe bungalownya belum dikonfirmasi. Bisa dipakai sebagai "pemandangan dari teras bungalow" setelah tipenya jelas.
+
+Bukti jam: 3 Des 2026 matahari di atas laut pukul 17.51–17.55, menyentuh cakrawala sekitar 17.58, afterglow 18.01–18.04, langit paling merah 18.09–18.15.
 
 Pasangan mirip (60/61, 66/67): pakai salah satu dalam satu seri, atau beda crop.
 
-**Ringkasan jam matahari menyentuh/dekat cakrawala (Jun–Sep 2026):** 29 Jun 17.47 · 7 Jul 17.51–17.52 · 13 Jul 17.56 · 10–11 Agu 17.55–17.58 · 24–28 Agu 17.43–17.51 · 3–4 Sep 17.51–17.53 · 19 Sep 17.51 · 11–19 Sep 17.48–17.54 (foto baru) · 3 Des 17.51–17.58 · afterglow/blue hour 3 Des 18.01–18.04, 24 Agu 18.07, 11 Sep 18.14–18.15, 13 Sep 18.10.
+**Ringkasan jam matahari menyentuh/dekat cakrawala (Jun–Sep 2026):** 29 Jun 17.47 · 7 Jul 17.51–17.52 · 13 Jul 17.56 · 10–11 Agu 17.55–17.58 · 24–28 Agu 17.43–17.51 · 3–4 Sep 17.51–17.53 · 19 Sep 17.51 · 11–19 Sep 17.48–17.54 (foto baru) · 3 Des 17.51–17.58 · afterglow/blue hour 3 Des 18.01–18.15, 24 Agu 18.07, 11 Sep 18.14–18.15, 13 Sep 18.10.
 
 ## Pantai & Taman
 | File | Isi | Status | Cocok untuk |

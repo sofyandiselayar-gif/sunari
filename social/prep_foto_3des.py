@@ -52,33 +52,36 @@ def crop(im, ratio, cx, ymax=None):
     if W < H and not ymax: y = int(min(max(.55 * H - h / 2, 0), H - h))   # potret: sedikit ke bawah (awan + bungalow)
     return im.crop((x, y, x + w, y + h))
 
-UP = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else None
 SRC = {  # nama file unggahan 3 Des 2026
     "85": "9d44b98f", "86": "6ac7796e", "87": "ae9e7e6e", "88": "9ef0e1d8", "89": "7c417f25", "90": "31535f07",
     "91": "4dc00615", "09": "2ba279ef", "10": "406adfc3", "92": "4adcf53a", "93": "9dd772a4", "94": "936ec4a1",
     "95": "a9cfdf06", "96": "ed79b2a3", "97": "99eee489", "98": "c6484492", "99": "e20566cb", "100": "6e0c08e7",
     "101": "ef13cfa5", "102": "8668a57a"}
 
-def source(f):
-    if UP:
-        p = UP / f"{SRC[f.split('/')[1].split('-')[0]]}-image.jpg"
+def source(f, src, up):
+    if up:
+        p = up / f"{src[f.split('/')[1].split('-')[0]]}-image.jpg"
         if p.exists(): return ImageOps.exif_transpose(Image.open(p)).convert("RGB")
     return Image.open(R / f).convert("RGB")
 
 def fit(im, n=2400):
     im = im.copy(); im.thumbnail((n, n), Image.LANCZOS); return im
 
-for f, (deg, s, c45, c916, ymax) in JOBS.items():
-    tmp = R / "graded" / "_tmp_level.jpg"
-    level(source(f), deg).save(tmp, quality=98)
-    # grading memakai fungsi yang sama dengan seri senja sebelumnya, resolusi penuh
-    a_name = g.grade(str(tmp.relative_to(R)), s, maxsz=4000)            # -> graded/senja___tmp_level.jpg
-    graded = Image.open(R / "graded" / a_name)
-    folder, name = f.split("/")
-    base = R / "graded" / f"{folder}__{name[:-4]}"
-    icc = Image.open(R / f).info.get("icc_profile")
-    fit(graded).save(f"{base}.jpg", quality=95, icc_profile=icc)
-    fit(crop(graded, 4 / 5, c45, ymax)).save(f"{base}__4x5.jpg", quality=95, icc_profile=icc)
-    fit(crop(graded, 9 / 16, c916, ymax)).save(f"{base}__9x16.jpg", quality=95, icc_profile=icc)
-    (R / "graded" / a_name).unlink(); tmp.unlink()
-    print(base.name, graded.size, Image.open(f"{base}__9x16.jpg").size)
+def run(jobs, src, up=None):
+    for f, (deg, s, c45, c916, ymax) in jobs.items():
+        tmp = R / "graded" / "_tmp_level.jpg"
+        level(source(f, src, up), deg).save(tmp, quality=98)
+        # grading memakai fungsi yang sama dengan seri senja sebelumnya, resolusi penuh
+        a_name = g.grade(str(tmp.relative_to(R)), s, maxsz=4000)        # -> graded/senja___tmp_level.jpg
+        graded = Image.open(R / "graded" / a_name)
+        folder, name = f.split("/")
+        base = R / "graded" / f"{folder}__{name[:-4]}"
+        icc = Image.open(R / f).info.get("icc_profile")
+        fit(graded).save(f"{base}.jpg", quality=95, icc_profile=icc)
+        fit(crop(graded, 4 / 5, c45, ymax)).save(f"{base}__4x5.jpg", quality=95, icc_profile=icc)
+        fit(crop(graded, 9 / 16, c916, ymax)).save(f"{base}__9x16.jpg", quality=95, icc_profile=icc)
+        (R / "graded" / a_name).unlink(); tmp.unlink()
+        print(base.name, graded.size, Image.open(f"{base}__9x16.jpg").size)
+
+if __name__ == "__main__":
+    run(JOBS, SRC, pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else None)
