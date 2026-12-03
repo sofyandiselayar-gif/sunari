@@ -1,23 +1,23 @@
-# Sab 5 Des 2026 · Carousel "First Time Traveling? Start Here" (5 slide)
+# Sab 5 Des 2026 · Carousel "Pertama Kali Bepergian? Mulai dari Sini" (5 slide)
 
 **Feed (19.00–21.00 WITA):** `travel-01.jpg` … `travel-05.jpg` (urut sesuai nomor)
 
-**Caption** (hanya kata dari gambar referensi):
+**Caption** (terjemahan kata dari gambar referensi):
 ```
-First Time Traveling? Start Here 🌍✈️
+Pertama Kali Bepergian? Mulai dari Sini 🌍✈️
 
-Beginner Travel Guide 💼
-📍 Choose a safe destination
-💸 Plan your budget
-✈️ Book flights & stay early
-🎒 Pack light & smart
-📄 Keep documents ready
-💬 Learn basic local phrases
-📱 Download maps & apps
-👀 Stay aware & trust your instincts
-✨ Don't overplan — enjoy the moment
+Panduan Perjalanan untuk Pemula 💼
+📍 Pilih destinasi yang aman
+💸 Rencanakan anggaran perjalananmu
+✈️ Pesan tiket pesawat dan penginapan lebih awal
+🎒 Berkemas ringan dan cerdas
+📄 Siapkan dokumen penting
+💬 Pelajari kalimat dasar bahasa setempat
+📱 Unduh peta dan aplikasi
+👀 Tetap waspada dan percayai instingmu
+✨ Jangan terlalu banyak rencana, nikmati momennya
 
-Your Journey Starts Here 💛
+Perjalananmu Dimulai dari Sini 💛
 ```
 
 **Story (urut):**
