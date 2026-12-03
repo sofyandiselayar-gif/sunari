@@ -8,7 +8,7 @@ S = [full("aktivitas-01", "senja/132-deretan-kelapa-ayunan-dan-matahari-1747.jpg
           'Pelan&#8209;pelan saja,<br><i>nikmati harinya.</i>', "Ragam aktivitas santai di Pantai Sunari, Selayar.", "Geser →", pw=520)]
 A = [("Kano saat senja", 'Mendayung <i>menanti senja.</i>', "Air yang tenang, langit yang mulai jingga. Kano tunggal Rp50.000, kano ganda Rp100.000, paling nyaman mulai pukul 17.00 WITA.",
       "senja/125-memotret-kayak-di-jalur-cahaya-1754.jpg", "50% 68%"),
-     ("Snorkeling", 'Mengintip <i>dunia bawah laut.</i>', "Air jernih dan karang yang tenang. Alat TUSA lengkap dengan pelampung, Rp50.000 per set per hari.",
+     ("Snorkeling", 'Mengintip <i>dunia bawah laut.</i>', "Air jernih dan karang yang tenang. Alat snorkeling lengkap dengan pelampung, Rp50.000 per set per hari.",
       "graded/aktivitas__09-rak-alat-snorkeling-coco-bar-1016-feed.jpg", "50% 45%"),
      ("Ayunan raksasa", 'Berayun <i>di antara kelapa.</i>', "Rasakan angin pantai sambil berayun perlahan. Gratis untuk tamu, tim kami siap membantu.",
       "aktivitas/05-ayunan-raksasa-senja.jpg", "50% 55%"),
