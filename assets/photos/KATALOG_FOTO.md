@@ -363,6 +363,7 @@ Foto pemilik, maks. 2400 px tanpa EXIF. Dua foto kiriman yang sama dengan `senja
 | `senja/156-empat-tamu-bawah-payung-matahari-setengah-1751.jpg` | Empat tamu berkerudung di bawah payung, matahari setengah, lampu gantung | 3 Sep 17.51 | ✅ (siluet) |
 | `senja/157-dua-tamu-di-meja-lampu-gantung-matahari-kanan-b-1755.jpg` | Variasi 155 | 6 Sep 17.55 | ✅ (siluet) · mirip 155 |
 | `senja/158-tamu-duduk-di-bawah-payung-bali-dan-ketapang-1746.jpg` | Tamu duduk dari belakang di bawah payung Bali & ketapang, matahari & jalur cahaya | 7 Sep 17.46 | ✅ (siluet) |
+| `senja/159-meja-gazebo-menghadap-senja.jpg` | Meja kayu di gazebo beratap rumbia, bingkai tiang dan kelapa, langit merah muda-jingga di atas laut (cakrawala diluruskan 0,4°, grading SunaRi ringan) | upload 3 Des 2026 | ✅ · ada asbak di meja |
 
 ## Desa & Warga Lokal
 | File | Isi | Status | Catatan |
