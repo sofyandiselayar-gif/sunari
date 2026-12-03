@@ -11,7 +11,7 @@ GROUPS = [(["Pilih destinasi wisata <i>yang aman dan nyaman</i>", "Susun anggara
            "graded/aktivitas__09-rak-alat-snorkeling-coco-bar-1016-feed.jpg", "50% 42%"),
           (["Unduh peta dan <i>aplikasi perjalanan</i>", "Tetap waspada <i>selama berwisata</i>", "Nikmati setiap <i>momen liburanmu</i>"],
            "senja/127-berdua-di-bawah-payung-matahari-bulat-1755.jpg", "50% 50%")]
-S = [f'''<div class="t" id="travel-01">{img("senja/144-pasangan-bergandengan-di-air-surut-1753.jpg", "50% 7%", "bg")}
+S = [f'''<div class="t" id="travel-01">{img("senja/129-berdua-di-bawah-payung-diapit-kelapa-1756.jpg", "50% 62%", "bg")}
   <div class="sh" style="background:linear-gradient(180deg,rgba(40,24,14,.55) 0%,rgba(40,24,14,.15) 30%,rgba(40,24,14,0) 45%,rgba(40,24,14,0) 75%,rgba(40,24,14,.35) 100%)"></div>
   <img src="{LOGO_D}" alt="" style="position:absolute;left:50%;transform:translateX(-50%);top:56px;width:170px;z-index:2">
   <div style="position:absolute;left:0;right:0;top:172px;text-align:center;color:#FBF4EC;text-shadow:0 2px 16px rgba(40,24,14,.5);z-index:2">
