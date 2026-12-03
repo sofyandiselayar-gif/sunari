@@ -30,7 +30,7 @@ Status: ✅ siap upload · 🟡 dibuat di batch minggunya (foto sudah ada) · �
 | Kam 3 | 18.02 | Foto tunggal **Kalender Senja Desember** | Story "Senja Okt–Des" + polling | ✅ `upload/2026-12-03/` |
 | Jum 4 | 18.02 | Carousel kuis **"Pilih Liburan Desembermu"** (9 slide) | Story kuis + stiker polling | ✅ `upload/2026-12-04/` |
 | Sab 5 | 18.03 | Carousel **"First Time Traveling? Start Here"** (5 slide, teks dari referensi pemilik) | Sunset Today + story Sewa Snorkeling | ✅ `upload/2026-12-05/` |
-| Min 6 | 18.03 | Carousel **"Wallpaper Senja Gratis"** (7 slide) | 6 story wallpaper → highlight "Wallpaper" | ✅ `upload/2026-12-06/` |
+| Min 6 | 18.03 | Carousel **"Aktivitas di SunaRi"** (5 slide: kano, snorkeling, ayunan raksasa, senja) | Sunset Today + bagikan feed ke story | ✅ `upload/2026-12-06/` |
 
 ## Minggu 2 · 7–13 Des: Rencanakan liburanmu (konten yang disimpan)
 | Tgl | Senja | Feed | Story pendamping | Status |
