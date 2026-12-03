@@ -42,7 +42,7 @@ F = [
      "Kamar paling sederhana pun tetap kebagian angin laut."),
     ("7", "Senin", "bahuluang/13-berdiri-di-air-dangkal.jpg", "62% 50%", "bawah", "Tur Pulau Bahuluang",
      "Bening sampai ke kaki,", "toska sejauh mata memandang.",
-     "Satu hari di Bahuluang bisa jadi cerita terbaik liburanmu. Tanya jadwal turnya lewat DM."),
+     "Satu hari di Bahuluang bisa jadi cerita terbaik liburanmu. Tanya jadwal turnya lewat WhatsApp."),
     ("8", "Selasa", "pantai/04-kursi-santai-bawah-pohon.jpg", "45% 50%", "atas", "Jeda siang",
      "Dua kursi di bawah ketapang,", "tak ada yang perlu dikejar.",
      "Butuh libur yang benar-benar libur? Kursi ini masih kosong."),
@@ -77,11 +77,11 @@ F = [
      "Dari anak tangga teras,", "taman bunga sudah terlihat.",
      "Pagi sampai siang, taman ini jadi halaman pribadi para tamu."),
     ("19", "Sabtu", "vip-standard-bungalow/01-eksterior-rumah-panggung.jpg", "42% 50%", "bawah", "VIP Standard Bungalow",
-     "Rumah panggung beratap jerami,", "angin laut lewat di bawahnya.",
+     "Rumah panggung tepi laut,", "angin laut lewat di bawahnya.",
      "Suasana rumah pesisir, dengan kenyamanan kamar resort."),
     ("20", "Minggu", "bahuluang/05-kapal-menuju-pulau.jpg", "50% 50%", "atas", "Menuju Pulau Bahuluang",
      "Bersandar di pinggir kapal,", "melihat warna laut berganti.",
-     "Perjalanannya pun sudah jadi liburan. Kirim DM, kami jelaskan rutenya."),
+     "Perjalanannya pun sudah jadi liburan. Chat kami, rutenya kami jelaskan."),
     ("21", "Senin", "superior-bungalow/05-kamar-tempat-tidur.jpg", "38% 50%", "atas", "Superior Bungalow",
      "Kasur putih, cahaya lembut,", "saatnya tidur siang.",
      "Setelah seharian di laut, kamar yang tenang adalah hadiah terbaik."),
@@ -95,7 +95,7 @@ F = [
      "Bathtub di bawah atap kaca,", "langit ikut menemani.",
      "Hadiah kecil untuk diri sendiri setelah setahun bekerja keras."),
     ("25", "Jumat", "taman/07-meja-taman-bougenvil-a.jpg", "62% 50%", "atas", "25 Desember",
-     "Selamat Hari Natal", "bagi yang merayakan.",
+     "Damai di hati,", "hangat bersama keluarga.",
      "Salam hangat dari Selayar, semoga damai menyertai keluargamu."),
     ("26", "Sabtu", "resto/02-bakar-cumi-ayam.jpg", "50% 50%", "bawah", "Bajoy Beach Resto",
      "Cumi dan ayam di atas bara,", "aroma laut di udara.",
@@ -108,7 +108,7 @@ F = [
      "Pas untuk pelancong yang lebih banyak menghabiskan waktu di luar kamar."),
     ("29", "Selasa", "superior-bungalow/03-teras.jpg", "50% 50%", "bawah", "Superior Bungalow",
      "Teras terbuka lebar,", "pohon kelapa jadi pemandangan.",
-     "Masih bingung pilih kamar? Kirim DM, kami rekomendasikan yang paling cocok."),
+     "Masih bingung pilih kamar? Chat kami, kami rekomendasikan yang paling cocok."),
     ("30", "Rabu", "vip-superior-bungalow/10-teras-depan-pintu-kaca.jpg", "50% 50%", "atas", "VIP Superior Bungalow",
      "Kayu, kaca, dan hijau daun,", "rumah kecil di tengah taman.",
      "Ingin membuka tahun baru di tempat yang tenang? Masih ada waktu merencanakannya."),
@@ -119,49 +119,56 @@ F = [
 CTA = {"15", "31"}
 STRENGTH = {"pantai/02-perahu-nelayan-biru.jpg": 0.6, "pantai/03-pulau-di-seberang.jpg": 0.6}
 
-FONTS = '<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">'
+FONTS = '<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">'
+# Tata letak mengikuti contoh "Selamat pagi" dari pemilik akun (3 Des 2026): sapaan besar di atas, cerita + pill di bawah.
+BADGE = {"25": "Hari Natal", "31": "Siang terakhir 2026"}
+BULAN = "Desember 2026"
 CSS = """
 *{margin:0;padding:0;box-sizing:border-box}body{background:#bbb;font-family:Montserrat,sans-serif}
-.s{position:relative;overflow:hidden;width:1080px;height:1920px;margin:30px auto;background:#FBF4EC;color:#5A3E31}
+.s{position:relative;overflow:hidden;width:1080px;height:1920px;margin:30px auto;background:#5A3E31;color:#FBF4EC}
 .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.vt{position:absolute;left:0;right:0;top:0;height:640px;background:linear-gradient(180deg,rgba(18,92,108,.55),rgba(123,167,182,0))}
-.top{position:absolute;top:250px;left:0;right:0;display:flex;flex-direction:column;align-items:center;color:#FBF4EC;text-shadow:0 2px 14px rgba(0,0,0,.55)}
-.lg{width:190px;filter:drop-shadow(0 2px 8px rgba(0,0,0,.35))}
-.date{margin-top:22px;display:flex;align-items:center;gap:14px;font-weight:600;font-size:20px;letter-spacing:.34em;text-transform:uppercase}
-.date i{display:block;width:44px;height:1px;background:#FBF4EC;opacity:.85}
-.card{position:absolute;left:60px;right:60px;bottom:270px;text-align:center;color:#FBF4EC;
-  text-shadow:0 2px 4px rgba(8,48,58,.55),0 4px 22px rgba(8,48,58,.7)}
-.tg{position:absolute;left:0;right:0;bottom:0;height:1150px;background:linear-gradient(0deg,rgba(18,92,108,.86) 0%,rgba(34,118,134,.70) 36%,rgba(123,167,182,.38) 66%,rgba(123,167,182,0) 100%)}
-.atas .tg{bottom:auto;top:0;background:linear-gradient(180deg,rgba(18,92,108,.86) 0%,rgba(34,118,134,.70) 36%,rgba(123,167,182,.38) 66%,rgba(123,167,182,0) 100%)}
-.sun{display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:22px}
-.sun i{display:block;width:80px;height:2px;background:#FDB15D}
-.sun svg{width:40px;height:40px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))}
-.lb{font-weight:700;font-size:21px;letter-spacing:.32em;text-transform:uppercase;color:#FFD38A;margin-bottom:20px}
-.l1{font-family:'Playfair Display',serif;font-weight:500;font-size:62px;line-height:1.16;color:#FBF4EC}
-.l2{font-family:'Playfair Display',serif;font-style:italic;font-weight:500;font-size:56px;line-height:1.2;color:#FFD38A;margin-top:6px}
-.ss{margin:28px auto 0;max-width:860px;padding-top:26px;border-top:1px solid rgba(251,244,236,.55);font-weight:600;font-size:31px;line-height:1.45;color:#FBF4EC}
-.vb{position:absolute;left:0;right:0;bottom:0;height:640px;background:linear-gradient(0deg,rgba(18,92,108,.55),rgba(123,167,182,0))}
-.atas .card{bottom:auto;top:250px}.atas .top{top:auto;bottom:270px}
-.ht{margin-top:22px;font-weight:700;font-size:21px;letter-spacing:.18em;color:#FFD38A}
+.gt{position:absolute;left:0;right:0;top:0;height:780px;background:linear-gradient(180deg,rgba(52,34,24,.50),rgba(52,34,24,.28) 55%,rgba(52,34,24,0))}
+.gb{position:absolute;left:0;right:0;bottom:0;height:980px;background:linear-gradient(0deg,rgba(52,34,24,.66),rgba(52,34,24,.45) 50%,rgba(52,34,24,0))}
+.sh{text-shadow:0 2px 6px rgba(30,18,10,.5),0 4px 26px rgba(30,18,10,.55)}
+.hd{position:absolute;top:172px;left:0;right:0;display:flex;flex-direction:column;align-items:center;text-align:center}
+.lg{width:250px;filter:drop-shadow(0 2px 10px rgba(0,0,0,.35))}
+.kk{margin-top:34px;font-weight:700;font-size:22px;letter-spacing:.34em;text-transform:uppercase}
+.gr{margin-top:14px;font-family:'Playfair Display',serif;font-weight:500;font-size:128px;line-height:1;letter-spacing:-.01em}
+.gr em{font-style:italic;color:#FDB15D}
+.dt{margin-top:22px;font-weight:800;font-size:25px;letter-spacing:.2em;text-transform:uppercase}
+.bd{margin-top:20px;padding:12px 30px 11px;border-radius:40px;background:linear-gradient(90deg,#FF8A5C,#FDB15D);
+  font-weight:800;font-size:20px;letter-spacing:.2em;text-transform:uppercase;color:#FFF;text-shadow:0 1px 3px rgba(140,60,20,.35);box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.ft{position:absolute;left:70px;right:70px;bottom:256px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.orn{display:flex;align-items:center;gap:16px;margin-bottom:30px}
+.orn i{display:block;width:92px;height:2px;background:#FDB15D;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.orn b{width:10px;height:10px;transform:rotate(45deg);border:2px solid #FDB15D}
+.l1{font-family:'Playfair Display',serif;font-size:64px;line-height:1.14}
+.l2{font-family:'Playfair Display',serif;font-style:italic;font-size:62px;line-height:1.16;color:#FDB15D;margin-top:4px}
+.ss{margin-top:24px;max-width:900px;font-weight:600;font-size:29px;line-height:1.45}
+.pl{margin-top:30px;display:flex;align-items:center;gap:16px;padding:16px 38px 15px;border-radius:50px;background:rgba(251,244,236,.96);
+  box-shadow:0 8px 24px rgba(0,0,0,.22);color:#5A3E31;text-shadow:none}
+.pl span{font-weight:700;font-size:21px;letter-spacing:.2em;text-transform:uppercase}
+.pl b{font-family:'Playfair Display',serif;font-weight:500;font-size:38px;color:#E0703F;letter-spacing:.01em}
+.pl svg{width:34px;height:34px}
+.lc{margin-top:22px;font-weight:700;font-size:19px;letter-spacing:.3em;text-transform:uppercase}
 """
-SUN = ('<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="7" fill="#FDB15D"/>'
-       + "".join(f'<line x1="20" y1="4" x2="20" y2="9" stroke="#FDB15D" stroke-width="2.2" stroke-linecap="round" transform="rotate({k*45} 20 20)"/>' for k in range(8))
-       + '</svg>')
-LOGO = "../assets/logo-sunari-cream.png"
+SUNI = ('<svg viewBox="0 0 40 40"><path d="M6 27h28" stroke="#FF8A5C" stroke-width="2.6" stroke-linecap="round"/>'
+        '<path d="M12 27a8 8 0 0 1 16 0" fill="#FDB15D"/>'
+        + "".join(f'<line x1="20" y1="9" x2="20" y2="13" stroke="#FF8A5C" stroke-width="2.4" stroke-linecap="round" transform="rotate({r} 20 27)"/>' for r in (-70, -35, 0, 35, 70))
+        + '</svg>')
+LOGO = "../assets/logo-sunari-color-dark.png"
 T = []
 for d, day, img, pos, lay, lb, a, b, ss in F:
-    atas = lay == "atas"
     src = grade_siang(img, STRENGTH.get(img, 1.0))
-    extra = ""
-    if d in CTA:
-        extra = ('<div style="margin-top:22px;font-weight:600;font-size:18px;letter-spacing:.34em;color:#FDB15D">RESERVASI VIA WHATSAPP</div>'
-                 '<div style="font-family:\'Playfair Display\',serif;font-size:58px;margin-top:6px;color:#FBF4EC">0821-8903-3044</div>')
-    T.append(f'''<div class="s{' atas' if atas else ''}" id="siang-{int(d):02d}des"><img class="bg" src="{src}" style="object-position:{pos}" alt="">
-  <div class="{'vb' if atas else 'vt'}"></div>
-  <div class="top"><img class="lg" src="{LOGO}" alt=""><div class="date"><i></i>{day} · {d} Des<i></i></div></div>
-  <div class="tg"></div>
-  <div class="card"><div class="sun"><i></i>{SUN}<i style="transform:scaleX(-1)"></i></div>
-    <div class="lb">{lb}</div><div class="l1">{a}</div><div class="l2">{b}</div><div class="ss">{ss}</div>{extra}
-    <div class="ht">#siangdisunari</div></div></div>''')
+    greet = 'Selamat <em>Natal.</em>' if d == "25" else 'Selamat <em>siang.</em>'
+    badge = BADGE.get(d, lb)
+    T.append(f'''<div class="s" id="siang-{int(d):02d}des"><img class="bg" src="{src}" style="object-position:{pos}" alt="">
+  <div class="gt"></div><div class="gb"></div>
+  <div class="hd sh"><img class="lg" src="{LOGO}" alt=""><div class="kk">Siang di SunaRi</div>
+    <div class="gr">{greet}</div><div class="dt">{day} · {d} {BULAN}</div><div class="bd">{badge}</div></div>
+  <div class="ft sh"><div class="orn"><i></i><b></b><i></i></div>
+    <div class="l1">{a}</div><div class="l2">{b}</div><div class="ss">{ss}</div>
+    <div class="pl">{SUNI}<span>Reservasi WA</span><b>0821-8903-3044</b></div>
+    <div class="lc">Pantai Sunari · Selayar</div></div></div>''')
 (H / "siang_story.html").write_text(f'<!doctype html><html lang="id"><head><meta charset="utf-8">{FONTS}<style>{CSS}</style></head><body>{"".join(T)}</body></html>')
 print(len(T), "frames")
