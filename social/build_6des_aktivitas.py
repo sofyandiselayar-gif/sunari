@@ -14,12 +14,12 @@ A = [("Kano saat senja", 'Mendayung <i>menuju matahari.</i>', "Kano tunggal Rp50
       "aktivitas/05-ayunan-raksasa-senja.jpg", "50% 55%"),
      ("Menikmati senja", 'Senja <i>tepat di depan mata.</i>', "Duduk santai di tepi pantai. Pada bulan Desember, matahari terbenam sekitar pukul 18.00 sampai 18.15 WITA.",
       "senja/127-berdua-di-bawah-payung-matahari-bulat-1755.jpg", "50% 50%"),
-     ("Tur Pulau Gusung", 'Terlihat <i>dari Pantai Sunari.</i>', "Snorkeling di Liang Kareta dan Jekneia, lalu menjelajah Gua Balojaha bersama kapten kapal berpengalaman.",
-      "pantai/03-pulau-di-seberang.jpg", "50% 62%"),
-     ("Tur Pulau Bahuluang", 'Berjalan di atas <i>pasir timbul.</i>', "Snorkeling di Makam Karang, menyusuri pasir timbul saat air surut, dan menjelajah Gua Lipang.",
-      "bahuluang/12-berjalan-di-pasir-timbul.jpg", "50% 55%"),
-     ("Polassi dan Tambolongan", 'Mendaki <i>Bukit Nane.</i>', "Pendakian ringan sekitar 15 menit dengan laut di segala arah, lalu snorkeling dan bersantai di pasir timbul Tambolongan.",
-      "polassi-tambolongan/07-punggung-bukit-nane-dan-teluk.jpg", "50% 50%"),
+     ("Membaca buku", 'Membaca, <i>ditemani angin laut.</i>', "Pilih meja favorit di taman, buka buku yang lama tertunda, dan biarkan waktu berjalan pelan.",
+      "taman/05-meja-taman-view-laut-gazebo.jpg", "50% 55%"),
+     ("Berjemur", 'Hangatnya <i>matahari Selayar.</i>', "Rebahan di kursi santai di bawah pohon ketapang, dengan suara ombak sebagai musik latar.",
+      "pantai/04-kursi-santai-bawah-pohon.jpg", "50% 60%"),
+     ("Bersantai di teras", 'Tanpa jadwal, <i>tanpa buru&#8209;buru.</i>', "Secangkir kopi di teras bungalow, laut biru tepat di depan mata. Liburan memang seharusnya sesederhana ini.",
+      "vip-standard-bungalow/02-teras-view-pantai.jpg", "50% 55%"),
      ("Senja Dinner", 'Makan malam <i>di tepi pantai.</i>', "Ikan bakar dan hidangan laut dari Bajoy Beach Resto di taman menghadap laut. Pesan sehari sebelumnya.",
       "resto/05-makan-malam-taman.jpg", "50% 55%")]
 for n, (k, t, body, src, pos) in enumerate(A, start=2):
