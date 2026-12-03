@@ -32,8 +32,8 @@ F = [
      "Matahari tinggi, langit bersih,", "pintu kayu sudah terbuka.",
      "Bayangkan siang seperti ini jadi bagian dari liburan akhir tahunmu."),
     ("4", "Jumat", "pantai/03-pulau-di-seberang.jpg", "50% 50%", "bawah", "Pantai Sunari",
-     "Laut tenang di depan mata,", "Gusung di garis cakrawala.",
-     "Pemandangan ini cuma beberapa langkah dari bungalowmu."),
+     "Lautnya tenang, airnya biru,", "Gusung tampak di seberang.",
+     "Keluar dari bungalow, jalan sebentar, pemandangan ini sudah di depanmu."),
     ("5", "Sabtu", "taman/05-meja-taman-view-laut-gazebo.jpg", "38% 50%", "atas", "Dari taman ke pantai",
      "Dua kursi kayu,", "satu obrolan yang panjang.",
      "Ajak orang tersayang, sudut ini pas untuk berdua."),
@@ -121,8 +121,11 @@ STRENGTH = {"pantai/02-perahu-nelayan-biru.jpg": 0.6, "pantai/03-pulau-di-sebera
 
 FONTS = '<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">'
 # Tata letak mengikuti contoh "Selamat pagi" dari pemilik akun (3 Des 2026): sapaan besar di atas, cerita + pill di bawah.
-BADGE = {"25": "Hari Natal", "31": "Siang terakhir 2026"}
+BADGE = {"4": "Pulau Gusung di seberang", "25": "Hari Natal", "31": "Siang terakhir 2026"}
 BULAN = "Desember 2026"
+# geser foto naik (zoom ringan dari bawah) supaya objek utama tidak tertutup teks bawah
+ZOOM = {"4": "transform:scale(1.25);transform-origin:50% 100%"}
+GREET = {"4": 'Pantai <em>Sunari.</em>', "25": 'Selamat <em>Natal.</em>'}
 CSS = """
 *{margin:0;padding:0;box-sizing:border-box}body{background:#bbb;font-family:Montserrat,sans-serif}
 .s{position:relative;overflow:hidden;width:1080px;height:1920px;margin:30px auto;background:#5A3E31;color:#FBF4EC}
@@ -160,9 +163,9 @@ LOGO = "../assets/logo-sunari-color-dark.png"
 T = []
 for d, day, img, pos, lay, lb, a, b, ss in F:
     src = grade_siang(img, STRENGTH.get(img, 1.0))
-    greet = 'Selamat <em>Natal.</em>' if d == "25" else 'Selamat <em>siang.</em>'
+    greet = GREET.get(d, 'Selamat <em>siang.</em>')
     badge = BADGE.get(d, lb)
-    T.append(f'''<div class="s" id="siang-{int(d):02d}des"><img class="bg" src="{src}" style="object-position:{pos}" alt="">
+    T.append(f'''<div class="s" id="siang-{int(d):02d}des"><img class="bg" src="{src}" style="object-position:{pos};{ZOOM.get(d, '')}" alt="">
   <div class="gt"></div><div class="gb"></div>
   <div class="hd sh"><img class="lg" src="{LOGO}" alt=""><div class="kk">Siang di SunaRi</div>
     <div class="gr">{greet}</div><div class="dt">{day} · {d} {BULAN}</div><div class="bd">{badge}</div></div>
