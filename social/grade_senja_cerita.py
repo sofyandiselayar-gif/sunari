@@ -15,8 +15,8 @@ def hsv2rgb(h, s, v):
     for k, (x, y, z) in enumerate([(v, t, p), (q, v, p), (p, v, t), (p, q, v), (t, p, v), (v, p, q)]):
         m = i == k; out[m] = np.stack([x[m], y[m], z[m]], -1)
     return out
-def grade(src, s):
-    im = ImageOps.exif_transpose(Image.open(R / src)).convert("RGB"); im.thumbnail((1800, 1800))
+def grade(src, s, maxsz=1800):
+    im = ImageOps.exif_transpose(Image.open(R / src)).convert("RGB"); im.thumbnail((maxsz, maxsz))
     a = np.asarray(im, float) / 255
     a = a * (1 + s * np.array([0.05, 0.0, -0.10]))                          # white balance hangat
     a = np.clip(a, 0, 1)

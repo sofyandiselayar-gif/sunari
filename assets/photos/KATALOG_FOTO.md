@@ -7,7 +7,7 @@ Semua foto asli, sudah diputar sesuai orientasi dan diperkecil ke maks. 2400 px 
 ## Kamar (5 tipe)
 `superior-bungalow/` · `vip-superior-bungalow/` · `family-superior-bungalow/` · `standard-bungalow/` · `vip-standard-bungalow/` ✅
 
-## Senja: `senja/` (85 foto)
+## Senja: `senja/` (103 foto)
 ✅ kecuali 01–02 dan 26 ✂️ (cap tanggal). Wajah tidak terlihat (siluet), aman dipakai.
 
 Tambahan 20 Nov 2026:
@@ -93,9 +93,34 @@ Tidak disimpan: foto resto dengan wajah tamu terlihat, foto kaus bergambar wajah
 |---|---|---|
 | `senja/84-afterglow-gazebo-lampu-tamu.jpg` | Afterglow biru-jingga-merah muda, gazebo bambu berlampu & ayunan, lampu gantung, tamu bersantai di tepi pantai | 👤 ada anak kecil & beberapa wajah samar: pakai ukuran kecil/crop, atau dengan izin |
 
+### Senja 3 Des 2026, 17.51–18.04 WITA (ditambahkan 3 Des 2026)
+Jam dari EXIF kamera. Versi siap pakai (horizon lurus, warna SunaRi, crop 4:5 & 9:16 dengan subjek di tengah) ada di `graded/senja__<nama>.jpg`, `…__4x5.jpg`, `…__9x16.jpg`. Dibuat dengan `social/prep_foto_3des.py`. Horizon 87, 98, 101 dan 102 sudah diluruskan.
+| File | Jam | Isi | Status |
+|---|---|---|---|
+| `senja/85-meja-bundar-bingkai-pohon.jpg` | 17.51 | Meja bundar & dua kursi di pasir, dibingkai dua batang pohon, matahari di atas laut, dua tamu di bibir pantai | ✅ (dari belakang) · di kanan ada dayung & pelampung |
+| `senja/86-kursi-santai-jalur-cahaya.jpg` | 17.52 | Dua kursi santai kayu, jalur cahaya di laut, tamu di bar kayu | ✅ (siluet) |
+| `senja/87-bar-kayu-tamu-menghadap-laut.jpg` | 17.53 | Bar kayu tepi pantai, tamu berkaus oranye menghadap matahari | ✅ (dari belakang) |
+| `senja/88-siluet-tamu-tirai-matahari.jpg` | 17.55 | Siluet tamu, tirai & matahari bulat (ada pantulan lensa ungu di kepala) | ✅ (siluet) |
+| `senja/89-meja-bundar-tepi-pantai.jpg` | 17.54 | Meja bundar di tepi pantai, matahari terbenam, tiga tamu kecil di kejauhan | ✅ |
+| `senja/90-kelapa-muda-dan-es-kopi.jpg` | 17.53 | Kelapa muda & es kopi di meja kayu, tangan memotret senja | ⚠️ ada bungkus rokok di kiri: pakai versi crop |
+| `senja/91-matahari-di-balik-awan.jpg` | 17.58 | Matahari bulat di balik awan, laut keemasan, siluet daun | ✅ |
+| `senja/92-siluet-kayak-tepi-pantai.jpg` | 18.01 | Siluet staf/tamu menarik kayak, langit jingga | ✅ (siluet) |
+| `senja/93-tamu-merekam-kayak-a.jpg` | 18.01 | Tiga tamu berhijab merekam dengan gimbal, kayak di laut | ✅ (siluet) |
+| `senja/94-tamu-merekam-kayak-b.jpg` | 18.01 | Sama dengan 93, pendayung mengangkat dayung | ✅ (siluet) · pasangan mirip 93/94 |
+| `senja/95-awan-jingga-a-frame-potret.jpg` | 18.02 | Awan jingga menjulang di atas tiga bungalow A-frame, pohon kelapa, 3:4 potret | ✅ tanpa orang |
+| `senja/96-awan-jingga-a-frame-kelapa.jpg` | 18.02 | Sama, lebih lebar: kelapa tinggi, berkas cahaya jingga, taman bunga | ✅ tanpa orang |
+| `senja/97-siluet-menarik-kayak.jpg` | 18.01 | Siluet menarik kayak ke pasir, laut keemasan | ✅ (siluet) |
+| `senja/98-makan-senja-lampu-gantung-a.jpg` | 18.02 | Lima tamu makan di taman tepi laut, lampu gantung, payung tertutup | 👤 wajah samping terlihat: perlu izin |
+| `senja/99-makan-senja-taman-kelapa.jpg` | 18.02 | Rombongan yang sama, lebih lebar dengan pohon kelapa & langit bergaris | ✅ (wajah kecil) |
+| `senja/100-bingkai-daun-afterglow.jpg` | 18.03 | Afterglow dibingkai batang & daun ketapang, tanpa orang | ✅ latar quote |
+| `senja/101-makan-senja-lampu-gantung-b.jpg` | 18.02 | Seperti 98, beda gerak | 👤 perlu izin · pasangan mirip 98/101 |
+| `senja/102-kursi-santai-afterglow.jpg` | 18.03 | Dua kursi santai menghadap afterglow, tamu memotret di bibir pantai | ✅ (siluet) |
+
+Bukti jam: 3 Des 2026 matahari di atas laut pukul 17.51–17.55, menyentuh cakrawala sekitar 17.58, afterglow 18.01–18.04.
+
 Pasangan mirip (60/61, 66/67): pakai salah satu dalam satu seri, atau beda crop.
 
-**Ringkasan jam matahari menyentuh/dekat cakrawala (Jun–Sep 2026):** 29 Jun 17.47 · 7 Jul 17.51–17.52 · 13 Jul 17.56 · 10–11 Agu 17.55–17.58 · 24–28 Agu 17.43–17.51 · 3–4 Sep 17.51–17.53 · 19 Sep 17.51 · 11–19 Sep 17.48–17.54 (foto baru) · afterglow/blue hour 24 Agu 18.07, 11 Sep 18.14–18.15, 13 Sep 18.10.
+**Ringkasan jam matahari menyentuh/dekat cakrawala (Jun–Sep 2026):** 29 Jun 17.47 · 7 Jul 17.51–17.52 · 13 Jul 17.56 · 10–11 Agu 17.55–17.58 · 24–28 Agu 17.43–17.51 · 3–4 Sep 17.51–17.53 · 19 Sep 17.51 · 11–19 Sep 17.48–17.54 (foto baru) · 3 Des 17.51–17.58 · afterglow/blue hour 3 Des 18.01–18.04, 24 Agu 18.07, 11 Sep 18.14–18.15, 13 Sep 18.10.
 
 ## Pantai & Taman
 | File | Isi | Status | Cocok untuk |
@@ -138,6 +163,8 @@ Pasangan mirip (60/61, 66/67): pakai salah satu dalam satu seri, atau beda crop.
 | `aktivitas/06-ayunan-gaun-merah-senja.jpg` | Siluet tamu bergaun merah di ayunan raksasa, langit afterglow & pohon kelapa, 9:16 | ✅ (dari belakang) | Story, Reels, highlight "Ayunan Raksasa" |
 | `aktivitas/07-ayunan-gaun-merah-tengah.jpg` | Ayunan dari belakang, gaun berkibar, matahari di cakrawala, 9:16 | ✅ | Sampul highlight/Reels, panduan senja (spot ayunan) |
 | `aktivitas/08-ayunan-gaun-merah-kelapa.jpg` | Ayunan, gaun berkibar, pohon kelapa di kanan, 9:16 | ✅ | Story panduan senja, feed |
+| `aktivitas/09-dayung-kayak-sore.jpg` | Pendayung di kayak oranye, laut keemasan sore (3 Des, 17.56) | ✅ (dari belakang) | Konten sewa kayak. Versi siap pakai di `graded/aktivitas__09-*` |
+| `aktivitas/10-menarik-kayak-ke-laut.jpg` | Menarik kayak oranye ke air, pulau di seberang (3 Des, 17.56) | ⚠️ ada sampah & botol di garis pantai bawah: pakai versi crop `graded/aktivitas__10-*` | Konten sewa kayak |
 | `aktivitas/04-perahu-wisata.jpg` | Perahu wisata "Selayar Traveling" | 👤 ❓ | Perahu milik operator lain; jangan diklaim sebagai layanan SunaRi tanpa konfirmasi kerja sama |
 
 ## Tur Pulau Gusung: `gusung/` (6 foto milik SunaRi, ditambahkan 20 Nov 2026)
