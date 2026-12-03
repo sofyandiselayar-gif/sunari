@@ -4,6 +4,7 @@ Run: python3 social/build_rencanakan_liburan.py && node social/render_ig.js soci
 import pathlib
 from ig_kit import page, img, LOGO_D
 H = pathlib.Path(__file__).parent
+# payung di tengah: tiang payung di x=760 px foto sumber, diperbesar 0,914x (tetap diperkecil dari sumber)
 FOTO = "senja/154-payung-dan-kursi-kosong-menghadap-matahari-1751.jpg"
 EXTRA = """<style>
 .pc{position:absolute;left:0;right:0;text-align:center;color:#FBF4EC;z-index:2}
@@ -19,10 +20,10 @@ EXTRA = """<style>
 def poster(id, pos, story):
     top, bot = (290, 1570) if story else (44, 1296)
     sh = ("background:linear-gradient(180deg,rgba(40,24,14,.45) 0%,rgba(40,24,14,0) 30%,rgba(40,24,14,0) 52%,rgba(20,12,6,.6) 76%,rgba(20,12,6,.82) 100%)")
-    return f'''<div class="t{' s' if story else ''}" id="{id}">{img(FOTO, pos, "bg")}<div class="sh" style="{sh}"></div>
+    return f'''<div class="t{' s' if story else ''}" id="{id}">{img(FOTO, "50% 50%", "bg", f"inset:auto;left:-154px;top:{pos}px;width:1234px;height:auto;object-fit:fill")}<div class="sh" style="{sh}"></div>
   <div class="pc" style="top:{top}px;{'' if story else '--h:72px'}"><div class="k">Rencanakan</div><div class="h">Liburan <i>berikutnya.</i></div></div>
   <div class="pc" style="bottom:{1920 - bot if story else 1350 - bot}px"><img class="lg2" src="{LOGO_D}" alt="">
     <div class="ln"><b></b><span class="dot"></span><b></b></div><div class="tg">Tempat senja pulang</div></div></div>'''
-html = page([poster("rencanakan-liburan-feed", "50% 56%", False), poster("rencanakan-liburan-story", "50% 50%", True)])
+html = page([poster("rencanakan-liburan-feed", -389, False), poster("rencanakan-liburan-story", -91, True)])
 (H / "rencanakan-liburan.html").write_text(html.replace("</head>", EXTRA + "</head>", 1), encoding="utf-8")
 print("ok")
