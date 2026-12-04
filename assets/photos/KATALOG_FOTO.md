@@ -61,6 +61,12 @@ Jam dari nama file kamera (tahun di nama file: 2025).
 | `senja/90-meja-bar-kursi-kayu-menghadap-laut-1710.jpg` | Meja bar panjang & kursi kayu menghadap laut, matahari di sela daun ketapang, batang kelapa | 4 Des 2026 17.10 | ✅ (tanpa orang) |
 | `aktivitas/09-staf-bantu-naik-ayunan-raksasa-1730.jpg` | Staf membantu tamu naik ayunan raksasa (tangga besi, staf pegang tali), laut & pulau | 4 Des 2026 17.30 | 👤 wajah tamu & staf terlihat, pastikan izin tamu |
 | `senja/91-kayak-pulang-matahari-terbenam-1757.jpg` | Matahari bulat di atas cakrawala, siluet kayak pulang, pelampung & rompi di tiang, daun ketapang | 4 Des 2026 17.57 | ✅ (siluet) |
+| `senja/92-gazebo-ayunan-kelapa-1759.jpg` | Siluet gazebo bambu, tamu, ayunan & tiga kelapa, langit jingga | 4 Des 2026 17.59 | ✅ (siluet) |
+| `senja/93-matahari-bingkai-gazebo-1759.jpg` | Matahari dibingkai tiang gazebo, siluet tamu memotret | 4 Des 2026 17.59 | ✅ (siluet) |
+| `senja/94-kursi-santai-gelas-matahari-1802.jpg` | Dua kursi santai kayu & gelas, matahari di cakrawala (lanskap 4:3) | 4 Des 2026 18.02 | ✅ (tamu kecil di kiri) |
+| `senja/95-langit-jingga-daun-1810.jpg` | Langit jingga bergaris awan, laut, daun ketapang di kiri (lanskap 4:3) | 4 Des 2026 18.10 | ✅ |
+| `senja/96-ayunan-siluet-dekat-1817.jpg` | Siluet pria di ayunan dari dekat, langit merah-kelabu | 4 Des 2026 18.17 | ✅ (siluet) |
+| `senja/97-ayunan-kelapa-blue-hour-1817.jpg` | Ayunan di antara kelapa, blue hour, tangga besi | 4 Des 2026 18.17 | ✅ (siluet) |
 | `senja/57-matahari-cakrawala-emas-1753.jpg` | Matahari setengah di cakrawala, laut keemasan, **tanpa orang** | 11 Sep 17.53 | ✅ |
 | `senja/58-kayak-double-tamu-1751.jpg` | Dua tamu di kayak double, matahari di atas cakrawala | 12 Sep 17.51 | 👤 (wajah samar terlihat) |
 | `senja/59-makan-senja-payung-1810.jpg` | **Landscape**: tamu makan di bawah payung, afterglow kuning, Pulau Gusung di kanan | 13 Sep 18.10 | ✅ (siluet) |
