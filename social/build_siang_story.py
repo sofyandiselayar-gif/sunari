@@ -31,9 +31,9 @@ F = [
     ("3", "Kamis", "superior-bungalow/02-eksterior-depan.jpg", "50% 40%", "bawah", "Selamat siang dari SunaRi",
      "Matahari tinggi, langit bersih,", "pintu kayu sudah terbuka.",
      "Bayangkan siang seperti ini jadi bagian dari liburan akhir tahunmu."),
-    ("4", "Jumat", "pantai/03-pulau-di-seberang.jpg", "50% 50%", "bawah", "Pantai Sunari",
-     "Lautnya tenang, airnya biru,", "Gusung tampak di seberang.",
-     "Keluar dari bungalow, jalan sebentar, pemandangan ini sudah di depanmu."),
+    ("4", "Jumat", "vip-standard-bungalow/03-teras-samping.jpg", "82% 50%", "bawah", "VIP Standard Bungalow",
+     "Teras kayu menghadap pantai,", "laut biru di ujung pandang.",
+     "Buka pintu kamar, pantainya sudah ada di depan teras."),
     ("5", "Sabtu", "taman/05-meja-taman-view-laut-gazebo.jpg", "38% 50%", "atas", "Dari taman ke pantai",
      "Dua kursi kayu,", "satu obrolan yang panjang.",
      "Ajak orang tersayang, sudut ini pas untuk berdua."),
@@ -121,10 +121,10 @@ STRENGTH = {"pantai/02-perahu-nelayan-biru.jpg": 0.6, "pantai/03-pulau-di-sebera
 
 FONTS = '<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">'
 # Tata letak mengikuti contoh "Selamat pagi" dari pemilik akun (3 Des 2026): sapaan besar di atas, cerita + pill di bawah.
-BADGE = {"4": "Pulau Gusung di seberang", "25": "Hari Natal", "31": "Siang terakhir 2026"}
+BADGE = {"4": "Teras view pantai", "25": "Hari Natal", "31": "Siang terakhir 2026"}
 BULAN = "Desember 2026"
 # geser foto naik (zoom ringan dari bawah) supaya objek utama tidak tertutup teks bawah
-ZOOM = {"4": "transform:scale(1.25);transform-origin:50% 100%"}
+ZOOM = {}
 GREET = {"4": 'Pantai <em>Sunari.</em>', "25": 'Selamat <em>Natal.</em>'}
 CSS = """
 *{margin:0;padding:0;box-sizing:border-box}body{background:#bbb;font-family:Montserrat,sans-serif}
