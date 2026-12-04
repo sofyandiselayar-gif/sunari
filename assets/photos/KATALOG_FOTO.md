@@ -118,6 +118,7 @@ Pasangan mirip (60/61, 66/67): pakai salah satu dalam satu seri, atau beda crop.
 | `taman/07-meja-taman-bougenvil-a.jpg` | Meja bundar & kursi kayu, bougenvil ungu di depan | Feed, katalog |
 | `taman/08`–`11-meja-taman-*.jpg` | Variasi meja taman dengan kamboja & bungalow A-frame (08/09 mirip, 10/11 persegi) | Pakai salah satu per seri |
 | `taman/12-meja-taman-portrait.jpg` | Versi potret 9:16, dibingkai batang palem & kamboja | Story, Reels |
+| `taman/13-jalan-setapak-kamboja-a-frame-1559.jpg` | Jalan setapak batu berpola bulat, kamboja, kelapa, atap bungalow ilalang, langit biru (4 Des 2026, 15.59 WITA) | Story update sore, slow living, Reels |
 
 ## Resto: Bajoy Beach Resto
 | File | Isi | Status | Cocok untuk |
