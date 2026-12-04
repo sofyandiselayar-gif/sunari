@@ -60,6 +60,7 @@ Jam dari nama file kamera (tahun di nama file: 2025).
 | `senja/56-drone-kelapa-payung-1749.jpg` | Batang kelapa, payung, drone di langit, matahari & jalur cahaya | 11 Sep 17.49 | ✅ (siluet) |
 | `senja/90-meja-bar-kursi-kayu-menghadap-laut-1710.jpg` | Meja bar panjang & kursi kayu menghadap laut, matahari di sela daun ketapang, batang kelapa | 4 Des 2026 17.10 | ✅ (tanpa orang) |
 | `aktivitas/09-staf-bantu-naik-ayunan-raksasa-1730.jpg` | Staf membantu tamu naik ayunan raksasa (tangga besi, staf pegang tali), laut & pulau | 4 Des 2026 17.30 | 👤 wajah tamu & staf terlihat, pastikan izin tamu |
+| `senja/91-kayak-pulang-matahari-terbenam-1757.jpg` | Matahari bulat di atas cakrawala, siluet kayak pulang, pelampung & rompi di tiang, daun ketapang | 4 Des 2026 17.57 | ✅ (siluet) |
 | `senja/57-matahari-cakrawala-emas-1753.jpg` | Matahari setengah di cakrawala, laut keemasan, **tanpa orang** | 11 Sep 17.53 | ✅ |
 | `senja/58-kayak-double-tamu-1751.jpg` | Dua tamu di kayak double, matahari di atas cakrawala | 12 Sep 17.51 | 👤 (wajah samar terlihat) |
 | `senja/59-makan-senja-payung-1810.jpg` | **Landscape**: tamu makan di bawah payung, afterglow kuning, Pulau Gusung di kanan | 13 Sep 18.10 | ✅ (siluet) |
