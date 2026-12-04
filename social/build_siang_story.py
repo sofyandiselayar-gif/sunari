@@ -125,7 +125,7 @@ BADGE = {"4": "Teras view pantai", "25": "Hari Natal", "31": "Siang terakhir 202
 BULAN = "Desember 2026"
 # geser foto naik (zoom ringan dari bawah) supaya objek utama tidak tertutup teks bawah
 ZOOM = {}
-GREET = {"4": 'Pantai <em>Sunari.</em>', "25": 'Selamat <em>Natal.</em>'}
+GREET = {"4": '<span class="gn"><span>SunaRi Beach Resort</span><span class="gs"><i></i><em>Selayar</em><i></i></span></span>', "25": 'Selamat <em>Natal.</em>'}
 CSS = """
 *{margin:0;padding:0;box-sizing:border-box}body{background:#bbb;font-family:Montserrat,sans-serif}
 .s{position:relative;overflow:hidden;width:1080px;height:1920px;margin:30px auto;background:#5A3E31;color:#FBF4EC}
@@ -138,6 +138,9 @@ CSS = """
 .kk{margin-top:34px;font-weight:700;font-size:22px;letter-spacing:.34em;text-transform:uppercase}
 .gr{margin-top:14px;font-family:'Playfair Display',serif;font-weight:500;font-size:128px;line-height:1;letter-spacing:-.01em}
 .gr em{font-style:italic;color:#FDB15D}
+.gn{display:flex;flex-direction:column;align-items:center;font-size:72px;line-height:1.1;letter-spacing:.01em;margin:6px 0 2px}
+.gs{display:flex;align-items:center;gap:22px;margin-top:2px}
+.gs i{display:block;width:90px;height:1.5px;background:#FDB15D;box-shadow:0 1px 4px rgba(0,0,0,.35)}
 .dt{margin-top:22px;font-weight:800;font-size:25px;letter-spacing:.2em;text-transform:uppercase}
 .bd{margin-top:20px;padding:12px 30px 11px;border-radius:40px;background:linear-gradient(90deg,#FF8A5C,#FDB15D);
   font-weight:800;font-size:20px;letter-spacing:.2em;text-transform:uppercase;color:#FFF;text-shadow:0 1px 3px rgba(140,60,20,.35);box-shadow:0 6px 18px rgba(0,0,0,.18)}
