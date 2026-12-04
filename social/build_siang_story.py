@@ -164,6 +164,26 @@ CSS = """
 .pl b{font-family:'Playfair Display',serif;font-weight:500;font-size:38px;color:#E0703F;letter-spacing:.01em}
 .pl svg{width:34px;height:34px}
 .lc{margin-top:22px;font-weight:700;font-size:19px;letter-spacing:.3em;text-transform:uppercase}
+.ed .ge{position:absolute;left:0;right:0;top:0;height:1250px;background:linear-gradient(180deg,rgba(52,34,24,.52),rgba(52,34,24,.36) 60%,rgba(52,34,24,0))}
+.ed .gf{position:absolute;left:0;right:0;bottom:0;height:760px;background:linear-gradient(0deg,rgba(52,34,24,.72),rgba(52,34,24,.5) 45%,rgba(52,34,24,0))}
+.ed .nv{position:absolute;top:250px;left:150px;right:150px;display:flex;align-items:center;gap:84px;font-weight:700;font-size:27px}
+.ed .nv .on{color:#FDB15D;position:relative}.ed .nv .on:after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:2px;background:#FDB15D}
+.ed .nv .dots{margin-left:auto;letter-spacing:.08em;font-size:30px}
+.ed .ht{position:absolute;top:372px;left:166px;font-weight:600;font-size:24px;letter-spacing:.2em}
+.ed .bx{position:absolute;top:416px;left:124px;width:156px;height:404px;background:rgba(251,244,236,.2);border-left:2px solid rgba(253,177,93,.85)}
+.ed .tt{position:absolute;top:450px;left:168px;font-family:'Playfair Display',serif;font-weight:500;font-size:100px;line-height:1.04;letter-spacing:-.005em}
+.ed .tt em{font-style:italic;color:#FDB15D}
+.ed .bo{position:absolute;top:694px;left:172px;right:96px;font-weight:500;font-size:26px;line-height:1.55}
+.ed .r1,.ed .r2{position:absolute;left:150px;right:150px;display:flex;justify-content:space-between;align-items:flex-end}
+.ed .r1{top:905px}.ed .r2{top:1040px}
+.ed .ic{width:34px;height:34px;display:block;margin-bottom:10px}
+.ed .r1 b{font-weight:800;font-size:27px;letter-spacing:.02em}
+.ed .rt{text-align:right}.ed .rt small{display:block;font-weight:500;font-size:25px;margin-bottom:4px}
+.ed .r2 div{font-weight:500;font-size:25px;line-height:1.3}
+.ed .cta{position:absolute;left:0;right:0;bottom:362px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.ed .cta span{font-weight:700;font-size:20px;letter-spacing:.3em;text-transform:uppercase}
+.ed .cta b{font-family:'Playfair Display',serif;font-weight:500;font-size:44px;color:#FDB15D}
+.ed .cta i{font-style:normal;font-weight:500;font-size:22px;letter-spacing:.06em}
 """
 SUNI = ('<svg viewBox="0 0 40 40"><path d="M6 27h28" stroke="#FF8A5C" stroke-width="2.6" stroke-linecap="round"/>'
         '<path d="M12 27a8 8 0 0 1 16 0" fill="#FDB15D"/>'
@@ -175,11 +195,31 @@ def FRAME_HEAD(day, d, badge):
     return (f'<div class="fr"><i class="bl"></i><i class="br"></i>'
             f'<div class="ft1">SunaRi Beach Resort</div><div class="ft2">Selayar</div>'
             f'<div class="ft3">{day} · {d} {BULAN}</div><div class="tab">{badge}</div></div>')
+EDITORIAL = {"4"}
+CAL = ('<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#FBF4EC" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/>'
+       '<path d="M3 10h18M8 3v4M16 3v4" stroke-linecap="round"/></svg>')
+def ED_SLIDE(d, day, src, pos, lb, a, b, ss, badge):
+    import datetime
+    dt = datetime.date(2026, 12, int(d))
+    yd = dt.timetuple().tm_yday
+    l1, l2 = (lb.rsplit(" ", 1) + [""])[:2]
+    b1, b2 = (badge.rsplit(" ", 1) + [""])[:2]
+    return f'''<div class="s ed" id="siang-{int(d):02d}des"><img class="bg" src="{src}" style="object-position:{pos}" alt="">
+  <div class="ge"></div><div class="gf"></div>
+  <div class="sh"><div class="nv"><span>pagi</span><span class="on">siang</span><span>senja</span><span class="dots">•••</span></div>
+  <div class="ht">#siangdisunari</div></div><div class="bx"></div>
+  <div class="sh"><div class="tt">SunaRi Beach<br>Resort <em>Selayar</em></div>
+  <div class="bo">{a} {b}<br>{ss}</div>
+  <div class="r1"><div>{CAL}<b>{dt:%d/%m/%Y}</b></div><div class="rt"><small>{day.lower()}, hari ke</small><b>{yd}/365</b></div></div>
+  <div class="r2"><div>{l1}<br>{l2}</div><div class="rt">{b1}<br>{b2}</div></div>
+  <div class="cta"><span>Reservasi WA</span><b>0821-8903-3044</b><i>Pantai Sunari · Selayar</i></div></div></div>'''
 T = []
 for d, day, img, pos, lay, lb, a, b, ss in F:
     src = grade_siang(img, STRENGTH.get(img, 1.0))
     greet = GREET.get(d, 'Selamat <em>siang.</em>')
     badge = BADGE.get(d, lb)
+    if d in EDITORIAL:
+        T.append(ED_SLIDE(d, day, src, pos, lb, a, b, ss, badge)); continue
     T.append(f'''<div class="s" id="siang-{int(d):02d}des"><img class="bg" src="{src}" style="object-position:{pos};{ZOOM.get(d, '')}" alt="">
   <div class="gt"></div><div class="gb"></div>
   <div class="hd sh"><img class="lg" src="{LOGO}" alt=""><div class="kk">Siang di SunaRi</div>
