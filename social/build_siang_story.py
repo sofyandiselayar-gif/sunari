@@ -141,6 +141,13 @@ CSS = """
 .gn{display:flex;flex-direction:column;align-items:center;font-size:72px;line-height:1.1;letter-spacing:.01em;margin:6px 0 2px}
 .gs{display:flex;align-items:center;gap:22px;margin-top:2px}
 .gs i{display:block;width:90px;height:1.5px;background:#FDB15D;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.fr{position:relative;margin-top:30px;padding:30px 74px 52px;text-align:center}
+.fr .bl,.fr .br{position:absolute;top:0;bottom:0;width:58px;border:2px solid #FDB15D;box-shadow:0 1px 6px rgba(0,0,0,.25)}
+.fr .bl{left:0;border-right:none}.fr .br{right:0;border-left:none}
+.ft1{font-family:'Playfair Display',serif;font-weight:500;font-size:66px;line-height:1.08;letter-spacing:.01em}
+.ft2{font-family:'Playfair Display',serif;font-style:italic;font-weight:500;font-size:60px;line-height:1.1;color:#FDB15D}
+.ft3{margin-top:16px;font-weight:700;font-size:19px;letter-spacing:.32em;text-transform:uppercase}
+.tab{position:absolute;left:50%;bottom:-17px;transform:translateX(-50%);white-space:nowrap;padding:8px 22px 7px;background:linear-gradient(90deg,#FF8A5C,#FDB15D);font-weight:800;font-size:17px;letter-spacing:.22em;text-transform:uppercase;color:#FFF;text-shadow:0 1px 3px rgba(140,60,20,.35);box-shadow:0 6px 16px rgba(0,0,0,.2)}
 .dt{margin-top:22px;font-weight:800;font-size:25px;letter-spacing:.2em;text-transform:uppercase}
 .bd{margin-top:20px;padding:12px 30px 11px;border-radius:40px;background:linear-gradient(90deg,#FF8A5C,#FDB15D);
   font-weight:800;font-size:20px;letter-spacing:.2em;text-transform:uppercase;color:#FFF;text-shadow:0 1px 3px rgba(140,60,20,.35);box-shadow:0 6px 18px rgba(0,0,0,.18)}
@@ -163,6 +170,11 @@ SUNI = ('<svg viewBox="0 0 40 40"><path d="M6 27h28" stroke="#FF8A5C" stroke-wid
         + "".join(f'<line x1="20" y1="9" x2="20" y2="13" stroke="#FF8A5C" stroke-width="2.4" stroke-linecap="round" transform="rotate({r} 20 27)"/>' for r in (-70, -35, 0, 35, 70))
         + '</svg>')
 LOGO = "../assets/logo-sunari-color-dark.png"
+FRAMED = {"4"}
+def FRAME_HEAD(day, d, badge):
+    return (f'<div class="fr"><i class="bl"></i><i class="br"></i>'
+            f'<div class="ft1">SunaRi Beach Resort</div><div class="ft2">Selayar</div>'
+            f'<div class="ft3">{day} · {d} {BULAN}</div><div class="tab">{badge}</div></div>')
 T = []
 for d, day, img, pos, lay, lb, a, b, ss in F:
     src = grade_siang(img, STRENGTH.get(img, 1.0))
@@ -171,7 +183,7 @@ for d, day, img, pos, lay, lb, a, b, ss in F:
     T.append(f'''<div class="s" id="siang-{int(d):02d}des"><img class="bg" src="{src}" style="object-position:{pos};{ZOOM.get(d, '')}" alt="">
   <div class="gt"></div><div class="gb"></div>
   <div class="hd sh"><img class="lg" src="{LOGO}" alt=""><div class="kk">Siang di SunaRi</div>
-    <div class="gr">{greet}</div><div class="dt">{day} · {d} {BULAN}</div><div class="bd">{badge}</div></div>
+    {FRAME_HEAD(day, d, badge) if d in FRAMED else f'<div class="gr">{greet}</div><div class="dt">{day} · {d} {BULAN}</div><div class="bd">{badge}</div>'}</div>
   <div class="ft sh"><div class="orn"><i></i><b></b><i></i></div>
     <div class="l1">{a}</div><div class="l2">{b}</div><div class="ss">{ss}</div>
     <div class="pl">{SUNI}<span>Reservasi WA</span><b>0821-8903-3044</b></div>
