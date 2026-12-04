@@ -12,6 +12,7 @@ S = [
  ("s5", "senja/96-ayunan-siluet-dekat-1817.jpg", "18.17", 1.3, .45, "Ide pose", "Ayun pelan,", "tatap lautnya.", "kamera dari belakang, agak rendah", 470, 0.8),
  ("s6", "senja/97-ayunan-kelapa-blue-hour-1817.jpg", "18.17", 0.9, .5, "Ide pose", "Di tengah,", "kelapa membingkai.", "kamera rendah, lensa lebar", 720, 0.8),
 ]
+TOP = 790  # posisi blok tengah sama di semua story (balance seri)
 def grade(src, rot, cx, warm):
     im = ImageOps.exif_transpose(Image.open(P / src)).convert("RGB")
     if rot:
@@ -30,6 +31,10 @@ def grade(src, rot, cx, warm):
     a = a + ws**1.5 * np.array([0.075, 0.055, 0.040])                # angkat bayangan, cokelat hangat
     a = a * (1 - 0.10*wh)                                             # tahan highlight
     a = np.clip(a, 0, 1) ** 0.95
+    m = float((0.299*a[..., 0] + 0.587*a[..., 1] + 0.114*a[..., 2]).mean())   # balance terang antar-story
+    tgt = m + 0.6 * (0.31 - m); g = min(max(math.log(tgt) / math.log(m), 0.72), 1.25)
+    a = np.clip(a, 0, 1) ** g
+    a = np.clip((a - 0.025) / 0.975, 0, 1)                            # hitam tetap pekat, tidak abu-abu
     out = ImageEnhance.Color(Image.fromarray((np.clip(a, 0, 1)*255).astype(np.uint8))).enhance(0.9)
     return ImageEnhance.Contrast(out).enhance(1.03)
 CSS = """*{margin:0;padding:0;box-sizing:border-box}body{background:#bbb;font-family:Montserrat,sans-serif}
@@ -49,6 +54,7 @@ CSS = """*{margin:0;padding:0;box-sizing:border-box}body{background:#bbb;font-fa
 html = ['<!doctype html><html lang="id"><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,400&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet"><style>' + CSS + '</style></head><body>']
 for sid, src, jam, rot, cx, k, b, i, sm, top, warm in S:
     g = "graded/" + src.replace("/", "__").replace(".jpg", ".png"); grade(src, rot, cx, warm).save(P / g)
+    top = TOP
     html.append(f'''<div class="s" id="{sid}"><img class="bg" src="../assets/photos/{g}" alt="">
 <div class="vt"></div><div class="vb"></div><div class="rg" style="top:{top-95}px"></div>
 <div class="top sh">update <b>senja ini.</b></div>
