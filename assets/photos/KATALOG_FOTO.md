@@ -58,6 +58,7 @@ Jam dari nama file kamera (tahun di nama file: 2025).
 | `senja/54-payung-lampu-matahari-1751.jpg` | Matahari di bawah payung, lampu gantung, siluet tamu di meja | 3 Sep 17.51 | ✅ (siluet) |
 | `senja/55-taman-bougenvil-kelapa-1748.jpg` | Taman: pot bougenvil di depan, deretan kelapa, payung & matahari kuning di ujung | 11 Sep 17.48 | ✅ (siluet kecil) |
 | `senja/56-drone-kelapa-payung-1749.jpg` | Batang kelapa, payung, drone di langit, matahari & jalur cahaya | 11 Sep 17.49 | ✅ (siluet) |
+| `senja/90-meja-bar-kursi-kayu-menghadap-laut-1710.jpg` | Meja bar panjang & kursi kayu menghadap laut, matahari di sela daun ketapang, batang kelapa | 4 Des 2026 17.10 | ✅ (tanpa orang) |
 | `senja/57-matahari-cakrawala-emas-1753.jpg` | Matahari setengah di cakrawala, laut keemasan, **tanpa orang** | 11 Sep 17.53 | ✅ |
 | `senja/58-kayak-double-tamu-1751.jpg` | Dua tamu di kayak double, matahari di atas cakrawala | 12 Sep 17.51 | 👤 (wajah samar terlihat) |
 | `senja/59-makan-senja-payung-1810.jpg` | **Landscape**: tamu makan di bawah payung, afterglow kuning, Pulau Gusung di kanan | 13 Sep 18.10 | ✅ (siluet) |
