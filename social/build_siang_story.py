@@ -135,7 +135,7 @@ def split2(t):
     return " ".join(w[:k]), " ".join(w[k:])
 BULAN = "Desember 2026"
 # geser foto naik (zoom ringan dari bawah) supaya objek utama tidak tertutup teks bawah
-ZOOM = {"11": "transform:scale(1.24);transform-origin:50% 0"}
+ZOOM = {}
 BOW = {"7": "right:auto;width:620px"}
 GREET = {"4": '<span class="gn"><span>SunaRi Beach Resort</span><span class="gs"><i></i><em>Selayar</em><i></i></span></span>', "25": 'Selamat <em>Natal.</em>'}
 CSS = """
@@ -209,7 +209,7 @@ def FRAME_HEAD(day, d, badge):
             f'<div class="ft1">SunaRi Beach Resort</div><div class="ft2">Selayar</div>'
             f'<div class="ft3">{day} · {d} {BULAN}</div><div class="tab">{badge}</div></div>')
 EDITORIAL = {r[0] for r in F}
-SHIFT = {"4"}  # menu naik, CTA turun (permintaan 4 Des)
+SHIFT = EDITORIAL  # menu naik, CTA turun di semua tanggal
 CAL = ('<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#FBF4EC" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/>'
        '<path d="M3 10h18M8 3v4M16 3v4" stroke-linecap="round"/></svg>')
 def ED_SLIDE(d, day, src, pos, mood, lb, a, b, ss, badge):
