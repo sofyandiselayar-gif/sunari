@@ -28,103 +28,115 @@ def grade_siang(src, s=1.0):
 # (tanggal, hari, foto, object-position, tata letak, label, baris1, baris2-miring, kalimat soft selling)
 # tata letak: "bawah" = kartu teks di bawah; "atas" = kartu di atas, logo & tanggal di bawah (objek foto di bagian bawah).
 F = [
-    ("3", "Kamis", "superior-bungalow/02-eksterior-depan.jpg", "50% 40%", "bawah", "Selamat siang dari SunaRi",
-     "Matahari tinggi, langit bersih,", "pintu kayu sudah terbuka.",
-     "Bayangkan siang seperti ini jadi bagian dari liburan akhir tahunmu."),
-    ("4", "Jumat", "vip-standard-bungalow/03-teras-samping.jpg", "82% 50%", "bawah", "VIP Standard Bungalow",
+    # (tanggal, hari, foto, posisi, kata suasana, label kiri, baris 1, baris 2, soft selling)
+    ("3", "Kamis", "vip-superior-bungalow/05-kamar-dari-loteng.jpg", "50% 50%", "terang.", "VIP Superior Bungalow",
+     "Pintu kaca dibuka lebar,", "terang siang masuk sampai ke kasur.",
+     "Kamar VIP Superior punya loteng kecil, enak buat rebahan sehabis main di pantai."),
+    ("4", "Jumat", "vip-standard-bungalow/03-teras-samping.jpg", "82% 50%", "", "VIP Standard Bungalow",
      "Teras kayu menghadap pantai,", "laut biru di ujung pandang.",
      "Buka pintu kamar, pantainya sudah ada di depan teras."),
-    ("5", "Sabtu", "taman/05-meja-taman-view-laut-gazebo.jpg", "38% 50%", "atas", "Dari taman ke pantai",
-     "Dua kursi kayu,", "satu obrolan yang panjang.",
-     "Ajak orang tersayang, sudut ini pas untuk berdua."),
-    ("6", "Minggu", "standard-bungalow/01-teras-view-laut.jpg", "50% 50%", "bawah", "Standard Bungalow",
-     "Teras terbuka menghadap laut,", "angin datang tanpa diundang.",
-     "Kamar paling sederhana pun tetap kebagian angin laut."),
-    ("7", "Senin", "bahuluang/13-berdiri-di-air-dangkal.jpg", "62% 50%", "bawah", "Tur Pulau Bahuluang",
+    ("5", "Sabtu", "taman/08-meja-taman-kamboja-a.jpg", "45% 50%", "adem.", "Taman SunaRi",
+     "Meja kayu di bawah kamboja,", "tempat makan siang yang adem.",
+     "Minta saja makan siangnya diantar ke taman, nanti kami siapkan."),
+    ("6", "Minggu", "standard-bungalow/03-kamar-depan.jpg", "50% 50%", "rebahan.", "Standard Bungalow",
+     "Kasur besar, atap kayu tinggi,", "siang di kamar tetap sejuk.",
+     "Standard Bungalow pas untuk yang mau liburan tanpa banyak rencana."),
+    ("7", "Senin", "bahuluang/13-berdiri-di-air-dangkal.jpg", "0% 50%", "bening.", "Tur Pulau Bahuluang",
      "Bening sampai ke kaki,", "toska sejauh mata memandang.",
-     "Satu hari di Bahuluang bisa jadi cerita terbaik liburanmu. Tanya jadwal turnya lewat WhatsApp."),
-    ("8", "Selasa", "pantai/04-kursi-santai-bawah-pohon.jpg", "45% 50%", "atas", "Jeda siang",
-     "Dua kursi di bawah ketapang,", "tak ada yang perlu dikejar.",
-     "Butuh libur yang benar-benar libur? Kursi ini masih kosong."),
-    ("9", "Rabu", "vip-superior-bungalow/01-eksterior-a-frame.jpg", "38% 50%", "bawah", "VIP Superior Bungalow",
-     "Atap tinggi, kayu hangat,", "rimbun kelapa di sekelilingnya.",
-     "Favorit pasangan yang ingin lebih privat. Tanyakan tanggal yang masih tersedia."),
-    ("10", "Kamis", "taman/12-meja-taman-portrait.jpg", "50% 50%", "atas", "Sudut taman",
-     "Kamboja jatuh di atas meja,", "siang berjalan lebih pelan.",
-     "Bawa buku favoritmu, sisanya biar taman yang menemani."),
-    ("11", "Jumat", "taman/06-jalan-setapak-kamboja.jpg", "50% 50%", "bawah", "Taman SunaRi",
-     "Jalan batu di bawah kamboja,", "ujungnya pasir dan laut.",
-     "Dari kamar ke pantai cukup jalan kaki santai, tanpa kendaraan."),
-    ("12", "Sabtu", "family-superior-bungalow/01-eksterior-taman.jpg", "40% 50%", "bawah", "Family Superior Bungalow",
-     "Dua lantai untuk satu keluarga,", "liburan tanpa berdesakan.",
-     "Nyaman untuk 6 orang, pas untuk libur sekolah bersama keluarga."),
-    ("13", "Minggu", "bahuluang/12-berjalan-di-pasir-timbul.jpg", "50% 50%", "atas", "Pasir Timbul · Bahuluang",
+     "Sehari di Bahuluang biasanya jadi cerita yang paling sering diulang sepulang liburan. Tanya jadwal turnya lewat WhatsApp."),
+    ("8", "Selasa", "superior-bungalow/06-meja-rias.jpg", "55% 50%", "rapi.", "Superior Bungalow",
+     "Cermin besar, meja kayu,", "siap-siap tanpa antre.",
+     "Superior Bungalow punya meja rias sendiri, enak buat dandan sebelum makan malam."),
+    ("9", "Rabu", "vip-superior-bungalow/07-detail-sabun.jpg", "50% 50%", "wangi.", "VIP Superior Bungalow",
+     "Sabun dan handuk sudah disiapkan,", "tinggal mandi lalu bersantai.",
+     "Detail kecil di VIP Superior, supaya istirahatmu tidak repot."),
+    ("10", "Kamis", "taman/09-meja-taman-kamboja-b.jpg", "40% 50%", "pelan.", "Sudut taman",
+     "Bougenvil lagi mekar,", "kursinya kosong, tinggal diisi.",
+     "Bawa buku, pesan es kelapa, sisanya biar siang yang atur."),
+    ("11", "Jumat", "desa/04-perahu-ke-desa.jpg", "50% 50%", "jalan-jalan.", "Trip ke desa",
+     "Naik perahu ke desa seberang,", "airnya bening sampai ke dasar.",
+     "Mau lihat kampung nelayan dari dekat? Tripnya bisa kami atur."),
+    ("12", "Sabtu", "family-superior-bungalow/05-kamar-bawah-depan.jpg", "50% 50%", "bareng.", "Family Superior Bungalow",
+     "Kasur lega di lantai bawah,", "masih ada ruang lagi di atas.",
+     "Family Superior cukup untuk satu keluarga, jadi liburannya tidak perlu pisah kamar."),
+    ("13", "Minggu", "bahuluang/12-berjalan-di-pasir-timbul.jpg", "50% 50%", "lapang.", "Pasir Timbul · Bahuluang",
      "Berjalan di pasir putih,", "di tengah laut lepas.",
-     "Momen langka seperti ini ada di tur Bahuluang. Ajak teman perjalananmu."),
-    ("14", "Senin", "pantai/02-perahu-nelayan-biru.jpg", "50% 50%", "bawah", "Siang di Selayar",
-     "Perahu nelayan pulang pelan,", "laut berkilau di belakangnya.",
-     "Hidup di Selayar memang lebih santai, dan kamu boleh ikut merasakannya."),
-    ("15", "Selasa", "vip-standard-bungalow/04-teras-view-laut.jpg", "62% 50%", "bawah", "Libur akhir tahun",
-     "Sudah tahu mau ke mana", "di penghujung tahun ini?",
-     "Tanggal libur biasanya cepat penuh. Tanyakan kamar yang masih ada, tim kami siap membalas."),
-    ("16", "Rabu", "vip-superior-bungalow/02-teras.jpg", "68% 50%", "atas", "VIP Superior Bungalow",
+     "Momen seperti ini ada di tur Bahuluang. Ajak teman perjalananmu."),
+    ("14", "Senin", "bahuluang/14-snorkeling-makam-karang.jpg", "50% 50%", "menyelam.", "Pulau Bahuluang",
+     "Laut toska, karang di bawahnya,", "tinggal mengapung dan lihat ke bawah.",
+     "Snorkeling jadi bagian tur Bahuluang. Alatnya bisa disewa di resort."),
+    ("15", "Selasa", "vip-standard-bungalow/07-kamar-samping.jpg", "50% 50%", "libur.", "VIP Standard Bungalow",
+     "Kamar kayu yang hangat,", "untuk libur akhir tahun yang tenang.",
+     "Tanggal akhir Desember mulai terisi. Kabari kami kalau mau ikut menginap."),
+    ("16", "Rabu", "vip-superior-bungalow/02-teras.jpg", "68% 50%", "teduh.", "VIP Superior Bungalow",
      "Kursi kayu di teras pribadi,", "ruang kecil yang terasa lapang.",
-     "Teras ini hanya untuk tamu bungalow ini, tanpa berbagi."),
-    ("17", "Kamis", "bahuluang/11-berjalan-ke-laut-dan-kapal.jpg", "50% 50%", "atas", "Tur Pulau Bahuluang",
+     "Teras ini hanya untuk tamu bungalow ini, tidak dipakai bersama."),
+    ("17", "Kamis", "bahuluang/11-berjalan-ke-laut-dan-kapal.jpg", "25% 50%", "berlabuh.", "Tur Pulau Bahuluang",
      "Turun dari kapal,", "langsung disambut air toska.",
      "Turnya bisa diatur dari resort. Kamu cukup bawa topi dan tabir surya."),
-    ("18", "Jumat", "taman/03-taman-dari-teras-bungalow.jpg", "45% 50%", "bawah", "Taman SunaRi",
-     "Dari anak tangga teras,", "taman bunga sudah terlihat.",
-     "Pagi sampai siang, taman ini jadi halaman pribadi para tamu."),
-    ("19", "Sabtu", "vip-standard-bungalow/01-eksterior-rumah-panggung.jpg", "42% 50%", "bawah", "VIP Standard Bungalow",
-     "Rumah panggung tepi laut,", "angin laut lewat di bawahnya.",
-     "Suasana rumah pesisir, dengan kenyamanan kamar resort."),
-    ("20", "Minggu", "bahuluang/05-kapal-menuju-pulau.jpg", "50% 50%", "atas", "Menuju Pulau Bahuluang",
+    ("18", "Jumat", "superior-bungalow/10-kamar-mandi-taman.jpg", "35% 50%", "segar.", "Superior Bungalow",
+     "Mandi ditemani tanaman hijau,", "lantai batu, cahaya dari atas.",
+     "Kamar mandi taman di Superior Bungalow, segar dipakai siang hari."),
+    ("19", "Sabtu", "vip-standard-bungalow/05-kamar-sudut.jpg", "50% 50%", "santai.", "VIP Standard Bungalow",
+     "Seprai putih, dinding kayu,", "tidur siang yang tidak terburu-buru.",
+     "VIP Standard ada di rumah panggung, dekat sekali dengan pantai."),
+    ("20", "Minggu", "bahuluang/05-kapal-menuju-pulau.jpg", "50% 50%", "berlayar.", "Menuju Pulau Bahuluang",
      "Bersandar di pinggir kapal,", "melihat warna laut berganti.",
-     "Perjalanannya pun sudah jadi liburan. Chat kami, rutenya kami jelaskan."),
-    ("21", "Senin", "superior-bungalow/05-kamar-tempat-tidur.jpg", "38% 50%", "atas", "Superior Bungalow",
+     "Perjalanannya pun sudah terasa seperti liburan. Chat kami, rutenya kami jelaskan."),
+    ("21", "Senin", "superior-bungalow/05-kamar-tempat-tidur.jpg", "38% 50%", "tidur siang.", "Superior Bungalow",
      "Kasur putih, cahaya lembut,", "saatnya tidur siang.",
-     "Setelah seharian di laut, kamar yang tenang adalah hadiah terbaik."),
-    ("22", "Selasa", "family-superior-bungalow/03-teras-sofa.jpg", "40% 50%", "atas", "Family Superior Bungalow",
-     "Teras yang muat semua orang,", "dari kakek sampai cucu.",
-     "Rencanakan kumpul keluarga akhir tahun di sini."),
-    ("23", "Rabu", "bahuluang/08-gua-lipang-lebar.jpg", "58% 50%", "atas", "Gua Lipang · Bahuluang",
-     "Dinding karang yang megah,", "udara sejuk di dalamnya.",
+     "Habis seharian di laut, tidur siang di kamar yang tenang rasanya pas."),
+    ("22", "Selasa", "family-superior-bungalow/10-lantai-atas-kasur-kettle.jpg", "50% 50%", "ramai.", "Family Superior Bungalow",
+     "Lantai atas yang lapang,", "kasur berjajar untuk anak-anak.",
+     "Anak-anak tidur di atas, orang tua istirahat di bawah."),
+    ("23", "Rabu", "bahuluang/08-gua-lipang-lebar.jpg", "58% 50%", "sejuk.", "Gua Lipang · Bahuluang",
+     "Dinding karang yang tinggi,", "udara sejuk di dalamnya.",
      "Satu lagi alasan ikut tur Bahuluang selama menginap."),
-    ("24", "Kamis", "vip-superior-bungalow/06-bathtub-semi-outdoor.jpg", "50% 50%", "atas", "VIP Superior Bungalow",
-     "Bathtub di bawah atap kaca,", "langit ikut menemani.",
-     "Hadiah kecil untuk diri sendiri setelah setahun bekerja keras."),
-    ("25", "Jumat", "taman/07-meja-taman-bougenvil-a.jpg", "62% 50%", "atas", "25 Desember",
+    ("24", "Kamis", "bahuluang/03-masuk-gua-lipang.jpg", "55% 50%", "menjelajah.", "Gua Lipang · Bahuluang",
+     "Masuk ke Gua Lipang,", "pasir putih sampai ke dalam.",
+     "Gua ini salah satu persinggahan tur Bahuluang. Pakai sandal yang nyaman."),
+    ("25", "Jumat", "family-superior-bungalow/06-kamar-bawah-sudut.jpg", "50% 50%", "", "Family Superior Bungalow",
      "Damai di hati,", "hangat bersama keluarga.",
      "Salam hangat dari Selayar, semoga damai menyertai keluargamu."),
-    ("26", "Sabtu", "resto/02-bakar-cumi-ayam.jpg", "50% 50%", "bawah", "Bajoy Beach Resto",
+    ("26", "Sabtu", "resto/02-bakar-cumi-ayam.jpg", "50% 50%", "lapar.", "Bajoy Beach Resto",
      "Cumi dan ayam di atas bara,", "aroma laut di udara.",
-     "Makan siang ada di resto kami sendiri, tak perlu keluar resort."),
-    ("27", "Minggu", "vip-standard-bungalow/06-kamar-depan.jpg", "52% 50%", "atas", "VIP Standard Bungalow",
-     "Dinding kayu yang hangat,", "kasur putih yang mengundang.",
-     "Untuk kamu yang ingin nyaman tanpa jauh dari pantai."),
-    ("28", "Senin", "standard-bungalow/02-kamar-sudut.jpg", "50% 50%", "atas", "Standard Bungalow",
-     "Rapi, bersih, apa adanya,", "semua yang perlu sudah ada.",
-     "Pas untuk pelancong yang lebih banyak menghabiskan waktu di luar kamar."),
-    ("29", "Selasa", "superior-bungalow/03-teras.jpg", "50% 50%", "bawah", "Superior Bungalow",
-     "Teras terbuka lebar,", "pohon kelapa jadi pemandangan.",
-     "Masih bingung pilih kamar? Chat kami, kami rekomendasikan yang paling cocok."),
-    ("30", "Rabu", "vip-superior-bungalow/10-teras-depan-pintu-kaca.jpg", "50% 50%", "atas", "VIP Superior Bungalow",
-     "Kayu, kaca, dan hijau daun,", "rumah kecil di tengah taman.",
-     "Ingin membuka tahun baru di tempat yang tenang? Masih ada waktu merencanakannya."),
-    ("31", "Kamis", "vip-standard-bungalow/02-teras-view-pantai.jpg", "50% 50%", "atas", "Terima kasih, 2026",
-     "Siang terakhir tahun ini,", "lautnya tetap biru.",
-     "Awali 2027 dengan liburan yang sudah lama kamu tunda. Tanggal Januari sudah bisa dipesan."),
+     "Makan siang ada di resto kami sendiri, tidak perlu keluar resort."),
+    ("27", "Minggu", "family-superior-bungalow/08-lantai-atas-meja.jpg", "50% 50%", "ngeteh.", "Family Superior Bungalow",
+     "Meja panjang di lantai atas,", "ketel dan cangkir sudah siap.",
+     "Seduh teh sendiri, lalu duduk lama. Family Superior memang enak untuk kumpul."),
+    ("28", "Senin", "standard-bungalow/04-kamar-mandi-bambu.jpg", "45% 50%", "alami.", "Standard Bungalow",
+     "Dinding bambu, lantai batu kali,", "mandi siang yang terasa alami.",
+     "Kamar mandi Standard Bungalow, sederhana dan bersih."),
+    ("29", "Selasa", "superior-bungalow/07-tv-minibar.jpg", "50% 50%", "lengkap.", "Superior Bungalow",
+     "Meja kayu, bangku panjang,", "semua ada di dalam kamar.",
+     "Superior Bungalow sudah ada TV dan minibar, tinggal masuk."),
+    ("30", "Rabu", "family-superior-bungalow/04-kamar-bawah-samping.jpg", "50% 50%", "luas.", "Family Superior Bungalow",
+     "Kasur besar dekat jendela,", "tirai tipis, siang yang lembut.",
+     "Satu bungalow dua lantai, cukup untuk liburan keluarga besar."),
+    ("31", "Kamis", "bahuluang/10-air-dangkal-toska.jpg", "50% 50%", "", "Pulau Bahuluang",
+     "Siang terakhir di 2026,", "terima kasih sudah singgah.",
+     "Mau mulai 2027 di Selayar? Kamar Januari sudah bisa dipesan."),
 ]
 CTA = {"15", "31"}
 STRENGTH = {"pantai/02-perahu-nelayan-biru.jpg": 0.6, "pantai/03-pulau-di-seberang.jpg": 0.6}
 
 FONTS = '<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">'
 # Tata letak mengikuti contoh "Selamat pagi" dari pemilik akun (3 Des 2026): sapaan besar di atas, cerita + pill di bawah.
-BADGE = {"4": "Teras view pantai", "25": "Hari Natal", "31": "Siang terakhir 2026"}
+BADGE = {"3": "Kamar dengan loteng", "4": "Teras view pantai", "5": "Makan di taman", "6": "Kamar ber-AC", "7": "Air dangkal",
+         "8": "Meja rias", "9": "Perlengkapan mandi", "10": "Bougenvil mekar", "11": "Perahu ke desa", "12": "Dua lantai",
+         "13": "Pasir timbul", "14": "Snorkeling", "15": "Libur akhir tahun", "16": "Teras pribadi", "17": "Turun di pulau",
+         "18": "Kamar mandi taman", "19": "Rumah panggung", "20": "Naik kapal", "21": "Tidur siang", "22": "Lantai atas",
+         "23": "Udara sejuk", "24": "Pasir putih", "25": "Hari Natal", "26": "Makan siang", "27": "Pojok teh",
+         "28": "Kamar mandi bambu", "29": "TV & minibar", "30": "Kamar bawah", "31": "Siang terakhir 2026"}
+TITLE = {"4": 'SunaRi Beach<br>Resort <em>Selayar</em>', "25": 'Selamat<br><em>Natal.</em>', "31": 'Siang<br><em>terakhir.</em>'}
+def split2(t):
+    if " · " in t: a, b = t.split(" · ", 1); return a + " ·", b
+    w = t.split(); k = min(range(1, len(w)), key=lambda k: abs(len(" ".join(w[:k])) - len(" ".join(w[k:])))) if len(w) > 1 else 1
+    return " ".join(w[:k]), " ".join(w[k:])
 BULAN = "Desember 2026"
 # geser foto naik (zoom ringan dari bawah) supaya objek utama tidak tertutup teks bawah
-ZOOM = {}
+ZOOM = {"11": "transform:scale(1.24);transform-origin:50% 0"}
+BOW = {"7": "right:auto;width:620px"}
 GREET = {"4": '<span class="gn"><span>SunaRi Beach Resort</span><span class="gs"><i></i><em>Selayar</em><i></i></span></span>', "25": 'Selamat <em>Natal.</em>'}
 CSS = """
 *{margin:0;padding:0;box-sizing:border-box}body{background:#bbb;font-family:Montserrat,sans-serif}
@@ -173,7 +185,7 @@ CSS = """
 .ed .bx{position:absolute;top:416px;left:124px;width:156px;height:404px;background:rgba(251,244,236,.2);border-left:2px solid rgba(253,177,93,.85)}
 .ed .tt{position:absolute;top:450px;left:168px;font-family:'Playfair Display',serif;font-weight:500;font-size:100px;line-height:1.04;letter-spacing:-.005em}
 .ed .tt em{font-style:italic;color:#FDB15D}
-.ed .bo{position:absolute;top:694px;left:172px;right:96px;font-weight:500;font-size:26px;line-height:1.55}
+.ed .bo{position:absolute;top:694px;left:172px;right:96px;font-weight:500;font-size:26px;line-height:1.55}.ed .bo div{text-wrap:balance}
 .ed .r1,.ed .r2{position:absolute;left:150px;right:150px;display:flex;justify-content:space-between;align-items:flex-end}
 .ed .r1{top:905px}.ed .r2{top:1040px}
 .ed .ic{width:34px;height:34px;display:block;margin-bottom:10px}
@@ -195,31 +207,32 @@ def FRAME_HEAD(day, d, badge):
     return (f'<div class="fr"><i class="bl"></i><i class="br"></i>'
             f'<div class="ft1">SunaRi Beach Resort</div><div class="ft2">Selayar</div>'
             f'<div class="ft3">{day} · {d} {BULAN}</div><div class="tab">{badge}</div></div>')
-EDITORIAL = {"4"}
+EDITORIAL = {r[0] for r in F}
 CAL = ('<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#FBF4EC" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/>'
        '<path d="M3 10h18M8 3v4M16 3v4" stroke-linecap="round"/></svg>')
-def ED_SLIDE(d, day, src, pos, lb, a, b, ss, badge):
+def ED_SLIDE(d, day, src, pos, mood, lb, a, b, ss, badge):
     import datetime
     dt = datetime.date(2026, 12, int(d))
     yd = dt.timetuple().tm_yday
-    l1, l2 = (lb.rsplit(" ", 1) + [""])[:2]
-    b1, b2 = (badge.rsplit(" ", 1) + [""])[:2]
-    return f'''<div class="s ed" id="siang-{int(d):02d}des"><img class="bg" src="{src}" style="object-position:{pos}" alt="">
+    l1, l2 = split2(lb)
+    b1, b2 = split2(badge)
+    title = TITLE.get(d, f'{day}<br><em>{mood}</em>')
+    return f'''<div class="s ed" id="siang-{int(d):02d}des"><img class="bg" src="{src}" style="object-position:{pos};{ZOOM.get(d, '')}" alt="">
   <div class="ge"></div><div class="gf"></div>
   <div class="sh"><div class="nv"><span>pagi</span><span class="on">siang</span><span>senja</span><span class="dots">•••</span></div>
   <div class="ht">#siangdisunari</div></div><div class="bx"></div>
-  <div class="sh"><div class="tt">SunaRi Beach<br>Resort <em>Selayar</em></div>
-  <div class="bo">{a} {b}<br>{ss}</div>
+  <div class="sh"><div class="tt">{title}</div>
+  <div class="bo" style="{BOW.get(d, "")}"><div>{a} {b}</div><div>{ss}</div></div>
   <div class="r1"><div>{CAL}<b>{dt:%d/%m/%Y}</b></div><div class="rt"><small>{day.lower()}, hari ke</small><b>{yd}/365</b></div></div>
   <div class="r2"><div>{l1}<br>{l2}</div><div class="rt">{b1}<br>{b2}</div></div>
   <div class="cta"><span>Reservasi WA</span><b>0821-8903-3044</b><i>Pantai Sunari · Selayar</i></div></div></div>'''
 T = []
-for d, day, img, pos, lay, lb, a, b, ss in F:
+for d, day, img, pos, mood, lb, a, b, ss in F:
     src = grade_siang(img, STRENGTH.get(img, 1.0))
     greet = GREET.get(d, 'Selamat <em>siang.</em>')
     badge = BADGE.get(d, lb)
     if d in EDITORIAL:
-        T.append(ED_SLIDE(d, day, src, pos, lb, a, b, ss, badge)); continue
+        T.append(ED_SLIDE(d, day, src, pos, mood, lb, a, b, ss, badge)); continue
     T.append(f'''<div class="s" id="siang-{int(d):02d}des"><img class="bg" src="{src}" style="object-position:{pos};{ZOOM.get(d, '')}" alt="">
   <div class="gt"></div><div class="gb"></div>
   <div class="hd sh"><img class="lg" src="{LOGO}" alt=""><div class="kk">Siang di SunaRi</div>
