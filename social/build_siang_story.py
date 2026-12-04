@@ -195,6 +195,7 @@ CSS = """
 .ed .cta{position:absolute;left:0;right:0;bottom:362px;display:flex;flex-direction:column;align-items:center;gap:10px}
 .ed .cta span{font-weight:700;font-size:20px;letter-spacing:.3em;text-transform:uppercase}
 .ed .cta b{font-family:'Playfair Display',serif;font-weight:500;font-size:44px;color:#FDB15D}
+.ed.lo .nv{top:150px}.ed.lo .cta{bottom:200px}
 .ed .cta i{font-style:normal;font-weight:500;font-size:22px;letter-spacing:.06em}
 """
 SUNI = ('<svg viewBox="0 0 40 40"><path d="M6 27h28" stroke="#FF8A5C" stroke-width="2.6" stroke-linecap="round"/>'
@@ -208,6 +209,7 @@ def FRAME_HEAD(day, d, badge):
             f'<div class="ft1">SunaRi Beach Resort</div><div class="ft2">Selayar</div>'
             f'<div class="ft3">{day} · {d} {BULAN}</div><div class="tab">{badge}</div></div>')
 EDITORIAL = {r[0] for r in F}
+SHIFT = {"4"}  # menu naik, CTA turun (permintaan 4 Des)
 CAL = ('<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#FBF4EC" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/>'
        '<path d="M3 10h18M8 3v4M16 3v4" stroke-linecap="round"/></svg>')
 def ED_SLIDE(d, day, src, pos, mood, lb, a, b, ss, badge):
@@ -217,7 +219,7 @@ def ED_SLIDE(d, day, src, pos, mood, lb, a, b, ss, badge):
     l1, l2 = split2(lb)
     b1, b2 = split2(badge)
     title = TITLE.get(d, f'{day}<br><em>{mood}</em>')
-    return f'''<div class="s ed" id="siang-{int(d):02d}des"><img class="bg" src="{src}" style="object-position:{pos};{ZOOM.get(d, '')}" alt="">
+    return f'''<div class="s ed{' lo' if d in SHIFT else ''}" id="siang-{int(d):02d}des"><img class="bg" src="{src}" style="object-position:{pos};{ZOOM.get(d, '')}" alt="">
   <div class="ge"></div><div class="gf"></div>
   <div class="sh"><div class="nv"><span>pagi</span><span class="on">siang</span><span>senja</span><span class="dots">•••</span></div>
   <div class="ht">#siangdisunari</div></div><div class="bx"></div>
