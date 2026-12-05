@@ -128,6 +128,7 @@ Pasangan mirip (60/61, 66/67): pakai salah satu dalam satu seri, atau beda crop.
 | `taman/08`–`11-meja-taman-*.jpg` | Variasi meja taman dengan kamboja & bungalow A-frame (08/09 mirip, 10/11 persegi) | Pakai salah satu per seri |
 | `taman/12-meja-taman-portrait.jpg` | Versi potret 9:16, dibingkai batang palem & kamboja | Story, Reels |
 | `taman/13-jalan-setapak-kamboja-a-frame-1559.jpg` | Jalan setapak batu berpola bulat, kamboja, kelapa, atap bungalow ilalang, langit biru (4 Des 2026, 15.59 WITA) | Story update sore, slow living, Reels |
+| `taman/14-kelapa-langit-biru-kamboja-1159.jpg` | Pohon kelapa dari bawah, langit biru & awan tipis, daun kamboja di depan, matahari di pojok kanan atas (5 Des 2026, 11.59 WITA) | Story/feed siang, slow living. Versi siap pakai di `siap-pakai/` |
 
 ## Resto: Bajoy Beach Resto
 | File | Isi | Status | Cocok untuk |
