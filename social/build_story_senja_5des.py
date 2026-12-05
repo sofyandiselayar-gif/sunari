@@ -6,7 +6,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent; P = ROOT / "assets/photos
 # (id, foto, jam, putar derajat, pusat crop x, kicker, tebal, miring, kecil, top blok, warm)
 S = [
  ("s1", "senja/98-kapal-bingkai-daun-1739.jpg", "17.39", 0, .60, "Ide foto", "Daun di depan,", "kapal di jauh.", "fokus ke laut, daun biar blur", 790, 0.8),
- ("s2", "senja/99-jalan-batu-pohon-pantai-1741.jpg", "17.41", 0, .60, "Ide pose", "Di batu titian,", "tatap lautnya.", "foto dari belakang, agak rendah", 790, 0.6),
+ ("s2", "senja/99-jalan-batu-pohon-pantai-1741.jpg", "17.41", 0, .60, "Ide pose", "Di jalan setapak,", "tatap lautnya.", "foto dari belakang, agak rendah", 790, 0.6),
 ]
 TOP = 790  # posisi blok tengah sama di semua story (balance seri)
 def grade(src, rot, cx, warm):
