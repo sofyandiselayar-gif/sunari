@@ -70,6 +70,13 @@ Jam dari nama file kamera (tahun di nama file: 2025).
 | `senja/98-kapal-bingkai-daun-1739.jpg` | Kapal kayu di cakrawala, langit krem keemasan, daun ketapang gelap membingkai atas (5 Des 2026, 17.39 WITA) | Story senja, ide foto bingkai daun. Story jadi di `social/story-senja-5des/` |
 | `senja/99-jalan-batu-pohon-pantai-1741.jpg` | Jalan batu titian di tepi pantai, pohon besar & kelapa kena cahaya sore, laut tenang di kiri, tamu kecil di meja & di pantai (5 Des 2026, 17.41 WITA) | Story senja, ide pose. Crop story membuang tamu di pantai kiri |
 | `senja/100-tamu-siluet-kapal-sunset-1805.jpg` | Dua tamu siluet di kursi kayu menghadap laut, langit jingga-merah muda, kapal di cakrawala, daun ketapang di atas (5 Des 2026, 18.05 WITA, lanskap) | Story senja, ide pose. Crop 9:16 hanya memuat tamu kanan (profil berkacamata); minta izin tamu sebelum diunggah |
+| `senja/101-kapal-ketapang-tirai-1745.jpg` | Kapal kayu di cakrawala, ketapang & tirai jadi bingkai, kursi kayu di depan, langit jingga (5 Des 2026, 17.45 WITA) | Story senja s4, ide foto |
+| `senja/102-kayak-berdua-jalur-matahari-1750.jpg` | Dua tamu berkayak siluet di jalur cahaya matahari, ketapang di atas (5 Des 2026, 17.50 WITA, lanskap) | Story senja s5, ide pose |
+| `senja/103-dua-tamu-siluet-matahari-tirai-1758.jpg` | Dua tamu siluet di meja, matahari di antara mereka, ketapang & tirai (5 Des 2026, 17.58 WITA) | Story senja s6; profil tamu kiri terlihat, minta izin |
+| `senja/104-fotografer-tripod-matahari-1800.jpg` | Fotografer dengan tripod di taman, tamu berjalan & duduk di meja, matahari di kanan (5 Des 2026, 18.00 WITA) | Story senja s7; wajah tamu kecil terlihat, minta izin |
+| `senja/105-dua-tamu-belakang-kapal-1805.jpg` | Dua tamu dari belakang di kursi kayu, kapal di cakrawala, langit jingga-merah muda (5 Des 2026, 18.05 WITA) | Story senja s8, ide pose |
+| `senja/106-tamu-topi-tirai-matahari-4des-1801.jpg` | Tamu bertopi siluet di resto, tirai kiri-kanan, matahari menyentuh cakrawala (4 Des 2026, 18.01 WITA, lanskap) | Story arsip a1 |
+| `senja/107-gazebo-kelapa-langit-merah-3des-1814.jpg` | Dari dalam gazebo beratap rumbia: kelapa, pagar kayu, langit merah, asbak di meja (3 Des 2026, 18.14 WITA, lanskap) | Story arsip a2 |
 | `senja/57-matahari-cakrawala-emas-1753.jpg` | Matahari setengah di cakrawala, laut keemasan, **tanpa orang** | 11 Sep 17.53 | ✅ |
 | `senja/58-kayak-double-tamu-1751.jpg` | Dua tamu di kayak double, matahari di atas cakrawala | 12 Sep 17.51 | 👤 (wajah samar terlihat) |
 | `senja/59-makan-senja-payung-1810.jpg` | **Landscape**: tamu makan di bawah payung, afterglow kuning, Pulau Gusung di kanan | 13 Sep 18.10 | ✅ (siluet) |

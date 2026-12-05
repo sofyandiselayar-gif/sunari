@@ -1,4 +1,4 @@
-"""Seri 3 story senja 5 Des 2026 (17.39 - 18.05 WITA), penempatan teks mengikuti referensi.
+"""Seri 8 story senja 5 Des 2026 (17.39 - 18.05 WITA); s4-s8 dibuat setelah s1-s3, penempatan teks mengikuti referensi.
 Run: python3 social/build_story_senja_5des.py && node social/render_story_senja_5des.js && python3 social/export_story_senja_5des.py"""
 from PIL import Image, ImageEnhance, ImageOps
 import numpy as np, pathlib, math, shutil
@@ -8,6 +8,11 @@ S = [
  ("s1", "senja/98-kapal-bingkai-daun-1739.jpg", "17.39", 0, .60, "Ide foto", "Daun di depan,", "kapal di jauh.", "fokus ke laut, daun biar blur", 790, 0.8),
  ("s2", "senja/99-jalan-batu-pohon-pantai-1741.jpg", "17.41", 0, .60, "Ide pose", "Di jalan setapak,", "tatap lautnya.", "foto dari belakang, agak rendah", 790, 0.6),
  ("s3", "senja/100-tamu-siluet-kapal-sunset-1805.jpg", "18.05", -0.35, .60, "Ide pose", "Duduk santai,", "hadap kapalnya.", "foto dari belakang kursi, jadi siluet", 430, 0.6),
+ ("s4", "senja/101-kapal-ketapang-tirai-1745.jpg", "17.45", 0, .50, "Ide foto", "Tunggu kapal,", "masuk bingkai.", "ketapang di atas, cakrawala lurus", None, 0.6),
+ ("s5", "senja/102-kayak-berdua-jalur-matahari-1750.jpg", "17.50", 0, .40, "Ide pose", "Dayung pelan,", "ikuti cahaya.", "foto dari tepi, kayak di garis matahari", None, 0.5),
+ ("s6", "senja/103-dua-tamu-siluet-matahari-tirai-1758.jpg", "17.58", 0, .50, "Ide pose", "Duduk berdua,", "hadap matahari.", "foto dari belakang meja, jadi siluet", None, 0.5),
+ ("s7", "senja/104-fotografer-tripod-matahari-1800.jpg", "18.00", 0, .50, "Ide foto", "Pasang tripod,", "kunci cakrawala.", "matahari di sepertiga kanan", 430, 0.5),
+ ("s8", "senja/105-dua-tamu-belakang-kapal-1805.jpg", "18.05", 0, .50, "Ide pose", "Bersandar,", "lihat kapal pulang.", "foto dari belakang kursi, cakrawala lurus", 600, 0.5),
 ]
 TOP = 790  # posisi blok tengah sama di semua story (balance seri)
 def grade(src, rot, cx, warm):
@@ -51,7 +56,7 @@ CSS = """*{margin:0;padding:0;box-sizing:border-box}body{background:#bbb;font-fa
 html = ['<!doctype html><html lang="id"><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,400&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet"><style>' + CSS + '</style></head><body>']
 for sid, src, jam, rot, cx, k, b, i, sm, top, warm in S:
     g = "graded/" + src.replace("/", "__").replace(".jpg", ".png"); grade(src, rot, cx, warm).save(P / g)
-    top = top or TOP  # s3: blok di langit agar kepala tamu & kapal tidak tertutup
+    top = top or TOP  # None = 790; s3/s7/s8 dinaikkan agar kepala tamu, kapal & matahari tidak tertutup
     html.append(f'''<div class="s" id="{sid}"><img class="bg" src="../assets/photos/{g}" alt="">
 <div class="vt"></div><div class="vb"></div><div class="rg" style="top:{top-95}px"></div>
 <div class="top sh">update <b>senja ini.</b></div>
