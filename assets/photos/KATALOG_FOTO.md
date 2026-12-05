@@ -69,6 +69,7 @@ Jam dari nama file kamera (tahun di nama file: 2025).
 | `senja/97-ayunan-kelapa-blue-hour-1817.jpg` | Ayunan di antara kelapa, blue hour, tangga besi | 4 Des 2026 18.17 | ✅ (siluet) |
 | `senja/98-kapal-bingkai-daun-1739.jpg` | Kapal kayu di cakrawala, langit krem keemasan, daun ketapang gelap membingkai atas (5 Des 2026, 17.39 WITA) | Story senja, ide foto bingkai daun. Story jadi di `social/story-senja-5des/` |
 | `senja/99-jalan-batu-pohon-pantai-1741.jpg` | Jalan batu titian di tepi pantai, pohon besar & kelapa kena cahaya sore, laut tenang di kiri, tamu kecil di meja & di pantai (5 Des 2026, 17.41 WITA) | Story senja, ide pose. Crop story membuang tamu di pantai kiri |
+| `senja/100-tamu-siluet-kapal-sunset-1805.jpg` | Dua tamu siluet di kursi kayu menghadap laut, langit jingga-merah muda, kapal di cakrawala, daun ketapang di atas (5 Des 2026, 18.05 WITA, lanskap) | Story senja, ide pose. Crop 9:16 hanya memuat tamu kanan (profil berkacamata); minta izin tamu sebelum diunggah |
 | `senja/57-matahari-cakrawala-emas-1753.jpg` | Matahari setengah di cakrawala, laut keemasan, **tanpa orang** | 11 Sep 17.53 | ✅ |
 | `senja/58-kayak-double-tamu-1751.jpg` | Dua tamu di kayak double, matahari di atas cakrawala | 12 Sep 17.51 | 👤 (wajah samar terlihat) |
 | `senja/59-makan-senja-payung-1810.jpg` | **Landscape**: tamu makan di bawah payung, afterglow kuning, Pulau Gusung di kanan | 13 Sep 18.10 | ✅ (siluet) |
