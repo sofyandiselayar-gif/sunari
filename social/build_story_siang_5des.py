@@ -8,6 +8,6 @@ html = f'''<!doctype html><html lang="id"><head><meta charset="utf-8"><link href
 <div class="s" id="s1"><img class="bg" src="../assets/photos/graded/taman__14-kelapa-langit-biru-kamboja-1159.png" alt="">
 <div class="vt"></div><div class="vb"></div><div class="rg" style="top:{TOP-95}px"></div>
 <div class="top sh">update <b>siang ini.</b></div>
-<div class="ref sh" style="top:{TOP}px"><div class="rk">Ide foto</div><div class="rh"><b>Rebahan dulu,</b> <i>lihat ke atas.</i></div><div class="rs">kamera menghadap langit</div></div>
+<div class="ref sh" style="top:{TOP}px"><div class="rk">Ide foto</div><div class="rh"><b>Angkat kamboja,</b> <i>lawan langit.</i></div><div class="rs">kamera dari bawah, kelapa di latar</div></div>
 <div class="ft sh"><b>SunaRi Beach Resort Selayar</b><i></i>11.59 WITA</div></div></body></html>'''
 (D / "story_siang_5des.html").write_text(html); print("top", TOP)
