@@ -151,6 +151,7 @@ Pasangan mirip (60/61, 66/67): pakai salah satu dalam satu seri, atau beda crop.
 | `resto/03-resto-malam.jpg` | Resto bambu dengan lampu gantung | ✅ | Story resto, Google |
 | `resto/04-resto-malam-pohon-kelapa.jpg` | Resto malam dari pantai | ✅ | **Dipakai: story `sd-05`** |
 | `resto/05-makan-malam-taman.jpg` | Makan malam di taman tepi laut | ✅ (wajah kecil) | **Dipakai: story `sd-09` (Senja Dinner)** |
+| `resto/06-resto-bingkai-balok-kamboja-6des-1700.jpg` | Resto kayu dilihat dari gazebo seberang, balok & atap bambu jadi bingkai, kamboja & taman di depan, tamu makan, tirai oranye (6 Des 2026, 17.00 WITA) | Story sore 6 Des, ide foto; beberapa wajah tamu terlihat kecil, minta izin |
 
 ## Aktivitas
 | File | Isi | Status | Catatan |
