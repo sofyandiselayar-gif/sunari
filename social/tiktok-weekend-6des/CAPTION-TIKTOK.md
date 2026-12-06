@@ -1,6 +1,6 @@
 # TikTok "Weekend di SunaRi" (Minggu, 6 Des 2026)
 
-8 slide foto, 1080×1920 (9:16). Upload sesuai nomor: t1 sampai t8 (PNG).
+13 slide foto, 1080×1920 (9:16). Upload sesuai nomor: t1 sampai t13 (PNG). TikTok menerima maksimal 35 foto per postingan.
 
 ## Alur cerita
 
@@ -13,21 +13,26 @@
 | 5 | 17.54 | Pengayuh kayak & kapal | **Lalu dia** *mendayung.* Sendirian, pelan, ke arah kapal di ujung cakrawala. |
 | 6 | 17.54 | Kayak dari bawah ketapang | **Kami cukup** *menonton.* Di bawah ketapang, kayaknya makin kecil, langitnya makin jingga. |
 | 7 | 19.25 | Taman malam, lampu | **Malam turun,** *lampu menyala.* Makan malam di rumput, ditemani angin laut. |
-| 8 | 19.37 | Pendopo simetris | **Weekend depan,** *giliran kamu.* Kamar, kayak, dan meja makan dekat laut bisa dipesan lewat WhatsApp. WhatsApp 0821-8903-3044 |
+| 8 | 19.37 | Pendopo simetris | **Meja bundar** *sudah siap.* Lampu kuning, atap tinggi, dan makan malam yang hangat. |
+| 9 | (tanpa jam) | Bajoy Beach Resto malam | **Resto masih** *terang.* Meja kayu di bawah lampu, angin laut lewat dari pantai. |
+| 10 | (tanpa jam) | Taman, lampu & pohon kelapa | **Lalu berjalan** *ke pantai.* Lampu taman menuntun langkah di antara pohon kelapa. |
+| 11 | (tanpa jam) | Family Superior di bawah bulan | **Bulan di atas** *atap kamar.* Kamar kayu yang hangat menunggu di ujung malam. |
+| 12 | (tanpa jam) | Tangga kayu ke lantai 2 | **Naik ke** *lantai dua.* Tangga kayu, bayangan daun, lalu tidur yang nyenyak. |
+| 13 | (tanpa jam) | Teras kayu kamar | **Weekend depan,** *giliran kamu.* Kamar, kayak, dan meja makan dekat laut bisa dipesan lewat WhatsApp. WhatsApp 0821-8903-3044 |
 
-Slide 1 sengaja dibuka dengan momen puncak (18.02), lalu cerita mundur ke 17.00 dan berjalan sampai malam. Penonton penasaran dan terus menggeser.
+Slide 1 sengaja dibuka dengan momen puncak (18.02), lalu cerita mundur ke 17.00 dan berjalan sampai malam. Slide 9–13 menutup malam dari resto, taman, sampai kamar, tanpa jam atau tanggal (fotonya diambil 23 Nov). Penonton penasaran dan terus menggeser.
 
 ## Caption (salin ke TikTok)
 
-Satu Minggu di SunaRi, dari jam lima sore sampai lampu taman menyala 🌅
+Satu Minggu di SunaRi, dari jam lima sore sampai bulan naik di atas atap kamar 🌅🌙
 
-Minuman dingin di bar, kayak di laut yang tenang, lalu makan malam di rumput ditemani angin laut.
+Minuman dingin di bar, kayak di laut yang tenang, makan malam di rumput ditemani angin laut, lalu kembali ke kamar kayu yang hangat.
 
 Kalau weekend kamu butuh suasana seperti ini, kamar dan meja dekat laut bisa dipesan lewat WhatsApp 0821-8903-3044.
 
 📍 SunaRi Beach Resort Selayar
 
-#sunaribeachresort #selayar #kepulauanselayar #weekendvibes #sunsetselayar #wisataselayar #kayaking #staycation #sulawesiselatan #pantaiselayar
+#sunaribeachresort #selayar #kepulauanselayar #weekendvibes #sunsetselayar #wisataselayar #kayaking #staycation #resortselayar #sulawesiselatan #pantaiselayar
 
 ## Saran unggah
 
