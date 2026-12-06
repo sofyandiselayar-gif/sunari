@@ -36,6 +36,21 @@ def grade(src, rot, cx, warm):
     a = np.clip((a - 0.025) / 0.975, 0, 1)                            # hitam tetap pekat, tidak abu-abu
     out = ImageEnhance.Color(Image.fromarray((np.clip(a, 0, 1)*255).astype(np.uint8))).enhance(0.9)
     return ImageEnhance.Contrast(out).enhance(1.03)
+def grade_jernih(src, rot, cx, warm):
+    """Versi jernih: hitam pekat (tanpa angkat bayangan), warna sedikit lebih hidup, clarity + ketajaman detail."""
+    from PIL import ImageFilter
+    im = ImageOps.exif_transpose(Image.open(P / src)).convert("RGB")
+    W, H = im.size; tw = int(H * 9 / 16)
+    if tw < W:
+        x0 = int(min(max(cx*W - tw/2, 0), W - tw)); im = im.crop((x0, 0, x0 + tw, H))
+    a = np.asarray(im, float) / 255
+    a = a * (1 + warm*np.array([0.02, 0.0, -0.03]))
+    lo, hi = np.percentile(a.mean(2), [0.5, 99.7]); a = np.clip((a - lo) / (hi - lo), 0, 1)   # hitam pekat, putih bersih
+    out = Image.fromarray((a*255).astype(np.uint8))
+    out = ImageEnhance.Color(out).enhance(1.06)
+    out = out.filter(ImageFilter.UnsharpMask(radius=40, percent=18, threshold=0))   # clarity (kontras lokal)
+    return out.filter(ImageFilter.UnsharpMask(radius=1.4, percent=70, threshold=3))  # detail tajam
+JERNIH = {"a4"}
 CSS = """*{margin:0;padding:0;box-sizing:border-box}body{background:#bbb;font-family:Montserrat,sans-serif}
 .s{position:relative;overflow:hidden;width:1080px;height:1920px;color:#FBF4EC;margin-bottom:20px}
 .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -52,7 +67,7 @@ CSS = """*{margin:0;padding:0;box-sizing:border-box}body{background:#bbb;font-fa
 .ft i{font-style:normal;display:inline-block;width:6px;height:6px;border-radius:50%;background:#FDB15D;margin:0 16px 5px}"""
 html = ['<!doctype html><html lang="id"><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,400&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet"><style>' + CSS + '</style></head><body>']
 for sid, src, jam, rot, cx, k, b, i, sm, top, warm in S:
-    g = "graded/" + src.replace("/", "__").replace(".jpg", ".png"); grade(src, rot, cx, warm).save(P / g)
+    g = "graded/" + src.replace("/", "__").replace(".jpg", ".png"); (grade_jernih if sid in JERNIH else grade)(src, rot, cx, warm).save(P / g)
     top = top or TOP  # None = 790; a1 dinaikkan agar matahari & kepala tamu tidak tertutup
     html.append(f'''<div class="s" id="{sid}"><img class="bg" src="../assets/photos/{g}" alt="">
 <div class="vt"></div><div class="vb"></div><div class="rg" style="top:{top-95}px"></div>
