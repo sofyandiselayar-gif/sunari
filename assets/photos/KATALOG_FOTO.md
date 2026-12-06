@@ -78,6 +78,7 @@ Jam dari nama file kamera (tahun di nama file: 2025).
 | `senja/106-tamu-topi-tirai-matahari-4des-1801.jpg` | Tamu bertopi siluet di resto, tirai kiri-kanan, matahari menyentuh cakrawala (4 Des 2026, 18.01 WITA, lanskap) | Story arsip a1 |
 | `senja/107-gazebo-kelapa-langit-merah-3des-1814.jpg` | Dari dalam gazebo beratap rumbia: kelapa, pagar kayu, langit merah, asbak di meja (3 Des 2026, 18.14 WITA, lanskap) | Story arsip a2 |
 | `senja/108-siluet-bangku-lampu-bambu-5des-1806.jpg` | Siluet pria duduk di bangku kayu membelakangi kamera, rangka bambu & lampu bohlam menyala, langit biru ke jingga (5 Des 2026, 18.06, kamera Nikon D3400, 4000x6000) | Story arsip a3, ide pose |
+| `senja/109-dua-tamu-ngobrol-matahari-5des-1758.jpg` | Dua tamu siluet ngobrol, matahari di antara mereka, ketapang & tirai (5 Des 2026, 17.58 WITA; 4 detik sebelum senja/103) | Story arsip a4, ide pose candid; profil wajah tamu terlihat, minta izin |
 | `senja/57-matahari-cakrawala-emas-1753.jpg` | Matahari setengah di cakrawala, laut keemasan, **tanpa orang** | 11 Sep 17.53 | ✅ |
 | `senja/58-kayak-double-tamu-1751.jpg` | Dua tamu di kayak double, matahari di atas cakrawala | 12 Sep 17.51 | 👤 (wajah samar terlihat) |
 | `senja/59-makan-senja-payung-1810.jpg` | **Landscape**: tamu makan di bawah payung, afterglow kuning, Pulau Gusung di kanan | 13 Sep 18.10 | ✅ (siluet) |

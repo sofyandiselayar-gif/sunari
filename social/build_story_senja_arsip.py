@@ -8,8 +8,9 @@ S = [
  ("a1", "senja/106-tamu-topi-tirai-matahari-4des-1801.jpg", "18.01", 0, .50, "Ide pose", "Menyamping sedikit,", "jadi siluet.", "kamera dari belakang, matahari di kanan", 560, 0.5),
  ("a2", "senja/107-gazebo-kelapa-langit-merah-3des-1814.jpg", "18.14", 0, .55, "Ide foto", "Dari meja,", "pagar ikut masuk.", "lensa 0.6x, cakrawala lurus", None, 0.4),
  ("a3", "senja/108-siluet-bangku-lampu-bambu-5des-1806.jpg", "18.06", 0, .50, "Ide pose", "Duduk sendiri,", "lampu menyala.", "kamera rendah, langit jadi latar", None, 0.4),
+ ("a4", "senja/109-dua-tamu-ngobrol-matahari-5des-1758.jpg", "17.58", 0, .52, "Ide pose", "Ngobrol saja,", "biar candid.", "foto dari samping, jangan lihat kamera", 720, 0.4),
 ]
-LABEL = {"a1": ("senja <b>kemarin.</b>", "4 Des"), "a2": ("senja <b>3 Desember.</b>", "3 Des"), "a3": ("senja <b>kemarin.</b>", "5 Des")}  # a1 dibuat 5 Des, a3 dibuat 6 Des
+LABEL = {"a1": ("senja <b>kemarin.</b>", "4 Des"), "a2": ("senja <b>3 Desember.</b>", "3 Des"), "a3": ("senja <b>kemarin.</b>", "5 Des"), "a4": ("senja <b>kemarin.</b>", "5 Des")}  # a1 dibuat 5 Des, a3 dibuat 6 Des
 TOP = 790  # posisi blok tengah sama di semua story (balance seri)
 def grade(src, rot, cx, warm):
     im = ImageOps.exif_transpose(Image.open(P / src)).convert("RGB")
