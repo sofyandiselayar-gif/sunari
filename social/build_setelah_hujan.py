@@ -15,7 +15,7 @@ S = [full("setelah-hujan-01", D + "07-bougenvil-dan-kamboja-di-antara-kelapa.jpg
           shade="background:linear-gradient(180deg,rgba(30,18,10,.72) 0%,rgba(30,18,10,.4) 30%,rgba(30,18,10,0) 46%,rgba(30,18,10,0) 70%,rgba(30,18,10,.6) 100%)")]
 # urutan cerita: bangun di kamar -> teras -> taman -> bungalow -> pantai -> langit terbuka
 A = [("Bangun tanpa alarm", 'Buka pintu, <i>laut sudah di sana.</i>',
-      "Semalam hujan turun pelan di atap. Pagi ini kamu bangun tanpa alarm, membuka pintu, dan laut menyambut dengan tenang.",
+      "Semalam hujan turun pelan di atap. Di ujung selatan Pulau Sulawesi ini, kamu bangun tanpa alarm, membuka pintu, dan laut menyambut dengan tenang.",
       "09-pintu-kamar-menuju-teras-laut.jpg", "57% 50%"),
      ("Langkah pertama", 'Kamboja <i>masih berembun.</i>',
       "Di depan teras, kamboja masih menyimpan sisa hujan di kelopaknya. Kamu berhenti sebentar. Tidak ada yang perlu buru&#8209;buru.",
@@ -30,13 +30,13 @@ A = [("Bangun tanpa alarm", 'Buka pintu, <i>laut sudah di sana.</i>',
       "Secangkir kopi hangat, tiang kayu, dan ketapang yang bergoyang pelan di depan laut. Rasanya ingin berlama&#8209;lama di sini.",
       "05-pendopo-menghadap-ketapang-dan-laut.jpg", "50% 50%"),
      ("Turun ke pantai", 'Laut pun <i>ikut beristirahat.</i>',
-      "Setelah hujan, permukaan laut datar dan keperakan. Seolah ikut menarik napas panjang bersamamu.",
+      "Laut datar dan keperakan. Jauh dari hiruk pikuk kota, yang terdengar hanya ombak kecil dan napasmu sendiri.",
       "03-ketapang-menaungi-laut-tenang.jpg", "50% 50%"),
      ("Di tepi air", 'Sebening <i>ini.</i>',
       "Kerikil terlihat jelas dari permukaan. Ombak kecil datang dan pergi, membasuh kaki dengan pelan.",
       "10-air-jernih-dan-kerikil-tepi-pantai.jpg", "50% 70%"),
      ("Langit mulai terbuka", 'Awan bergeser, <i>pulau terlihat.</i>',
-      "Dari meja kayu yang masih basah, pulau di seberang makin jelas. Pagi yang sempurna, tanpa perlu direncanakan.",
+      "Dari meja kayu di tepi pantai, pulau di seberang makin jelas. Resort kecil ini memang dibuat untuk pagi seperti ini.",
       "08-meja-piknik-di-bawah-pandan-menghadap-pulau.jpg", "60% 60%")]
 for n, a in enumerate(A, start=2):
     S.append(fr(n, *a))
