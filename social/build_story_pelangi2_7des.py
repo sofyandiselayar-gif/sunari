@@ -13,6 +13,6 @@ html = f'''<!doctype html><html lang="id"><head><meta charset="utf-8"><link href
 <div class="s" id="s1"><img class="bg" src="../assets/photos/{g}" alt="">
 <div class="vt"></div><div class="vb"></div><div class="rg" style="top:{TOP-95}px"></div>
 <div class="top sh">update <b>pagi ini.</b></div>
-<div class="ref sh" style="top:{TOP}px"><div class="rh"><b>Duduk dulu,</b> <i>pelangi lewat.</i></div><div class="rs">di bawah ketapang, kursi masih basah</div></div>
+<div class="ref sh" style="top:{TOP}px"><div class="rh"><b>Hujan reda,</b> <i>pelangi turun.</i></div><div class="rs">dari teras kayu, sebelum sarapan</div></div>
 <div class="ft sh"><b>SunaRi Beach Resort Selayar</b><i></i>06.44 WITA</div></div></body></html>'''
 (D / "story_pelangi2_7des.html").write_text(html); print("top", TOP)
