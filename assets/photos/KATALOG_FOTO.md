@@ -407,3 +407,19 @@ Foto pemilik, maks. 2400 px tanpa EXIF. Dua foto kiriman yang sama dengan `senja
 | `malam/22-jalan-setapak-ke-pantai.jpg` | Jalan batu berkelok menuju pantai, resto di kiri | ✅ (orang kecil) | Reels POV |
 | `malam/23-jalan-setapak-taman-senja.jpg` | Jalan setapak taman saat blue hour | ✅ | Story transisi senja → malam |
 | `malam/24-family-superior-bulan.jpg` | Family Superior Bungalow menyala di bawah bulan purnama | ✅ | Room tour Family Superior, sampul |
+
+## Setelah hujan (upload 6 Des 2026, `hujan/`)
+| File | Isi | Status |
+|---|---|---|
+| `hujan/01-kamboja-merah-muda-berembun.jpg` | Kamboja merah muda berembun setelah hujan, daun basah | ✅ · dipakai: setelah-hujan 02 |
+| `hujan/02-daun-basah-dan-pendopo-bertirai.jpg` | Daun hijau muda basah, pendopo bertirai dan meja kayu di latar (buram) | ✅ · dipakai: setelah-hujan 03 |
+| `hujan/03-ketapang-menaungi-laut-tenang.jpg` | Ketapang condong di tepi pantai, laut tenang keperakan, langit mendung | ✅ · dipakai: setelah-hujan 04 |
+| `hujan/04-bunga-putih-berembun.jpg` | Bunga putih bertitik air di antara daun lebar | ✅ · dipakai: setelah-hujan 05 |
+| `hujan/05-pendopo-menghadap-ketapang-dan-laut.jpg` | Dari pendopo: tiang kayu membingkai ketapang dan laut (cakrawala diluruskan 0,35°) | ✅ · dipakai: setelah-hujan 06 |
+| `hujan/06-bungalow-rumbia-dan-jalan-setapak.jpg` | Bungalow beratap rumbia, jalan setapak batu, kelapa dan pohon besar | ⚠️ selang biru di batang pohon dan tanah berantakan: crop sebelum dipakai |
+| `hujan/07-bougenvil-dan-kamboja-di-antara-kelapa.jpg` | Bougenvil merah muda dan oranye, kamboja putih dan merah muda, deretan kelapa | ✅ · dipakai: sampul setelah-hujan 01 |
+| `hujan/08-meja-piknik-di-bawah-pandan-menghadap-pulau.jpg` | Meja piknik basah di bawah pandan, laut dan pulau di seberang | ✅ · dipakai: setelah-hujan 08 |
+| `hujan/09-pintu-kamar-menuju-teras-laut.jpg` | Dari dalam kamar: pintu kayu terbuka ke teras basah dan laut (bayangan diangkat) | ✅ · dipakai: setelah-hujan 07 |
+| `hujan/10-air-jernih-dan-kerikil-tepi-pantai.jpg` | Air jernih, ombak kecil, kerikil di tepi pantai | ✅ · dipakai: setelah-hujan 09 |
+| `hujan/11-meja-kursi-kayu-menghadap-pulau.jpg` | Meja oval dan kursi kayu di bawah ketapang, pulau dan desa di seberang | ✅ · belum dipakai |
+| `hujan/12-meja-pendopo-menghadap-laut-dan-pulau.jpg` | Meja pendopo, pagar putih, ketapang, laut dan pulau | ✅ · dipakai: CTA setelah-hujan 10 |
