@@ -157,6 +157,7 @@ Pasangan mirip (60/61, 66/67): pakai salah satu dalam satu seri, atau beda crop.
 | `resto/06-resto-bingkai-balok-kamboja-6des-1700.jpg` | Resto kayu dilihat dari gazebo seberang, balok & atap bambu jadi bingkai, kamboja & taman di depan, tamu makan, tirai oranye (6 Des 2026, 17.00 WITA) | Story sore 6 Des, ide foto; beberapa wajah tamu terlihat kecil, minta izin |
 | `resto/07-coco-bar-dayung-cahaya-sore-6des-1749.jpg` | Coco Bar: papan nama kuda laut, rak kayu, dayung kuning SEAFLO, bayangan pagar di dinding, laut & ketapang di kiri (6 Des 2026, 17.49 WITA) | Story 6 Des s1 |
 | `resto/08-coco-bar-barista-minuman-6des-1750.jpg` | Jendela Coco Bar: konter kayu, dua minuman di nampan, barista (staf) di dalam, lampu gantung (6 Des 2026, 17.50 WITA) | Story 6 Des s2; wajah staf jelas, pastikan staf setuju |
+| `resto/09-pendopo-meja-bundar-atap-simetris-6des-1937.jpg` | Pendopo makan malam kosong: atap rumbia & rangka kayu putih simetris, lampu menyala, meja bundar kayu di depan (label meja WT 4) (6 Des 2026, 19.37 WITA) | Story 6 Des s7, ide foto simetris |
 
 ## Aktivitas
 | File | Isi | Status | Catatan |

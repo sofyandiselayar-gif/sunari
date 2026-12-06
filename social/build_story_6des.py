@@ -1,4 +1,4 @@
-"""Seri story 6 Des 2026 sore-malam (17.49 - 19.25 WITA). Grading jernih (standar mulai 6 Des).
+"""Seri story 6 Des 2026 sore-malam (17.49 - 19.37 WITA). Grading jernih (standar mulai 6 Des).
 Run: python3 social/build_story_6des.py && node social/render_story_6des.js && python3 social/export_story_6des.py"""
 import re, pathlib, sys
 D = pathlib.Path(__file__).resolve().parent; P = D.parent / "assets/photos"
@@ -14,6 +14,7 @@ S = [
  ("s4", "senja/111-kayak-ketapang-drone-6des-1754.jpg", "17.54", "senja", .5, "Ide foto", "Mundur,", "ketapang jadi atap.", "kayak kecil, langit luas", 1400),
  ("s5", "senja/112-kayak-siluet-langit-emas-6des-1802.jpg", "18.02", "senja", .5, "Ide pose", "Berhenti,", "nikmati senja.", "siluet penuh, cakrawala lurus", 430),
  ("s6", "malam/25-taman-lampu-meja-tamu-6des-1925.jpg", "19.25", "malam", .5, "Ide foto", "Di rumput,", "lampu menyala.", "foto dari jauh, hp stabil", 1400),
+ ("s7", "resto/09-pendopo-meja-bundar-atap-simetris-6des-1937.jpg", "19.37", "malam", .5, "Ide foto", "Meja di depan,", "atap simetris.", "hp rendah di tepi meja, tengah lurus", 1420),
 ]
 html = ['<!doctype html><html lang="id"><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,400&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet"><style>' + CSS + '</style></head><body>']
 for sid, src, jam, lab, cx, k, b, i, sm, top in S:
