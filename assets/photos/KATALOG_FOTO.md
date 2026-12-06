@@ -79,6 +79,9 @@ Jam dari nama file kamera (tahun di nama file: 2025).
 | `senja/107-gazebo-kelapa-langit-merah-3des-1814.jpg` | Dari dalam gazebo beratap rumbia: kelapa, pagar kayu, langit merah, asbak di meja (3 Des 2026, 18.14 WITA, lanskap) | Story arsip a2 |
 | `senja/108-siluet-bangku-lampu-bambu-5des-1806.jpg` | Siluet pria duduk di bangku kayu membelakangi kamera, rangka bambu & lampu bohlam menyala, langit biru ke jingga (5 Des 2026, 18.06, kamera Nikon D3400, 4000x6000) | Story arsip a3, ide pose |
 | `senja/109-dua-tamu-ngobrol-matahari-5des-1758.jpg` | Dua tamu siluet ngobrol, matahari di antara mereka, ketapang & tirai (5 Des 2026, 17.58 WITA; 4 detik sebelum senja/103) | Story arsip a4, ide pose candid; profil wajah tamu terlihat, minta izin |
+| `senja/110-kayak-sendiri-kapal-cakrawala-6des-1754.jpg` | Pengayuh kayak siluet (zoom), kapal di cakrawala, langit keemasan, ujung daun di atas (6 Des 2026, 17.54 WITA) | Story 6 Des s3 |
+| `senja/111-kayak-ketapang-drone-6des-1754.jpg` | Kayak kecil di laut jingga, daun ketapang besar di atas, drone & kapal di cakrawala (6 Des 2026, 17.54 WITA) | Story 6 Des s4 |
+| `senja/112-kayak-siluet-langit-emas-6des-1802.jpg` | Siluet kayak di laut emas, langit jingga berawan, dua kapal di cakrawala (6 Des 2026, 18.02 WITA) | Story 6 Des s5 |
 | `senja/57-matahari-cakrawala-emas-1753.jpg` | Matahari setengah di cakrawala, laut keemasan, **tanpa orang** | 11 Sep 17.53 | ✅ |
 | `senja/58-kayak-double-tamu-1751.jpg` | Dua tamu di kayak double, matahari di atas cakrawala | 12 Sep 17.51 | 👤 (wajah samar terlihat) |
 | `senja/59-makan-senja-payung-1810.jpg` | **Landscape**: tamu makan di bawah payung, afterglow kuning, Pulau Gusung di kanan | 13 Sep 18.10 | ✅ (siluet) |
@@ -152,6 +155,8 @@ Pasangan mirip (60/61, 66/67): pakai salah satu dalam satu seri, atau beda crop.
 | `resto/04-resto-malam-pohon-kelapa.jpg` | Resto malam dari pantai | ✅ | **Dipakai: story `sd-05`** |
 | `resto/05-makan-malam-taman.jpg` | Makan malam di taman tepi laut | ✅ (wajah kecil) | **Dipakai: story `sd-09` (Senja Dinner)** |
 | `resto/06-resto-bingkai-balok-kamboja-6des-1700.jpg` | Resto kayu dilihat dari gazebo seberang, balok & atap bambu jadi bingkai, kamboja & taman di depan, tamu makan, tirai oranye (6 Des 2026, 17.00 WITA) | Story sore 6 Des, ide foto; beberapa wajah tamu terlihat kecil, minta izin |
+| `resto/07-coco-bar-dayung-cahaya-sore-6des-1749.jpg` | Coco Bar: papan nama kuda laut, rak kayu, dayung kuning SEAFLO, bayangan pagar di dinding, laut & ketapang di kiri (6 Des 2026, 17.49 WITA) | Story 6 Des s1 |
+| `resto/08-coco-bar-barista-minuman-6des-1750.jpg` | Jendela Coco Bar: konter kayu, dua minuman di nampan, barista (staf) di dalam, lampu gantung (6 Des 2026, 17.50 WITA) | Story 6 Des s2; wajah staf jelas, pastikan staf setuju |
 
 ## Aktivitas
 | File | Isi | Status | Catatan |
@@ -253,3 +258,4 @@ Pasangan mirip (60/61, 66/67): pakai salah satu dalam satu seri, atau beda crop.
 | `malam/22-jalan-setapak-ke-pantai.jpg` | Jalan batu berkelok menuju pantai, resto di kiri | ✅ (orang kecil) | Reels POV |
 | `malam/23-jalan-setapak-taman-senja.jpg` | Jalan setapak taman saat blue hour | ✅ | Story transisi senja → malam |
 | `malam/24-family-superior-bulan.jpg` | Family Superior Bungalow menyala di bawah bulan purnama | ✅ | Room tour Family Superior, sampul |
+| `malam/25-taman-lampu-meja-tamu-6des-1925.jpg` | Taman malam: lampu bohlam di tali, kelapa, tamu di meja kayu, rumput di depan (6 Des 2026, 19.25 WITA) | Story 6 Des s6; wajah tamu kecil |
