@@ -1,4 +1,4 @@
-"""Story arsip senja: 4 Des 2026 18.01 (a1) & 3 Des 2026 18.14 (a2), gaya & balance sama dengan seri 5 Des.
+"""Story arsip senja: 4 Des 2026 18.01 (a1) & 3 Des 2026 18.14 (a2) & 5 Des 2026 18.06 (a3, kamera Nikon), gaya & balance sama dengan seri 5 Des.
 Run: python3 social/build_story_senja_arsip.py && node social/render_story_senja_arsip.js && python3 social/export_story_senja_arsip.py"""
 from PIL import Image, ImageEnhance, ImageOps
 import numpy as np, pathlib, math, shutil
@@ -7,8 +7,9 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent; P = ROOT / "assets/photos
 S = [
  ("a1", "senja/106-tamu-topi-tirai-matahari-4des-1801.jpg", "18.01", 0, .50, "Ide pose", "Menyamping sedikit,", "jadi siluet.", "kamera dari belakang, matahari di kanan", 560, 0.5),
  ("a2", "senja/107-gazebo-kelapa-langit-merah-3des-1814.jpg", "18.14", 0, .55, "Ide foto", "Dari meja,", "pagar ikut masuk.", "lensa 0.6x, cakrawala lurus", None, 0.4),
+ ("a3", "senja/108-siluet-bangku-lampu-bambu-5des-1806.jpg", "18.06", 0, .50, "Ide pose", "Duduk sendiri,", "lampu menyala.", "kamera rendah, langit jadi latar", None, 0.4),
 ]
-LABEL = {"a1": ("senja <b>kemarin.</b>", "4 Des"), "a2": ("senja <b>3 Desember.</b>", "3 Des")}
+LABEL = {"a1": ("senja <b>kemarin.</b>", "4 Des"), "a2": ("senja <b>3 Desember.</b>", "3 Des"), "a3": ("senja <b>kemarin.</b>", "5 Des")}  # a1 dibuat 5 Des, a3 dibuat 6 Des
 TOP = 790  # posisi blok tengah sama di semua story (balance seri)
 def grade(src, rot, cx, warm):
     im = ImageOps.exif_transpose(Image.open(P / src)).convert("RGB")
