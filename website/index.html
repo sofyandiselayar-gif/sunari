@@ -225,7 +225,7 @@
             <div class="field"><label for="f-nama">Nama</label>
               <input id="f-nama" name="nama" type="text" autocomplete="name" required aria-describedby="f-nama-err">
               <p class="field__error" id="f-nama-err" hidden>Tulis nama pemesan.</p></div>
-            <div class="btn-row"><button class="btn btn--primary" type="submit">Pesan kamar</button></div>
+            <div class="btn-row"><button class="btn btn--primary" type="submit">Pesan kamar</button><a class="btn btn--secondary" id="wa-go" href="https://wa.me/6282189033044" target="_blank" rel="noopener" hidden>Buka WhatsApp</a></div>
             <p class="form__status" role="status" data-form-status></p>
           </form>
         </div>
@@ -259,18 +259,21 @@
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
 <script>
-/* the booking form writes its fields into one WhatsApp message (system.js checks the fields first) */
-document.getElementById('form-wa').addEventListener('submit', e => {
-  const f = e.currentTarget;
-  if (!f.checkValidity()) return;
-  e.preventDefault();
-  const v = n => f.elements[n].value.trim();
-  const text = `Halo SunaRi, saya ingin pesan kamar.\nNama: ${v('nama')}\nTanggal tiba: ${v('tiba')}\nTanggal pulang: ${v('pulang')}\nJumlah tamu: ${v('tamu')}`;
-  const url = 'https://wa.me/6282189033044?text=' + encodeURIComponent(text);
-  const w = window.open(url, '_blank', 'noopener');
-  if (!w) location.href = url;
-  setTimeout(() => { f.querySelector('[data-form-status]').textContent = 'WhatsApp dibuka dengan pesan Anda. Tekan kirim di WhatsApp.'; });
-});
+/* the booking form writes its fields into one WhatsApp message (system.js checks the fields first), then shows
+   the link that opens it: a plain link, which every browser and embedded viewer lets through */
+{
+  const f = document.getElementById('form-wa');
+  const go = document.getElementById('wa-go');
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    if (!f.checkValidity()) { go.hidden = true; return; }
+    const v = n => f.elements[n].value.trim();
+    const text = `Halo SunaRi, saya ingin pesan kamar.\nNama: ${v('nama')}\nTanggal tiba: ${v('tiba')}\nTanggal pulang: ${v('pulang')}\nJumlah tamu: ${v('tamu')}`;
+    go.href = 'https://wa.me/6282189033044?text=' + encodeURIComponent(text);
+    go.hidden = false;
+    setTimeout(() => { f.querySelector('[data-form-status]').textContent = 'Pesan Anda siap. Tekan Buka WhatsApp, lalu kirim.'; go.focus(); });
+  });
+}
 </script>
 </body>
 </html>
