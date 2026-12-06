@@ -11,7 +11,7 @@
 <meta property="og:image" content="share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#fbf4ec">
+<meta name="theme-color" content="#2e1f19">
 <!-- <link rel="canonical" href="https://[domain SunaRi]/"> -->
 <meta name="site-kind" content="other">
 <meta name="page-type" content="place">
@@ -30,8 +30,8 @@
 :root {
   --p-bg: #fbf4ec; --p-surface: #f3e6d6; --p-ink: #3b2820; --p-muted: #7a5a48;
   --p-accent: #c2562e; --p-accent-ink: #ffffff; --p-action: #c2562e; --p-action-ink: #ffffff;
-  --p-inv-bg: #3b2820; --p-inv-surface: #47342c; --p-inv-ink: #fbf4ec; --p-inv-muted: #b3a69e;
-  --p-inv-accent: #fbf4ec; --p-inv-accent-ink: #3b2820; --p-inv-action: #fbf4ec; --p-inv-action-ink: #3b2820;
+  --p-inv-bg: #2e1f19; --p-inv-surface: #3b2a22; --p-inv-ink: #fbf4ec; --p-inv-muted: #b3a69e;
+  --p-inv-accent: #fdb15d; --p-inv-accent-ink: #2a1c16; --p-inv-action: #fbf4ec; --p-inv-action-ink: #3b2820;
   --font-display: "Playfair Display", Georgia, serif;
   --font-text: "Montserrat", system-ui, sans-serif;
   --display-weight: 400;
@@ -47,17 +47,27 @@
 <style>
   /* the SunaRi italic: one phrase of a heading in Playfair italic, driftwood */
   h1 em, h2 em { font-style: italic; color: inherit; }
-  .nav__logo img { width: 28px; height: 28px; margin-right: 10px; }
+  /* the palm-leaf script logo, the brand's own mark */
+  .nav__logo img { height: 64px; width: auto; display: block; }
+  @media (max-width: 1023px) { .nav__logo img { height: 44px; } }
+  /* premium: dark hero and senja grounds, golden italic, a thin golden rule over every section heading */
+  @media (min-width: 1024px) { .hero--place { --photo: min(620px, 66svh); } }
+  .ground-inverse h1 em, .ground-inverse h2 em { color: var(--accent); }
+  .ground-inverse .btn--primary { background: #c2562e; color: #fff; }
+  .section > .wrap > h2, .section-head > h2, .closing__cta h2 { position: relative; }
+  .section > .wrap > h2::before, .section-head > h2::before, .closing__cta h2::before {
+    content: ""; position: absolute; left: 0; top: -20px; width: 48px; height: 1px; background: var(--accent); }
+  h2 { letter-spacing: -0.02em; }
+  .kicker { font: 500 12px/1 var(--font-text); letter-spacing: 0.32em; text-transform: uppercase; color: var(--accent); margin: 0 0 var(--s-4); }
+  .footer__logo { height: 80px; width: auto; display: block; margin-bottom: var(--s-6); }
   /* the address type moment, under the visit h2 */
   .type-moment { margin: 0; font: var(--display-weight) clamp(40px, 3.9vw, 56px)/1.06 var(--font-display); letter-spacing: -0.03em; }
   .type-moment a { color: inherit; text-decoration: none; }
-  #lokasi .grid { margin-top: var(--s-7); }
+  #lokasi .grid { margin-top: var(--s-8); }
+  .type-moment a { border-bottom: 0 !important; background: none !important; }
   #lokasi .visit--card { align-self: start; }
   /* booking: the form panel on the surface ground beside the photograph */
   .book-panel { background: var(--g-alt, var(--p-surface)); padding: var(--s-7); }
-  .develop { margin: 0; overflow: hidden; height: 100%; min-height: 420px; }
-  .develop > img { display: block; width: 100%; height: 100%; object-fit: cover; }
-  @media (max-width: 1023px) { .develop { height: auto; min-height: 0; aspect-ratio: 4 / 3; } }
   @media (max-width: 639px) { .book-panel { padding: var(--s-5); } #lokasi .visit .btn { width: 100%; } .type-moment { font-size: 30px; } #lokasi .grid { margin-top: var(--s-5); } }
   #kamar .rows p { margin: 0; color: var(--muted); }
   @media (min-width: 1024px) and (max-width: 1279px) { #kamar .rows p { display: none; } }
@@ -82,22 +92,22 @@
         <div class="nav__menu">
           <div class="wrap grid">
             <a class="menu-card span-3" href="#kamar">
-              <div class="panel"><img class="frame__img" src="img/kamar-standard-kecil.jpg" width="600" height="450" alt="Kamar Standard Bungalow dengan queen bed dan dinding kayu" loading="lazy"></div>
+              <div class="panel"><img class="frame__img" src="img/kamar-standard-kecil.jpg" width="600" height="450" alt="Teras Standard Bungalow menghadap laut" loading="lazy"></div>
               <span class="t-card">Standard Bungalow</span>
               <span class="t-small muted">2 dewasa, queen bed</span>
             </a>
             <a class="menu-card span-3" href="#kamar">
-              <div class="panel"><img class="frame__img" src="img/kamar-vip-standard-kecil.jpg" width="600" height="450" alt="Kamar VIP Standard di rumah panggung, pintu terbuka ke laut" loading="lazy"></div>
+              <div class="panel"><img class="frame__img" src="img/kamar-vip-standard-kecil.jpg" width="600" height="450" alt="Teras VIP Standard Bungalow menghadap pantai" loading="lazy"></div>
               <span class="t-card">VIP Standard Bungalow</span>
               <span class="t-small muted">2 dewasa, king bed</span>
             </a>
             <a class="menu-card span-3" href="#kamar">
-              <div class="panel"><img class="frame__img" src="img/kamar-superior-kecil.jpg" width="600" height="450" alt="Kamar Superior beratap A-frame dengan loteng kayu" loading="lazy"></div>
+              <div class="panel"><img class="frame__img" src="img/kamar-superior-kecil.jpg" width="600" height="450" alt="Superior Bungalow dari depan" loading="lazy"></div>
               <span class="t-card">Superior Bungalow</span>
               <span class="t-small muted">2 dewasa, king bed, TV</span>
             </a>
             <a class="menu-card span-3" href="#kamar">
-              <div class="panel"><img class="frame__img" src="img/kamar-vip-superior-kecil.jpg" width="600" height="450" alt="Kamar VIP Superior dengan king bed di bawah atap A-frame" loading="lazy"></div>
+              <div class="panel"><img class="frame__img" src="img/kamar-vip-superior-kecil.jpg" width="600" height="450" alt="VIP Superior Bungalow beratap A-frame" loading="lazy"></div>
               <span class="t-card">VIP Superior Bungalow</span>
               <span class="t-small muted">Bathtub dan air panas</span>
             </a>
@@ -107,7 +117,7 @@
       <div class="nav__item"><a class="nav__link" href="#senja">Senja</a></div>
       <div class="nav__item"><a class="nav__link" href="#lokasi">Lokasi</a></div>
     </nav>
-    <a class="nav__logo" href="#top"><img src="img/mark-sunari.svg" alt="" width="28" height="28">SunaRi</a>
+    <a class="nav__logo" href="#top"><img src="img/logo-sunari-nav.png" alt="SunaRi Beach Resort Selayar" width="348" height="168"></a>
     <div class="nav__actions">
       <a class="btn btn--primary" href="https://wa.me/6282189033044?text=Halo%20SunaRi%2C%20saya%20ingin%20pesan%20kamar." target="_blank" rel="noopener">Pesan kamar</a>
     </div>
@@ -118,8 +128,11 @@
 </header>
 
 <main id="top">
-  <section class="hero hero--place" data-enter aria-labelledby="hero-h">
-    <img class="hero__bg" data-phone-fill src="img/hero-teras-pantai-1600.jpg" srcset="img/hero-teras-pantai-800.jpg 800w, img/hero-teras-pantai-1600.jpg 1600w, img/hero-teras-pantai-2200.jpg 2200w" sizes="(max-width: 639px) 170vw, 100vw" width="1600" height="1200" alt="Teras kayu rumah panggung VIP Standard dengan pintu terbuka ke pasir putih dan laut biru" style="--ly-pos: 50% 58%" fetchpriority="high" data-source="client" data-subject="teras bungalow menghadap pantai">
+  <section class="hero hero--place ground-inverse" data-enter aria-labelledby="hero-h">
+    <picture class="hero__bg" data-phone-fill style="--ly-pos: 50% 62%">
+      <source media="(max-width: 639px)" srcset="img/hero-senja-payung-hp-800.jpg 800w, img/hero-senja-payung-hp-1200.jpg 1200w" sizes="100vw">
+      <img src="img/hero-senja-payung-1600.jpg" srcset="img/hero-senja-payung-800.jpg 800w, img/hero-senja-payung-1600.jpg 1600w, img/hero-senja-payung-2400.jpg 2400w" sizes="100vw" width="2400" height="1090" alt="Payung pantai dan kursi santai SunaRi di pasir putih saat matahari terbenam di atas laut" fetchpriority="high" data-source="client" data-subject="pantai SunaRi saat senja">
+    </picture>
     <div class="wrap"><div class="hero-text">
       <div class="hero__text">
         <h1 id="hero-h">Resort tepi pantai di <em>Selayar</em></h1>
@@ -150,7 +163,7 @@
             <li><span>Antar-jemput</span><span>Bandara dan pelabuhan, berbayar</span></li>
           </ul>
         </div>
-        <figure class="pl-photo pl-photo--end span-6 start-7" style="--pl-r: 1.333" data-moment="picture-develops"><img src="img/taman-ke-laut-1200.jpg" srcset="img/taman-ke-laut-700.jpg 700w, img/taman-ke-laut-1200.jpg 1200w" sizes="(min-width: 1024px) 588px, 92vw" width="1200" height="900" alt="Meja kayu di taman resort, gazebo bambu dan laut biru di belakangnya" loading="lazy" data-source="client" data-subject="taman resort menghadap laut"></figure>
+        <figure class="pl-photo pl-photo--end span-6 start-7" style="--pl-r: 1.12" data-moment="picture-develops"><img src="img/taman-ke-laut-1200.jpg" srcset="img/taman-ke-laut-700.jpg 700w, img/taman-ke-laut-1200.jpg 1200w" sizes="(min-width: 1024px) 588px, 92vw" width="1200" height="900" alt="Meja kayu di taman resort, gazebo bambu dan laut biru di belakangnya" loading="lazy" data-source="client" data-subject="taman resort menghadap laut"></figure>
       </div>
     </div>
   </section>
@@ -167,19 +180,19 @@
             <li data-peek-to="family" tabindex="0"><span class="rows__name">Family Superior Bungalow</span><p>Dua lantai, kamar mandi di tiap lantai, untuk keluarga besar.</p><span class="rows__value">Sampai 8 orang</span></li>
           </ul>
           <div class="frame frame--photo frame--fill span-6 start-7">
-            <img class="frame__img" data-peek-for="standard" src="img/kamar-standard-1200.jpg" srcset="img/kamar-standard-700.jpg 700w, img/kamar-standard-1200.jpg 1200w" sizes="(min-width: 1024px) 588px, (max-width: 639px) 215vw, 92vw" width="1200" height="900" alt="Standard Bungalow: queen bed, dinding kayu dan atap tinggi" loading="lazy" data-source="client" data-subject="kamar Standard Bungalow">
-            <img class="frame__img" data-peek-for="vip-standard" src="img/kamar-vip-standard-1200.jpg" srcset="img/kamar-vip-standard-700.jpg 700w, img/kamar-vip-standard-1200.jpg 1200w" sizes="(min-width: 1024px) 588px, (max-width: 639px) 215vw, 92vw" width="1200" height="900" alt="VIP Standard Bungalow: rumah panggung dengan king bed dan pintu ke laut" loading="lazy" data-source="client" data-subject="kamar VIP Standard Bungalow" hidden>
-            <img class="frame__img" data-peek-for="superior" src="img/kamar-superior-1200.jpg" srcset="img/kamar-superior-700.jpg 700w, img/kamar-superior-1200.jpg 1200w" sizes="(min-width: 1024px) 588px, (max-width: 639px) 215vw, 92vw" width="1200" height="900" alt="Superior Bungalow: kamar A-frame dengan loteng di bawah atap kayu" loading="lazy" data-source="client" data-subject="kamar Superior Bungalow" hidden>
-            <img class="frame__img" data-peek-for="vip-superior" src="img/kamar-vip-superior-1200.jpg" srcset="img/kamar-vip-superior-700.jpg 700w, img/kamar-vip-superior-1200.jpg 1200w" sizes="(min-width: 1024px) 588px, (max-width: 639px) 215vw, 92vw" width="1200" height="899" alt="VIP Superior Bungalow: king bed, TV dan jendela segitiga" loading="lazy" data-source="client" data-subject="kamar VIP Superior Bungalow" hidden>
-            <img class="frame__img" data-peek-for="family" src="img/kamar-family-superior-1200.jpg" srcset="img/kamar-family-superior-700.jpg 700w, img/kamar-family-superior-1200.jpg 1200w" sizes="(min-width: 1024px) 588px, (max-width: 639px) 215vw, 92vw" width="1200" height="900" alt="Family Superior Bungalow: lantai atas dengan empat kasur di bawah atap kayu" loading="lazy" data-source="client" data-subject="kamar Family Superior Bungalow" hidden>
+            <img class="frame__img" data-peek-for="standard" src="img/kamar-standard-1200.jpg" srcset="img/kamar-standard-700.jpg 700w, img/kamar-standard-1200.jpg 1200w" sizes="(min-width: 1024px) 588px, (max-width: 639px) 215vw, 92vw" width="1200" height="900" alt="Standard Bungalow: teras kayu menghadap laut biru" loading="lazy" data-source="client" data-subject="kamar Standard Bungalow">
+            <img class="frame__img" data-peek-for="vip-standard" src="img/kamar-vip-standard-1200.jpg" srcset="img/kamar-vip-standard-700.jpg 700w, img/kamar-vip-standard-1200.jpg 1200w" sizes="(min-width: 1024px) 588px, (max-width: 639px) 215vw, 92vw" width="1200" height="900" alt="VIP Standard Bungalow: teras rumah panggung menghadap pantai" loading="lazy" data-source="client" data-subject="kamar VIP Standard Bungalow" hidden>
+            <img class="frame__img" data-peek-for="superior" src="img/kamar-superior-1200.jpg" srcset="img/kamar-superior-700.jpg 700w, img/kamar-superior-1200.jpg 1200w" sizes="(min-width: 1024px) 588px, (max-width: 639px) 215vw, 92vw" width="1200" height="900" alt="Superior Bungalow: bungalow kayu dari depan, di antara pohon kelapa" loading="lazy" data-source="client" data-subject="kamar Superior Bungalow" hidden>
+            <img class="frame__img" data-peek-for="vip-superior" src="img/kamar-vip-superior-1200.jpg" srcset="img/kamar-vip-superior-700.jpg 700w, img/kamar-vip-superior-1200.jpg 1200w" sizes="(min-width: 1024px) 588px, (max-width: 639px) 215vw, 92vw" width="1200" height="899" alt="VIP Superior Bungalow: bungalow A-frame beratap tinggi" loading="lazy" data-source="client" data-subject="kamar VIP Superior Bungalow" hidden>
+            <img class="frame__img" data-peek-for="family" src="img/kamar-family-superior-1200.jpg" srcset="img/kamar-family-superior-700.jpg 700w, img/kamar-family-superior-1200.jpg 1200w" sizes="(min-width: 1024px) 588px, (max-width: 639px) 215vw, 92vw" width="1200" height="900" alt="Family Superior Bungalow: bungalow dua lantai di taman resort" loading="lazy" data-source="client" data-subject="kamar Family Superior Bungalow" hidden>
           </div>
       </div>
     </div>
   </section>
 
-  <section class="section" id="senja" data-moment="photo-chapters" aria-labelledby="senja-h">
+  <section class="section ground-inverse" id="senja" data-moment="photo-chapters" aria-labelledby="senja-h">
     <div class="wrap mo-ph">
-      <div class="mo-ph__head"><h2 id="senja-h">Senja di <em>Pantai Sunari</em></h2><p>Pantai kami menghadap barat. Dari Juni sampai September, matahari menyentuh laut antara pukul 17.43 dan 17.58 WITA.</p></div>
+      <div class="mo-ph__head"><p class="kicker">Pantai · Senja · Tenang · Pulang</p><h2 id="senja-h">Senja di <em>Pantai Sunari</em></h2><p>Pantai kami menghadap barat. Dari Juni sampai September, matahari menyentuh laut antara pukul 17.43 dan 17.58 WITA.</p></div>
       <ol class="mo-ph__list">
         <li class="mo-ph__ch">
           <figure class="mo-ph__pic"><img src="img/senja-ayunan-1400.jpg" srcset="img/senja-ayunan-800.jpg 800w, img/senja-ayunan-1400.jpg 1400w, img/senja-ayunan-1800.jpg 1800w" sizes="(min-width: 1320px) 1200px, (max-width: 639px) 250vw, 92vw" alt="Tamu di ayunan raksasa di antara pohon kelapa, matahari di cakrawala" width="1400" height="787" loading="lazy" data-source="client" data-subject="ayunan raksasa saat senja"></figure>
@@ -232,6 +245,7 @@
       </div>
     </div>
     <div class="closing__links">
+      <img class="footer__logo" src="img/logo-sunari-footer.png" alt="SunaRi Beach Resort Selayar" width="414" height="200" loading="lazy">
       <div class="grid">
         <div class="span-6 stack-4">
           <address class="footer__address">Jl. Poros Benteng–Appatana,<br>Bontosikuyu</address>
