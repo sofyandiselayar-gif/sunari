@@ -23,3 +23,13 @@ Salin dari `CAPTION_FEED.txt`.
 ## Catatan
 - Foto dengan botol minuman bermerek (141, 140, 149, 142) dan siluet kepala anak (158) sengaja tidak dipakai.
 - Soft selling tanpa harga. Waktu posting terbaik: 16.30–17.30 WITA, menjelang senja.
+
+## Story pendamping (5 story · 1080 × 1920 px · 9:16 · PNG sRGB · folder `story/`)
+| Story | Kapan | Isi | Stiker yang ditempel |
+|---|---|---|---|
+| 1 | Siang, sebelum feed tayang | Dua puluh menit *yang kami tunggu.* | Opsional: hitung mundur "Senja hari ini" |
+| 2 | Tepat setelah feed tayang | Postingan baru: Cerita sore *dari kami.* | Tempel postingan feed di kotak putus-putus |
+| 3 | Pukul 16.30–17.00 | Kamu duduk *di mana?* | Polling: "Di bawah payung" / "Di tepi air" |
+| 4 | Menjelang senja | Kopi hangat, *laut jingga.* | Opsional: stiker musik tenang |
+| 5 | Malam | Satu meja *kami siapkan.* | Tautan WhatsApp `https://wa.me/6282189033044` di kotak atas |
+Kotak putus-putus hanya penanda posisi: tutup dengan stiker aslinya di Instagram.
