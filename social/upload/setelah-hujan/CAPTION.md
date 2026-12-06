@@ -1,16 +1,24 @@
-# Carousel "Setelah Hujan di SunaRi" (10 slide)
-File: `feed/setelah-hujan-01.png` sampai `setelah-hujan-10.png` · 1080 × 1350 px · 4:5 · PNG sRGB
-Waktu posting terbaik: 19.00–21.00 WITA, atau pagi hari setelah hujan turun.
+# Setelah Hujan di SunaRi — carousel 10 slide (cerita berurutan)
+
+Format: IG Feed · 1080 × 1350 px · 4:5 · PNG sRGB · folder `feed/`
+
+## Alur cerita (urutan upload 01 → 10)
+| Slide | Momen | Judul |
+|---|---|---|
+| 01 | Sampul | Semalam hujan, *pagi ini tenang.* |
+| 02 | Bangun tanpa alarm | Buka pintu, *laut sudah di sana.* |
+| 03 | Langkah pertama | Kamboja *masih berembun.* |
+| 04 | Menyusuri taman | Daun basah, *udara segar.* |
+| 05 | Sebelum sarapan | Mendongak *sejenak.* |
+| 06 | Di pendopo | Duduk, *lalu diam.* |
+| 07 | Turun ke pantai | Laut pun *ikut beristirahat.* |
+| 08 | Di tepi air | Sebening *ini.* |
+| 09 | Langit mulai terbuka | Awan bergeser, *pulau terlihat.* |
+| 10 | Ajakan | Kamu juga *butuh pagi ini.* |
 
 ## Caption
-```
-Hujan baru saja reda di Pantai Sunari.
+Salin dari `CAPTION_FEED.txt`.
 
-Daun masih basah, kelopak kamboja berembun, dan laut terlihat lebih tenang dari biasanya. Udara terasa segar, langkah pun ikut pelan. Setelah hujan, selalu ada waktu untuk duduk di pendopo, membuka pintu kamar, dan menyapa laut.
-
-Simpan untuk liburan di musim hujan, dan bagikan kepada teman yang butuh tenang.
-Informasi dan reservasi: WhatsApp 0821-8903-3044
-📍 SunaRi Beach Resort, Pantai Sunari, Kepulauan Selayar
-
-#SunaRiSelayar #PantaiSunari #TempatSenjaPulang #SetelahHujan #Selayar #KepulauanSelayar #SlowLiving #LiburanTenang
-```
+## Catatan
+- Soft selling: tanpa harga, ajakan halus (simpan, kirim ke orang yang ingin diajak, WhatsApp).
+- Waktu posting terbaik: pagi hari (06.30–08.00 WITA), apalagi setelah hujan.
