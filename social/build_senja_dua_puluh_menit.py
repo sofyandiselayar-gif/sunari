@@ -24,26 +24,26 @@ def sl(n, photo, pos, kicker, title, body, sh=SH, bw=None):
 S = [f'''<div class="t" id="senja-20-menit-01">{img(src(147), "50% 62%", "bg")}<div class="sh" style="{SH}"></div>
   <img class="lg" src="{LOGO_D}" alt="" style="width:200px">
   <div class="nk">Pantai Sunari · Selayar</div><div class="nh" style="font-size:88px">Dua puluh menit<br><i>yang selalu kami tunggu.</i></div>
-  <div class="nf"><span><span class="dot"></span>Pukul 17.50 sampai 18.07</span><span>Geser →</span></div></div>''',
-     sl(2, 150, "50% 62%", "Pukul 17.50", 'Datang <i>lebih awal.</i>',
-        "Meja di bawah payung mulai terisi. Awan besar bergeser pelan, obrolan sore sudah hangat."),
-     sl(3, 154, "50% 62%", "Pukul 17.51", 'Masih ada <i>kursi kosong.</i>',
-        "Satu payung, beberapa kursi, menghadap langsung ke matahari. Mungkin salah satunya untukmu."),
-     sl(4, 156, "50% 64%", "Pukul 17.51", 'Berkumpul <i>di tepi pantai.</i>',
-        "Teman lama, cerita lama, dan matahari yang turun perlahan di belakang mereka."),
+  <div class="nf"><span><span class="dot"></span>Cerita sore dari kami di Pantai Sunari</span><span>Geser →</span></div></div>''',
+     sl(2, 150, "50% 62%", "Pukul 17.50", 'Meja pertama <i>terisi.</i>',
+        "Sejak siang kami menata kursi menghadap barat. Kini tamu pertama datang, awan besar ikut menemani."),
+     sl(3, 154, "50% 62%", "Pukul 17.51", 'Satu payung <i>masih kosong.</i>',
+        "Selalu ada satu payung yang kami biarkan kosong, untuk tamu yang datang paling akhir."),
+     sl(4, 156, "50% 64%", "Pukul 17.51", 'Tawa <i>dari meja sebelah.</i>',
+        "Sekelompok sahabat memesan minuman hangat. Ceritanya panjang, dan kami senang mendengarnya."),
      sl(5, 155, "50% 76%", "Pukul 17.54", 'Hangat <i>di ujung meja.</i>',
-        "Berdua menghadap laut di bawah lampu gantung. Kopi belum habis.", bw=300),
+        "Pesanan kami antar. Dua tamu di ujung meja enggan berpaling dari laut.", bw=300),
      sl(6, 153, "50% 58%", "Pukul 17.54", 'Menyentuh <i>cakrawala.</i>',
-        "Satu titik jingga di garis laut. Pantulannya memanjang sampai ke tepi pantai."),
+        "Momen favorit kami. Garis jingga memanjang di air, dan seluruh pantai mendadak hening."),
      sl(7, 145, "50% 82%", "Pukul 17.55", 'Semua <i>menoleh.</i>',
-        "Obrolan berhenti sebentar. Di bawah payung, semua mata tertuju ke arah yang sama."),
+        "Ponsel terangkat, obrolan berhenti. Kami pun ikut berdiri di belakang mereka, menonton."),
      sl(8, 146, "50% 72%", "Pukul 17.56", 'Jalan pelan <i>di tepi air.</i>',
-        "Air sedang surut. Pasir basah memantulkan warna jingga di setiap langkah."),
+        "Sepasang tamu turun ke pasir basah. Air surut memantulkan langkah mereka dalam warna jingga."),
      sl(9, 148, "50% 62%", "Pukul 18.07", 'Langit belum <i>selesai.</i>',
-        "Matahari sudah tenggelam, tapi langit justru makin jingga. Banyak tamu memilih tetap duduk.")]
-S.append(cta("senja-20-menit-10", src(159), "50% 40%", "Senja berikutnya menunggumu",
-             'Simpan satu kursi <i>untuk senja.</i>',
-             ["Senja terbaik sekitar pukul 17.45 sampai 18.10 WITA", "Kirim ke orang yang ingin kamu ajak"],
+        "Matahari sudah pergi, belum ada yang pulang. Lampu gantung pun kami nyalakan.", bw=330)]
+S.append(cta("senja-20-menit-10", src(159), "50% 40%", "Untuk sore berikutnya",
+             'Satu meja <i>kami siapkan.</i>',
+             ["Tanyakan meja menghadap senja lewat WhatsApp", "Tandai teman yang selalu bilang ingin ke pantai"],
              wa_label="Info dan reservasi WA"))
 (H / "senja-dua-puluh-menit.html").write_text(page(S).replace("</head>", X + "</head>", 1), encoding="utf-8")
 print("ok", len(S))
