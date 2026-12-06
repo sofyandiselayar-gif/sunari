@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="id" data-type="place" data-radius="soft" data-buttons="arrow" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SunaRi Beach Resort: bungalow tepi pantai di Selayar</title>
+<meta name="description" content="Lima tipe bungalow kayu di Pantai Sunari, pesisir barat Kepulauan Selayar. Sarapan termasuk, check-in 14.00 WITA.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SunaRi Beach Resort: bungalow tepi pantai di Selayar">
+<meta property="og:description" content="Tempat senja pulang. Lima tipe bungalow kayu dengan teras pribadi di Pantai Sunari.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#fbf4ec">
+<!-- <link rel="canonical" href="https://[domain SunaRi]/"> -->
+<meta name="site-kind" content="other">
+<meta name="page-type" content="place">
+<meta name="page-kind" content="place">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Brand SunaRi: Playfair Display untuk judul, Montserrat untuk teks (brand/BRAND_GUIDE.md) -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #fbf4ec; --p-surface: #f3e6d6; --p-ink: #3b2820; --p-muted: #7a5a48;
+  --p-accent: #c2562e; --p-accent-ink: #ffffff; --p-action: #c2562e; --p-action-ink: #ffffff;
+  --p-inv-bg: #3b2820; --p-inv-surface: #47342c; --p-inv-ink: #fbf4ec; --p-inv-muted: #b3a69e;
+  --p-inv-accent: #fbf4ec; --p-inv-accent-ink: #3b2820; --p-inv-action: #fbf4ec; --p-inv-action-ink: #3b2820;
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-text: "Montserrat", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.018em;
+}
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/photo-chapters/moment.js">
+<link rel="modulepreload" href="assets/moments/picture-develops/moment.js">
+<style>
+  /* the SunaRi italic: one phrase of a heading in Playfair italic, driftwood */
+  h1 em, h2 em { font-style: italic; color: inherit; }
+  .nav__logo img { width: 28px; height: 28px; margin-right: 10px; }
+  /* the address type moment, under the visit h2 */
+  .type-moment { margin: 0; font: var(--display-weight) clamp(40px, 3.9vw, 56px)/1.06 var(--font-display); letter-spacing: -0.03em; }
+  .type-moment a { color: inherit; text-decoration: none; }
+  #lokasi .grid { margin-top: var(--s-7); }
+  #lokasi .visit--card { align-self: start; }
+  /* booking: the form panel on the surface ground beside the photograph */
+  .book-panel { background: var(--g-alt, var(--p-surface)); padding: var(--s-7); }
+  .develop { margin: 0; overflow: hidden; height: 100%; min-height: 420px; }
+  .develop > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  @media (max-width: 1023px) { .develop { height: auto; min-height: 0; aspect-ratio: 4 / 3; } }
+  @media (max-width: 639px) { .book-panel { padding: var(--s-5); } #lokasi .visit .btn { width: 100%; } .type-moment { font-size: 30px; } #lokasi .grid { margin-top: var(--s-5); } }
+  #kamar .rows p { margin: 0; color: var(--muted); }
+  @media (min-width: 1024px) and (max-width: 1279px) { #kamar .rows p { display: none; } }
+  @media (min-width: 640px) and (max-width: 1023px) { #kamar { --h: 2; } #lokasi .pl-photo > img { aspect-ratio: 16 / 9; } }
+</style>
+</head>
+<body>
+<!-- type: place (resort tepi pantai: lima tipe bungalow, resto, aktivitas senja)
+     deal: hero place (never dealt), nav nav-split, footer footer-visit, rhythm space, buttons arrow, mark: the client's own
+     sun-over-waves mark (in place of the dealt stack), offer composition pair (not used: the offer is rooms, which keep
+     their own grid), the place: strip (not used: the senja photo-chapters moment carries the place),
+     type moment address, rooms side (five rooms: head cell + rows of three, two screens)
+     palette: the client's own colours through start.mjs brand (Shell Cream ground, Driftwood Deep ink, a darkened
+     Coral Glow accent), fonts: the brand's Playfair Display + Montserrat
+     moments: photo-chapters (#senja), picture-develops (#pesan photograph) -->
+<header class="nav nav--split">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Lewati ke konten</a>
+    <nav class="nav__links" aria-label="Menu utama">
+      <div class="nav__item">
+        <a class="nav__link" href="#kamar">Kamar <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <a class="menu-card span-3" href="#kamar">
+              <div class="panel"><img class="frame__img" src="img/kamar-standard-kecil.jpg" width="600" height="450" alt="Kamar Standard Bungalow dengan queen bed dan dinding kayu" loading="lazy"></div>
+              <span class="t-card">Standard Bungalow</span>
+              <span class="t-small muted">2 dewasa, queen bed</span>
+            </a>
+            <a class="menu-card span-3" href="#kamar">
+              <div class="panel"><img class="frame__img" src="img/kamar-vip-standard-kecil.jpg" width="600" height="450" alt="Kamar VIP Standard di rumah panggung, pintu terbuka ke laut" loading="lazy"></div>
+              <span class="t-card">VIP Standard Bungalow</span>
+              <span class="t-small muted">2 dewasa, king bed</span>
+            </a>
+            <a class="menu-card span-3" href="#kamar">
+              <div class="panel"><img class="frame__img" src="img/kamar-superior-kecil.jpg" width="600" height="450" alt="Kamar Superior beratap A-frame dengan loteng kayu" loading="lazy"></div>
+              <span class="t-card">Superior Bungalow</span>
+              <span class="t-small muted">2 dewasa, king bed, TV</span>
+            </a>
+            <a class="menu-card span-3" href="#kamar">
+              <div class="panel"><img class="frame__img" src="img/kamar-vip-superior-kecil.jpg" width="600" height="450" alt="Kamar VIP Superior dengan king bed di bawah atap A-frame" loading="lazy"></div>
+              <span class="t-card">VIP Superior Bungalow</span>
+              <span class="t-small muted">Bathtub dan air panas</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#senja">Senja</a></div>
+      <div class="nav__item"><a class="nav__link" href="#lokasi">Lokasi</a></div>
+    </nav>
+    <a class="nav__logo" href="#top"><img src="img/mark-sunari.svg" alt="" width="28" height="28">SunaRi</a>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="#pesan">Pesan kamar</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--place" data-enter aria-labelledby="hero-h">
+    <img class="hero__bg" data-phone-fill src="img/hero-teras-pantai-1600.jpg" srcset="img/hero-teras-pantai-800.jpg 800w, img/hero-teras-pantai-1600.jpg 1600w, img/hero-teras-pantai-2200.jpg 2200w" sizes="(max-width: 639px) 170vw, 100vw" width="1600" height="1200" alt="Teras kayu rumah panggung VIP Standard dengan pintu terbuka ke pasir putih dan laut biru" style="--ly-pos: 50% 58%" fetchpriority="high" data-source="client" data-subject="teras bungalow menghadap pantai">
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__text">
+        <h1 id="hero-h">Resort tepi pantai di <em>Selayar</em></h1>
+        <p class="hero__lead">5 tipe bungalow kayu di Pantai Sunari, sarapan termasuk. Check-in 14.00 WITA.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="#pesan">Pesan kamar<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="lokasi" data-place="visit" aria-labelledby="lokasi-h">
+    <div class="wrap">
+      <h2 id="lokasi-h">Lokasi di pesisir barat Selayar</h2>
+      <p class="type-moment"><a href="https://www.openstreetmap.org/search?query=Jalan%20Poros%20Benteng%20Appatana%20Bontosikuyu%20Selayar">Bontosikuyu, Selayar</a></p>
+      <div class="grid grid--top">
+        <div class="visit visit--card span-6">
+          <div class="visit__cols">
+            <div class="visit__col stack-4">
+              <address class="visit__address">Jalan poros<br>Benteng–Appatana<br>Bontosikuyu, Selayar</address>
+              <a class="btn btn--secondary" href="https://www.openstreetmap.org/search?query=Jalan%20Poros%20Benteng%20Appatana%20Bontosikuyu%20Selayar">Lihat rute</a>
+            </div>
+            <div class="visit__col">
+              <p class="t-label">Bajoy Beach Resto</p>
+              <dl class="hours" data-tz="Asia/Makassar"><dt data-days="mon-sun">Setiap hari</dt><dd>07.00–21.00</dd></dl>
+            </div>
+          </div>
+          <ul class="visit__rows">
+            <li><span>Check-in, check-out</span><span>14.00, 12.00 WITA</span></li>
+            <li><span>Antar-jemput</span><span>Bandara dan pelabuhan, berbayar</span></li>
+          </ul>
+        </div>
+        <figure class="pl-photo pl-photo--end span-6 start-7" style="--pl-r: 1.333" data-moment="picture-develops"><img src="img/taman-ke-laut-1200.jpg" srcset="img/taman-ke-laut-700.jpg 700w, img/taman-ke-laut-1200.jpg 1200w" sizes="(min-width: 1024px) 588px, 92vw" width="1200" height="900" alt="Meja kayu di taman resort, gazebo bambu dan laut biru di belakangnya" loading="lazy" data-source="client" data-subject="taman resort menghadap laut"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="kamar" style="--hm: 2" aria-labelledby="kamar-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="kamar-h">Kamar di <em>SunaRi</em></h2><p>Semua bungalow punya teras pribadi, AC, Wi-Fi dan sarapan. Harga kami kirim sesuai tanggal menginap.</p></div>
+      <div class="grid grid--top fill" data-peek>
+          <ul class="rows span-6">
+            <li data-peek-to="standard" tabindex="0"><span class="rows__name">Standard Bungalow</span><p>Queen bed, teras luas menghadap laut, kamar mandi bambu.</p><span class="rows__value">2 dewasa</span></li>
+            <li data-peek-to="vip-standard" tabindex="0"><span class="rows__name">VIP Standard Bungalow</span><p>Rumah panggung beratap rumbia di tepi pantai, king bed.</p><span class="rows__value">2 dewasa</span></li>
+            <li data-peek-to="superior" tabindex="0"><span class="rows__name">Superior Bungalow</span><p>A-frame dengan loteng, TV dan rain shower semi-outdoor.</p><span class="rows__value">2 dewasa</span></li>
+            <li data-peek-to="vip-superior" tabindex="0"><span class="rows__name">VIP Superior Bungalow</span><p>Bathtub, air panas dan mini bar. Kelas tertinggi kami.</p><span class="rows__value">2 dewasa</span></li>
+            <li data-peek-to="family" tabindex="0"><span class="rows__name">Family Superior Bungalow</span><p>Dua lantai, kamar mandi di tiap lantai, untuk keluarga besar.</p><span class="rows__value">Sampai 8 orang</span></li>
+          </ul>
+          <div class="frame frame--photo frame--fill span-6 start-7">
+            <img class="frame__img" data-peek-for="standard" src="img/kamar-standard-1200.jpg" srcset="img/kamar-standard-700.jpg 700w, img/kamar-standard-1200.jpg 1200w" sizes="(min-width: 1024px) 588px, (max-width: 639px) 215vw, 92vw" width="1200" height="900" alt="Standard Bungalow: queen bed, dinding kayu dan atap tinggi" loading="lazy" data-source="client" data-subject="kamar Standard Bungalow">
+            <img class="frame__img" data-peek-for="vip-standard" src="img/kamar-vip-standard-1200.jpg" srcset="img/kamar-vip-standard-700.jpg 700w, img/kamar-vip-standard-1200.jpg 1200w" sizes="(min-width: 1024px) 588px, (max-width: 639px) 215vw, 92vw" width="1200" height="900" alt="VIP Standard Bungalow: rumah panggung dengan king bed dan pintu ke laut" loading="lazy" data-source="client" data-subject="kamar VIP Standard Bungalow" hidden>
+            <img class="frame__img" data-peek-for="superior" src="img/kamar-superior-1200.jpg" srcset="img/kamar-superior-700.jpg 700w, img/kamar-superior-1200.jpg 1200w" sizes="(min-width: 1024px) 588px, (max-width: 639px) 215vw, 92vw" width="1200" height="900" alt="Superior Bungalow: kamar A-frame dengan loteng di bawah atap kayu" loading="lazy" data-source="client" data-subject="kamar Superior Bungalow" hidden>
+            <img class="frame__img" data-peek-for="vip-superior" src="img/kamar-vip-superior-1200.jpg" srcset="img/kamar-vip-superior-700.jpg 700w, img/kamar-vip-superior-1200.jpg 1200w" sizes="(min-width: 1024px) 588px, (max-width: 639px) 215vw, 92vw" width="1200" height="899" alt="VIP Superior Bungalow: king bed, TV dan jendela segitiga" loading="lazy" data-source="client" data-subject="kamar VIP Superior Bungalow" hidden>
+            <img class="frame__img" data-peek-for="family" src="img/kamar-family-superior-1200.jpg" srcset="img/kamar-family-superior-700.jpg 700w, img/kamar-family-superior-1200.jpg 1200w" sizes="(min-width: 1024px) 588px, (max-width: 639px) 215vw, 92vw" width="1200" height="900" alt="Family Superior Bungalow: lantai atas dengan empat kasur di bawah atap kayu" loading="lazy" data-source="client" data-subject="kamar Family Superior Bungalow" hidden>
+          </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="senja" data-moment="photo-chapters" aria-labelledby="senja-h">
+    <div class="wrap mo-ph">
+      <div class="mo-ph__head"><h2 id="senja-h">Senja di <em>Pantai Sunari</em></h2><p>Pantai kami menghadap barat. Dari Juni sampai September, matahari menyentuh laut antara pukul 17.43 dan 17.58 WITA.</p></div>
+      <ol class="mo-ph__list">
+        <li class="mo-ph__ch">
+          <figure class="mo-ph__pic"><img src="img/senja-ayunan-1400.jpg" srcset="img/senja-ayunan-800.jpg 800w, img/senja-ayunan-1400.jpg 1400w, img/senja-ayunan-1800.jpg 1800w" sizes="(min-width: 1320px) 1200px, (max-width: 639px) 250vw, 92vw" alt="Tamu di ayunan raksasa di antara pohon kelapa, matahari di cakrawala" width="1400" height="787" loading="lazy" data-source="client" data-subject="ayunan raksasa saat senja"></figure>
+          <h3>Ayunan raksasa untuk tamu</h3>
+          <p>Ayunan di antara pohon kelapa ini milik resort dan gratis untuk tamu yang menginap.</p>
+        </li>
+        <li class="mo-ph__ch">
+          <figure class="mo-ph__pic"><img src="img/senja-kayak-1400.jpg" srcset="img/senja-kayak-800.jpg 800w, img/senja-kayak-1400.jpg 1400w, img/senja-kayak-2000.jpg 2000w" sizes="(min-width: 1320px) 1200px, (max-width: 639px) 250vw, 92vw" alt="Dua tamu mendayung kayak di laut keemasan, pulau di kejauhan" width="1400" height="787" loading="lazy" data-source="client" data-subject="kayak saat senja"></figure>
+          <h3>Sewa kayak sore hari</h3>
+          <p>Pantai landai dan aman untuk anak. Kayak bisa disewa untuk mendayung ke jalur cahaya.</p>
+        </li>
+        <li class="mo-ph__ch">
+          <figure class="mo-ph__pic"><img src="img/senja-makan-malam-1400.jpg" srcset="img/senja-makan-malam-800.jpg 800w, img/senja-makan-malam-1400.jpg 1400w, img/senja-makan-malam-2000.jpg 2000w" sizes="(min-width: 1320px) 1200px, (max-width: 639px) 250vw, 92vw" alt="Tamu makan malam di bawah payung pantai saat langit kuning setelah matahari terbenam" width="1400" height="788" loading="lazy" data-source="client" data-subject="makan malam saat senja"></figure>
+          <h3>Senja Dinner di Bajoy Beach Resto</h3>
+          <p>Ikan bakar dan seafood di tepi pantai. Senja Dinner dipesan sehari sebelumnya.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer closing footer--visit" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta" id="pesan">
+      <div class="grid grid--top">
+        <div class="span-6 stack-4">
+          <h2 id="close-h">Pesan <em>kamar</em></h2>
+          <p class="t-lead">Tempat senja pulang. Tulis tanggal dan jumlah tamu, kami kirim harga dan kamar yang tersedia.</p>
+          <p class="muted">Antar-jemput dari bandara atau pelabuhan bisa ditambahkan saat konfirmasi.</p>
+        </div>
+        <div class="book-panel span-6 start-7">
+          <form class="form" action="mailto:reservasi@sunari.example" method="post" enctype="text/plain" data-endpoint="" data-sent="Permintaan kamar Anda sudah terkirim. Kami membalas dengan harga dan ketersediaan." novalidate>
+            <div class="field"><label for="f-tiba">Tanggal tiba</label>
+              <input id="f-tiba" name="tiba" type="text" autocomplete="off" required aria-describedby="f-tiba-err">
+              <p class="field__error" id="f-tiba-err" hidden>Tulis tanggal tiba, misalnya 12 Januari.</p></div>
+            <div class="field"><label for="f-pulang">Tanggal pulang</label>
+              <input id="f-pulang" name="pulang" type="text" autocomplete="off" required aria-describedby="f-pulang-err">
+              <p class="field__error" id="f-pulang-err" hidden>Tulis tanggal pulang, misalnya 14 Januari.</p></div>
+            <div class="field"><label for="f-tamu">Jumlah tamu</label>
+              <input id="f-tamu" name="tamu" type="text" inputmode="numeric" autocomplete="off" required aria-describedby="f-tamu-err">
+              <p class="field__error" id="f-tamu-err" hidden>Tulis jumlah tamu dengan angka.</p></div>
+            <div class="field"><label for="f-email">Email</label>
+              <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="f-email-err">
+              <p class="field__error" id="f-email-err" hidden>Tulis alamat email dengan tanda @.</p></div>
+            <div class="btn-row"><button class="btn btn--primary" type="submit">Pesan kamar</button></div>
+            <p class="form__status" role="status" data-form-status></p>
+          </form>
+        </div>
+      </div>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-6 stack-4">
+          <address class="footer__address">Jl. Poros Benteng–Appatana,<br>Bontosikuyu</address>
+          <p>Kepulauan Selayar, Sulawesi Selatan. Antar-jemput dari Bandara H. Aroeppala dan pelabuhan tersedia.</p>
+          <p><a class="link" href="https://www.openstreetmap.org/search?query=Jalan%20Poros%20Benteng%20Appatana%20Bontosikuyu%20Selayar">Lihat rute</a></p>
+        </div>
+        <div class="span-6 start-7 stack-4">
+          <h3>Jam di resort</h3>
+          <dl class="hours"><dt>Check-in</dt><dd>14.00 WITA</dd><dt>Check-out</dt><dd>12.00 WITA</dd><dt>Bajoy Beach Resto</dt><dd>07.00–21.00 WITA</dd></dl>
+        </div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 SunaRi Beach Resort Selayar</span>
+        <span>Semua foto: dokumentasi SunaRi Beach Resort</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<nav class="actionbar" aria-label="Aksi cepat">
+  <a class="btn btn--primary" href="#pesan">Pesan kamar</a>
+</nav>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+</body>
+</html>
