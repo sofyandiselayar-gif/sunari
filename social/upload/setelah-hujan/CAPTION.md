@@ -22,3 +22,13 @@ Salin dari `CAPTION_FEED.txt`.
 ## Catatan
 - Soft selling: tanpa harga, ajakan halus (simpan, kirim ke orang yang ingin diajak, WhatsApp).
 - Waktu posting terbaik: pagi hari (06.30–08.00 WITA), apalagi setelah hujan.
+
+## Story pendamping (5 story · 1080 × 1920 px · 9:16 · PNG sRGB · folder `story/`)
+| Story | Kapan | Isi | Stiker yang ditempel |
+|---|---|---|---|
+| 1 | Pagi, sebelum feed tayang | Semalam hujan, *paginya tenang.* | Opsional: hitung mundur |
+| 2 | Tepat setelah feed tayang | Postingan baru: Setelah hujan *di SunaRi.* | Tempel postingan feed di kotak putus-putus |
+| 3 | Siang | Kopi di bungalow *atau ke pantai?* | Polling: "Kopi di bungalow" / "Jalan ke pantai" |
+| 4 | Sore | Hujan sudah reda, *meja menunggu.* | Opsional: stiker musik tenang |
+| 5 | Malam | Kamu juga *butuh jeda.* | Tautan WhatsApp 0821-8903-3044 di kotak atas |
+Kotak putus-putus hanya penanda posisi: tutup dengan stiker aslinya di Instagram.

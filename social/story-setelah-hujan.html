@@ -1,0 +1,73 @@
+<!doctype html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet"><style>
+*{margin:0;padding:0;box-sizing:border-box}body{background:#bbb;font-family:Montserrat,sans-serif}
+.t{position:relative;overflow:hidden;width:1080px;height:1350px;margin:30px auto;background:#FBF4EC;color:#5A3E31}
+.t.s{height:1920px}
+i{font-style:italic}
+.dot{display:inline-block;width:16px;height:16px;border-radius:50%;background:linear-gradient(180deg,#FDB15D,#FF8A5C);margin-right:12px;vertical-align:-2px;flex:none}
+/* framed slide */
+.ph{position:absolute;left:72px;top:72px;width:936px;height:760px;overflow:hidden;outline:1.5px solid rgba(166,124,100,.6);outline-offset:10px}
+.ph img,.cov{width:100%;height:100%;object-fit:cover;display:block}
+.pg{position:absolute;right:96px;top:96px;font-weight:600;font-size:19px;letter-spacing:.2em;color:#FBF4EC;background:rgba(40,24,14,.5);padding:9px 16px;z-index:3}
+.kick{position:absolute;left:72px;font-weight:600;font-size:22px;letter-spacing:.26em;text-transform:uppercase;color:#7A5039}
+.ttl{position:absolute;left:72px;right:72px;font-family:'Playfair Display',serif;font-size:66px;line-height:1.08}
+.ttl i{color:#A67C64}
+.body{position:absolute;left:72px;right:72px;font-size:30px;line-height:1.45}
+.bt{position:absolute;left:72px;right:72px;bottom:44px;display:flex;justify-content:space-between;align-items:center;padding-top:16px;border-top:1px solid rgba(166,124,100,.45);font-weight:600;font-size:20px;letter-spacing:.2em;text-transform:uppercase;color:#7A5039}
+/* full-photo slide */
+.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(40,24,14,.62) 0%,rgba(40,24,14,.12) 38%,rgba(40,24,14,.1) 60%,rgba(40,24,14,.72) 100%)}
+.lg{position:absolute;left:72px;top:72px;width:230px;z-index:2}
+.s .lg{top:110px}
+.fk{position:absolute;left:72px;font-weight:600;font-size:24px;letter-spacing:.3em;text-transform:uppercase;color:#FDB15D;z-index:2}
+.fh{position:absolute;left:72px;right:72px;font-family:'Playfair Display',serif;font-size:82px;line-height:1.06;color:#FBF4EC;text-shadow:0 2px 18px rgba(40,24,14,.5);z-index:2}
+.fh i{color:#FDB15D}
+.fb{position:absolute;left:72px;right:72px;bottom:72px;display:flex;justify-content:space-between;align-items:flex-end;gap:30px;color:#FBF4EC;text-shadow:0 1px 10px rgba(40,24,14,.6);z-index:2}
+.fb p{font-size:30px;line-height:1.45;font-weight:500}
+.fb span{font-weight:600;font-size:22px;letter-spacing:.24em;text-transform:uppercase;white-space:nowrap}
+/* CTA card */
+.card{position:absolute;left:72px;right:72px;bottom:72px;background:rgba(251,244,236,.97);padding:44px 48px 40px;z-index:2}
+.card .ct{font-family:'Playfair Display',serif;font-size:56px;line-height:1.08}
+.card .ct i{color:#A67C64}
+.card ul{list-style:none;margin-top:22px;border-top:1px solid rgba(166,124,100,.45)}
+.card li{display:flex;align-items:center;font-size:28px;line-height:1.35;padding:15px 0;border-bottom:1px solid rgba(166,124,100,.3)}
+.card li b{font-weight:600}
+.card .note{font-size:26px;line-height:1.45;margin-top:18px}
+.cta{margin-top:24px;height:88px;background:#FF8A5C;display:flex;align-items:center;justify-content:center;gap:18px;font-weight:600;font-size:23px;letter-spacing:.16em;text-transform:uppercase;color:#5A3E31}
+.cta span{font-family:'Playfair Display',serif;font-weight:400;font-size:36px;letter-spacing:.02em;text-transform:none}
+/* question slide (kuis) */
+.opt{position:absolute;left:72px;right:72px;height:290px;display:flex;gap:40px;align-items:center}
+.opt .im{flex:none;width:440px;height:290px;overflow:hidden;outline:1.5px solid rgba(166,124,100,.6);outline-offset:8px}
+.opt .lt{display:flex;align-items:center;gap:18px}
+.opt .let{width:62px;height:62px;border-radius:50%;background:linear-gradient(180deg,#FDB15D,#FF8A5C);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:34px;color:#5A3E31;flex:none}
+.opt h3{font-family:'Playfair Display',serif;font-weight:400;font-size:44px;line-height:1.05}
+.opt p{font-size:26px;line-height:1.4;margin-top:14px}
+/* checklist */
+.chk{position:absolute;left:72px;right:72px;list-style:none;border-top:1px solid rgba(166,124,100,.45)}
+.chk li{display:flex;align-items:center;font-size:29px;line-height:1.3;padding:13px 0;border-bottom:1px solid rgba(166,124,100,.3)}
+/* phone mockup */
+.phone{position:absolute;border:13px solid #1d1611;border-radius:64px;overflow:hidden;background:#1d1611;box-shadow:0 30px 60px rgba(90,62,49,.28)}
+.phone img{width:100%;height:100%;object-fit:cover;display:block}
+.phone .isl{position:absolute;left:50%;top:16px;transform:translateX(-50%);width:30%;height:5.2%;max-height:34px;background:#000;border-radius:20px}
+.phone .lk{position:absolute;left:0;right:0;text-align:center;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+.phone .lk small{display:block;font-weight:500}
+.phone .lk b{display:block;font-weight:500;line-height:1}
+/* story sticker area */
+.stk{position:absolute;left:190px;right:190px;height:250px;border:3px dashed rgba(251,244,236,.9);background:rgba(40,24,14,.25);display:flex;align-items:center;justify-content:center;text-align:center;font-weight:600;font-size:20px;letter-spacing:.22em;text-transform:uppercase;color:#FBF4EC;z-index:2}
+.wm{position:absolute;left:0;right:0;bottom:330px;text-align:center;font-weight:600;font-size:20px;letter-spacing:.34em;text-transform:uppercase;color:rgba(251,244,236,.85);text-shadow:0 1px 8px rgba(0,0,0,.45)}
+</style><style>
+.lgc{position:absolute;left:50%;top:262px;width:210px;transform:translateX(-50%);z-index:2}
+.blk{position:absolute;left:50%;transform:translateX(-50%);top:var(--t,790px);width:max-content;max-width:900px;z-index:2;color:#FBF4EC;text-shadow:0 2px 16px rgba(40,24,14,.55)}
+.blk .k{font-weight:600;font-size:24px;letter-spacing:.3em;text-transform:uppercase;color:#FDB15D}
+.blk .h{font-family:'Playfair Display',serif;font-size:84px;line-height:1.06;margin-top:16px}
+.blk .h i{color:#FDB15D}
+.blk .l{font-weight:500;font-size:30px;line-height:1.4;margin-top:22px;text-align:right}
+.cr .blk{color:#5A3E31;text-shadow:none}.cr .blk .k{color:#A67C64}.cr .blk .h i{color:#A67C64}
+.stk2{position:absolute;left:190px;right:190px;border:3px dashed rgba(251,244,236,.9);background:rgba(40,24,14,.22);display:flex;align-items:center;justify-content:center;text-align:center;font-weight:600;font-size:20px;letter-spacing:.22em;text-transform:uppercase;color:#FBF4EC;z-index:2}
+.cr .stk2{border-color:rgba(166,124,100,.7);background:rgba(166,124,100,.08);color:#A67C64}
+</style></head><body><div class="t s" id="story-setelah-hujan-1"><img class="bg" src="../assets/photos/hujan/09-pintu-kamar-menuju-teras-laut.jpg" style="object-position:57% 50%;" alt=""><div class="sh" style="background:linear-gradient(180deg,rgba(40,24,14,.35) 0%,rgba(40,24,14,.15) 22%,rgba(30,18,10,.62) 38%,rgba(30,18,10,.62) 57%,rgba(40,24,14,.05) 70%,rgba(40,24,14,.25) 100%)"></div><img class="lgc" src="../assets/logo-sunari-color-dark.png" alt="">
+  <div class="blk" style=""><div class="k">Pagi setelah hujan</div><div class="h">Semalam hujan,<br><i>paginya tenang.</i></div><div class="l">Cerita pagi baru di feed.</div></div></div><div class="t s cr" id="story-setelah-hujan-2"><img class="lgc" src="../assets/logo-sunari-color.png" alt="">
+  <div class="blk" style="--t:430px"><div class="k">Postingan baru</div><div class="h">Setelah hujan<br><i>di SunaRi.</i></div><div class="l">Ikuti paginya, slide demi slide.</div></div>
+  <div class="stk2" style="top:820px;height:700px;left:200px;right:200px">Tempel postingan feed di sini</div></div><div class="t s" id="story-setelah-hujan-3"><img class="bg" src="../assets/photos/hujan/03-ketapang-menaungi-laut-tenang.jpg" style="object-position:40% 50%;" alt=""><div class="sh" style="background:linear-gradient(180deg,rgba(40,24,14,.35) 0%,rgba(40,24,14,.15) 22%,rgba(30,18,10,.62) 38%,rgba(30,18,10,.62) 57%,rgba(40,24,14,.05) 70%,rgba(40,24,14,.25) 100%)"></div><img class="lgc" src="../assets/logo-sunari-color-dark.png" alt="">
+  <div class="blk" style=""><div class="k">Pilih satu</div><div class="h">Kopi di bungalow<br><i>atau ke pantai?</i></div><div class="l">Pagi setelah hujan, kamu ke mana dulu?</div></div><div class="stk2" style="top:440px;height:250px">Stiker polling</div></div><div class="t s" id="story-setelah-hujan-4"><img class="bg" src="../assets/photos/hujan/11-meja-kursi-kayu-menghadap-pulau.jpg" style="object-position:50% 50%;" alt=""><div class="sh" style="background:linear-gradient(180deg,rgba(40,24,14,.35) 0%,rgba(40,24,14,.15) 22%,rgba(30,18,10,.62) 38%,rgba(30,18,10,.62) 57%,rgba(40,24,14,.05) 70%,rgba(40,24,14,.25) 100%)"></div><img class="lgc" src="../assets/logo-sunari-color-dark.png" alt="">
+  <div class="blk" style=""><div class="k">Di tepi pantai</div><div class="h">Hujan sudah reda,<br><i>meja menunggu.</i></div><div class="l">Duduk saja, tidak perlu ke mana&#8209;mana.</div></div></div><div class="t s" id="story-setelah-hujan-5"><img class="bg" src="../assets/photos/hujan/12-meja-pendopo-menghadap-laut-dan-pulau.jpg" style="object-position:50% 50%;" alt=""><div class="sh" style="background:linear-gradient(180deg,rgba(40,24,14,.35) 0%,rgba(40,24,14,.15) 22%,rgba(30,18,10,.6) 38%,rgba(30,18,10,.6) 57%,rgba(40,24,14,.05) 70%,rgba(40,24,14,.25) 100%)"></div><img class="lgc" src="../assets/logo-sunari-color-dark.png" alt="">
+  <div class="blk" style=""><div class="k">Pagi yang tenang menunggumu</div><div class="h">Kamu juga<br><i>butuh jeda.</i></div><div class="l">Informasi dan reservasi lewat WhatsApp.</div></div><div class="stk2" style="top:440px;height:150px">Stiker tautan WhatsApp</div></div></body></html>
