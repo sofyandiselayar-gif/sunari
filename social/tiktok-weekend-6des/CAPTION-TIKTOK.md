@@ -7,7 +7,7 @@
 | Slide | Jam | Foto | Teks di slide |
 |---|---|---|---|
 | 1 | 18.02 | Kayak siluet, langit emas | **Minggu ini berakhir** *di sini.* Tapi ceritanya mulai satu jam sebelumnya. Geser → |
-| 2 | 17.00 | Resto dibingkai balok | **Sore dimulai** *pelan.* Meja kayu, kamboja, dan obrolan yang tidak buru-buru. |
+| 2 | 17.00 | Resto dibingkai balok | **Sore dimulai** *pelan.* Meja kayu, kamboja, dan obrolan panjang dengan teman. |
 | 3 | 17.49 | Coco Bar, dayung kuning | **Cahaya mulai** *miring.* Dayung sudah bersandar di dinding. Lautnya mulai memanggil. |
 | 4 | 17.50 | Barista di Coco Bar | **Satu gelas** *dulu.* Isi tenaga di bar sebelum turun ke laut. |
 | 5 | 17.54 | Pengayuh kayak & kapal | **Lalu dia** *mendayung.* Sendirian, pelan, ke arah kapal di ujung cakrawala. |
@@ -21,7 +21,7 @@ Slide 1 sengaja dibuka dengan momen puncak (18.02), lalu cerita mundur ke 17.00 
 
 Satu Minggu di SunaRi, dari jam lima sore sampai lampu taman menyala 🌅
 
-Kopi di bar, kayak di laut yang tenang, lalu makan malam di rumput. Tidak ada yang buru-buru di sini.
+Minuman dingin di bar, kayak di laut yang tenang, lalu makan malam di rumput ditemani angin laut.
 
 Kalau weekend kamu butuh suasana seperti ini, kamar dan meja dekat laut bisa dipesan lewat WhatsApp 0821-8903-3044.
 

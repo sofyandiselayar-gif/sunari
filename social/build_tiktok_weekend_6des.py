@@ -9,7 +9,7 @@ WA = "0821-8903-3044"
 # (id, foto, cx, kicker, tebal, miring, isi, top)
 S = [
  ("t1", "senja/112-kayak-siluet-langit-emas-6des-1802.jpg", .5, "Weekend di SunaRi", "Minggu ini berakhir", "di sini.", "Tapi ceritanya mulai satu jam sebelumnya. Geser &rarr;", 330),
- ("t2", "resto/06-resto-bingkai-balok-kamboja-6des-1700.jpg", .5, "17.00 &middot; Resto", "Sore dimulai", "pelan.", "Meja kayu, kamboja, dan obrolan yang tidak buru-buru.", 200),
+ ("t2", "resto/06-resto-bingkai-balok-kamboja-6des-1700.jpg", .5, "17.00 &middot; Resto", "Sore dimulai", "pelan.", "Meja kayu, kamboja, dan obrolan panjang dengan teman.", 200),
  ("t3", "resto/07-coco-bar-dayung-cahaya-sore-6des-1749.jpg", .5, "17.49 &middot; Coco Bar", "Cahaya mulai", "miring.", "Dayung sudah bersandar di dinding. Lautnya mulai memanggil.", 630),
  ("t4", "resto/08-coco-bar-barista-minuman-6des-1750.jpg", .5, "17.50 &middot; Coco Bar", "Satu gelas", "dulu.", "Isi tenaga di bar sebelum turun ke laut.", 210),
  ("t5", "senja/110-kayak-sendiri-kapal-cakrawala-6des-1754.jpg", .5, "17.54 &middot; Laut", "Lalu dia", "mendayung.", "Sendirian, pelan, ke arah kapal di ujung cakrawala.", 330),
