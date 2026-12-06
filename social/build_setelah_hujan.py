@@ -13,7 +13,7 @@ def fr(n, kicker, title, body, src, pos):
 S = [full("setelah-hujan-01", D + "07-bougenvil-dan-kamboja-di-antara-kelapa.jpg", "45% 50%", "Sebuah pagi di Pantai Sunari",
           'Semalam hujan,<br><i>pagi ini tenang.</i>', "Ikuti pagi yang tenang ini.", pw=560,
           shade="background:linear-gradient(180deg,rgba(30,18,10,.72) 0%,rgba(30,18,10,.4) 30%,rgba(30,18,10,0) 46%,rgba(30,18,10,0) 70%,rgba(30,18,10,.6) 100%)")]
-# urutan cerita: bangun di kamar -> teras -> taman -> pendopo -> pantai -> langit terbuka
+# urutan cerita: bangun di kamar -> teras -> taman -> bungalow -> pantai -> langit terbuka
 A = [("Bangun tanpa alarm", 'Buka pintu, <i>laut sudah di sana.</i>',
       "Semalam hujan turun pelan di atap. Pagi ini kamu bangun tanpa alarm, membuka pintu, dan laut menyambut dengan tenang.",
       "09-pintu-kamar-menuju-teras-laut.jpg", "57% 50%"),
@@ -21,12 +21,12 @@ A = [("Bangun tanpa alarm", 'Buka pintu, <i>laut sudah di sana.</i>',
       "Di depan teras, kamboja masih menyimpan sisa hujan di kelopaknya. Kamu berhenti sebentar. Tidak ada yang perlu buru&#8209;buru.",
       "01-kamboja-merah-muda-berembun.jpg", "30% 55%"),
      ("Menyusuri taman", 'Daun basah, <i>udara segar.</i>',
-      "Jalan pelan melewati taman. Hijaunya lebih terang, udaranya lebih bersih. Di ujung sana, pendopo sudah menunggu.",
+      "Jalan pelan melewati taman. Hijaunya lebih terang, udaranya lebih bersih. Di ujung sana, bungalow sudah menunggu.",
       "02-daun-basah-dan-pendopo-bertirai.jpg", "50% 60%"),
      ("Sebelum sarapan", 'Mendongak <i>sejenak.</i>',
       "Bunga putih bermekaran di atas kepala, masih bertitik air. Hal kecil seperti ini yang sering terlewat di kota.",
       "04-bunga-putih-berembun.jpg", "55% 45%"),
-     ("Di pendopo", 'Duduk, <i>lalu diam.</i>',
+     ("Di bungalow", 'Duduk, <i>lalu diam.</i>',
       "Secangkir kopi hangat, tiang kayu, dan ketapang yang bergoyang pelan di depan laut. Rasanya ingin berlama&#8209;lama di sini.",
       "05-pendopo-menghadap-ketapang-dan-laut.jpg", "50% 50%"),
      ("Turun ke pantai", 'Laut pun <i>ikut beristirahat.</i>',

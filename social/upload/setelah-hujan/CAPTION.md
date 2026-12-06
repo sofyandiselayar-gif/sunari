@@ -10,7 +10,7 @@ Format: IG Feed · 1080 × 1350 px · 4:5 · PNG sRGB · folder `feed/`
 | 03 | Langkah pertama | Kamboja *masih berembun.* |
 | 04 | Menyusuri taman | Daun basah, *udara segar.* |
 | 05 | Sebelum sarapan | Mendongak *sejenak.* |
-| 06 | Di pendopo | Duduk, *lalu diam.* |
+| 06 | Di bungalow | Duduk, *lalu diam.* |
 | 07 | Turun ke pantai | Laut pun *ikut beristirahat.* |
 | 08 | Di tepi air | Sebening *ini.* |
 | 09 | Langit mulai terbuka | Awan bergeser, *pulau terlihat.* |
