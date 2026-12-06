@@ -109,7 +109,7 @@
     </nav>
     <a class="nav__logo" href="#top"><img src="img/mark-sunari.svg" alt="" width="28" height="28">SunaRi</a>
     <div class="nav__actions">
-      <a class="btn btn--primary" href="#pesan">Pesan kamar</a>
+      <a class="btn btn--primary" href="https://wa.me/6282189033044?text=Halo%20SunaRi%2C%20saya%20ingin%20pesan%20kamar." target="_blank" rel="noopener">Pesan kamar</a>
     </div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
       <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -124,7 +124,7 @@
       <div class="hero__text">
         <h1 id="hero-h">Resort tepi pantai di <em>Selayar</em></h1>
         <p class="hero__lead">5 tipe bungalow kayu di Pantai Sunari, sarapan termasuk. Check-in 14.00 WITA.</p>
-        <div class="btn-row"><a class="btn btn--primary" href="#pesan">Pesan kamar<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
+        <div class="btn-row"><a class="btn btn--primary" href="https://wa.me/6282189033044?text=Halo%20SunaRi%2C%20saya%20ingin%20pesan%20kamar." target="_blank" rel="noopener">Pesan kamar<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
       </div>
     </div></div>
   </section>
@@ -208,11 +208,11 @@
       <div class="grid grid--top">
         <div class="span-6 stack-4">
           <h2 id="close-h">Pesan <em>kamar</em></h2>
-          <p class="t-lead">Tempat senja pulang. Tulis tanggal dan jumlah tamu, kami kirim harga dan kamar yang tersedia.</p>
+          <p class="t-lead">Tempat senja pulang. Isi tanggal dan jumlah tamu, pesan Anda terkirim lewat WhatsApp dan kami balas dengan harga dan kamar yang tersedia.</p>
           <p class="muted">Antar-jemput dari bandara atau pelabuhan bisa ditambahkan saat konfirmasi.</p>
         </div>
         <div class="book-panel span-6 start-7">
-          <form class="form" action="mailto:reservasi@sunari.example" method="post" enctype="text/plain" data-endpoint="" data-sent="Permintaan kamar Anda sudah terkirim. Kami membalas dengan harga dan ketersediaan." novalidate>
+          <form class="form" id="form-wa" action="https://wa.me/6282189033044" method="get" target="_blank" data-endpoint="" data-fix="{n} kolom perlu diisi." novalidate>
             <div class="field"><label for="f-tiba">Tanggal tiba</label>
               <input id="f-tiba" name="tiba" type="text" autocomplete="off" required aria-describedby="f-tiba-err">
               <p class="field__error" id="f-tiba-err" hidden>Tulis tanggal tiba, misalnya 12 Januari.</p></div>
@@ -222,9 +222,9 @@
             <div class="field"><label for="f-tamu">Jumlah tamu</label>
               <input id="f-tamu" name="tamu" type="text" inputmode="numeric" autocomplete="off" required aria-describedby="f-tamu-err">
               <p class="field__error" id="f-tamu-err" hidden>Tulis jumlah tamu dengan angka.</p></div>
-            <div class="field"><label for="f-email">Email</label>
-              <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="f-email-err">
-              <p class="field__error" id="f-email-err" hidden>Tulis alamat email dengan tanda @.</p></div>
+            <div class="field"><label for="f-nama">Nama</label>
+              <input id="f-nama" name="nama" type="text" autocomplete="name" required aria-describedby="f-nama-err">
+              <p class="field__error" id="f-nama-err" hidden>Tulis nama pemesan.</p></div>
             <div class="btn-row"><button class="btn btn--primary" type="submit">Pesan kamar</button></div>
             <p class="form__status" role="status" data-form-status></p>
           </form>
@@ -244,7 +244,7 @@
         </div>
       </div>
       <div class="footer__legal">
-        <span>&copy; 2026 SunaRi Beach Resort Selayar</span>
+        <span>&copy; 2026 SunaRi Beach Resort Selayar &nbsp; <a class="link" href="https://wa.me/6282189033044" target="_blank" rel="noopener">WhatsApp 0821-8903-3044</a></span>
         <span>Semua foto: dokumentasi SunaRi Beach Resort</span>
       </div>
     </div>
@@ -252,11 +252,25 @@
 </footer>
 
 <nav class="actionbar" aria-label="Aksi cepat">
-  <a class="btn btn--primary" href="#pesan">Pesan kamar</a>
+  <a class="btn btn--primary" href="https://wa.me/6282189033044?text=Halo%20SunaRi%2C%20saya%20ingin%20pesan%20kamar." target="_blank" rel="noopener">Pesan kamar</a>
 </nav>
 
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
+<script>
+/* the booking form writes its fields into one WhatsApp message (system.js checks the fields first) */
+document.getElementById('form-wa').addEventListener('submit', e => {
+  const f = e.currentTarget;
+  if (!f.checkValidity()) return;
+  e.preventDefault();
+  const v = n => f.elements[n].value.trim();
+  const text = `Halo SunaRi, saya ingin pesan kamar.\nNama: ${v('nama')}\nTanggal tiba: ${v('tiba')}\nTanggal pulang: ${v('pulang')}\nJumlah tamu: ${v('tamu')}`;
+  const url = 'https://wa.me/6282189033044?text=' + encodeURIComponent(text);
+  const w = window.open(url, '_blank', 'noopener');
+  if (!w) location.href = url;
+  setTimeout(() => { f.querySelector('[data-form-status]').textContent = 'WhatsApp dibuka dengan pesan Anda. Tekan kirim di WhatsApp.'; });
+});
+</script>
 </body>
 </html>
