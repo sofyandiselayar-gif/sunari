@@ -1,6 +1,7 @@
 # Dua Puluh Menit Senja di Pantai Sunari — carousel 10 slide (cerita berkelanjutan dari sudut pandang tuan rumah, "kami")
 
 Format: IG Feed · 1080 × 1350 px · 4:5 · PNG sRGB · folder `feed/`
+Desain: gaya bingkai SunaRi (sampul foto penuh, slide 02–09 foto berbingkai di atas krem, kartu ajakan di slide 10).
 Foto: seri senja terbaru (jam di nama file), grade "jernih" di `assets/photos/senja-jernih/`.
 
 ## Alur cerita (urutan upload 01 → 10)
