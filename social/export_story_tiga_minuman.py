@@ -1,9 +1,9 @@
-"""Ekspor HD story: 2160x3840 -> 1080x1920, Lanczos, unsharp ringan, JPEG q98, 4:4:4, sRGB."""
+"""Ekspor HD story: 2160x3840 -> 1080x1920, Lanczos, unsharp ringan, PNG lossless, sRGB."""
 import pathlib
 from PIL import Image, ImageFilter, ImageCms
 d = pathlib.Path(__file__).parent / "story-tiga-minuman"
 im = Image.open(d / "story@2x.png").convert("RGB").resize((1080, 1920), Image.LANCZOS)
 im = im.filter(ImageFilter.UnsharpMask(radius=0.8, percent=45, threshold=2))
 icc = ImageCms.ImageCmsProfile(ImageCms.createProfile("sRGB")).tobytes()
-im.save(d / "story-tiga-minuman.jpg", quality=98, subsampling=0, icc_profile=icc, optimize=True)
+im.save(d / "sunari-drinks-story-1080x1920.png", icc_profile=icc, optimize=True)
 print(im.size)
