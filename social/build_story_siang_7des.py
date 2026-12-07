@@ -7,7 +7,7 @@ sys.path.insert(0, str(D)); from sunari_grade import grade_jernih
 CSS = re.search(r'CSS = """(.*?)"""', (D / "build_story_senja_4des.py").read_text(), re.S).group(1)
 TOP = 1620  # 790 jatuh di langit terang (sulit dibaca); 1620 di lantai/bayangan gelap, tidak menutup kursi & wastafel
 S = [
- ("s1", "resto/10-resto-tirai-jingga-laut-wastafel-7des-1417.jpg", "14.17", .5, "Ide foto", "Tirai terbuka,", "laut biru.", "foto lebar dari lorong, siang hari", None),
+ ("s1", "resto/10-resto-tirai-jingga-laut-wastafel-7des-1417.jpg", "14.17", .5, "Ide foto", "Tirai terbuka,", "laut biru.", "foto lebar dari depan bar, siang hari", None),
  ("s2", "pantai/08-kursi-berdua-ketapang-kayak-7des-1420.jpg", "14.20", .5, "Ide pose", "Duduk berdua,", "hadap laut.", "foto dari belakang, ketapang jadi atap", None),
 ]
 html = ['<!doctype html><html lang="id"><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,400&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet"><style>' + CSS + '</style></head><body>']
