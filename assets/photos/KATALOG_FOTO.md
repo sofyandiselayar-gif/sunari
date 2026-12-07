@@ -36,6 +36,15 @@ Tambahan (unggahan ketiga, 7 Des 2026): dari 12 foto dipilih 4 (`social/siapkan_
 | `vip-superior-bungalow/24-pintu-kamar-menghadap-laut.jpg` | Dari dalam kamar lewat pintu teras: taman, kelapa & **laut biru** | ✅ ⭐ | Cover room tour, story/Reels pembuka, OTA (pemandangan) |
 | `vip-superior-bungalow/25-meja-rias-dan-gantungan-baju.jpg` | Meja rias kayu, cermin, bangku, gantungan baju, kotak tisu anyaman | ✅ | Detail fasilitas, carousel |
 
+### Kamar mandi semi-outdoor VIP Superior Bungalow (ditambahkan 7 Des 2026)
+Dari 10 foto dipilih 4 (`social/siapkan_foto_vip_superior_kamar_mandi.py`). Grading jernih, feed 4:5 (1620×2025), story 9:16 (1440×2560).
+| File | Isi | Status | Cocok untuk |
+|---|---|---|---|
+| `vip-superior-bungalow/26-bathtub-atap-kaca-dan-palem.jpg` | Bathtub di bawah atap kaca, daun kelapa & langit biru, rain shower, lantai kayu | ✅ ⭐ | Cover "kamar mandi terbuka", story/Reels, OTA |
+| `vip-superior-bungalow/27-wastafel-menghadap-kamar-dan-laut.jpg` | Wastafel kayu & cermin, pintu ke kamar dengan taman & laut di ujung | ✅ | Room tour (alur kamar ke kamar mandi), OTA |
+| `vip-superior-bungalow/28-wastafel-kayu-dan-cermin.jpg` | Wastafel keramik di meja kayu jati, cermin memantulkan atap kaca | ✅ | Detail fasilitas, carousel |
+| `vip-superior-bungalow/29-toilet-semi-outdoor.jpg` | Toilet duduk, shower bidet, dinding keramik bermotif, rangka kayu | ✅ | OTA (wajib ada foto toilet), carousel fasilitas; jangan dijadikan cover |
+
 ## Senja: `senja/` (159 foto)
 ✅ kecuali 01–02 dan 26 ✂️ (cap tanggal). Wajah tidak terlihat (siluet), aman dipakai.
 
