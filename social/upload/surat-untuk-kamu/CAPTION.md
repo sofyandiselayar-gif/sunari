@@ -1,7 +1,7 @@
 # Surat untuk Kamu yang Sedang Lelah dengan Kota — carousel 10 slide (ide no. 7)
 
 Format: IG Feed · 1080 × 1350 px · 4:5 · PNG sRGB · folder `feed/`
-Desain: gaya bingkai SunaRi. Foto grade "jernih" di `assets/photos/surat-jernih/`.
+Desain: gaya bingkai SunaRi dengan margin krem tipis (foto 1000 × 890 px). Foto grade "jernih" di `assets/photos/surat-jernih/`.
 
 ## Alur surat (urutan upload 01 → 10)
 | Slide | Kicker | Judul | Foto |

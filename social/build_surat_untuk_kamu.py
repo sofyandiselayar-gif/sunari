@@ -8,9 +8,15 @@ H = pathlib.Path(__file__).parent
 N = 10; F = "Surat dari Pantai Sunari"
 def src(n): return "surat-jernih/" + os.path.basename(glob.glob(str(H.parent / f"assets/photos/surat-jernih/{n}-*.jpg"))[0])
 def fr(n, kicker, title, body, photo, pos):
+    """Slide berbingkai dengan margin krem tipis: foto 1000 x 890, teks rapat di bawahnya."""
     x = framed(f"surat-untuk-kamu-{n:02d}", src(photo), pos, f"{n:02d} / {N:02d}", kicker, title, body, F)
-    return (x.replace('<div class="ph">', '<div class="ph" style="height:820px">').replace('top:878px', 'top:940px')
-             .replace('top:918px', 'top:980px').replace('top:1086px', 'top:1066px'))
+    return x.replace('top:878px', 'top:966px').replace('top:918px', 'top:1000px').replace('top:1086px', 'top:1080px')
+TIPIS = """<style>
+.ph{left:40px;top:40px;width:1000px;height:890px;outline-offset:8px}
+.pg{right:64px;top:64px}
+.kick,.ttl,.body{left:48px;right:48px}
+.bt{left:48px;right:48px;bottom:30px}
+</style>"""
 S = [full("surat-untuk-kamu-01", src(102), "40% 50%", "Sepucuk surat dari Pantai Sunari",
           'Untuk kamu<br><i>yang rindu cakrawala.</i>', "Baca sampai akhir, ya.",
           shade="background:linear-gradient(180deg,rgba(30,18,10,.72) 0%,rgba(30,18,10,.4) 30%,rgba(30,18,10,0) 46%,rgba(30,18,10,0) 75%,rgba(30,18,10,.6) 100%)"),
@@ -33,5 +39,5 @@ S = [full("surat-untuk-kamu-01", src(102), "40% 50%", "Sepucuk surat dari Pantai
      cta("surat-untuk-kamu-10", src(133), "50% 45%", "Salam hangat, dari kami", 'Pintu kami <i>selalu terbuka.</i>',
          ["Kirim surat ini ke teman yang butuh istirahat", "Balas lewat WhatsApp, kami bantu rencanakan"],
          wa_label="Info dan reservasi WA")]
-(H / "surat-untuk-kamu.html").write_text(page(S), encoding="utf-8")
+(H / "surat-untuk-kamu.html").write_text(page(S).replace("</head>", TIPIS + "</head>", 1), encoding="utf-8")
 print("ok", len(S))
