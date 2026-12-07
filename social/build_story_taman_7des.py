@@ -8,7 +8,7 @@ CSS = re.search(r'CSS = """(.*?)"""', (D / "build_story_senja_4des.py").read_tex
 TOP = 1120  # bidang daun tanpa bunga; daun ramai -> backdrop lebih gelap (.rg .72)
 S = [
  ("s1", "taman/16-kamboja-merah-muda-7des-1439.jpg", "14.39", .5, "Ide foto", "Kamboja dulu,", "baru kamu.", "mekar tiap hari, tinggal kamu datang", None),
- ("s2", "taman/17-taman-pandan-setapak-7des-1440.jpg", "14.40", .5, "Ide pose", "Jalan santai,", "foto candid.", "taman sejuk, kamar cuma selangkah", None),
+ ("s2", "taman/17-taman-pandan-setapak-7des-1440.jpg", "14.40", .5, "Ide foto", "Intip lewat", "daun pandan.", "taman sejuk, kamar cuma selangkah", None),
 ]
 html = ['<!doctype html><html lang="id"><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,400&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet"><style>' + CSS + '.rg{height:420px;background:radial-gradient(ellipse 66% 50% at 50% 50%,rgba(30,13,3,.72),rgba(30,13,3,0))}</style></head><body>']
 for sid, src, t, cx, k, b, i, sm, top in S:
