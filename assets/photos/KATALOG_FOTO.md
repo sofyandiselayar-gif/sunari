@@ -28,6 +28,14 @@ Dari 13 foto unggahan dipilih 4 sudut (sisanya mirip). Rapi, tanpa orang. **Vers
 | `vip-superior-bungalow/20-tempat-tidur-dan-tangga-loteng.jpg` | Tempat tidur dari sudut rendah, tangga ke loteng, cahaya kamar mandi | ✅ | Feed/story kenyamanan kamar |
 | `vip-superior-bungalow/21-kamar-a-frame-utuh.jpg` | Kamar A-frame simetris: tempat tidur, loteng, AC, meja kopi & kulkas mini, TV | ✅ | OTA (foto utama kamar), carousel fasilitas |
 
+Tambahan (unggahan ketiga, 7 Des 2026): dari 12 foto dipilih 4 (`social/siapkan_foto_vip_superior_kamar2.py`).
+| File | Isi | Status | Cocok untuk |
+|---|---|---|---|
+| `vip-superior-bungalow/22-sudut-fasilitas-kamar.jpg` | TV, kulkas mini, ketel & cangkir, bangku panjang, meja rias, tangga loteng | ✅ | Carousel fasilitas, OTA |
+| `vip-superior-bungalow/23-tempat-tidur-menghadap-taman.jpg` | Dari tempat tidur ke pintu teras, tirai, palem hijau | ✅ | Feed/story "bangun pagi", suasana tenang |
+| `vip-superior-bungalow/24-pintu-kamar-menghadap-laut.jpg` | Dari dalam kamar lewat pintu teras: taman, kelapa & **laut biru** | ✅ ⭐ | Cover room tour, story/Reels pembuka, OTA (pemandangan) |
+| `vip-superior-bungalow/25-meja-rias-dan-gantungan-baju.jpg` | Meja rias kayu, cermin, bangku, gantungan baju, kotak tisu anyaman | ✅ | Detail fasilitas, carousel |
+
 ## Senja: `senja/` (159 foto)
 ✅ kecuali 01–02 dan 26 ✂️ (cap tanggal). Wajah tidak terlihat (siluet), aman dipakai.
 

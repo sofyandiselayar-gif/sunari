@@ -9,7 +9,6 @@ from PIL import Image, ImageOps
 sys.path.insert(0, str(Path(__file__).parent))
 from sunari_grade import grade_jernih
 
-UP = Path(sys.argv[1])
 ROOT = Path(__file__).resolve().parent.parent / "assets/photos"
 DIR, GR = ROOT / "vip-superior-bungalow", ROOT / "graded"
 
@@ -21,7 +20,7 @@ FOTO = [
     ("21-kamar-a-frame-utuh", "883fb5b3", (0.50, 0.5), "b3a53de0", (0.5, 0.5)),
 ]
 
-def load(f):
+def load(UP, f):
     im = ImageOps.exif_transpose(Image.open(UP / f"{f}-image.jpg")).convert("RGB")
     im.thumbnail((3000, 3000), Image.LANCZOS)
     return im
@@ -37,12 +36,16 @@ def save(im, p, q=97):
     im.save(p, quality=q, subsampling=0, optimize=True)
     print("OK", p.relative_to(ROOT), im.size)
 
-for nama, f, fd, fs, st in FOTO:
-    im = load(f)
+def proses(FOTO, UP):
+  for nama, f, fd, fs, st in FOTO:
+    im = load(UP, f)
     a = im.copy(); a.thumbnail((2400, 2400), Image.LANCZOS); save(a, DIR / f"{nama}.jpg", 95)
     g = grade_jernih(im)
     gm = g.copy(); gm.thumbnail((2400, 2400), Image.LANCZOS)
     save(gm, GR / f"vip-superior-bungalow__{nama}.jpg")
     save(crop(g, 4 / 5, *fd).resize((1620, 2025), Image.LANCZOS), GR / f"vip-superior-bungalow__{nama}-feed.jpg")
-    gs = grade_jernih(load(fs))
+    gs = grade_jernih(load(UP, fs))
     save(crop(gs, 9 / 16, *st).resize((1440, 2560), Image.LANCZOS), GR / f"vip-superior-bungalow__{nama}-story.jpg")
+
+if __name__ == "__main__":
+    proses(FOTO, Path(sys.argv[1]))
