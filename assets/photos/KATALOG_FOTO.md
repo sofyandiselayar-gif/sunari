@@ -156,7 +156,7 @@ Pasangan mirip (60/61, 66/67): pakai salah satu dalam satu seri, atau beda crop.
 | `taman/16-kamboja-merah-muda-7des-1439.jpg` | Kamboja merah muda mekar di antara daun lebar, cahaya siang (7 Des, **14.39**) | ✅ | Story ide foto "kamboja dulu", detail taman, latar kutipan |
 | `taman/17-taman-pandan-setapak-7des-1440.jpg` | Taman tropis: pandan di depan, setapak batu, kamboja & atap ijuk di belakang (7 Des, **14.40**) | ✅ | Story ide pose candid, suasana taman |
 | `taman/18-bungalow-atap-segitiga-zoom-7des-1506.jpg` | Bungalow atap segitiga (ijuk) di balik kelapa & kamboja, teras kursi kayu, meja taman di depan; zoom 5x/115 mm (7 Des, **15.06**) | ✅ | Story ide foto "zoom 5x, daun jadi bingkai", feed kamar/taman |
-| `taman/19-bungalow-jendela-bougenvil-7des-1615.jpg` | Bungalow atap segitiga: jendela kaca & pintu kayu, bougenvil merah muda di depan, cahaya sore; zoom 5x (7 Des, **16.15**) | ✅ | Story ide foto "bunga di bawah", feed kamar |
+| `taman/19-bungalow-jendela-bougenvil-7des-1615.jpg` | SunaRi Bungalow atap segitiga: jendela kaca & pintu kayu, bougenvil merah muda di depan, cahaya sore; zoom 5x (7 Des, **16.15**) | ✅ | Story ide foto "bunga dulu, lalu bungalow" (SunaRi Bungalow), feed kamar |
 
 ## Resto: Bajoy Beach Resto
 | File | Isi | Status | Cocok untuk |
