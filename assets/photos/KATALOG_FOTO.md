@@ -7,6 +7,18 @@ Semua foto asli, sudah diputar sesuai orientasi dan diperkecil ke maks. 2400 px 
 ## Kamar (5 tipe)
 `superior-bungalow/` · `vip-superior-bungalow/` · `family-superior-bungalow/` · `standard-bungalow/` · `vip-standard-bungalow/` ✅
 
+### Teras VIP Superior Bungalow (ditambahkan 7 Des 2026)
+Dari 12 foto unggahan dipilih 7 (sisanya mirip). Siang hari, tanpa orang. **Versi siap pakai** (`social/siapkan_foto_vip_superior_teras.py`) di `graded/vip-superior-bungalow__<nama>{,-feed,-story}.jpg`: grading jernih, feed 4:5 (1620×2025), story 9:16 (1440×2560). Garis tegak sudah lurus (tidak diputar).
+| File | Isi | Status | Cocok untuk |
+|---|---|---|---|
+| `vip-superior-bungalow/11-teras-kursi-kayu-dan-pagar.jpg` | Dua kursi kayu, pintu kaca, pagar kayu di depan | ✅ | Room tour, feed "duduk di teras" |
+| `vip-superior-bungalow/12-teras-kursi-dan-lantai-kayu.jpg` | Teras lebih lebar, lantai kayu & daun di kanan | ✅ | Feed/story, OTA (teras) |
+| `vip-superior-bungalow/13-tangga-teras-dan-taman-tropis.jpg` | Bungalow tampak depan, tangga & taman palem, langit biru | ✅ | Cover room tour, OTA (eksterior) |
+| `vip-superior-bungalow/14-teras-palem-dan-langit-biru.jpg` | Versi potret, palem & awan putih | ✅ (asli: ✂️ keran kuning kanan bawah) | Feed saja (crop feed sudah bebas keran; tidak ada versi story) |
+| `vip-superior-bungalow/15-tangga-teras-tanaman-dekat.jpg` | Tangga & tanaman variegata dari dekat | ✅ | Story/Reels, detail suasana |
+| `vip-superior-bungalow/16-meja-kayu-teras-sudut-rendah.jpg` | Meja & kursi kayu dari sudut rendah | ✅ | Feed tekstur kayu, "kopi pagi di teras" |
+| `vip-superior-bungalow/17-meja-kayu-teras-vertikal.jpg` | Sama dengan 16, potret | ✅ | Story/Reels |
+
 ## Senja: `senja/` (159 foto)
 ✅ kecuali 01–02 dan 26 ✂️ (cap tanggal). Wajah tidak terlihat (siluet), aman dipakai.
 
