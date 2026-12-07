@@ -3,7 +3,7 @@ import pathlib, numpy as np
 from PIL import Image, ImageOps, ImageEnhance, ImageFilter
 R = pathlib.Path(__file__).resolve().parent.parent
 im = ImageOps.exif_transpose(Image.open(R / "assets/photos/resto/green-tea-orange-milk-tea.jpg")).convert("RGB")
-cw = 2047; ch = round(cw * 16 / 9); left = 1132 - cw // 2; top = 233   # pusat gelas tengah x=1132
+cw = 2047; ch = round(cw * 16 / 9); left = 1132 - cw // 2; top = 361   # pusat gelas tengah x=1132
 im = im.crop((left, top, left + cw, top + ch))
 a = np.asarray(im, float)
 lo, hi = np.percentile(a.mean(2), 0.5), np.percentile(a.mean(2), 99.7)
