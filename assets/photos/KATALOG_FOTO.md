@@ -19,6 +19,15 @@ Dari 12 foto unggahan dipilih 7 (sisanya mirip). Siang hari, tanpa orang. **Vers
 | `vip-superior-bungalow/16-meja-kayu-teras-sudut-rendah.jpg` | Meja & kursi kayu dari sudut rendah | ✅ | Feed tekstur kayu, "kopi pagi di teras" |
 | `vip-superior-bungalow/17-meja-kayu-teras-vertikal.jpg` | Sama dengan 16, potret | ✅ | Story/Reels |
 
+### Kamar VIP Superior Bungalow (ditambahkan 7 Des 2026)
+Dari 13 foto unggahan dipilih 4 sudut (sisanya mirip). Rapi, tanpa orang. **Versi siap pakai** (`social/siapkan_foto_vip_superior_kamar.py`) di `graded/vip-superior-bungalow__<nama>{,-feed,-story}.jpg`: grading jernih, feed 4:5 (1620×2025), story 9:16 (1440×2560) diambil dari versi tegak aslinya.
+| File | Isi | Status | Cocok untuk |
+|---|---|---|---|
+| `vip-superior-bungalow/18-teras-kursi-dan-kamar-terbuka.jpg` | Teras dengan meja & dua kursi, pintu geser terbuka ke tempat tidur | ✅ | Pembuka room tour, OTA |
+| `vip-superior-bungalow/19-kamar-dari-pintu-geser.jpg` | Tempat tidur & loteng dilihat dari ambang pintu, kamar mandi semi-outdoor di ujung | ✅ | Feed "selamat datang", story |
+| `vip-superior-bungalow/20-tempat-tidur-dan-tangga-loteng.jpg` | Tempat tidur dari sudut rendah, tangga ke loteng, cahaya kamar mandi | ✅ | Feed/story kenyamanan kamar |
+| `vip-superior-bungalow/21-kamar-a-frame-utuh.jpg` | Kamar A-frame simetris: tempat tidur, loteng, AC, meja kopi & kulkas mini, TV | ✅ | OTA (foto utama kamar), carousel fasilitas |
+
 ## Senja: `senja/` (159 foto)
 ✅ kecuali 01–02 dan 26 ✂️ (cap tanggal). Wajah tidak terlihat (siluet), aman dipakai.
 
