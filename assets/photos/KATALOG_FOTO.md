@@ -133,6 +133,10 @@ Pasangan mirip (60/61, 66/67): pakai salah satu dalam satu seri, atau beda crop.
 | `pantai/07-pelangi-ketapang-kursi-7des-0644.jpg` | Pelangi di atas pulau seberang, dibingkai daun ketapang dan kursi santai kayu basah (7 Des, **06.44**); siap pakai: `siap-pakai/pantai07-pelangi-ketapang-0644-story-9x16.jpg`, `-feed-4x5.jpg` | ✅ | Feed/story pagi, pasangan foto pantai/06 |
 | `pantai/08-kursi-berdua-ketapang-kayak-7des-1420.jpg` | Dua kursi santai kayu menghadap laut di bawah ketapang, kayak & pelampung di kanan, langit biru (7 Des, **14.20**) | ✅ | Story ide pose "duduk berdua", promo kayak, feed siang |
 | `pantai/09-pergola-bambu-kursi-laut-zoom-7des-1553.jpg` | Pergola bambu, kursi santai lipat & meja kayu menghadap laut, diapit daun blur atas-bawah; zoom 5x/115 mm (7 Des, **15.53**) | ✅ | Story ide foto "daun di atas, daun di bawah", feed pantai |
+| `pantai/10-kamboja-lampu-laut-kursi-7des-1612.jpg` | Laut & langit biru dibingkai kamboja, lampu gantung, kelapa kecil, kursi kayu gelap di depan; zoom 3x (7 Des, **16.12**) | ✅ | Story ide foto "bunga di sudut", feed pantai |
+| `pantai/11-kelapa-ayunan-lampu-7des-1613.jpg` | Barisan kelapa menjulang, lampu tali, ayunan & tangga di pantai, sudut rendah lensa 1x (7 Des, **16.13**) | ✅ | Story ide foto "dari bawah", feed pantai/ayunan |
+| `pantai/12-sepeda-air-balik-daun-7des-1614.jpg` | Sepeda air kuning & oranye di pasir, laut & pulau, daun gelap di depan; zoom 5x (7 Des, **16.14**) | ✅ | Story ide foto "dari teduh", promo sepeda air |
+| `pantai/13-ayunan-laut-zoom-7des-1618.jpg` | Close-up ayunan kayu di atas laut biru, tangga besi di bawah; zoom 5x (7 Des, **16.18**) | ✅ | Story ide foto "satu ayunan, banyak ruang", feed minimalis |
 | `taman/01-meja-di-taman.jpg` | Meja kayu di bawah palem, bunga bougainvillea | ✂️ | Konten taman / tempat santai |
 | `taman/02-bungalow-bougainvillea.jpg` | Atap A-frame & taman bunga | ✂️ | Cover highlight "SunaRi", OTA (eksterior) |
 
@@ -152,6 +156,7 @@ Pasangan mirip (60/61, 66/67): pakai salah satu dalam satu seri, atau beda crop.
 | `taman/16-kamboja-merah-muda-7des-1439.jpg` | Kamboja merah muda mekar di antara daun lebar, cahaya siang (7 Des, **14.39**) | ✅ | Story ide foto "kamboja dulu", detail taman, latar kutipan |
 | `taman/17-taman-pandan-setapak-7des-1440.jpg` | Taman tropis: pandan di depan, setapak batu, kamboja & atap ijuk di belakang (7 Des, **14.40**) | ✅ | Story ide pose candid, suasana taman |
 | `taman/18-bungalow-atap-segitiga-zoom-7des-1506.jpg` | Bungalow atap segitiga (ijuk) di balik kelapa & kamboja, teras kursi kayu, meja taman di depan; zoom 5x/115 mm (7 Des, **15.06**) | ✅ | Story ide foto "zoom 5x, daun jadi bingkai", feed kamar/taman |
+| `taman/19-bungalow-jendela-bougenvil-7des-1615.jpg` | Bungalow atap segitiga: jendela kaca & pintu kayu, bougenvil merah muda di depan, cahaya sore; zoom 5x (7 Des, **16.15**) | ✅ | Story ide foto "bunga di bawah", feed kamar |
 
 ## Resto: Bajoy Beach Resto
 | File | Isi | Status | Cocok untuk |
