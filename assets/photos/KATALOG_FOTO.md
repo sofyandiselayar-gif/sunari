@@ -132,6 +132,7 @@ Pasangan mirip (60/61, 66/67): pakai salah satu dalam satu seri, atau beda crop.
 | `pantai/06-pelangi-teras-kayu-7des-0644.jpg` | Pelangi turun di atas pulau seberang setelah hujan, laut surut, kursi kayu teras di kanan (7 Des, **06.44**) | ✅ | Story pagi, feed cuaca/suasana, highlight pantai |
 | `pantai/07-pelangi-ketapang-kursi-7des-0644.jpg` | Pelangi di atas pulau seberang, dibingkai daun ketapang dan kursi santai kayu basah (7 Des, **06.44**); siap pakai: `siap-pakai/pantai07-pelangi-ketapang-0644-story-9x16.jpg`, `-feed-4x5.jpg` | ✅ | Feed/story pagi, pasangan foto pantai/06 |
 | `pantai/08-kursi-berdua-ketapang-kayak-7des-1420.jpg` | Dua kursi santai kayu menghadap laut di bawah ketapang, kayak & pelampung di kanan, langit biru (7 Des, **14.20**) | ✅ | Story ide pose "duduk berdua", promo kayak, feed siang |
+| `pantai/09-pergola-bambu-kursi-laut-zoom-7des-1553.jpg` | Pergola bambu, kursi santai lipat & meja kayu menghadap laut, diapit daun blur atas-bawah; zoom 5x/115 mm (7 Des, **15.53**) | ✅ | Story ide foto "daun di atas, daun di bawah", feed pantai |
 | `taman/01-meja-di-taman.jpg` | Meja kayu di bawah palem, bunga bougainvillea | ✂️ | Konten taman / tempat santai |
 | `taman/02-bungalow-bougainvillea.jpg` | Atap A-frame & taman bunga | ✂️ | Cover highlight "SunaRi", OTA (eksterior) |
 
