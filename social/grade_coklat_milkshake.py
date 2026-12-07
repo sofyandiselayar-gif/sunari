@@ -3,9 +3,9 @@ import pathlib, numpy as np
 from PIL import Image, ImageOps, ImageEnhance, ImageFilter
 R = pathlib.Path(__file__).resolve().parent.parent
 im = ImageOps.exif_transpose(Image.open(R / "assets/photos/resto/coklat-milkshake-2-gelas.jpg")).convert("RGB")
-w, h = im.size; th = round(w * 16 / 9)
-if th <= h: top = (h - th) // 2; im = im.crop((0, top, w, top + th))
-else: tw = round(h * 9 / 16); l = (w - tw) // 2; im = im.crop((l, 0, l + tw, h))
+# crop 9:16 dengan gelas tepat di tengah horizontal (pusat gelas x~1046 di foto 2250 px)
+cw = 2083; ch = round(cw * 16 / 9); left = 1046 - cw // 2; top = 262
+im = im.crop((left, top, left + cw, top + ch))
 a = np.asarray(im, float)
 lo, hi = np.percentile(a.mean(2), 0.5), np.percentile(a.mean(2), 99.7)
 a = np.clip((a - lo) / (hi - lo), 0, 1)                      # hitam pekat, putih bersih
