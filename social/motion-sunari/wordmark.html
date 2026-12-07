@@ -1,0 +1,124 @@
+<!DOCTYPE html><html><body style="margin:0;background:#191919">
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+const BG='#191919', CR='#E5D5C8';
+const W=1080,H=1920, CX=540, CY=Math.round(H*0.45);
+const h=112, w=20, base=CY+h/2, xTop=base-h;   // x-height, stroke weight
+const BARW=9, BARL=130;                        // motif bar (6px @720 -> 9px @1080)
+const cvs=document.getElementById('c'), g=cvs.getContext('2d');
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const io=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;          // ease in-out cubic
+const outBack=(t,s=1.6)=>1+(s+1)*Math.pow(t-1,3)+s*Math.pow(t-1,2);
+const outCubic=t=>1-Math.pow(1-t,3);
+const seg=(t,a,b)=>clamp((t-a)/(b-a));
+
+// ---- letter geometry (stroke centre-lines, round caps) ----
+const yT=xTop+w/2, yB=base-w/2, hc=yB-yT;          // centre-line top/bottom
+const rs=hc/4;                                     // s bowl radius
+const span=64;                                     // n/u stem spacing (centre)
+const R=hc/2;                                      // a bowl radius
+const rr=30;                                       // r shoulder radius
+const gap=26;
+// widths (outer)
+const Ws=2*rs+w, Wu=span+w, Wn=span+w, Wa=2*R+w, Wr=rr+w*0.5+w/2, Wi=w;
+const total=Ws+Wu+Wn+Wa+Wr+Wi+gap*5;
+let x=CX-total/2;
+const L={};
+L.s=x; x+=Ws+gap; L.u=x; x+=Wu+gap; L.n=x; x+=Wn+gap; L.a=x; x+=Wa+gap; L.r=x; x+=Wr+gap; L.i=x;
+const D=Math.PI/180;
+// each letter: list of fragments; each fragment draw(g) path in local coords
+function letters(){
+  const s0=L.s+w/2+rs;
+  return [
+   {k:'s', x:L.s, w:Ws, frags:[
+     g=>{g.arc(s0,yT+rs,rs,-25*D,90*D,true);},
+     g=>{g.arc(s0,yB-rs,rs,-90*D,155*D,false);} ]},
+   {k:'u', x:L.u, w:Wu, frags:[
+     g=>{const a=L.u+w/2,b=a+span,r=span/2; g.moveTo(a,yT); g.lineTo(a,yB-r); g.arc(a+r,yB-r,r,Math.PI,0,true);},
+     g=>{const b=L.u+w/2+span; g.moveTo(b,yT); g.lineTo(b,yB);} ]},
+   {k:'n', x:L.n, w:Wn, frags:[
+     g=>{const a=L.n+w/2; g.moveTo(a,yT); g.lineTo(a,yB);},
+     g=>{const a=L.n+w/2,r=span/2; g.moveTo(a,yT+r); g.arc(a+r,yT+r,r,Math.PI,0,false); g.lineTo(a+span,yB);} ]},
+   {k:'a', x:L.a, w:Wa, frags:[
+     g=>{const c=L.a+w/2+R; g.moveTo(c+R,(yT+yB)/2); g.arc(c,(yT+yB)/2,R,0,Math.PI*2);},
+     g=>{const c=L.a+w/2+R; g.moveTo(c+R,yT); g.lineTo(c+R,yB);} ]},
+   {k:'r', x:L.r, w:Wr, frags:[
+     g=>{const a=L.r+w/2; g.moveTo(a,yT); g.lineTo(a,yB);},
+     g=>{const a=L.r+w/2; g.moveTo(a,yT+rr); g.arc(a+rr,yT+rr,rr,Math.PI,-48*D,false);} ]},
+  ];
+}
+const LET=letters();
+const iX=L.i+w/2, dotY=yT-50, dotR=w*0.62;
+// fragment fly-in offsets (deterministic)
+const OFF=[[-34,-22,-.5],[26,30,.45],[-20,36,.35],[30,-28,-.4],[0,-40,.3],[-36,10,-.35],[24,-34,.5],[-28,-30,-.3],[34,18,.4],[-14,40,-.45]];
+
+// ---- timeline ----
+const T={popIn:[0,.28], spin:[.05,1.0], toStem:[1.0,1.55], build0:1.62, letterStep:.27, fragStep:.07, fragDur:.30,
+         dot:[3.30,3.62], fold:[7.0,7.35], toCursor:[7.35,8.05], sweep:[8.1,9.05], shrink:[9.05,9.3], fade:[9.3,9.5]};
+const startX=LET[0].x-26, endX=iX+30;
+
+function strokeFrag(f){ g.beginPath(); f(g); g.stroke(); }
+function bar(x,y,len,ang,wid,alpha=1){
+  g.save(); g.globalAlpha*=alpha; g.translate(x,y); g.rotate(ang); g.lineWidth=wid;
+  g.beginPath(); g.moveTo(0,-len/2); g.lineTo(0,len/2); g.stroke(); g.restore();
+}
+window.draw=function(t){
+  g.setTransform(1,0,0,1,0,0); g.fillStyle=BG; g.fillRect(0,0,W,H);
+  g.strokeStyle=CR; g.fillStyle=CR; g.lineCap='round'; g.lineJoin='round';
+  const stemCY=(yT+yB)/2;
+  // ===== motif bar =====
+  if(t<T.toStem[1]){
+    let sc=outBack(seg(t,...T.popIn),2.2);
+    let sp=io(seg(t,...T.spin));
+    let ang=30*D + sp*(2*Math.PI - 30*D);           // two turns, ends vertical
+    ang = 30*D + sp*(720*D-30*D);
+    let px=CX, py=CY, len=BARL*sc, wid=BARW;
+    if(t>=T.toStem[0]){
+      const k=outBack(seg(t,...T.toStem),1.3), k2=io(seg(t,...T.toStem));
+      px=lerp(CX,iX,k); py=lerp(CY,stemCY,k2); len=lerp(BARL,hc,k2); wid=lerp(BARW,w,k2); ang=0;
+    }
+    if(sc>0) bar(px,py,len,ang,wid);
+  }
+  // ===== i stem (held) =====
+  if(t>=T.toStem[1] && t<T.fold[1]){
+    bar(iX,stemCY,hc,0,w);
+  }
+  // ===== letters =====
+  let eraseX = t>=T.sweep[0] ? lerp(startX,endX,io(seg(t,...T.sweep))) : -1;
+  LET.forEach((le,li)=>{
+    if(eraseX>=0 && eraseX>le.x+le.w*0.5) return;    // erased by the cursor
+    le.frags.forEach((f,fi)=>{
+      const t0=T.build0+li*T.letterStep+fi*T.fragStep;
+      const p=seg(t,t0,t0+T.fragDur); if(p<=0) return;
+      const e=outBack(p,1.7), o=OFF[(li*2+fi)%OFF.length];
+      const cx=le.x+le.w/2, cy=stemCY;
+      g.save(); g.globalAlpha=clamp(p*4); g.lineWidth=w;
+      g.translate(cx+o[0]*(1-e), cy+o[1]*(1-e)); g.rotate(o[2]*(1-e));
+      const s=lerp(.7,1,e); g.scale(s,s); g.translate(-cx,-cy);
+      strokeFrag(f); g.restore();
+    });
+  });
+  // ===== i dot =====
+  if(t>=T.dot[0] && t<T.fold[1]){
+    let y, r=dotR, a=1;
+    if(t<T.fold[0]){ const p=seg(t,...T.dot); y=dotY-18*(1-outBack(p,2.4)); a=clamp(p*5); }
+    else { const p=io(seg(t,...T.fold)); y=lerp(dotY,yT,p); r=dotR*(1-p*0.6); a=1-p; }
+    g.save(); g.globalAlpha=a; g.beginPath(); g.arc(iX,y,r,0,Math.PI*2); g.fill(); g.restore();
+  }
+  // ===== exit: stem -> cursor -> sweep =====
+  const CUR=hc+30;
+  if(t>=T.fold[1] && t<T.fade[1]){
+    let x=iX,y=stemCY,len=hc,wid=w,ang=0,a=1;
+    if(t<T.toCursor[1]){
+      const p=seg(t,...T.toCursor), e=io(p), lift=Math.sin(p*Math.PI);
+      x=lerp(iX,startX,e); y=stemCY-190*lift; len=lerp(hc,CUR,e)*(1-0.35*lift); wid=lerp(w,BARW,e); ang=e*Math.PI*2*0.75+ (e)*Math.PI*0.25; // 1 full turn, lands vertical
+    } else if(t<T.sweep[1]){ x=eraseX<0?startX:eraseX; len=CUR; wid=BARW; }
+    else if(t<T.shrink[1]){ const p=io(seg(t,...T.shrink)); x=endX; len=lerp(CUR,0.01,p); wid=lerp(BARW,BARW*1.6,p); }
+    else { const p=seg(t,...T.fade); x=endX; len=0.01; wid=BARW*1.6; a=1-p; }
+    bar(x,y,len,ang,wid,a);
+  }
+};
+window.META={startX,endX,letters:LET.map(l=>l.x+l.w/2),iX,total};
+draw(0);
+</script></body></html>
