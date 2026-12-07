@@ -23,3 +23,30 @@ Salin dari `CAPTION_FEED.txt` (ditulis sebagai surat, ditutup "Salam hangat, Pan
 ## Catatan
 - Waktu posting terbaik: Senin atau Selasa malam 19.00–21.00 WITA, saat orang kota baru pulang kerja.
 - Soft selling tanpa harga. Ajakan utama: kirim surat ini ke teman (share), lalu WhatsApp.
+
+## Story pendamping (5 story · 1080 × 1920 px · 9:16 · PNG sRGB · folder `story/`)
+| Story | Kapan | Isi | Stiker yang ditempel |
+|---|---|---|---|
+| 1 | Sore, sebelum feed tayang | Ada surat untukmu: Untuk kamu *yang rindu cakrawala.* | Opsional: hitung mundur |
+| 2 | Tepat setelah feed tayang | Postingan baru: Sepucuk surat *dari Pantai Sunari.* | Tempel postingan feed di kotak putus-putus |
+| 3 | 1–2 jam kemudian | Kapan terakhir *lihat cakrawala?* | Polling: "Minggu lalu" / "Sudah lupa" |
+| 4 | Malam | Duduk saja *sudah cukup.* | Opsional: stiker musik tenang |
+| 5 | Malam, terakhir | Pintu kami *selalu terbuka.* | Tautan WhatsApp `https://wa.me/6282189033044` di kotak atas |
+Kotak putus-putus hanya penanda posisi: tutup dengan stiker aslinya di Instagram.
+
+## TikTok (9 slide foto · 1080 × 1920 px · 9:16 · PNG sRGB · folder `tiktok/`)
+Unggah sebagai postingan foto (Photo mode), urut t1 sampai t9. Teks ada di kiri atas, di luar area tombol TikTok.
+| Slide | Teks |
+|---|---|
+| t1 | Sepucuk surat · **Untuk kamu yang** *rindu cakrawala.* · Dari kami di ujung selatan Sulawesi. Geser → |
+| t2 | Hai, kamu · **Apa kabar** *kotamu?* |
+| t3 | Di sini · **Pagi datang** *pelan.* |
+| t4 | Setelah sarapan · **Jalan kaki** *tanpa tujuan.* |
+| t5 | Sudut favorit · **Bawa buku** *yang tertunda.* |
+| t6 | Kalau ingin bergerak · **Dayung pelan** *ke tengah laut.* |
+| t7 | Sebenarnya · **Duduk saja** *sudah cukup.* |
+| t8 | Malamnya · **Sunyi yang** *hangat.* |
+| t9 | Salam hangat, dari kami · **Pintu kami** *selalu terbuka.* · WhatsApp 0821-8903-3044 |
+Caption TikTok: salin dari `CAPTION_TIKTOK.txt`.
+- Musik: pilih lagu akustik atau piano pelan yang sedang ramai di menu "Sounds" TikTok, volume rendah.
+- Jam unggah: Minggu malam atau Senin malam (19.00–21.00 WITA), saat orang kota mulai lelah menghadapi pekan baru.
