@@ -10,7 +10,7 @@ SOFT = {"s5"}  # langit biru bersih: backdrop tipis, gelap pekat terlihat sepert
 S = [
  ("s1", "pantai/10-kamboja-lampu-laut-kursi-7des-1612.jpg", "16.12", .5, "Ide foto", "Bunga di sudut,", "laut di tengah.", "zoom 3x, sisakan kamboja di pojok frame", 1560),
  ("s2", "pantai/11-kelapa-ayunan-lampu-7des-1613.jpg", "16.13", .5, "Ide foto", "Dari bawah,", "kelapa menjulang.", "HP dekat tanah, lensa 1x, arahkan ke pucuk", 1600),
- ("s3", "pantai/12-sepeda-air-balik-daun-7des-1614.jpg", "16.14", .5, "Ide foto", "Dari teduh,", "warna menyala.", "zoom 5x dari balik daun, ketuk fokus ke sepeda air", 1600),
+ ("s3", "pantai/12-sepeda-air-balik-daun-7des-1614.jpg", "16.14", .5, "Ide foto", "Dari teduh,", "warna menyala.", "zoom 5x dari balik daun, ketuk fokus ke kano", 1600),
  ("s4", "taman/19-bungalow-jendela-bougenvil-7des-1615.jpg", "16.15", .5, "Ide foto", "Bunga dulu,", "lalu bungalow.", "zoom 5x, bougenvil di sepertiga bawah", 230),
  ("s5", "pantai/13-ayunan-laut-zoom-7des-1618.jpg", "16.18", .5, "Ide foto", "Satu ayunan,", "banyak ruang.", "zoom 5x, taruh ayunan di sepertiga kanan", 420),
 ]
