@@ -1,0 +1,24 @@
+KIRIM LEWAT WHATSAPP TANPA PECAH
+
+File di folder ini sudah disiapkan khusus WhatsApp:
+- feed/   8 gambar 2160 x 2700 px (4:5)
+- story/  5 gambar 2160 x 3840 px (9:16), juga cocok untuk Status WhatsApp
+- tiktok/ 8 gambar 2160 x 3840 px (9:16)
+Format JPG kualitas 95, warna sRGB. Resolusi 2x supaya tetap tajam setelah WhatsApp mengompres.
+
+CARA 1 - Kirim sebagai foto HD (dilihat langsung di chat)
+1. Buka chat, ketuk ikon klip/kamera, pilih gambar dari galeri.
+2. Sebelum kirim, ketuk tombol "HD" di bagian atas layar sampai menyala.
+3. Kirim.
+
+CARA 2 - Kirim sebagai Dokumen (100% tanpa kompresi, paling aman untuk tim/desainer)
+1. Ketuk ikon klip, pilih "Dokumen".
+2. Pilih file JPG dari folder ini, lalu kirim.
+   Penerima mendapat file asli persis sama.
+
+STATUS WHATSAPP
+Gunakan gambar di folder story/. Status WhatsApp selalu dikompres sedikit, jadi kirim dari file ini, bukan dari gambar yang sudah diteruskan.
+
+CATATAN
+- Story 2 dan kotak putus-putus di story 3 dan 5 adalah tempat stiker Instagram. Untuk WhatsApp, cukup kirim story 1, 4, dan feed/TikTok.
+- Untuk upload Instagram/TikTok tetap pakai file di folder feed/, story/, tiktok/ di luar folder ini (1080 px, ukuran resmi platform). Jangan upload ke Instagram dari gambar yang diterima lewat WhatsApp.
