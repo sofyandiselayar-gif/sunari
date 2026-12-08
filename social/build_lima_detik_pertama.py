@@ -8,7 +8,7 @@ from ig_kit import page, full, framed, cta
 H = pathlib.Path(__file__).parent
 N = 8; F = "VIP Superior Bungalow · SunaRi"
 def src(n):
-    f = glob.glob(str(H.parent / f"assets/photos/sunari-tone/vip-superior-bungalow__{n}-*.jpg"))[0]
+    f = [p for p in glob.glob(str(H.parent / f"assets/photos/sunari-tone/vip-superior-bungalow__{n}-*.jpg")) if not p.endswith("-story.jpg")][0]
     return "sunari-tone/" + os.path.basename(f)
 def fr(n, kicker, title, body, photo, pos):
     x = framed(f"lima-detik-pertama-{n:02d}", src(photo), pos, f"{n:02d} / {N:02d}", kicker, title, body, F)
