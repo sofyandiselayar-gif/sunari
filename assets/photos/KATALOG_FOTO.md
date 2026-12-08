@@ -282,3 +282,4 @@ Pasangan mirip (60/61, 66/67): pakai salah satu dalam satu seri, atau beda crop.
 | `senja/118-pinisi-cakrawala-siluet-7des-1806.jpg` | Siluet kapal di cakrawala, langit jingga penuh (7 Des 2026, 18.06 WITA, zoom 5x) | Story senja 7 Des s6 |
 | `senja/119-langit-jingga-laut-7des-1807.jpg` | Langit merah-jingga setelah matahari terbenam, laut tenang (7 Des 2026, 18.07 WITA, zoom 5x) | Story senja 7 Des s7 |
 | `senja/120-kayak-jingga-pendayung-7des-1807.jpg` | Pendayung di kayak jingga, laut tenang, langit pastel (7 Des 2026, 18.07 WITA, zoom 5x) | Story senja 7 Des s8 |
+| `taman/20-kelapa-rumput-langit-biru-wide-9des-0750.jpg` | Halaman rumput luas, deretan kelapa tinggi, bungalow di balik taman, langit biru berawan (9 Des 2026, 07.50 WITA, lensa 0.5x 13 mm) | Story pagi 9 Des |
