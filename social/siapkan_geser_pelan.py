@@ -36,6 +36,7 @@ for rel, (x, y, w, h), (cx, cy) in FOTO:
     im = tone(rel)
     if min(im.size) < min(w, h) * K * 0.75: print("PERINGATAN resolusi rendah:", rel, im.size)
     kan.paste(isi(im, w * K, h * K, cx, cy), (x * K, y * K))
+kan.save(OUT.parent / "kanvas-2x.jpg", quality=95, subsampling=0, icc_profile=SRGB)  # latar untuk desain feed
 for i in range(6):
     sl = kan.crop((i * 1080 * K, 0, (i + 1) * 1080 * K, H)).resize((1080, 1350), Image.LANCZOS).filter(ImageFilter.UnsharpMask(0.8, 45, 2))
     p = OUT / f"geser-pelan-0{i+1}.jpg"; sl.save(p, quality=100, subsampling=0, icc_profile=SRGB); print("OK", p.relative_to(R), sl.size)
