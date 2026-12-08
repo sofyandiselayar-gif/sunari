@@ -16,7 +16,7 @@ FOTO = [
     ("1", "26-bathtub-atap-kaca-dan-palem", "7e9e4bca", (0.5, 0.5), "19ab10fd", (0.5, 0.5)),
     ("2", "28-wastafel-kayu-dan-cermin", "1055a729", (0.5, 0.5), "1055a729", (0.42, 0.5)),
     ("3", "27-wastafel-menghadap-kamar-dan-laut", "2e8c9532", (0.5, 0.5), "2e8c9532", (0.33, 0.5)),
-    ("4", "26c-atap-kaca-dan-daun-kelapa", "7e9e4bca", (1100, 0, 2700, 2000), "7e9e4bca", (1300, 0, 2425, 2000)),  # detail resolusi penuh
+    ("4", "26c-atap-kaca-dan-daun-kelapa", "7e9e4bca", (1100, 500, 2700, 2500), "7e9e4bca", (1300, 0, 2425, 2000)),  # detail resolusi penuh
     ("opsi", "29-toilet-semi-outdoor", "4bd958dd", (0.5, 0.5), "982ff6d9", (0.5, 0.5)),
 ]
 def cek(im, size, p):
