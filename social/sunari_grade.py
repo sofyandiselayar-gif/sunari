@@ -22,3 +22,12 @@ def grade_jernih(path, rot=0.0, cx=0.5, warm=0.5, ratio=(9, 16)):
     out = ImageEnhance.Color(Image.fromarray((a*255).astype(np.uint8))).enhance(1.06)
     out = out.filter(ImageFilter.UnsharpMask(radius=40, percent=18, threshold=0))    # clarity
     return out.filter(ImageFilter.UnsharpMask(radius=1.4, percent=70, threshold=3))  # detail tajam
+
+
+def crop_asli(path, cx=0.5, ratio=(9, 16)):
+    """Warna asli foto (tanpa grading): hanya putar EXIF + potong rasio. Dipakai bila diminta "colorgrading dari foto asli"."""
+    im = ImageOps.exif_transpose(Image.open(path)).convert("RGB")
+    W, H = im.size; rw, rh = ratio; tw = int(H * rw / rh)
+    if tw < W:
+        x0 = int(min(max(cx*W - tw/2, 0), W - tw)); return im.crop((x0, 0, x0 + tw, H))
+    th = int(W * rh / rw); y0 = (H - th)//2; return im.crop((0, y0, W, y0 + th))
