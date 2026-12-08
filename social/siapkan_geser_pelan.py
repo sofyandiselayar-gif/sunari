@@ -1,4 +1,4 @@
-"""Ide "Geser Pelan-pelan": carousel menyambung 6 slide (foto saja, tanpa teks) dari kamar ke senja.
+"""Ide "Geser Pelan-pelan": carousel menyambung 6 slide (foto saja, tanpa teks) dari teras ke afterglow, tema senja.
 Foto grade SunaRi -> assets/photos/sunari-tone/<folder>__<nama>.jpg
 Kanvas 2x (12960x2700, krem SunaRi), foto melintasi batas slide supaya terasa menyambung saat digeser.
 Hasil: social/geser-pelan/foto-cek/geser-pelan-0N.jpg (1080x1350, 4:5, JPG q100 sRGB) + strip pratinjau.
@@ -13,19 +13,20 @@ OUT = R / "social/geser-pelan/foto-cek"; OUT.mkdir(parents=True, exist_ok=True)
 SRGB = ImageCms.ImageCmsProfile(ImageCms.createProfile("sRGB")).tobytes()
 K = 2; W, H = 6480 * K, 1350 * K; BG = (247, 239, 230)
 # file, (x, y, w, h) di kanvas 1x, titik fokus (cx, cy)
-FOTO = [
-    ("vip-superior-bungalow/13-tangga-teras-dan-taman-tropis.jpg", (70, 360, 1200, 900), (0.5, 0.5)),
-    ("taman/06-jalan-setapak-kamboja.jpg", (1340, 110, 1040, 780), (0.45, 0.55)),
-    ("taman/05-meja-taman-view-laut-gazebo.jpg", (2440, 380, 880, 660), (0.42, 0.55)),
-    ("pantai/04-kursi-santai-bawah-pohon.jpg", (3390, 110, 740, 987), (0.5, 0.55)),
-    ("senja/55-taman-bougenvil-kelapa-1748.jpg", (4170, 75, 900, 1200), (0.5, 0.62)),
-    ("senja/85-dua-kursi-santai-bawah-ketapang-1750.jpg", (5320, 0, 1160, 1350), (0.32, 0.5)),
+FOTO = [  # tema senja, urut jam kamera (sore yang berbeda-beda)
+    ("senja/42-teras-bingkai-daun-1744.jpg", (72, 340, 1100, 940), (0.5, 0.36)),
+    ("senja/55-taman-bougenvil-kelapa-1748.jpg", (1330, 90, 900, 900), (0.5, 0.52)),
+    ("senja/33-payung-kelapa-senja-1749.jpg", (2440, 400, 860, 860), (0.5, 0.5)),
+    ("senja/50-meja-dua-gelas-bawah-daun-1752.jpg", (3400, 90, 720, 1020), (0.5, 0.5)),
+    ("senja/57-matahari-cakrawala-emas-1753.jpg", (4170, 75, 900, 1200), (0.5, 0.5)),
+    ("senja/53-afterglow-lampu-gantung-1807.jpg", (5320, 0, 1160, 1350), (0.5, 0.5)),
 ]
 def tone(rel):
     dst = T / rel.replace("/", "__")
     if not dst.exists():
         im = ImageOps.exif_transpose(Image.open(P / rel)).convert("RGB"); im.thumbnail((3200, 3200), Image.LANCZOS)
-        g = grade_sunari(im); g.save(dst, quality=97, subsampling=0, optimize=True); print("grade", dst.name, g.size)
+        g = grade_sunari(im, target=0.28) if rel.startswith("senja/") else grade_sunari(im);  # senja: siluet tetap pekat, tidak dicerahkan
+        g.save(dst, quality=97, subsampling=0, optimize=True); print("grade", dst.name, g.size)
     return Image.open(dst)
 def isi(im, w, h, cx, cy):
     s = max(w / im.width, h / im.height); im = im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)

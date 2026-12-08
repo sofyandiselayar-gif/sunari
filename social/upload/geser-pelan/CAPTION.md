@@ -1,15 +1,15 @@
-# Geser Pelan-pelan
+# Geser Pelan-pelan, tema senja
 
-Carousel feed menyambung 6 slide, 1080×1350 px (4:5), PNG sRGB. Foto melintasi batas slide sehingga terasa seperti berjalan dari kamar ke senja. Foto grade SunaRi; teks hanya di ruang krem (slide 6 di atas pasir dengan bayangan lembut).
+Carousel feed menyambung 6 slide, 1080×1350 px (4:5), PNG sRGB. Foto melintasi batas slide, urut jam kamera dari teras sampai afterglow (sore yang berbeda-beda). Foto grade SunaRi versi senja (tanpa pencerahan, siluet tetap pekat). Teks di ruang krem; slide 6 di langit.
 
 | Slide | Foto | Teks |
 |---|---|---|
-| 01 | Tangga teras VIP Superior Bungalow | Geser pelan-pelan, *kami ajak ke senja.* |
-| 02 | Jalan setapak kamboja | Langkah pertama: Jalan setapak *di bawah kamboja.* |
-| 03 | Meja taman menghadap laut | Beberapa langkah lagi: Laut mulai *mengintip.* |
-| 04 | Kursi santai di bawah ketapang | Sampai di pantai: Kursi kayu, *teduh ketapang.* |
-| 05 | Taman bougenvil saat matahari turun | 17.48 WITA |
-| 06 | Senja dari bawah ketapang | Lalu kamu sampai: Senja, *setiap sore.* + WhatsApp |
+| 01 | Senja dari teras, bingkai daun (17.44) | Geser pelan-pelan, *ikuti senjanya.* |
+| 02 | Taman bougenvil & kelapa (17.48) | Taman ikut *berwarna jingga.* |
+| 03 | Payung, lampu gantung, jalur cahaya (17.49) | Jalur cahaya *di atas laut.* |
+| 04 | Meja dua gelas teh, matahari merah (17.52) | Dua gelas teh, *matahari merah.* |
+| 05 | Matahari setengah di cakrawala (17.53) | 17.53 WITA |
+| 06 | Afterglow, lampu gantung & payung (18.07) | Langit belum *selesai bercerita.* + WhatsApp |
 
-Penting saat upload: unggah keenam slide berurutan dalam satu postingan, pastikan rasio 4:5 (jangan dipotong persegi) supaya sambungan antarslide pas.
-Caption: `CAPTION_FEED.txt`. Unggah 16.00–18.00 atau 19.00–21.00 WITA.
+Unggah keenam slide berurutan dalam satu postingan, rasio 4:5 (jangan dipotong persegi) supaya sambungan pas.
+Caption: `CAPTION_FEED.txt`. Unggah 16.00–18.00 WITA, menjelang senja.
