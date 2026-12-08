@@ -1,7 +1,7 @@
 # Lima Detik Pertama Setelah Pintu Dibuka
 
 Carousel feed 8 slide, 1080×1350 px (4:5), PNG sRGB. Gaya bingkai SunaRi dengan margin krem tipis.
-Sudut pandang tamu yang baru tiba di VIP Superior Bungalow. Semua foto grade jernih (`assets/photos/graded/vip-superior-bungalow__*`).
+Sudut pandang tamu yang baru tiba di VIP Superior Bungalow. Semua foto memakai grade SunaRi (`grade_sunari` di `social/sunari_grade.py`, file di `assets/photos/sunari-tone/`): hangat golden hour, highlight krem-peach, hijau zaitun, biru lembut, hitam tetap pekat.
 
 | Slide | Foto | Teks |
 |---|---|---|

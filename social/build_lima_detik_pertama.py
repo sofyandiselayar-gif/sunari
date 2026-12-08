@@ -1,6 +1,6 @@
 """Feed carousel 8 slide: "Lima Detik Pertama Setelah Pintu Dibuka" (ide minggu ini no. 1).
 Sudut pandang tamu yang baru tiba di VIP Superior Bungalow. Gaya bingkai SunaRi dengan margin krem tipis,
-sampul foto penuh, kartu ajakan di akhir. Foto grade jernih dari assets/photos/graded/.
+sampul foto penuh, kartu ajakan di akhir. Foto grade tema SunaRi (grade_sunari) dari assets/photos/sunari-tone/.
 Run: python3 social/build_lima_detik_pertama.py && node social/render_ig.js social/lima-detik-pertama.html social/lima-detik-pertama
      python3 social/export_1080.py --tanggal lima-detik-pertama social/lima-detik-pertama/*.png"""
 import pathlib, glob, os
@@ -8,9 +8,8 @@ from ig_kit import page, full, framed, cta
 H = pathlib.Path(__file__).parent
 N = 8; F = "VIP Superior Bungalow · SunaRi"
 def src(n):
-    f = [p for p in glob.glob(str(H.parent / f"assets/photos/graded/vip-superior-bungalow__{n}-*.jpg"))
-         if not p.endswith(("-feed.jpg", "-story.jpg"))][0]
-    return "graded/" + os.path.basename(f)
+    f = glob.glob(str(H.parent / f"assets/photos/sunari-tone/vip-superior-bungalow__{n}-*.jpg"))[0]
+    return "sunari-tone/" + os.path.basename(f)
 def fr(n, kicker, title, body, photo, pos):
     x = framed(f"lima-detik-pertama-{n:02d}", src(photo), pos, f"{n:02d} / {N:02d}", kicker, title, body, F)
     return x.replace('top:878px', 'top:966px').replace('top:918px', 'top:1000px').replace('top:1086px', 'top:1080px')
