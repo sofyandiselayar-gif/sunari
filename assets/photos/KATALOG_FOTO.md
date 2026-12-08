@@ -274,3 +274,11 @@ Pasangan mirip (60/61, 66/67): pakai salah satu dalam satu seri, atau beda crop.
 | `malam/23-jalan-setapak-taman-senja.jpg` | Jalan setapak taman saat blue hour | ✅ | Story transisi senja → malam |
 | `malam/24-family-superior-bulan.jpg` | Family Superior Bungalow menyala di bawah bulan purnama | ✅ | Room tour Family Superior, sampul |
 | `malam/25-taman-lampu-meja-tamu-6des-1925.jpg` | Taman malam: lampu bohlam di tali, kelapa, tamu di meja kayu, rumput di depan (6 Des 2026, 19.25 WITA) | Story 6 Des s6; wajah tamu kecil |
+| `senja/113-ayunan-pergola-bambu-siluet-7des-1740.jpg` | Siluet tamu di ayunan bawah pergola bambu, langit kuning ke biru (7 Des 2026, 17.40 WITA, Nikon 70 mm) | Story senja 7 Des s1 |
+| `senja/114-matahari-keluarga-berenang-siluet-7des-1759.jpg` | Matahari di kanan, keluarga berenang, kursi & meja siluet (7 Des 2026, 17.59 WITA, zoom 5x) | Story senja 7 Des s2; tamu siluet |
+| `senja/115-tamu-tripod-senja-siluet-7des-1759.jpg` | Tamu berhijab merekam senja dengan HP di tripod, perenang di laut (7 Des 2026, 17.59 WITA, zoom 5x) | Story senja 7 Des s3; perlu izin tamu |
+| `senja/116-kayak-kecil-daun-siluet-7des-1759.jpg` | Kayak kecil di laut luas, daun di sudut kiri atas, langit pastel (7 Des 2026, 17.59 WITA, zoom 5x) | Story senja 7 Des s4 |
+| `senja/117-matahari-cakrawala-fotografer-7des-1800.jpg` | Matahari menyentuh cakrawala, siluet pria memotret di pantai (7 Des 2026, 18.00 WITA, Nikon 85 mm) | Story senja 7 Des s5 |
+| `senja/118-pinisi-cakrawala-siluet-7des-1806.jpg` | Siluet kapal di cakrawala, langit jingga penuh (7 Des 2026, 18.06 WITA, zoom 5x) | Story senja 7 Des s6 |
+| `senja/119-langit-jingga-laut-7des-1807.jpg` | Langit merah-jingga setelah matahari terbenam, laut tenang (7 Des 2026, 18.07 WITA, zoom 5x) | Story senja 7 Des s7 |
+| `senja/120-kayak-jingga-pendayung-7des-1807.jpg` | Pendayung di kayak jingga, laut tenang, langit pastel (7 Des 2026, 18.07 WITA, zoom 5x) | Story senja 7 Des s8 |
