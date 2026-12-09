@@ -221,6 +221,17 @@ Mohon info:
 • Acara khusus? (ulang tahun, anniversary, dll.)
 ```
 
+### /dinner: Paket Dinner Menu Komplit (rombongan)
+```
+Untuk acara kantor, arisan, atau kumpul keluarga, ada *Paket Dinner Menu Komplit* (prasmanan, ruang indoor) 🍽️
+*Rp150.000/orang*, sudah termasuk pajak 10%, tiket masuk area & parkir gratis.
+
+Menu: ikan bakar, udang krispi, sate ayam, cah kangkung, tahu & tempe, nasi putih, air mineral, buah segar.
+Minimal *20 orang*, pesan *paling lambat H-1*, pelayanan hingga 21.00 WITA.
+
+Boleh info tanggal, jumlah orang & jam kedatangannya, Kak? Kami bantu siapkan 😊
+```
+
 ### /kayak: Sewa kayak
 ```
 Sewa kayak di Pantai Sunari 🛶
@@ -281,6 +292,7 @@ Ada yang bisa kami siapkan sebelum Kakak tiba? (antar-jemput, Senja Dinner, extr
 | VIP Superior Bungalow | `vip-superior-bungalow/06-bathtub-semi-outdoor.jpg` | King bed · TV · mini bar · bathtub & air panas · sarapan |
 | Family Superior Bungalow | `family-superior-bungalow/01-eksterior-taman.jpg` | 6 orang (maks. 8) · 2 lantai · 2 kamar mandi · sarapan |
 | Senja Dinner | `resto/05-makan-malam-taman.jpg` | Ikan bakar & seafood saat senja · pesan H-1 |
+| Paket Dinner Menu Komplit | `social/paket-dinner-wa/` (10 gambar siap unggah) | Prasmanan indoor · 8 menu · min. 20 orang · pesan H-1 · Rp 150.000/orang *(harga diisi)*. Isian lengkap: `social/paket-dinner-wa/KATALOG_WHATSAPP.md` |
 | Sewa Kayak | `senja/03-kayak-matahari-merah.jpg` | Single Rp 50.000 · Double Rp 100.000 *(harga boleh diisi)* |
 
 ---
