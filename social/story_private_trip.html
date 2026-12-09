@@ -1,0 +1,148 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet"><style>
+*{margin:0;padding:0;box-sizing:border-box}body{background:#bbb;font-family:Montserrat,sans-serif;display:flex;flex-direction:column;gap:40px;padding:40px}
+.s{position:relative;overflow:hidden;width:1080px;height:1920px;background:#FBF4EC;color:#5A3E31}
+.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cap{font-weight:500;font-size:20px;letter-spacing:.42em;text-transform:uppercase;padding-left:.42em}
+.orn{display:flex;align-items:center;justify-content:center;gap:18px;margin:24px 0}
+.orn i{display:block;width:80px;height:1px;background:linear-gradient(90deg,rgba(166,124,100,0),currentColor)}
+.orn i:last-child{transform:scaleX(-1)}
+.orn b{width:7px;height:7px;transform:rotate(45deg);border:1px solid currentColor}
+.pf{font-family:'Playfair Display',serif;font-weight:400}
+.it{font-family:'Playfair Display',serif;font-style:italic}
+.ftr{position:absolute;left:72px;right:72px;bottom:64px;display:flex;justify-content:space-between;font-size:18px;font-weight:500;letter-spacing:.4em}
+
+/* 01 sampul */
+#trip-01{color:#FBF4EC;text-align:center}
+#trip-01 .vt{position:absolute;left:0;right:0;top:0;height:900px;background:linear-gradient(180deg,rgba(20,40,52,.7),rgba(20,40,52,.42) 65%,rgba(20,40,52,0))}
+#trip-01 .vb{position:absolute;left:0;right:0;bottom:0;height:760px;background:linear-gradient(0deg,rgba(20,36,46,.88),rgba(20,36,46,.55) 55%,rgba(20,36,46,0))}
+#trip-01 .fr{position:absolute;inset:40px;border:1px solid rgba(251,244,236,.45)}
+#trip-01 .lg{position:absolute;top:130px;left:50%;transform:translateX(-50%);width:300px}
+#trip-01 .tx{position:absolute;left:80px;right:80px;top:390px;text-shadow:0 2px 18px rgba(0,20,30,.5)}
+#trip-01 .tx .cap{color:#FDB15D}
+#trip-01 .h1{font-size:118px;line-height:1.02}
+#trip-01 .h2{font-size:104px;line-height:1.05;color:#FFE2B8}
+#trip-01 .sub{font-size:28px;margin-top:30px;letter-spacing:.02em}
+#trip-01 .bt{position:absolute;left:80px;right:80px;top:1390px;text-shadow:0 2px 14px rgba(0,0,0,.55)}
+#trip-01 .pr{font-size:96px;color:#FFE2B8;line-height:1}
+#trip-01 .px{font-size:30px;margin-top:14px}
+#trip-01 .nx{margin-top:56px;font-size:18px}
+#trip-01 .ftr{color:rgba(251,244,236,.85)}
+
+/* 02 destinasi */
+#trip-02 .hd{position:absolute;left:72px;right:72px;top:120px;text-align:center}
+#trip-02 .hd .cap{color:#A67C64}
+#trip-02 .hd .h{font-size:76px;line-height:1.08}
+#trip-02 .hd .h em{color:#A67C64}
+#trip-02 .grid{position:absolute;left:72px;right:72px;top:400px;display:grid;grid-template-columns:1fr 1fr;gap:28px 24px}
+.cd img{display:block;width:100%;height:470px;object-fit:cover}
+.cd .n{display:flex;align-items:baseline;gap:12px;margin-top:16px;font-size:30px}
+.cd .n b{font-family:'Playfair Display',serif;font-weight:400;font-size:30px}
+.cd .n span{font-size:16px;letter-spacing:.3em;color:#A67C64;font-weight:600}
+.cd small{display:block;font-size:20px;color:#7d6152;margin-top:4px}
+#trip-02 .more{position:absolute;left:72px;right:72px;top:1640px;border-top:1px solid rgba(166,124,100,.45);border-bottom:1px solid rgba(166,124,100,.45);padding:26px 0;display:flex;justify-content:center;gap:56px;font-size:28px}
+#trip-02 .more div{display:flex;align-items:center;gap:14px}
+#trip-02 .more i{width:16px;height:16px;border-radius:50%;background:linear-gradient(135deg,#FF8A5C,#FDB15D)}
+#trip-02 .note{display:none;text-align:center;font-size:22px;color:#7d6152}
+#trip-02 .ftr{color:#A67C64}
+
+/* 03 paket */
+#trip-03 .ph{position:absolute;left:72px;right:72px;top:72px;height:520px;width:auto}
+#trip-03 .ph img{width:100%;height:100%;object-fit:cover;display:block}
+#trip-03 .pc{position:absolute;left:72px;right:72px;top:530px;background:#E6C89B;padding:40px 48px;display:flex;align-items:center;justify-content:space-between}
+#trip-03 .pc .cap{font-size:18px}
+#trip-03 .pc .v{font-size:84px;line-height:1;margin-top:8px}
+#trip-03 .pc .px{text-align:right;font-size:26px}
+#trip-03 .pc .px b{display:block;font-family:'Playfair Display',serif;font-weight:400;font-size:64px;line-height:1}
+#trip-03 .bd{position:absolute;left:72px;right:72px;top:780px;display:grid;grid-template-columns:1.15fr 1fr;gap:48px}
+#trip-03 .bd .cap{color:#A67C64;font-size:18px;padding:0 0 14px;border-bottom:1px solid rgba(166,124,100,.45);margin-bottom:8px}
+#trip-03 li{list-style:none;font-size:30px;line-height:1.8;padding-left:30px;position:relative}
+#trip-03 .in li:before{content:'';position:absolute;left:2px;top:22px;width:12px;height:12px;border-radius:50%;background:#FF8A5C}
+#trip-03 .ex li:before{content:'';position:absolute;left:2px;top:27px;width:14px;height:1.5px;background:#A67C64}
+#trip-03 li small{display:block;font-size:20px;line-height:1.35;color:#7d6152}
+#trip-03 .doc{margin-top:40px;border:1px solid rgba(166,124,100,.45);padding:22px 24px}
+#trip-03 .doc .cap{border:0;padding:0;margin-bottom:8px}
+#trip-03 .doc p{font-size:22px;line-height:1.7;color:#5A3E31}
+#trip-03 .cta{position:absolute;left:72px;right:72px;top:1580px;text-align:center}
+#trip-03 .btn{display:inline-block;background:#FF8A5C;color:#5A3E31;font-weight:700;font-size:26px;letter-spacing:.2em;padding:24px 56px;border-radius:999px}
+#trip-03 .cta .wa{font-size:40px;margin-top:18px}
+#trip-03 .ftr{color:#A67C64}
+</style></head><body>
+
+<div class="s" id="trip-01">
+  <img class="bg" src="../assets/photos/bahuluang/05-kapal-menuju-pulau.jpg" alt="">
+  <div class="vt"></div><div class="vb"></div><div class="fr"></div>
+  <img class="lg" src="../assets/logo-sunari-color-dark.png" alt="">
+  <div class="tx">
+    <div class="cap">Private Trip · One Day</div>
+    <div class="orn"><i></i><b></b><i></i></div>
+    <div class="h1 pf">Bukit Nane</div>
+    <div class="h2 it">&amp; Bahuluang</div>
+    <div class="sub">Trekking, goa, pasir timbul, snorkeling &amp; sunset.</div>
+  </div>
+  <div class="bt">
+    <div class="cap" style="font-size:18px">Harga paket</div>
+    <div class="pr pf" style="margin-top:18px">Rp 5.000.000</div>
+    <div class="px">untuk 6 pax</div>
+    <div class="cap nx">Ketuk untuk lanjut →</div>
+  </div>
+  <div class="ftr"><span>SUNARI · SELAYAR</span><span>01 — 03</span></div>
+</div>
+
+<div class="s" id="trip-02">
+  <div class="hd">
+    <div class="cap">Destinasi</div>
+    <div class="orn" style="color:#A67C64"><i></i><b></b><i></i></div>
+    <div class="h pf">Satu hari, <em class="it">banyak cerita.</em></div>
+  </div>
+  <div class="grid">
+    <div class="cd"><img src="../assets/photos/polassi-tambolongan/07-punggung-bukit-nane-dan-teluk.jpg" style="object-position:62% 50%" alt=""><div class="n"><b>Bukit Nane</b></div></div>
+    <div class="cd"><img src="../assets/photos/bahuluang/03-masuk-gua-lipang.jpg" alt=""><div class="n"><b>Liang (Goa) Lipang</b></div></div>
+    <div class="cd"><img src="../assets/photos/bahuluang/12-berjalan-di-pasir-timbul.jpg" alt=""><div class="n"><b>Pasir Timbul Bahuluang</b></div><small>Optional, tergantung pasang surut air laut</small></div>
+    <div class="cd"><img src="../assets/photos/bahuluang/14-snorkeling-makam-karang.jpg" alt=""><div class="n"><b>Makam Karang</b></div><small>Snorkeling</small></div>
+  </div>
+  <div class="more">
+    <div><i></i>Bone Kiddi / Bakka</div>
+    <div><i></i>Snorkeling</div>
+    <div><i></i>Sunset</div>
+  </div>
+  <div class="ftr"><span>SUNARI · SELAYAR</span><span>02 — 03</span></div>
+</div>
+
+<div class="s" id="trip-03">
+  <div class="ph"><img src="../assets/photos/bahuluang/10-air-dangkal-toska.jpg" alt=""></div>
+  <div class="pc">
+    <div><div class="cap">Private Trip · One Day</div><div class="v pf">Rp 5.000.000</div></div>
+    <div class="px"><b>6</b>pax</div>
+  </div>
+  <div class="bd">
+    <div class="in">
+      <div class="cap">Include</div>
+      <ul>
+        <li>Kendaraan ke Bonetaringang/Turungang<small>Lokasi perahu / meeting point dengan captain</small></li>
+        <li>Perahu</li>
+        <li>Tiket wisata</li>
+        <li>Air mineral</li>
+        <li>Makan siang</li>
+        <li>Alat snorkeling</li>
+        <li>Life jacket</li>
+        <li>Paddle board</li>
+      </ul>
+    </div>
+    <div>
+      <div class="ex">
+        <div class="cap">Exclude</div>
+        <ul><li>Penginapan</li><li>Cemilan</li><li>Obat pribadi</li></ul>
+      </div>
+      <div class="doc">
+        <div class="cap">Dokumentasi</div>
+        <p>Drone DJI Air 3S<br>Sony A6400 + 17–70mm f/2.8<br>Canon M50 + tele 70–200mm f/2.8<br>Underwater Insta360 Ace Pro II</p>
+      </div>
+    </div>
+  </div>
+  <div class="cta">
+    <div class="btn">RESERVASI VIA WHATSAPP</div>
+    <div class="wa pf">0821-8903-3044</div>
+  </div>
+  <div class="ftr"><span>SUNARI · SELAYAR</span><span>03 — 03</span></div>
+</div>
+</body></html>
