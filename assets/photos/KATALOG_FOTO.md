@@ -128,6 +128,21 @@ Pasangan mirip (60/61, 66/67): pakai salah satu dalam satu seri, atau beda crop.
 | `resto/04-resto-malam-pohon-kelapa.jpg` | Resto malam dari pantai | ✅ | **Dipakai: story `sd-05`** |
 | `resto/05-makan-malam-taman.jpg` | Makan malam di taman tepi laut | ✅ (wajah kecil) | **Dipakai: story `sd-09` (Senja Dinner)** |
 
+## Paket Makan (prasmanan): `paket-makan/` (8 foto, ditambahkan 9 Des 2026)
+Difoto 5 Des 2026 pukul 12.32. Kata pemilik, ini foto untuk **paket makanan: Menu Komplit, Menu Dinner, Menu Makan Siang**. Hidangan yang terlihat: ikan goreng sambal merah, perkedel jagung, sate, pare isi kuah kuning, udang goreng tepung, tahu & tempe bumbu kecap pedas, sambal, plus slow cooker (nasi/sup) & air mineral botol.
+| File | Isi | Status | Cocok untuk |
+|---|---|---|---|
+| `paket-makan/01-prasmanan-meja-panjang.jpg` | Deretan hidangan prasmanan di meja bertaplak hijau (tahu-tempe, udang, pare isi, sate, perkedel jagung) | ✅ (tamu dari belakang, wajah tidak terlihat) | Sampul paket makan rombongan/gathering, OTA & Google (foto makanan), e-book |
+| `paket-makan/02-prasmanan-sudut-samping.jpg` | Prasmanan yang sama dari sudut samping, kursi kayu resto di belakang | ✅ | Carousel paket, WhatsApp katalog |
+| `paket-makan/03-ikan-goreng-sambal-merah.jpg` | Ikan goreng siram sambal & irisan cabai, mangkuk sambal, perkedel jagung | ✂️ (cap lokasi & tanggal kanan bawah) | Hidangan utama paket, Reels kuliner |
+| `paket-makan/04-perkedel-jagung.jpg` | Perkedel/bakwan jagung, sate di belakang | ✂️ | Slide menu |
+| `paket-makan/05-sate-bumbu-kacang.jpg` | Sate tusuk bambu berbumbu, pare isi di belakang | ✂️ | Slide menu, story |
+| `paket-makan/06-pare-isi-kuah-kuning.jpg` | Pare isi dalam kuah kuning | ✂️ | Slide menu (khas rumahan) |
+| `paket-makan/07-udang-goreng-tepung.jpg` | Udang goreng tepung renyah | ✂️ | Slide menu, Google (foto makanan) |
+| `paket-makan/08-tahu-tempe-bumbu-kecap.jpg` | Tahu & tempe bumbu kecap pedas, deretan air mineral botol | ✂️ ⚠️ merek air mineral terlihat jelas | Slide menu (crop bagian botol untuk iklan) |
+
+❓ **Belum dikonfirmasi:** hidangan mana masuk Menu Komplit / Dinner / Makan Siang, harga per orang, minimal pax, dan nama resmi tiap hidangan (mis. sate ayam atau sate daging; ikan apa).
+
 ## Aktivitas
 | File | Isi | Status | Catatan |
 |---|---|---|---|
