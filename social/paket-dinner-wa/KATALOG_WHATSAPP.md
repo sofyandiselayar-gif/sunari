@@ -109,6 +109,8 @@ https://wa.me/6282189033044?text=Halo%20SunaRi%2C%20saya%20mau%20pesan%20Paket%2
 
 ## 5. Catatan
 
+- **Paket siap kirim (zip):** `./social/zip_paket_dinner_wa.sh` → `export/SunaRi_Paket_Dinner_Katalog_WhatsApp.zip` (9 gambar bernama `01_sampul.png` … `09_cara-pesan.png`, `DESKRIPSI_WHATSAPP.txt`, folder `pratinjau/`). Folder `export/` tidak di-commit; jalankan ulang skrip bila perlu.
+- **`DESKRIPSI_WHATSAPP.txt`**: semua isian kolom katalog dalam teks polos (mudah disalin di HP), plus balasan cepat `/dinner` dan pesan siaran untuk membagikan item katalog. Bila deskripsi di dokumen ini diubah, ubah juga file teks itu.
 - Bila harga berubah, cukup edit kolom **Harga** dan baris harga di deskripsi; gambar tidak perlu diganti.
 - Bila menu atau caption berubah, edit bagian CONTENT di `social/build_paket_dinner_wa.py` lalu jalankan:
   `python3 social/build_paket_dinner_wa.py && node social/render_paket_dinner_wa.js && python3 social/export_paket_dinner_wa.py`
