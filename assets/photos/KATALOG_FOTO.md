@@ -288,3 +288,5 @@ Pasangan mirip (60/61, 66/67): pakai salah satu dalam satu seri, atau beda crop.
 | `taman/21-bingkai-daun-kamboja-kelapa-wide-9des-1623.jpg` | Daun & bunga kamboja membingkai halaman kelapa dan SunaRi Bungalow, bayangan di rumput (9 Des 2026, 16.23 WITA, lensa 0.5x) | Story sore 9 Des s3 |
 | `pantai/16-ketapang-kayak-berjejer-wide-9des-1623.jpg` | Ketapang, dayung & pelampung, kayak kuning-jingga berjejer di pasir (9 Des 2026, 16.23 WITA, lensa 0.5x) | Story sore 9 Des s4 |
 | `pantai/17-laut-pulau-awan-zoom-9des-1624.jpg` | Laut tenang, pulau di cakrawala, awan tebal (9 Des 2026, 16.24 WITA, zoom 5x) | Story sore 9 Des s5 |
+| `pantai/18-ketapang-kursi-perahu-laut-zoom-9des-1627.jpg` | Dahan ketapang di atas, kursi & meja kayu di depan, perahu kecil di laut, pulau di cakrawala (9 Des 2026, 16.27 WITA, zoom 3x) | Story sore 9 Des (2) s1 |
+| `pantai/19-perahu-nelayan-kursi-zoom-9des-1627.jpg` | Perahu nelayan melaju, pulau & kampung di seberang, sandaran kursi blur di depan (9 Des 2026, 16.27 WITA, zoom 5x) | Story sore 9 Des (2) s2 |
