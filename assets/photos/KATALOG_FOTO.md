@@ -283,3 +283,8 @@ Pasangan mirip (60/61, 66/67): pakai salah satu dalam satu seri, atau beda crop.
 | `senja/119-langit-jingga-laut-7des-1807.jpg` | Langit merah-jingga setelah matahari terbenam, laut tenang (7 Des 2026, 18.07 WITA, zoom 5x) | Story senja 7 Des s7 |
 | `senja/120-kayak-jingga-pendayung-7des-1807.jpg` | Pendayung di kayak jingga, laut tenang, langit pastel (7 Des 2026, 18.07 WITA, zoom 5x) | Story senja 7 Des s8 |
 | `taman/20-kelapa-rumput-langit-biru-wide-9des-0750.jpg` | Halaman rumput luas, deretan kelapa tinggi, bungalow di balik taman, langit biru berawan (9 Des 2026, 07.50 WITA, lensa 0.5x 13 mm) | Story pagi 9 Des |
+| `pantai/14-bohlam-kelapa-muda-ayunan-laut-9des-1622.jpg` | Bohlam tergantung, kelapa muda, ayunan & tangga di pantai, tumpukan kelapa (9 Des 2026, 16.22 WITA, lensa 1x) | Story sore 9 Des s1 |
+| `pantai/15-dahan-kamboja-meja-bundar-laut-wide-9des-1622.jpg` | Dahan kamboja membingkai meja bundar & kursi kayu, laut di belakang (9 Des 2026, 16.22 WITA, lensa 0.5x) | Story sore 9 Des s2 |
+| `taman/21-bingkai-daun-kamboja-kelapa-wide-9des-1623.jpg` | Daun & bunga kamboja membingkai halaman kelapa dan SunaRi Bungalow, bayangan di rumput (9 Des 2026, 16.23 WITA, lensa 0.5x) | Story sore 9 Des s3 |
+| `pantai/16-ketapang-kayak-berjejer-wide-9des-1623.jpg` | Ketapang, dayung & pelampung, kayak kuning-jingga berjejer di pasir (9 Des 2026, 16.23 WITA, lensa 0.5x) | Story sore 9 Des s4 |
+| `pantai/17-laut-pulau-awan-zoom-9des-1624.jpg` | Laut tenang, pulau di cakrawala, awan tebal (9 Des 2026, 16.24 WITA, zoom 5x) | Story sore 9 Des s5 |
