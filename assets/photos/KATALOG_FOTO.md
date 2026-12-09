@@ -290,3 +290,4 @@ Pasangan mirip (60/61, 66/67): pakai salah satu dalam satu seri, atau beda crop.
 | `pantai/17-laut-pulau-awan-zoom-9des-1624.jpg` | Laut tenang, pulau di cakrawala, awan tebal (9 Des 2026, 16.24 WITA, zoom 5x) | Story sore 9 Des s5 |
 | `pantai/18-ketapang-kursi-perahu-laut-zoom-9des-1627.jpg` | Dahan ketapang di atas, kursi & meja kayu di depan, perahu kecil di laut, pulau di cakrawala (9 Des 2026, 16.27 WITA, zoom 3x) | Story sore 9 Des (2) s1 |
 | `pantai/19-perahu-nelayan-kursi-zoom-9des-1627.jpg` | Perahu nelayan melaju, pulau & kampung di seberang, sandaran kursi blur di depan (9 Des 2026, 16.27 WITA, zoom 5x) | Story sore 9 Des (2) s2 |
+| `pantai/22-kayak-pendayung-senja-ketapang-9des-1820.jpg` | Senja jingga, ketapang di kiri, dua pendayung kayak di laut, 3 kayak kuning di pasir hitam (9 Des 2026, 18.20 WITA, lensa 1x) | Story senja 9 Des s1 |
