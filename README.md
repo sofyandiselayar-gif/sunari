@@ -21,7 +21,7 @@ Aset brand untuk resort tepi pantai di Kepulauan Selayar dengan pemandangan mata
 | `ebook/` | E-book A4 "Panduan Lengkap SunaRi" (22 halaman): kamar, fasilitas, resto & menu, aktivitas, tur pulau, rute, antar-jemput, reservasi & FAQ. PDF `SunaRi_Ebook_Panduan_Lengkap.pdf` + PNG per halaman. Versi English: `SunaRi_Ebook_Guest_Guide_EN.pdf` (`build_ebook_en.py`, `node ebook/render.js en`) |
 | `services/` | Dokumen tarif Transfer & Shuttle + paket tur (Gusung, Bahuluang, Polassi & Tambolongan, Open Trip) — PDF A4 & PNG gaya SunaRi, versi English dan Bahasa Indonesia |
 | `merch/PANDUAN_MERCHANDISE.md` | Desain souvenir: artwork siap cetak (`merch/artwork/`) & mockup produk (`merch/mockup/`) |
-| `social/paket-dinner-wa/KATALOG_WHATSAPP.md` | Katalog WhatsApp Business **Paket Dinner Menu Komplit**: 10 gambar 1080×1080 + nama, harga, deskripsi siap salin |
+| `social/paket-dinner-wa/KATALOG_WHATSAPP.md` | Katalog WhatsApp Business **Paket Dinner Menu Komplit**: 9 gambar 1080×1080 (foto makanan penuh, gaya makan malam) + nama, harga, deskripsi siap salin |
 | `social/PAKET_DINNER.md` | Story "Paket Dinner · Menu Komplit" (3 frame 1080×1920, tema makan malam, kolase foto melengkung) + versi 1 gambar Full HD (`SunaRi_Paket_Dinner_FullHD.png/.jpg`) + caption & pesan WhatsApp soft selling (`social/paket-dinner/`) |
 | `social/FEED_12_CAROUSEL.md` | 12 carousel sesuai preview profil (`social/feed-12-carousel/`) |
 | `social/HIGHLIGHT_V2.md` | 17 cover highlight baru (event, reservasi, pulau, ayunan, Ramadhan, sunset bulanan) |

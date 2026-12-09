@@ -1,53 +1,76 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet"><style>
-*{margin:0;padding:0;box-sizing:border-box}body{background:#bbb;font-family:Montserrat,sans-serif}
-.t{position:relative;overflow:hidden;width:1080px;height:1080px;margin:30px auto;background:#FBF4EC;color:#45301F}
-.t img.bg{width:100%;height:100%;object-fit:cover;display:block}
-.lg{position:absolute;left:40px;top:36px;width:230px;filter:drop-shadow(0 2px 8px rgba(0,0,0,.5))}
-.lb{position:absolute;left:40px;bottom:40px;background:rgba(251,244,236,.94);border-radius:16px;padding:16px 26px;font-weight:700;font-size:24px;letter-spacing:.18em;text-transform:uppercase;color:#45301F;box-shadow:0 6px 20px rgba(0,0,0,.18)}
-.emb{text-shadow:0 1.5px 0 rgba(255,255,255,.85),0 2px 4px rgba(90,62,49,.22)}
-.kick{font-weight:700;font-size:21px;letter-spacing:.32em;text-transform:uppercase;color:#7A5039}
-.ttl{font-family:'Playfair Display',serif;font-weight:400;color:#45301F}
-.ttl em{color:#A0603E}
-.frame{position:absolute;inset:32px;border:1.5px solid rgba(138,95,72,.4)}
-.clg{position:absolute;left:50%;transform:translateX(-50%);top:78px;width:270px}
-.foot{position:absolute;left:0;right:0;bottom:62px;text-align:center;font-weight:700;font-size:19px;letter-spacing:.32em;text-transform:uppercase;color:#7A5039}
-.dot{display:inline-block;flex:none;width:10px;height:10px;border-radius:50%;background:linear-gradient(90deg,#FDB15D,#FF8A5C)}
-.fx{display:grid;grid-template-columns:1fr 1fr;column-gap:44px;border-top:1.5px solid rgba(138,95,72,.3)}
-.fx div{display:flex;align-items:center;gap:16px;padding:19px 0;border-bottom:1.5px solid rgba(138,95,72,.3);font-size:29px;color:#45301F}
-.ls div{display:flex;align-items:center;gap:18px;padding:16px 0;border-bottom:1.5px solid rgba(138,95,72,.3);font-size:28px}
-.ls{border-top:1.5px solid rgba(138,95,72,.3)}
-.soft{font-family:'Playfair Display',serif;font-style:italic;font-size:34px;color:#A0603E}
-.box{display:flex;margin-top:30px;border:1.5px solid rgba(138,95,72,.4)}
-.box div{flex:1;padding:18px 0;text-align:center;font-size:28px}
-.box div+div{border-left:1.5px solid rgba(138,95,72,.4)}
-.box small{display:block;font-weight:700;font-size:17px;letter-spacing:.3em;text-transform:uppercase;color:#7A5039;margin-bottom:6px}
-.st{display:flex;align-items:center;gap:30px;text-align:left;padding:20px 0;border-bottom:1.5px solid rgba(138,95,72,.3)}
-.st b{flex:none;width:66px;height:66px;border-radius:50%;border:1.5px solid #A0603E;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:400;font-size:34px;color:#A0603E}
-.st span{font-size:28px;line-height:1.35}
-</style></head><body><div class="t" id="wa-dinner-01">
-  <div style="position:absolute;left:0;right:0;top:0;height:760px;overflow:hidden"><img class="bg" src="paket-dinner-wa/src/cover.jpg" style="object-position:50% 55%" alt=""></div>
-  <img class="lg" src="../assets/logo-sunari-color-dark.png" alt="">
-  <div style="position:absolute;left:60px;right:60px;top:800px">
-    <div class="kick">SunaRi Beach Resort · Selayar</div>
-    <div class="ttl emb" style="font-size:84px;line-height:1.1;margin-top:10px">Paket Dinner <em>Komplit</em></div>
-    <div style="font-size:28px;color:#4A3426;margin-top:12px">Prasmanan indoor · 8 menu · Untuk 20 orang ke atas</div></div></div><div class="t" id="wa-dinner-02"><img class="bg" src="paket-dinner-wa/src/ruang.jpg" style="object-position:50% 50%" alt=""><img class="lg" src="../assets/logo-sunari-color-dark.png" alt=""><div class="lb">Ruang makan indoor</div></div><div class="t" id="wa-dinner-03"><img class="bg" src="paket-dinner-wa/src/ikan-bakar.jpg" style="object-position:50% 50%" alt=""><img class="lg" src="../assets/logo-sunari-color-dark.png" alt=""><div class="lb">Ikan bakar</div></div><div class="t" id="wa-dinner-04"><img class="bg" src="paket-dinner-wa/src/udang.jpg" style="object-position:50% 50%" alt=""><img class="lg" src="../assets/logo-sunari-color-dark.png" alt=""><div class="lb">Udang krispi</div></div><div class="t" id="wa-dinner-05"><img class="bg" src="paket-dinner-wa/src/sate.jpg" style="object-position:50% 50%" alt=""><img class="lg" src="../assets/logo-sunari-color-dark.png" alt=""><div class="lb">Sate ayam</div></div><div class="t" id="wa-dinner-06"><img class="bg" src="paket-dinner-wa/src/kangkung.jpg" style="object-position:50% 50%" alt=""><img class="lg" src="../assets/logo-sunari-color-dark.png" alt=""><div class="lb">Cah kangkung</div></div><div class="t" id="wa-dinner-07"><img class="bg" src="paket-dinner-wa/src/tahu.jpg" style="object-position:50% 50%" alt=""><img class="lg" src="../assets/logo-sunari-color-dark.png" alt=""><div class="lb">Tahu &amp; tempe</div></div><div class="t" id="wa-dinner-08"><div class="frame"></div><img class="clg" src="../assets/logo-sunari-color.png" alt="">
-  <div style="position:absolute;left:90px;right:90px;top:300px;text-align:center">
+<!doctype html><html lang="id"><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet"><style>
+*{margin:0;padding:0;box-sizing:border-box}body{background:#777;font-family:Montserrat,sans-serif}
+.t{position:relative;overflow:hidden;width:1080px;height:1080px;margin:30px auto;background:#17110D;color:#FBF4EC}
+.t img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(18,12,8,.88) 0%,rgba(18,12,8,.55) 20%,rgba(18,12,8,0) 44%)}
+.shade.cv{background:linear-gradient(0deg,rgba(18,12,8,.95) 0%,rgba(18,12,8,.82) 30%,rgba(18,12,8,.35) 50%,rgba(18,12,8,0) 64%),linear-gradient(180deg,rgba(18,12,8,.35) 0%,rgba(18,12,8,0) 18%)}
+.inset{position:absolute;inset:30px;border:1px solid rgba(251,244,236,.38)}
+.kick{font-weight:500;font-size:18px;letter-spacing:.42em;text-transform:uppercase;color:#E6C89B}
+.pf{font-family:'Playfair Display',serif;font-weight:400}
+.it{font-family:'Playfair Display',serif;font-style:italic;font-weight:400;color:#FDB15D}
+.cap{position:absolute;left:72px;right:72px;bottom:70px}
+.cap .ln{width:56px;height:1px;background:#E6C89B;margin-bottom:22px}
+.cap .pf{font-size:64px;line-height:1.05;margin-top:12px}
+.cap .note{font-size:24px;color:rgba(251,244,236,.82);margin-top:10px;letter-spacing:.02em}
+.idx{position:absolute;right:72px;bottom:76px;font-size:17px;font-weight:500;letter-spacing:.3em;color:rgba(230,200,155,.85)}
+.orn{display:flex;align-items:center;justify-content:center;gap:16px}
+.orn i{display:block;width:80px;height:1px;background:linear-gradient(90deg,rgba(230,200,155,0),#E6C89B)}
+.orn i.r{transform:scaleX(-1)}
+.orn b{flex:none;width:8px;height:8px;transform:rotate(45deg);border:1px solid #E6C89B}
+.gold{position:absolute;inset:30px;border:1px solid rgba(230,200,155,.4)}
+.mn{display:grid;grid-template-columns:1fr 1fr;gap:0 70px;margin:40px auto 0;width:760px;text-align:left}
+.mn div{display:flex;align-items:center;gap:20px;font-family:'Playfair Display',serif;font-size:38px;padding:15px 0;border-bottom:1px solid rgba(230,200,155,.2)}
+.mn b,.ls b{flex:none;width:8px;height:8px;transform:rotate(45deg);background:#E6C89B}
+.ls{width:780px;margin:30px auto 0;text-align:left}
+.ls div{display:flex;align-items:center;gap:22px;font-size:28px;padding:15px 0;border-bottom:1px solid rgba(230,200,155,.2);color:rgba(251,244,236,.92)}
+.box{display:flex;width:780px;margin:26px auto 0;border-top:1px solid rgba(230,200,155,.45);border-bottom:1px solid rgba(230,200,155,.45)}
+.box div{flex:1;padding:18px 0;font-size:28px}
+.box div+div{border-left:1px solid rgba(230,200,155,.45)}
+.box small{display:block;font-size:16px;font-weight:500;letter-spacing:.36em;text-transform:uppercase;color:#E6C89B;margin-bottom:6px}
+</style></head><body><div class="t" id="wa-dinner-01"><img class="bg" src="paket-dinner-wa/src/cover.jpg" style="object-position:50% 40%" alt="">
+  <div class="shade cv"></div><div class="inset"></div>
+  <div style="position:absolute;left:0;right:0;bottom:84px;text-align:center">
+    <img src="../assets/logo-sunari-color-dark.png" style="width:280px;display:block;margin:0 auto 24px" alt="SunaRi">
+    <div class="kick">Paket Dinner · Prasmanan</div>
+    <div class="pf" style="font-size:96px;line-height:1.05;margin-top:14px">Menu <span class="it">Komplit</span></div>
+    <div style="font-size:25px;color:rgba(251,244,236,.85);margin-top:14px;letter-spacing:.04em">8 hidangan · untuk 20 orang ke atas</div></div></div><div class="t" id="wa-dinner-02"><img class="bg" src="paket-dinner-wa/src/prasmanan.jpg" style="object-position:50% 50%" alt="">
+  <div class="shade"></div><div class="inset"></div>
+  <div class="cap"><div class="ln"></div><div class="kick">Menu Komplit</div>
+    <div class="pf">Disajikan <span class="it">prasmanan</span></div><div class="note">Ditata rapi, siap dinikmati bersama</div></div>
+  <div class="idx">02 / 09</div></div><div class="t" id="wa-dinner-03"><img class="bg" src="paket-dinner-wa/src/ikan-bakar.jpg" style="object-position:50% 50%" alt="">
+  <div class="shade"></div><div class="inset"></div>
+  <div class="cap"><div class="ln"></div><div class="kick">Menu Komplit</div>
+    <div class="pf">Ikan <span class="it">bakar</span></div><div class="note">Dibakar hangat, langsung dari dapur</div></div>
+  <div class="idx">03 / 09</div></div><div class="t" id="wa-dinner-04"><img class="bg" src="paket-dinner-wa/src/udang.jpg" style="object-position:50% 50%" alt="">
+  <div class="shade"></div><div class="inset"></div>
+  <div class="cap"><div class="ln"></div><div class="kick">Menu Komplit</div>
+    <div class="pf">Udang <span class="it">krispi</span></div><div class="note">Renyah di luar, manis di dalam</div></div>
+  <div class="idx">04 / 09</div></div><div class="t" id="wa-dinner-05"><img class="bg" src="paket-dinner-wa/src/sate.jpg" style="object-position:50% 50%" alt="">
+  <div class="shade"></div><div class="inset"></div>
+  <div class="cap"><div class="ln"></div><div class="kick">Menu Komplit</div>
+    <div class="pf">Sate <span class="it">ayam</span></div><div class="note">Bumbu meresap, dibakar sampai harum</div></div>
+  <div class="idx">05 / 09</div></div><div class="t" id="wa-dinner-06"><img class="bg" src="paket-dinner-wa/src/kangkung.jpg" style="object-position:50% 50%" alt="">
+  <div class="shade"></div><div class="inset"></div>
+  <div class="cap"><div class="ln"></div><div class="kick">Menu Komplit</div>
+    <div class="pf">Cah <span class="it">kangkung</span></div><div class="note">Segar, ditumis sederhana</div></div>
+  <div class="idx">06 / 09</div></div><div class="t" id="wa-dinner-07"><img class="bg" src="paket-dinner-wa/src/tahu.jpg" style="object-position:50% 50%" alt="">
+  <div class="shade"></div><div class="inset"></div>
+  <div class="cap"><div class="ln"></div><div class="kick">Menu Komplit</div>
+    <div class="pf">Tahu &amp; <span class="it">tempe</span></div><div class="note">Bumbu kecap manis-pedas</div></div>
+  <div class="idx">07 / 09</div></div><div class="t" id="wa-dinner-08"><div class="gold"></div>
+  <div style="position:absolute;left:0;right:0;top:120px;text-align:center">
     <div class="kick">Isi paket</div>
-    <div class="ttl emb" style="font-size:72px;margin:8px 0 34px">Menu <em>Komplit</em></div>
-    <div class="fx" style="text-align:left"><div><i class="dot"></i>Ikan bakar</div><div><i class="dot"></i>Udang krispi</div><div><i class="dot"></i>Sate ayam</div><div><i class="dot"></i>Cah kangkung</div><div><i class="dot"></i>Tahu &amp; tempe</div><div><i class="dot"></i>Nasi putih</div><div><i class="dot"></i>Air mineral</div><div><i class="dot"></i>Buah segar</div></div>
-    <div class="soft" style="margin-top:36px">Hangat dari dapur, langsung ke meja.</div></div>
-  <div class="foot">Prasmanan · Pantai Sunari · Selayar</div></div><div class="t" id="wa-dinner-09"><div class="frame"></div>
-  <div style="position:absolute;left:96px;right:96px;top:104px;text-align:center">
+    <div class="pf" style="font-size:84px;line-height:1.1;margin:16px 0 26px">Menu <span class="it">Komplit</span></div>
+    <div class="orn"><i></i><b></b><i class="r"></i></div>
+    <div class="mn"><div><b></b>Ikan bakar</div><div><b></b>Udang krispi</div><div><b></b>Sate ayam</div><div><b></b>Cah kangkung</div><div><b></b>Tahu &amp; tempe</div><div><b></b>Nasi putih</div><div><b></b>Air mineral</div><div><b></b>Buah segar</div></div>
+    <div class="it" style="font-size:36px;margin-top:46px">Hangat dari dapur, langsung ke meja.</div></div>
+  <div class="idx" style="right:0;left:0;text-align:center;bottom:72px">08 / 09</div></div><div class="t" id="wa-dinner-09"><div class="gold"></div>
+  <div style="position:absolute;left:0;right:0;top:96px;text-align:center">
     <div class="kick">Sudah termasuk</div>
-    <div class="ttl emb" style="font-size:72px;margin:8px 0 6px">Kamu cukup <em>datang</em></div>
-    <div style="font-size:27px;color:#4A3426;margin-bottom:30px">Pas untuk acara kantor, arisan, gathering &amp; keluarga</div>
-    <div class="ls" style="text-align:left"><div><i class="dot"></i>Ruang makan indoor yang nyaman</div><div><i class="dot"></i>Sudah termasuk pajak 10%</div><div><i class="dot"></i>Tiket masuk area gratis</div><div><i class="dot"></i>Parkir gratis</div><div><i class="dot"></i>Pelayanan hingga pukul 21.00 WITA</div></div>
-    <div class="box"><div><small>Minimal</small>20 orang</div><div><small>Pemesanan</small>Paling lambat H-1</div></div></div>
-  <div class="foot">SunaRi Beach Resort · Selayar</div></div><div class="t" id="wa-dinner-10"><div class="frame"></div><img class="clg" src="../assets/logo-sunari-color.png" style="top:70px;width:250px" alt="">
-  <div style="position:absolute;left:96px;right:96px;top:262px;text-align:center">
-    <div class="kick">Cara reservasi</div>
-    <div class="ttl emb" style="font-size:68px;margin:8px 0 22px">Pesan dalam <em>3 langkah</em></div>
-    <div style="border-top:1.5px solid rgba(138,95,72,.3)"><div class="st"><b>1</b><span>Ketuk <b style='all:unset;font-weight:700'>Kirim pesan</b> di katalog ini</span></div><div class="st"><b>2</b><span>Tulis tanggal acara, jumlah orang &amp; jam kedatangan</span></div><div class="st"><b>3</b><span>Kami konfirmasi dan siapkan semuanya untukmu</span></div></div>
-    <div class="soft" style="margin-top:34px">Ceritakan rencana acaramu, kami bantu siapkan.</div>
-    <div class="ttl" style="font-size:44px;margin-top:12px">+62 821-8903-3044</div></div>
-  <div class="foot">WhatsApp · Pantai Sunari · Selayar</div></div></body></html>
+    <div class="pf" style="font-size:72px;line-height:1.1;margin-top:14px">Kamu cukup <span class="it">datang</span></div>
+    <div style="font-size:25px;color:rgba(251,244,236,.8);margin-top:12px">Pas untuk acara kantor, arisan, gathering &amp; keluarga</div>
+    <div class="ls"><div><b></b>Ruang makan indoor yang nyaman</div><div><b></b>Sudah termasuk pajak 10%</div><div><b></b>Tiket masuk area &amp; parkir gratis</div><div><b></b>Pelayanan hingga pukul 21.00 WITA</div></div>
+    <div class="box"><div><small>Minimal</small>20 orang</div><div><small>Pemesanan</small>Paling lambat H-1</div></div>
+    <div class="it" style="font-size:36px;margin-top:40px">Ceritakan rencana acaramu, kami bantu siapkan.</div>
+    <div class="kick" style="margin-top:22px">Ketuk “Kirim pesan” · WhatsApp</div>
+    <div class="pf" style="font-size:44px;margin-top:8px">+62 821-8903-3044</div></div></div></body></html>

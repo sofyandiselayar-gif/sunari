@@ -292,7 +292,7 @@ Ada yang bisa kami siapkan sebelum Kakak tiba? (antar-jemput, Senja Dinner, extr
 | VIP Superior Bungalow | `vip-superior-bungalow/06-bathtub-semi-outdoor.jpg` | King bed · TV · mini bar · bathtub & air panas · sarapan |
 | Family Superior Bungalow | `family-superior-bungalow/01-eksterior-taman.jpg` | 6 orang (maks. 8) · 2 lantai · 2 kamar mandi · sarapan |
 | Senja Dinner | `resto/05-makan-malam-taman.jpg` | Ikan bakar & seafood saat senja · pesan H-1 |
-| Paket Dinner Menu Komplit | `social/paket-dinner-wa/` (10 gambar siap unggah) | Prasmanan indoor · 8 menu · min. 20 orang · pesan H-1 · Rp 150.000/orang *(harga diisi)*. Isian lengkap: `social/paket-dinner-wa/KATALOG_WHATSAPP.md` |
+| Paket Dinner Menu Komplit | `social/paket-dinner-wa/` (9 gambar siap unggah) | Prasmanan indoor · 8 menu · min. 20 orang · pesan H-1 · Rp 150.000/orang *(harga diisi)*. Isian lengkap: `social/paket-dinner-wa/KATALOG_WHATSAPP.md` |
 | Sewa Kayak | `senja/03-kayak-matahari-merah.jpg` | Single Rp 50.000 · Double Rp 100.000 *(harga boleh diisi)* |
 
 ---
