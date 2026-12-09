@@ -1,0 +1,134 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#06161d;--deep:#0a2a33;--teal:#34d1bf;--teal2:#1fb3a3;--cream:#FBF4EC;--sand:#E6C89B;--drift:#5A3E31}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#222}
+#poster{position:relative;width:1080px;height:1620px;overflow:hidden;background:var(--ink);font-family:Montserrat,sans-serif;color:#fff}
+/* hero */
+.hero{position:absolute;left:0;top:0;width:1080px;height:900px;background:url(../assets/photos/bahuluang/14-snorkeling-makam-karang.jpg) 72% 38%/auto 1060px no-repeat}
+.hero:after{content:"";position:absolute;inset:0;background:
+ linear-gradient(90deg,rgba(5,20,27,.97) 0%,rgba(5,20,27,.9) 34%,rgba(5,20,27,.35) 66%,rgba(5,20,27,.05) 100%),
+ linear-gradient(180deg,rgba(5,20,27,.55) 0%,rgba(5,20,27,0) 30%,rgba(5,20,27,.0) 70%,rgba(5,20,27,.75) 100%)}
+.logo{position:absolute;right:54px;top:48px;width:150px;z-index:3;filter:drop-shadow(0 2px 8px rgba(0,0,0,.4))}
+h1{position:absolute;left:60px;top:58px;z-index:3;font:700 86px/1.02 Oswald,sans-serif;letter-spacing:.5px;text-transform:uppercase;width:980px;white-space:nowrap}
+h1 span{display:block;color:var(--teal)}
+.sub{position:absolute;left:60px;top:232px;z-index:3;font:500 34px/1.25 Montserrat;width:560px}
+.sub b{font-weight:700}
+.rule{position:absolute;left:60px;top:342px;width:96px;height:3px;background:var(--teal);z-index:3}
+.feats{position:absolute;left:60px;top:372px;z-index:3;width:600px}
+.f{display:flex;gap:22px;align-items:center;height:84px}
+.ic{flex:none;width:60px;height:60px;border:2px solid #fff;border-radius:50%;display:grid;place-items:center}
+.ic svg{width:32px;height:32px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.f h3{font:600 23px/1 Oswald;letter-spacing:1.4px;color:var(--teal);text-transform:uppercase;margin-bottom:6px}
+.f p{font:400 16px/1.3 Montserrat;color:#e6f2f1}
+/* light curve section */
+.light{position:absolute;left:0;top:830px;width:1080px;height:800px;background:#f4fbfa;z-index:2;
+ clip-path:path("M0 150 C 260 60, 620 40, 1080 150 L1080 800 L0 800 Z")}
+.stripe{position:absolute;left:0;top:812px;width:1080px;height:820px;background:var(--teal2);z-index:1;clip-path:path("M0 150 C 300 96, 700 44, 1080 100 L1080 820 L0 820 Z")}
+.packs{position:absolute;left:60px;top:985px;z-index:4;width:560px}
+.packs h2{font:700 40px/1 Oswald;letter-spacing:1px;color:var(--ink);text-transform:uppercase;margin-bottom:4px}
+.packs h2 span{color:var(--teal2)}
+.packs .lead{font:500 15px/1.4 Montserrat;color:#3d5a60;margin-bottom:16px}
+.card{display:flex;align-items:center;justify-content:space-between;height:98px;border-radius:18px;padding:0 24px;margin-bottom:12px;background:#fff;border:2px solid #cfe9e6;color:var(--ink)}
+.card .n{font:600 25px/1 Oswald;letter-spacing:1px;text-transform:uppercase}
+.card .d{font:500 14px/1.35 Montserrat;color:#4b6a70;margin-top:6px}
+.card .p{text-align:right;font:700 40px/1 Oswald}
+.card .p small{display:block;font:500 13px/1 Montserrat;color:#4b6a70;margin-top:6px;letter-spacing:.3px}
+.card.hi{background:linear-gradient(135deg,#0a2a33,#06161d);border-color:var(--teal);color:#fff;position:relative}
+.card.hi .d{color:#bfe6e1}.card.hi .p{color:var(--teal)}.card.hi .p small{color:#bfe6e1}
+.tag{position:absolute;top:-12px;left:22px;background:var(--teal);color:var(--ink);font:700 11px/1 Montserrat;letter-spacing:1.4px;padding:6px 12px;border-radius:20px}
+.card.sm{height:84px}
+.gear{position:absolute;left:610px;top:800px;width:480px;height:640px;z-index:4}
+.note{position:absolute;left:60px;top:1366px;width:960px;z-index:4;font:500 14px/1.4 Montserrat;color:#3d5a60}
+.note b{color:var(--ink)}
+/* thumbs */
+.thumbs{position:absolute;left:30px;right:30px;top:1262px;z-index:4;display:none}
+.strip{position:absolute;left:36px;top:1392px;z-index:4;display:flex;gap:14px}
+.t{position:relative;width:240px;height:120px;border-radius:12px;overflow:hidden;background-size:cover}
+.t:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(5,20,27,.5))}
+.t span{position:absolute;left:0;right:0;bottom:0;z-index:2;background:rgba(31,179,163,.92);color:#fff;font:600 12px/1 Montserrat;letter-spacing:1.4px;text-transform:uppercase;text-align:center;padding:9px 0}
+/* cta */
+.cta{position:absolute;left:0;bottom:0;width:1080px;height:80px;background:var(--ink);z-index:5;display:flex;align-items:center;padding:0 40px;gap:20px}
+.cta .bag{flex:none;width:52px;height:52px;border-radius:50%;background:var(--teal);display:grid;place-items:center}
+.cta .bag svg{width:28px;height:28px;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cta .tx{flex:1}
+.cta .tx b{display:block;font:600 27px/1 Oswald;letter-spacing:1px;text-transform:uppercase}
+.cta .tx b i{font-style:normal;color:var(--teal)}
+.cta .tx span{display:block;font:500 15px/1 Montserrat;color:#cfe3e1;margin-top:6px}
+.btn{flex:none;background:var(--teal);color:var(--ink);font:700 18px/1 Montserrat;letter-spacing:.8px;padding:17px 26px;border-radius:10px;text-transform:uppercase}
+</style></head><body>
+<div id="poster">
+  <div class="hero"></div>
+  <img class="logo" src="../assets/logo-sunari-cream.png" alt="SunaRi">
+  <h1>Lihat lebih jauh.<span>Selami lebih dalam.</span></h1>
+  <div class="sub">Paket sewa alat <b>snorkeling</b> untuk laut jernih Selayar.</div>
+  <div class="rule"></div>
+  <div class="feats">
+    <div class="f"><div class="ic"><svg viewBox="0 0 32 32"><path d="M4 11c0-1.7 1.3-3 3-3h18c1.7 0 3 1.3 3 3v5c0 2.2-1.8 4-4 4h-3.2c-1.2 0-2-1.2-1.8-2.300L17 15h-2l-.9 2.700c-.2 1.100-.6 2.300-1.800 2.300H9c-2.800 0-5-2.200-5-5z"/><path d="M4 12h-1.500M28 12h1.500"/></svg></div><div><h3>Masker TUSA Splash</h3><p>Pandangan lega ke segala arah. Tidak ada yang terlewat.</p></div></div>
+    <div class="f"><div class="ic"><svg viewBox="0 0 32 32"><path d="M20 4h4l-1 14.500c-.2 3-2.200 5-4.500 5.500"/><path d="M14 24.500c1.600 2.500 4.500 3.500 7 2.500"/><circle cx="11" cy="24.500" r="3.200"/><path d="M21 8h3"/></svg></div><div><h3>Snorkel Hyperdry</h3><p>Ujung kering menahan air. Bernapas tenang dan santai.</p></div></div>
+    <div class="f"><div class="ic"><svg viewBox="0 0 32 32"><path d="M8 5c3 0 5 2 6 6l3 12c.5 2-.8 4-3 4-2 0-3.500-1.300-4-3L6 11c-.5-3 0-6 2-6z"/><path d="M19 8c2.500-1.200 5-.5 6 2l2 9c.4 1.800-.8 3.300-2.500 3.600"/></svg></div><div><h3>Fins ringan</h3><p>Renang lebih ringan dan hemat tenaga. Pilihan Cowfish atau Alba.</p></div></div>
+    <div class="f"><div class="ic"><svg viewBox="0 0 32 32"><path d="M16 3l10 3.500v7c0 7-4.200 12.200-10 15.500C10.200 25.700 6 20.500 6 13.500v-7z"/><path d="M11.500 15.500l3.200 3.200 6-6.500"/></svg></div><div><h3>Life jacket aman</h3><p>Wajib untuk yang belum mahir berenang. Tenang di air.</p></div></div>
+    <div class="f"><div class="ic"><svg viewBox="0 0 32 32"><path d="M16 4c5 6 8 10 8 14.500a8 8 0 0 1-16 0C8 14 11 10 16 4z"/><path d="M12.500 19.500c.4 2 1.800 3.300 3.800 3.700"/></svg></div><div><h3>Bersih &amp; terawat</h3><p>Siap dipakai langsung dari pantai Sunari.</p></div></div>
+  </div>
+
+  <div class="stripe"></div>
+  <div class="light"></div>
+
+  <div class="packs">
+    <h2>Pilih <span>paket sewa</span></h2>
+    <div class="lead">Harga per set, per hari. Pembayaran di awal.</div>
+    <div class="card hi"><span class="tag">PALING LENGKAP</span><div><div class="n">Paket Lengkap</div><div class="d">Snorkel + masker + fins + life jacket</div></div><div class="p">Rp 50.000<small>/ set / hari</small></div></div>
+    <div class="card"><div><div class="n">Tanpa Life Jacket</div><div class="d">Snorkel + masker + fins</div></div><div class="p">Rp 40.000<small>/ set / hari</small></div></div>
+    <div class="card sm"><div><div class="n">Sewa Satuan</div><div class="d">Snorkel · masker · fins · life jacket</div></div><div class="p">Rp 15.000<small>/ alat / hari</small></div></div>
+  </div>
+
+  <!-- gear illustration -->
+  <svg class="gear" viewBox="0 0 480 640" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fe9ee" stop-opacity=".55"/><stop offset="1" stop-color="#0d3a47" stop-opacity=".75"/></linearGradient>
+      <linearGradient id="tl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5fe5d3"/><stop offset="1" stop-color="#1fb3a3"/></linearGradient>
+      <filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="12" stdDeviation="9" flood-color="#0a2a33" flood-opacity=".28"/></filter>
+    </defs>
+    <!-- snorkel teal -->
+    <g filter="url(#sh)" transform="translate(300 28)">
+      <path d="M70 0 h42 q16 0 16 16 v246 q0 70 -56 118 q-40 34 -50 70" fill="none" stroke="#10242b" stroke-width="0"/>
+      <path d="M70 6 q-16 0 -16 16 v250 q0 64 48 112 q22 22 22 60 v34 h50 v-40 q0 -50 -34 -84 q-24 -26 -24 -78 v-252 q0 -18 -18 -18z" fill="url(#tl)"/>
+      <path d="M70 6 q-16 0 -16 16 v60 h58 v-60 q0 -16 -16 -16z" fill="#06161d"/>
+      <g stroke="#06161d" stroke-width="5" stroke-linecap="round"><path d="M66 20h20M66 32h20M66 44h20"/></g>
+      <path d="M76 392 q-10 20 -10 62 v34 h68 v-40 q0 -22 -10 -42z" fill="#06161d"/>
+      <path d="M62 488 q-34 -8 -34 22 q0 28 36 34 h60 q18 -4 18 -22 q0 -14 -18 -14z" fill="#06161d"/>
+      <path d="M40 506 q-16 8 0 26 l22 10 -6 -34z" fill="url(#tl)"/>
+      <rect x="88" y="150" width="30" height="16" rx="4" fill="#06161d"/>
+    </g>
+    <!-- mask teal -->
+    <g filter="url(#sh)" transform="translate(10 330) scale(.9)">
+      <path d="M30 40 q0 -34 40 -34 h250 q40 0 40 34 v70 q0 70 -66 70 h-40 q-26 0 -36 -26 l-14 -40 h-36 l-14 40 q-10 26 -36 26 h-40 q-72 0 -72 -70z" fill="url(#tl)"/>
+      <path d="M62 44 q0 -18 24 -18 h216 q24 0 24 18 v58 q0 50 -48 50 h-34 q-18 0 -26 -20 l-12 -34 h-44 l-12 34 q-8 20 -26 20 h-34 q-48 0 -48 -50z" fill="url(#gl)" stroke="#06161d" stroke-width="8"/>
+      <path d="M-6 54 h44 v40 h-44z" fill="#06161d" transform="translate(0 0)"/>
+      <rect x="352" y="54" width="44" height="40" fill="#06161d"/>
+    </g>
+    <!-- mask black -->
+    <g filter="url(#sh)" transform="translate(40 130) scale(.9)">
+      <path d="M30 40 q0 -34 40 -34 h250 q40 0 40 34 v70 q0 70 -66 70 h-40 q-26 0 -36 -26 l-14 -40 h-36 l-14 40 q-10 26 -36 26 h-40 q-72 0 -72 -70z" fill="#0d1f26"/>
+      <path d="M62 44 q0 -18 24 -18 h216 q24 0 24 18 v58 q0 50 -48 50 h-34 q-18 0 -26 -20 l-12 -34 h-44 l-12 34 q-8 20 -26 20 h-34 q-48 0 -48 -50z" fill="url(#gl)" stroke="#2c4750" stroke-width="6"/>
+      <rect x="-6" y="54" width="44" height="40" rx="6" fill="#16323b"/>
+      <rect x="352" y="54" width="44" height="40" rx="6" fill="#16323b"/>
+    </g>
+  </svg>
+
+  <div class="strip">
+    <div class="t" style="background-image:url(../assets/photos/bahuluang/14-snorkeling-makam-karang.jpg);background-position:70% 60%"><span>Snorkeling</span></div>
+    <div class="t" style="background-image:url(../assets/photos/gusung/04-udara-teluk-dan-terumbu.jpg)"><span>Tur pulau</span></div>
+    <div class="t" style="background-image:url(../assets/photos/bahuluang/10-air-dangkal-toska.jpg);background-position:50% 70%"><span>Pasir timbul</span></div>
+    <div class="t" style="background-image:url(../assets/photos/senja/57-matahari-cakrawala-emas-1753.jpg)"><span>Senja Sunari</span></div>
+  </div>
+  <div class="note"></div>
+
+  <div class="cta">
+    <div class="bag"><svg viewBox="0 0 28 28"><rect x="6" y="9" width="16" height="14" rx="3"/><path d="M10 9V6.500A1.500 1.500 0 0 1 11.500 5h5A1.500 1.500 0 0 1 18 6.500V9M6 14h16"/></svg></div>
+    <div class="tx"><b>Petualangan lautmu <i>dimulai di sini.</i></b><span>Pesan lewat WhatsApp 0821-8903-3044 · SunaRi Beach Resort, Selayar</span></div>
+    <div class="btn">Pesan sekarang &rsaquo;</div>
+  </div>
+</div>
+</body></html>
