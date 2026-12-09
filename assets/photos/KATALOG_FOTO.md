@@ -128,7 +128,7 @@ Pasangan mirip (60/61, 66/67): pakai salah satu dalam satu seri, atau beda crop.
 | `resto/04-resto-malam-pohon-kelapa.jpg` | Resto malam dari pantai | ✅ | **Dipakai: story `sd-05`** |
 | `resto/05-makan-malam-taman.jpg` | Makan malam di taman tepi laut | ✅ (wajah kecil) | **Dipakai: story `sd-09` (Senja Dinner)** |
 
-## Paket Makan (prasmanan): `paket-makan/` (8 foto, ditambahkan 9 Des 2026)
+## Paket Makan (prasmanan): `paket-makan/` (11 foto, ditambahkan 9 Des 2026)
 Difoto 5 Des 2026 pukul 12.32. Kata pemilik, ini foto untuk **paket makanan: Menu Komplit, Menu Dinner, Menu Makan Siang**. Hidangan yang terlihat: ikan goreng sambal merah, perkedel jagung, sate, pare isi kuah kuning, udang goreng tepung, tahu & tempe bumbu kecap pedas, sambal, plus slow cooker (nasi/sup) & air mineral botol.
 | File | Isi | Status | Cocok untuk |
 |---|---|---|---|
@@ -140,6 +140,13 @@ Difoto 5 Des 2026 pukul 12.32. Kata pemilik, ini foto untuk **paket makanan: Men
 | `paket-makan/06-pare-isi-kuah-kuning.jpg` | Pare isi dalam kuah kuning | ✂️ | Slide menu (khas rumahan) |
 | `paket-makan/07-udang-goreng-tepung.jpg` | Udang goreng tepung renyah | ✂️ | Slide menu, Google (foto makanan) |
 | `paket-makan/08-tahu-tempe-bumbu-kecap.jpg` | Tahu & tempe bumbu kecap pedas, deretan air mineral botol | ✂️ ⚠️ merek air mineral terlihat jelas | Slide menu (crop bagian botol untuk iklan) |
+
+Tambahan: tamu menikmati makan siang & makan malam (format potret, ditambahkan 9 Des 2026)
+| File | Isi | Status | Cocok untuk |
+|---|---|---|---|
+| `paket-makan/09-makan-siang-ikan-bakar-cumi-kangkung.jpg` | Tamu tersenyum di gazebo kayu siang hari; ikan bakar, cumi saus merah, tumis kangkung, nasi, melon, sambal & dabu-dabu | 👤 wajah jelas: perlu izin tamu | Contoh **Menu Makan Siang**, testimoni, story |
+| `paket-makan/10-makan-malam-berdua-gazebo.jpg` | Pasangan tamu makan malam di gazebo berlampu, ikan bakar, sayur, nasi | 👤 wajah jelas · ⚠️ ada botol bir di meja | Contoh **Menu Dinner** (crop botol atau pakai foto 11), testimoni |
+| `paket-makan/11-makan-malam-ikan-bakar-sayur-bening.jpg` | Pasangan tamu acungkan jempol; dua ikan bakar, sayur bening, sambal, nasi, lalapan | 👤 wajah jelas: perlu izin tamu | Contoh **Menu Dinner**, testimoni "tamu puas", story |
 
 ❓ **Belum dikonfirmasi:** hidangan mana masuk Menu Komplit / Dinner / Makan Siang, harga per orang, minimal pax, dan nama resmi tiap hidangan (mis. sate ayam atau sate daging; ikan apa).
 
