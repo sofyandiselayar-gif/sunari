@@ -1,84 +1,104 @@
 <!doctype html><html lang="id"><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box}body{background:#bbb;font-family:Montserrat,sans-serif}
-.s{position:relative;overflow:hidden;width:1080px;height:1920px;background:#FBF4EC;color:#5A3E31;margin-bottom:40px}
-.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) sepia(.35);opacity:.13}
-.wash{position:absolute;inset:0;background:linear-gradient(90deg,#FBF4EC 0%,rgba(251,244,236,.92) 38%,rgba(251,244,236,.55) 100%)}
+*{margin:0;padding:0;box-sizing:border-box}body{background:#777;font-family:Montserrat,sans-serif}
+.s{position:relative;overflow:hidden;width:1080px;height:1920px;background:#17110D;color:#FBF4EC;margin-bottom:40px}
+.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.4) brightness(.38)}
+.wash{position:absolute;inset:0;background:linear-gradient(90deg,rgba(23,17,13,.92) 0%,rgba(23,17,13,.72) 42%,rgba(23,17,13,.45) 100%)}
 .fan{position:absolute;inset:0}
-.kick{font-weight:500;font-size:20px;letter-spacing:.4em;text-transform:uppercase;color:#A67C64}
+.kick{font-weight:500;font-size:20px;letter-spacing:.42em;text-transform:uppercase;color:#E6C89B}
 .pf{font-family:'Playfair Display',serif;font-weight:400;font-variant-numeric:lining-nums}
-.it{font-family:'Playfair Display',serif;font-style:italic;font-weight:400;color:#A67C64}
-.hr{height:1px;background:rgba(166,124,100,.45)}
-.sun{flex:none;display:inline-block;width:26px;height:26px;border-radius:50%;background:linear-gradient(180deg,#FDB15D,#FF8A5C);vertical-align:middle}
-/* sampul */
-.c-logo{position:absolute;right:72px;top:84px;width:290px}
-.c-tx{position:absolute;left:72px;top:600px;width:360px}
-.c-tx .hr{width:150px}
-.c-tx .kick{margin:34px 0 26px}
-.c-h1{font-size:104px;line-height:1}
-.c-h2{font-size:104px;line-height:1.05;margin-bottom:30px}
-.c-menu{font-size:40px;line-height:1.1}
-.c-price{display:flex;align-items:center;gap:16px;margin:34px 0 4px}
-.c-price b{font-size:62px;font-weight:400}
-.c-per{font-size:20px;font-weight:500;color:#A67C64;letter-spacing:.3em;text-transform:uppercase;margin:0 0 34px 42px}
-.c-note{font-size:21px;line-height:1.6;font-weight:500;color:#A67C64;letter-spacing:.04em;margin-top:30px}
-.c-res{position:absolute;right:72px;bottom:96px;text-align:right}
-.c-res .kick{font-size:19px;margin-bottom:12px}
-.c-res .pf{font-size:40px}
-.c-res .sm{font-size:19px;font-weight:500;letter-spacing:.3em;color:#A67C64;margin-top:12px;text-transform:uppercase}
-/* rincian */
-.d-body{position:absolute;left:72px;right:72px;top:470px;text-align:center}
-.d-h1{font-size:96px;line-height:1.05;margin:22px 0 10px}
-.d-price{display:flex;align-items:center;justify-content:center;gap:16px;margin:8px 0 40px}
-.d-price b{font-size:64px;font-weight:400}
-.d-price span{font-size:22px;font-weight:500;color:#A67C64;letter-spacing:.06em;margin-top:20px}
-.cols{display:grid;grid-template-columns:400px 1fr;gap:0 52px;text-align:left;margin-top:44px}
-.cols .kick{font-size:19px;margin-bottom:22px}
-.cols ul{list-style:none}
-.cols li{font-size:28px;line-height:1.3;padding:11px 0;border-bottom:1px solid rgba(166,124,100,.28)}
-.cols li:last-child{border-bottom:0}
-.mn li::before{content:"";display:inline-block;width:7px;height:7px;transform:rotate(45deg);border:1px solid #A67C64;margin:0 18px 5px 2px}
-.tm li{padding-left:40px;text-indent:-40px}
-.tm li::before{content:"✓";display:inline-block;width:40px;text-indent:0;color:#A67C64;font-size:24px}
-.notes{display:flex;justify-content:center;gap:0;margin-top:46px;padding:26px 0;border-top:1px solid rgba(166,124,100,.45);border-bottom:1px solid rgba(166,124,100,.45)}
-.notes div{flex:1;font-size:28px}
-.notes div+div{border-left:1px solid rgba(166,124,100,.45)}
-.notes small{display:block;font-size:18px;font-weight:500;letter-spacing:.35em;text-transform:uppercase;color:#A67C64;margin-bottom:8px}
-.cta{margin-top:44px}
-.cta .kick{font-size:19px;margin-bottom:10px}
-.cta .pf{font-size:54px}
-.d-logo{position:absolute;left:50%;transform:translateX(-50%);bottom:118px;width:230px}
-.foot{position:absolute;left:72px;right:72px;bottom:56px;display:flex;justify-content:space-between;font-size:18px;font-weight:500;letter-spacing:.35em;color:#A67C64}
+.it{font-family:'Playfair Display',serif;font-style:italic;font-weight:400;color:#FDB15D}
+.orn{display:flex;align-items:center;gap:16px}
+.orn i{display:block;width:84px;height:1px;background:linear-gradient(90deg,rgba(230,200,155,0),#E6C89B)}
+.orn i.r{transform:scaleX(-1)}
+.orn b{flex:none;width:8px;height:8px;transform:rotate(45deg);border:1px solid #E6C89B}
+.orn.c{justify-content:center}
+.body{font-size:28px;line-height:1.5;color:rgba(251,244,236,.86)}
+.sun{flex:none;display:inline-block;width:22px;height:22px;border-radius:50%;background:linear-gradient(180deg,#FDB15D,#FF8A5C)}
+.foot{position:absolute;left:72px;right:72px;bottom:60px;display:flex;justify-content:space-between;font-size:18px;font-weight:500;letter-spacing:.35em;color:rgba(230,200,155,.8)}
+/* frame 1 */
+.c-logo{position:absolute;right:64px;top:92px;width:300px}
+.c-tx{position:absolute;left:72px;top:560px;width:430px}
+.c-tx .kick{margin:30px 0 30px}
+.c-h1{font-size:72px;line-height:1.05}
+.c-h2{font-size:72px;line-height:1.12;margin-bottom:34px;white-space:nowrap}
+.c-tx .body{width:400px}
+.c-price{margin-top:40px;padding-top:28px;border-top:1px solid rgba(230,200,155,.45);width:380px}
+.c-price .pf{font-size:40px;line-height:1.2}
+.c-price .kick{font-size:18px;margin-top:10px}
+.c-next{position:absolute;right:72px;bottom:92px;text-align:right}
+.c-next .it{font-size:40px}
+.c-next .kick{font-size:18px;margin-top:12px}
+/* frame 2 */
+.d-body{position:absolute;left:72px;right:72px;top:520px;text-align:center}
+.d-h1{font-size:84px;line-height:1.08;margin:30px 0 0}
+.d-h2{font-size:84px;line-height:1.1;margin-bottom:44px}
+.menu{margin:46px 0 50px}
+.menu div{display:flex;justify-content:center;align-items:center;gap:30px;font-size:42px;line-height:1;padding:19px 0}
+.menu span{width:360px}
+.menu span:first-child{text-align:right}.menu span:last-child{text-align:left}
+.menu b{flex:none;width:7px;height:7px;transform:rotate(45deg);background:#E6C89B}
+.price{display:flex;align-items:center;justify-content:center;gap:20px;margin-top:52px}
+.price .pf{font-size:96px;line-height:1}
+.d-sub{margin-top:18px}
+.d-end{position:absolute;left:72px;right:72px;top:1600px;text-align:center}
+.d-end .it{font-size:44px;margin-top:26px}
+/* frame 3 */
+.e-logo{position:absolute;left:50%;transform:translateX(-50%);top:150px;width:340px}
+.e-body{position:absolute;left:72px;right:72px;top:560px;text-align:center}
+.list{width:760px;margin:44px auto 0;text-align:left;list-style:none}
+.list li{display:flex;align-items:center;gap:26px;font-size:30px;padding:17px 0;border-bottom:1px solid rgba(230,200,155,.22);color:rgba(251,244,236,.92)}
+.list li:last-child{border-bottom:0}
+.list li b{flex:none;width:8px;height:8px;transform:rotate(45deg);border:1px solid #FDB15D}
+.notes{display:flex;width:760px;margin:40px auto 0;border-top:1px solid rgba(230,200,155,.45);border-bottom:1px solid rgba(230,200,155,.45)}
+.notes div{flex:1;padding:24px 0;font-size:30px}
+.notes div+div{border-left:1px solid rgba(230,200,155,.45)}
+.notes small{display:block;font-size:17px;font-weight:500;letter-spacing:.38em;text-transform:uppercase;color:#E6C89B;margin-bottom:10px}
+.cta{margin-top:58px}
+.cta .pf{font-size:46px;line-height:1.25}
+.cta .it{font-size:46px;line-height:1.25}
+.wa{margin-top:36px;display:inline-block;padding:22px 52px;border:1px solid #E6C89B}
+.wa .kick{font-size:17px;margin-bottom:8px}
+.wa .pf{font-size:50px;color:#FBF4EC}
 </style></head><body><div class="s" id="paket-dinner-1">
-<img class="bg" src="paket-dinner/src/prasmanan-samping.jpg" alt=""><div class="wash"></div>
-<svg class="fan" width="1080" height="1920" viewBox="0 0 1080 1920"><defs><clipPath id="c0"><path d="M168.7,-318.2 A1580,1580 0 0 1 557.2,87.5 L257.1,286.3 A1220,1220 0 0 0 -42.9,-27.0 Z"/></clipPath><clipPath id="c1"><path d="M578.2,119.9 A1580,1580 0 0 1 787.5,641.2 L434.9,713.9 A1220,1220 0 0 0 273.3,311.3 Z"/></clipPath><clipPath id="c2"><path d="M794.8,679.1 A1580,1580 0 0 1 794.8,1240.9 L440.6,1176.9 A1220,1220 0 0 0 440.6,743.1 Z"/></clipPath><clipPath id="c3"><path d="M787.5,1278.8 A1580,1580 0 0 1 578.2,1800.1 L273.3,1608.7 A1220,1220 0 0 0 434.9,1206.1 Z"/></clipPath><clipPath id="c4"><path d="M557.2,1832.5 A1580,1580 0 0 1 168.7,2238.2 L-42.9,1947.0 A1220,1220 0 0 0 257.1,1633.7 Z"/></clipPath></defs><image href="paket-dinner/src/ikan.jpg" x="-43" y="-318" width="600" height="605" preserveAspectRatio="xMidYMid slice" clip-path="url(#c0)"/><path d="M168.7,-318.2 A1580,1580 0 0 1 557.2,87.5 L257.1,286.3 A1220,1220 0 0 0 -42.9,-27.0 Z" fill="none" stroke="rgba(166,124,100,.35)" stroke-width="1"/><image href="paket-dinner/src/udang.jpg" x="273" y="120" width="514" height="594" preserveAspectRatio="xMidYMid slice" clip-path="url(#c1)"/><path d="M578.2,119.9 A1580,1580 0 0 1 787.5,641.2 L434.9,713.9 A1220,1220 0 0 0 273.3,311.3 Z" fill="none" stroke="rgba(166,124,100,.35)" stroke-width="1"/><image href="paket-dinner/src/ikan-bakar.jpg" x="441" y="679" width="379" height="562" preserveAspectRatio="xMidYMid slice" clip-path="url(#c2)"/><path d="M794.8,679.1 A1580,1580 0 0 1 794.8,1240.9 L440.6,1176.9 A1220,1220 0 0 0 440.6,743.1 Z" fill="none" stroke="rgba(166,124,100,.35)" stroke-width="1"/><image href="paket-dinner/src/sate.jpg" x="273" y="1206" width="514" height="594" preserveAspectRatio="xMidYMid slice" clip-path="url(#c3)"/><path d="M787.5,1278.8 A1580,1580 0 0 1 578.2,1800.1 L273.3,1608.7 A1220,1220 0 0 0 434.9,1206.1 Z" fill="none" stroke="rgba(166,124,100,.35)" stroke-width="1"/><image href="paket-dinner/src/tahu-tempe.jpg" x="-43" y="1634" width="600" height="605" preserveAspectRatio="xMidYMid slice" clip-path="url(#c4)"/><path d="M557.2,1832.5 A1580,1580 0 0 1 168.7,2238.2 L-42.9,1947.0 A1220,1220 0 0 0 257.1,1633.7 Z" fill="none" stroke="rgba(166,124,100,.35)" stroke-width="1"/></svg>
-<img class="c-logo" src="../assets/logo-sunari-color.png" alt="SunaRi">
+<img class="bg" src="paket-dinner/src/bg-prasmanan.jpg" alt=""><div class="wash"></div>
+<svg class="fan" width="1080" height="1920" viewBox="0 0 1080 1920"><defs><clipPath id="c0"><path d="M294.8,-277.3 A1720,1720 0 0 1 609.6,135.6 L328.7,289.0 A1400,1400 0 0 0 72.5,-47.1 Z"/></clipPath><clipPath id="c1"><path d="M627.9,170.1 A1720,1720 0 0 1 794.0,661.9 L478.8,717.4 A1400,1400 0 0 0 343.6,317.0 Z"/></clipPath><clipPath id="c2"><path d="M800.3,700.4 A1720,1720 0 0 1 800.3,1219.6 L484.0,1171.3 A1400,1400 0 0 0 484.0,748.7 Z"/></clipPath><clipPath id="c3"><path d="M794.0,1258.1 A1720,1720 0 0 1 627.9,1749.9 L343.6,1603.0 A1400,1400 0 0 0 478.8,1202.6 Z"/></clipPath><clipPath id="c4"><path d="M609.6,1784.4 A1720,1720 0 0 1 294.8,2197.3 L72.5,1967.1 A1400,1400 0 0 0 328.7,1631.0 Z"/></clipPath></defs><circle cx="-900" cy="960" r="1370" fill="none" stroke="rgba(230,200,155,.32)" stroke-width="1.2"/><circle cx="-900" cy="960" r="1750" fill="none" stroke="rgba(230,200,155,.32)" stroke-width="1.2"/><image href="paket-dinner/src/ikan.jpg" x="73" y="-277" width="537" height="566" preserveAspectRatio="xMidYMid slice" clip-path="url(#c0)"/><path d="M294.8,-277.3 A1720,1720 0 0 1 609.6,135.6 L328.7,289.0 A1400,1400 0 0 0 72.5,-47.1 Z" fill="none" stroke="rgba(230,200,155,.55)" stroke-width="1.2"/><image href="paket-dinner/src/udang.jpg" x="344" y="170" width="450" height="547" preserveAspectRatio="xMidYMid slice" clip-path="url(#c1)"/><path d="M627.9,170.1 A1720,1720 0 0 1 794.0,661.9 L478.8,717.4 A1400,1400 0 0 0 343.6,317.0 Z" fill="none" stroke="rgba(230,200,155,.55)" stroke-width="1.2"/><image href="paket-dinner/src/prasmanan.jpg" x="484" y="700" width="336" height="519" preserveAspectRatio="xMidYMid slice" clip-path="url(#c2)"/><path d="M800.3,700.4 A1720,1720 0 0 1 800.3,1219.6 L484.0,1171.3 A1400,1400 0 0 0 484.0,748.7 Z" fill="none" stroke="rgba(230,200,155,.55)" stroke-width="1.2"/><image href="paket-dinner/src/sate.jpg" x="344" y="1203" width="450" height="547" preserveAspectRatio="xMidYMid slice" clip-path="url(#c3)"/><path d="M794.0,1258.1 A1720,1720 0 0 1 627.9,1749.9 L343.6,1603.0 A1400,1400 0 0 0 478.8,1202.6 Z" fill="none" stroke="rgba(230,200,155,.55)" stroke-width="1.2"/><image href="paket-dinner/src/tahu.jpg" x="73" y="1631" width="537" height="566" preserveAspectRatio="xMidYMid slice" clip-path="url(#c4)"/><path d="M609.6,1784.4 A1720,1720 0 0 1 294.8,2197.3 L72.5,1967.1 A1400,1400 0 0 0 328.7,1631.0 Z" fill="none" stroke="rgba(230,200,155,.55)" stroke-width="1.2"/></svg>
+<img class="c-logo" src="../assets/logo-sunari-color-dark.png" alt="SunaRi">
 <div class="c-tx">
- <div class="hr"></div>
- <div class="kick">Set up indoor</div>
- <div class="pf c-h1">Paket</div><div class="it c-h2">Dinner</div>
- <div class="pf c-menu">Menu Komplit<br><span style="font-size:30px;color:#A67C64">· prasmanan ·</span></div>
- <div class="c-price"><i class="sun"></i><b class="pf">Rp150.000</b></div>
- <div class="c-per">per orang</div>
- <div class="hr"></div>
- <div class="c-note">Min. 20 pax<br>Pesan paling lambat H-1</div>
+ <div class="orn"><i></i><b></b><i class="r"></i></div>
+ <div class="kick">Paket Dinner</div>
+ <div class="pf c-h1">Satu meja,</div><div class="it c-h2">banyak tawa.</div>
+ <div class="body">Makan malam prasmanan untuk kantor, arisan, dan keluarga.</div>
+ <div class="c-price"><div class="pf">Menu Komplit</div><div class="kick">Rp150.000 / orang</div></div>
 </div>
-<div class="c-res"><div class="kick">Reservasi</div><div class="pf">+62 821-8903-3044</div><div class="sm">WhatsApp · Selayar</div></div>
+<div class="c-next"><div class="it">Intip menunya</div><div class="kick">Ketuk &nbsp;→</div></div>
 </div><div class="s" id="paket-dinner-2">
-<svg class="fan" width="1080" height="1920" viewBox="0 0 1080 1920"><defs><clipPath id="b0"><path d="M-153.7,102.4 A2400,2400 0 0 1 96.9,41.3 L159.6,375.4 A2060,2060 0 0 0 -55.4,427.9 Z"/></clipPath><clipPath id="b1"><path d="M125.7,36.0 A2400,2400 0 0 1 381.8,5.2 L404.2,344.5 A2060,2060 0 0 0 184.4,370.9 Z"/></clipPath><clipPath id="b2"><path d="M411.0,3.5 A2400,2400 0 0 1 669.0,3.5 L650.7,343.0 A2060,2060 0 0 0 429.3,343.0 Z"/></clipPath><clipPath id="b3"><path d="M698.2,5.2 A2400,2400 0 0 1 954.3,36.0 L895.6,370.9 A2060,2060 0 0 0 675.8,344.5 Z"/></clipPath><clipPath id="b4"><path d="M983.1,41.3 A2400,2400 0 0 1 1233.7,102.4 L1135.4,427.9 A2060,2060 0 0 0 920.4,375.4 Z"/></clipPath></defs><image href="paket-dinner/src/tahu-tempe.jpg" x="-154" y="41" width="313" height="387" preserveAspectRatio="xMidYMid slice" clip-path="url(#b0)"/><path d="M-153.7,102.4 A2400,2400 0 0 1 96.9,41.3 L159.6,375.4 A2060,2060 0 0 0 -55.4,427.9 Z" fill="none" stroke="rgba(166,124,100,.35)" stroke-width="1"/><image href="paket-dinner/src/ikan.jpg" x="126" y="5" width="278" height="366" preserveAspectRatio="xMidYMid slice" clip-path="url(#b1)"/><path d="M125.7,36.0 A2400,2400 0 0 1 381.8,5.2 L404.2,344.5 A2060,2060 0 0 0 184.4,370.9 Z" fill="none" stroke="rgba(166,124,100,.35)" stroke-width="1"/><image href="paket-dinner/src/prasmanan-samping.jpg" x="411" y="0" width="258" height="343" preserveAspectRatio="xMidYMid slice" clip-path="url(#b2)"/><path d="M411.0,3.5 A2400,2400 0 0 1 669.0,3.5 L650.7,343.0 A2060,2060 0 0 0 429.3,343.0 Z" fill="none" stroke="rgba(166,124,100,.35)" stroke-width="1"/><image href="paket-dinner/src/udang.jpg" x="676" y="5" width="278" height="366" preserveAspectRatio="xMidYMid slice" clip-path="url(#b3)"/><path d="M698.2,5.2 A2400,2400 0 0 1 954.3,36.0 L895.6,370.9 A2060,2060 0 0 0 675.8,344.5 Z" fill="none" stroke="rgba(166,124,100,.35)" stroke-width="1"/><image href="paket-dinner/src/ikan-bakar-kangkung.jpg" x="920" y="41" width="313" height="387" preserveAspectRatio="xMidYMid slice" clip-path="url(#b4)"/><path d="M983.1,41.3 A2400,2400 0 0 1 1233.7,102.4 L1135.4,427.9 A2060,2060 0 0 0 920.4,375.4 Z" fill="none" stroke="rgba(166,124,100,.35)" stroke-width="1"/></svg>
+<svg class="fan" width="1080" height="1920" viewBox="0 0 1080 1920"><defs><clipPath id="b0"><path d="M-90.2,80.7 A2500,2500 0 0 1 301.8,11.4 L339.0,399.6 A2110,2110 0 0 0 8.1,458.1 Z"/></clipPath><clipPath id="b1"><path d="M341.0,7.9 A2500,2500 0 0 1 739.0,7.9 L708.0,396.7 A2110,2110 0 0 0 372.0,396.7 Z"/></clipPath><clipPath id="b2"><path d="M778.2,11.4 A2500,2500 0 0 1 1170.2,80.7 L1071.9,458.1 A2110,2110 0 0 0 741.0,399.6 Z"/></clipPath></defs><circle cx="540" cy="2500" r="2085" fill="none" stroke="rgba(230,200,155,.32)" stroke-width="1.2"/><image href="paket-dinner/src/ikan-bakar.jpg" x="-90" y="11" width="429" height="447" preserveAspectRatio="xMidYMid slice" clip-path="url(#b0)"/><path d="M-90.2,80.7 A2500,2500 0 0 1 301.8,11.4 L339.0,399.6 A2110,2110 0 0 0 8.1,458.1 Z" fill="none" stroke="rgba(230,200,155,.55)" stroke-width="1.2"/><image href="paket-dinner/src/ikan-duo.jpg" x="341" y="0" width="398" height="397" preserveAspectRatio="xMidYMid slice" clip-path="url(#b1)"/><path d="M341.0,7.9 A2500,2500 0 0 1 739.0,7.9 L708.0,396.7 A2110,2110 0 0 0 372.0,396.7 Z" fill="none" stroke="rgba(230,200,155,.55)" stroke-width="1.2"/><image href="paket-dinner/src/kangkung.jpg" x="741" y="11" width="429" height="447" preserveAspectRatio="xMidYMid slice" clip-path="url(#b2)"/><path d="M778.2,11.4 A2500,2500 0 0 1 1170.2,80.7 L1071.9,458.1 A2110,2110 0 0 0 741.0,399.6 Z" fill="none" stroke="rgba(230,200,155,.55)" stroke-width="1.2"/></svg>
 <div class="d-body">
- <div class="kick">Paket Dinner · Set up indoor</div>
- <div class="d-h1"><span class="pf">Menu</span> <span class="it">Komplit</span></div>
- <div class="d-price"><i class="sun"></i><b class="pf">Rp150.000</b><span>/orang · prasmanan</span></div>
- <div class="hr"></div>
- <div class="cols">
-  <div><div class="kick">Menu</div><ul class="mn"><li>Ikan bakar</li><li>Udang krispi</li><li>Sate ayam</li><li>Cah kangkung</li><li>Tahu &amp; tempe</li><li>Nasi putih</li><li>Air mineral</li><li>Buah segar</li></ul></div>
-  <div><div class="kick">Sudah termasuk</div><ul class="tm"><li>Area makan indoor yang nyaman</li><li>Cocok untuk acara kantor, arisan &amp; gathering</li><li>Sudah termasuk pajak 10%</li><li>Tiket masuk area gratis</li><li>Gratis parkir</li><li>Pelayanan hingga 21.00 WITA</li></ul></div>
- </div>
- <div class="notes"><div><small>Minimum</small>20 pax</div><div><small>Pemesanan</small>Paling lambat H-1</div></div>
- <div class="cta"><div class="kick">Reservasi via WhatsApp</div><div class="pf">+62 821-8903-3044</div></div>
+ <div class="kick">Menu Komplit · Prasmanan</div>
+ <div class="pf d-h1">Hangat dari dapur,</div><div class="it d-h2">langsung ke meja.</div>
+ <div class="orn c"><i></i><b></b><i class="r"></i></div>
+ <div class="menu pf"><div><span>Ikan bakar</span><b></b><span>Udang krispi</span></div><div><span>Sate ayam</span><b></b><span>Cah kangkung</span></div><div><span>Tahu &amp; tempe</span><b></b><span>Nasi putih</span></div><div><span>Air mineral</span><b></b><span>Buah segar</span></div></div>
+ <div class="orn c"><i></i><b></b><i class="r"></i></div>
+ <div class="price"><i class="sun"></i><span class="pf">Rp150.000</span></div>
+ <div class="kick d-sub">per orang · sudah termasuk pajak</div>
 </div>
-<img class="d-logo" src="../assets/logo-sunari-color.png" alt="SunaRi">
-<div class="foot"><span>SUNARI · SELAYAR</span><span>02 — 02</span></div>
+<div class="d-end"><div class="orn c"><i></i><b></b><i class="r"></i></div><div class="it">Makan bersama, pulang membawa cerita.</div></div>
+<div class="foot"><span>SUNARI · SELAYAR</span><span>02 — 03</span></div>
+</div><div class="s" id="paket-dinner-3">
+<svg class="fan" width="1080" height="1920" viewBox="0 0 1080 1920">
+ <circle cx="540" cy="-1180" r="1560" fill="none" stroke="rgba(230,200,155,.30)" stroke-width="1.2"/>
+ <circle cx="540" cy="-1180" r="1600" fill="none" stroke="rgba(230,200,155,.18)" stroke-width="1.2"/>
+</svg>
+<img class="e-logo" src="../assets/logo-sunari-color-dark.png" alt="SunaRi">
+<div class="e-body">
+ <div class="kick">Sudah termasuk</div>
+ <div class="pf d-h1" style="font-size:78px">Kamu cukup datang,</div><div class="it d-h2" style="font-size:78px;margin-bottom:0">sisanya biar kami.</div>
+ <ul class="list"><li><b></b>Ruang makan indoor yang nyaman</li><li><b></b>Pas untuk acara kantor, arisan &amp; gathering</li><li><b></b>Sudah termasuk pajak 10%</li><li><b></b>Tiket masuk area gratis</li><li><b></b>Parkir gratis</li><li><b></b>Pelayanan hingga pukul 21.00 WITA</li></ul>
+ <div class="notes"><div><small>Minimal</small>20 orang</div><div><small>Pesan</small>Paling lambat H-1</div></div>
+ <div class="cta"><div class="pf">Ceritakan rencana acaramu,</div><div class="it">kami bantu siapkan.</div>
+  <div class="wa"><div class="kick">Reservasi via WhatsApp</div><div class="pf">+62 821-8903-3044</div></div></div>
+</div>
+<div class="foot"><span>SUNARI · SELAYAR</span><span>03 — 03</span></div>
 </div></body></html>
