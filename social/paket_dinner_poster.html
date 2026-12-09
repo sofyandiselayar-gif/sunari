@@ -1,0 +1,110 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}body{background:#777;font-family:Montserrat,sans-serif}
+.s{position:relative;overflow:hidden;width:1080px;height:1920px;background:#17110D;color:#FBF4EC;margin-bottom:40px}
+.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.4) brightness(.38)}
+.wash{position:absolute;inset:0;background:linear-gradient(90deg,rgba(23,17,13,.92) 0%,rgba(23,17,13,.72) 42%,rgba(23,17,13,.45) 100%)}
+.fan{position:absolute;inset:0}
+.kick{font-weight:500;font-size:20px;letter-spacing:.42em;text-transform:uppercase;color:#E6C89B}
+.pf{font-family:'Playfair Display',serif;font-weight:400;font-variant-numeric:lining-nums}
+.it{font-family:'Playfair Display',serif;font-style:italic;font-weight:400;color:#FDB15D}
+.orn{display:flex;align-items:center;gap:16px}
+.orn i{display:block;width:84px;height:1px;background:linear-gradient(90deg,rgba(230,200,155,0),#E6C89B)}
+.orn i.r{transform:scaleX(-1)}
+.orn b{flex:none;width:8px;height:8px;transform:rotate(45deg);border:1px solid #E6C89B}
+.orn.c{justify-content:center}
+.body{font-size:28px;line-height:1.5;color:rgba(251,244,236,.86)}
+.sun{flex:none;display:inline-block;width:22px;height:22px;border-radius:50%;background:linear-gradient(180deg,#FDB15D,#FF8A5C)}
+.foot{position:absolute;left:72px;right:72px;bottom:60px;display:flex;justify-content:space-between;font-size:18px;font-weight:500;letter-spacing:.35em;color:rgba(230,200,155,.8)}
+/* frame 1 */
+.c-logo{position:absolute;right:64px;top:92px;width:300px}
+.c-tx{position:absolute;left:72px;top:560px;width:430px}
+.c-tx .kick{margin:30px 0 30px}
+.c-h1{font-size:72px;line-height:1.05}
+.c-h2{font-size:72px;line-height:1.12;margin-bottom:34px;white-space:nowrap}
+.c-tx .body{width:400px}
+.c-price{margin-top:40px;padding-top:28px;border-top:1px solid rgba(230,200,155,.45);width:380px}
+.c-price .pf{font-size:40px;line-height:1.2}
+.c-price .kick{font-size:18px;margin-top:10px}
+.c-next{position:absolute;right:72px;bottom:92px;text-align:right}
+.c-next .it{font-size:40px}
+.c-next .kick{font-size:18px;margin-top:12px}
+/* frame 2 */
+.d-body{position:absolute;left:72px;right:72px;top:520px;text-align:center}
+.d-h1{font-size:84px;line-height:1.08;margin:30px 0 0}
+.d-h2{font-size:84px;line-height:1.1;margin-bottom:44px}
+.menu{margin:46px 0 50px}
+.menu div{display:flex;justify-content:center;align-items:center;gap:30px;font-size:42px;line-height:1;padding:19px 0}
+.menu span{width:360px}
+.menu span:first-child{text-align:right}.menu span:last-child{text-align:left}
+.menu b{flex:none;width:7px;height:7px;transform:rotate(45deg);background:#E6C89B}
+.price{display:flex;align-items:center;justify-content:center;gap:20px;margin-top:52px}
+.price .pf{font-size:96px;line-height:1}
+.d-sub{margin-top:18px}
+.d-end{position:absolute;left:72px;right:72px;top:1600px;text-align:center}
+.d-end .it{font-size:44px;margin-top:26px}
+/* frame 3 */
+.e-logo{position:absolute;left:50%;transform:translateX(-50%);top:150px;width:340px}
+.e-body{position:absolute;left:72px;right:72px;top:560px;text-align:center}
+.list{width:760px;margin:44px auto 0;text-align:left;list-style:none}
+.list li{display:flex;align-items:center;gap:26px;font-size:30px;padding:17px 0;border-bottom:1px solid rgba(230,200,155,.22);color:rgba(251,244,236,.92)}
+.list li:last-child{border-bottom:0}
+.list li b{flex:none;width:8px;height:8px;transform:rotate(45deg);border:1px solid #FDB15D}
+.notes{display:flex;width:760px;margin:40px auto 0;border-top:1px solid rgba(230,200,155,.45);border-bottom:1px solid rgba(230,200,155,.45)}
+.notes div{flex:1;padding:24px 0;font-size:30px}
+.notes div+div{border-left:1px solid rgba(230,200,155,.45)}
+.notes small{display:block;font-size:17px;font-weight:500;letter-spacing:.38em;text-transform:uppercase;color:#E6C89B;margin-bottom:10px}
+.cta{margin-top:58px}
+.cta .pf{font-size:46px;line-height:1.25}
+.cta .it{font-size:46px;line-height:1.25}
+.wa{margin-top:36px;display:inline-block;padding:22px 52px;border:1px solid #E6C89B}
+.wa .kick{font-size:17px;margin-bottom:8px}
+.wa .pf{font-size:50px;color:#FBF4EC}
+
+.bgtop{position:absolute;left:0;right:0;top:0;width:100%;height:1000px;object-fit:cover;filter:saturate(.4) brightness(.36);
+ -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 35%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 35%,transparent 100%)}
+.p-logo{position:absolute;left:50%;transform:translateX(-50%);top:528px;width:250px}
+.p-body{position:absolute;left:72px;right:72px;top:690px;text-align:center}
+.p-h{font-size:78px;line-height:1.1;margin-top:14px;white-space:nowrap}
+.p-h .it{font-size:78px}
+.p-lead{margin:16px auto 0}
+.p-cols{display:grid;grid-template-columns:290px 1px 1fr;gap:0 38px;text-align:left;margin:30px 0 0}
+.p-cols .sep{background:rgba(230,200,155,.35)}
+.p-cols .kick{font-size:18px;margin-bottom:16px}
+.p-menu{list-style:none}
+.p-menu li{display:flex;align-items:center;gap:20px;font-family:'Playfair Display',serif;font-size:34px;line-height:1;padding:8px 0}
+.p-menu li b{flex:none;width:7px;height:7px;transform:rotate(45deg);background:#E6C89B}
+.p-incl{list-style:none}
+.p-incl li{display:flex;align-items:center;gap:20px;font-size:28px;line-height:1.3;padding:13px 0;border-bottom:1px solid rgba(230,200,155,.22);color:rgba(251,244,236,.92)}
+.p-incl li:last-child{border-bottom:0}
+.p-incl li b{flex:none;width:8px;height:8px;transform:rotate(45deg);border:1px solid #FDB15D}
+.p-price{display:flex;align-items:center;justify-content:center;gap:20px;margin-top:30px}
+.p-price .pf{font-size:92px;line-height:1}
+.p-price small{font-size:22px;font-weight:500;letter-spacing:.3em;color:#E6C89B;text-transform:uppercase;margin-top:34px}
+.p-terms{margin-top:14px}
+.p-cta{margin-top:30px}
+.p-cta .it{font-size:42px}
+.p-wa{margin-top:16px;display:inline-block;padding:18px 54px;border:1px solid #E6C89B}
+.p-wa .kick{font-size:17px;margin-bottom:6px}
+.p-wa .pf{font-size:48px}
+</style></head><body><div class="s" id="paket-dinner-poster">
+<img class="bgtop" src="paket-dinner/src/p-bg-prasmanan.jpg" alt="">
+<svg class="fan" width="1080" height="1920" viewBox="0 0 1080 1920"><defs><clipPath id="p0"><path d="M-114.2,95.4 A2290,2290 0 0 1 118.8,39.1 L203.4,491.2 A1830,1830 0 0 0 17.2,536.3 Z"/></clipPath><clipPath id="p1"><path d="M150.2,33.4 A2290,2290 0 0 1 388.2,5.0 L418.7,464.0 A1830,1830 0 0 0 228.5,486.7 Z"/></clipPath><clipPath id="p2"><path d="M420.2,3.1 A2290,2290 0 0 1 659.8,3.1 L635.8,462.5 A1830,1830 0 0 0 444.2,462.5 Z"/></clipPath><clipPath id="p3"><path d="M691.8,5.0 A2290,2290 0 0 1 929.8,33.4 L851.5,486.7 A1830,1830 0 0 0 661.3,464.0 Z"/></clipPath><clipPath id="p4"><path d="M961.2,39.1 A2290,2290 0 0 1 1194.2,95.4 L1062.8,536.3 A1830,1830 0 0 0 876.6,491.2 Z"/></clipPath></defs><circle cx="540" cy="2290" r="1802" fill="none" stroke="rgba(230,200,155,.32)" stroke-width="1.2"/><image href="paket-dinner/src/p-ikan-bakar.jpg" x="-114" y="39" width="318" height="497" preserveAspectRatio="xMidYMid slice" clip-path="url(#p0)"/><path d="M-114.2,95.4 A2290,2290 0 0 1 118.8,39.1 L203.4,491.2 A1830,1830 0 0 0 17.2,536.3 Z" fill="none" stroke="rgba(230,200,155,.55)" stroke-width="1.2"/><image href="paket-dinner/src/p-udang.jpg" x="150" y="5" width="268" height="482" preserveAspectRatio="xMidYMid slice" clip-path="url(#p1)"/><path d="M150.2,33.4 A2290,2290 0 0 1 388.2,5.0 L418.7,464.0 A1830,1830 0 0 0 228.5,486.7 Z" fill="none" stroke="rgba(230,200,155,.55)" stroke-width="1.2"/><image href="paket-dinner/src/p-prasmanan.jpg" x="420" y="0" width="240" height="463" preserveAspectRatio="xMidYMid slice" clip-path="url(#p2)"/><path d="M420.2,3.1 A2290,2290 0 0 1 659.8,3.1 L635.8,462.5 A1830,1830 0 0 0 444.2,462.5 Z" fill="none" stroke="rgba(230,200,155,.55)" stroke-width="1.2"/><image href="paket-dinner/src/p-sate.jpg" x="661" y="5" width="268" height="482" preserveAspectRatio="xMidYMid slice" clip-path="url(#p3)"/><path d="M691.8,5.0 A2290,2290 0 0 1 929.8,33.4 L851.5,486.7 A1830,1830 0 0 0 661.3,464.0 Z" fill="none" stroke="rgba(230,200,155,.55)" stroke-width="1.2"/><image href="paket-dinner/src/p-tahu.jpg" x="877" y="39" width="318" height="497" preserveAspectRatio="xMidYMid slice" clip-path="url(#p4)"/><path d="M961.2,39.1 A2290,2290 0 0 1 1194.2,95.4 L1062.8,536.3 A1830,1830 0 0 0 876.6,491.2 Z" fill="none" stroke="rgba(230,200,155,.55)" stroke-width="1.2"/></svg>
+<img class="p-logo" src="../assets/logo-sunari-color-dark.png" alt="SunaRi">
+<div class="p-body">
+ <div class="kick">Paket Dinner · Menu Komplit</div>
+ <div class="pf p-h">Satu meja, <span class="it">banyak tawa.</span></div>
+ <div class="body p-lead">Makan malam prasmanan untuk acara kantor, arisan &amp; gathering.<br>Kamu cukup datang, sisanya biar kami.</div>
+ <div style="margin-top:28px"><div class="orn c"><i></i><b></b><i class="r"></i></div></div>
+ <div class="p-cols">
+  <div><div class="kick">Menu</div><ul class="p-menu"><li><b></b>Ikan bakar</li><li><b></b>Udang krispi</li><li><b></b>Sate ayam</li><li><b></b>Cah kangkung</li><li><b></b>Tahu &amp; tempe</li><li><b></b>Nasi putih</li><li><b></b>Air mineral</li><li><b></b>Buah segar</li></ul></div>
+  <div class="sep"></div>
+  <div><div class="kick">Sudah termasuk</div><ul class="p-incl"><li><b></b>Ruang makan indoor yang nyaman</li><li><b></b>Sudah termasuk pajak 10%</li><li><b></b>Tiket masuk area gratis</li><li><b></b>Parkir gratis</li><li><b></b>Pelayanan hingga 21.00 WITA</li></ul></div>
+ </div>
+ <div class="p-price"><i class="sun"></i><span class="pf">Rp150.000</span><small>/ orang</small></div>
+ <div class="kick p-terms">Minimal 20 orang · Pesan paling lambat H-1</div>
+ <div class="p-cta"><div class="it">Ceritakan rencana acaramu, kami bantu siapkan.</div>
+  <div class="p-wa"><div class="kick">Reservasi via WhatsApp</div><div class="pf">+62 821-8903-3044</div></div></div>
+</div>
+</div></body></html>

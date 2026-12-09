@@ -50,7 +50,7 @@ def grade(im, s=1.0):
     return Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8))
 
 
-def make_crop(key, aspect, gs=1.0):
+def make_crop(key, aspect, gs=1.0, prefix=""):
     f, cx, cy, zoom = CROPS[key]
     im = Image.open(PHOTOS / f"{f}.jpg")
     W, H = im.size
@@ -60,8 +60,8 @@ def make_crop(key, aspect, gs=1.0):
     x0 = min(max(cx * W - w / 2, 0), W - w); y0 = min(max(cy * H - h / 2, 0), H - h)
     c = grade(im.crop((int(x0), int(y0), int(x0 + w), int(y0 + h))), gs)
     if c.width > 1400: c = c.resize((1400, int(1400 / aspect)), Image.LANCZOS)
-    c.save(OUT / f"{key}.jpg", quality=92)
-    return f"{SRC}{key}.jpg"
+    c.save(OUT / f"{prefix}{key}.jpg", quality=92)
+    return f"{SRC}{prefix}{key}.jpg"
 
 
 def sector(cx, cy, r1, r2, a1, a2):
@@ -75,7 +75,7 @@ def sector(cx, cy, r1, r2, a1, a2):
     return d, (min(xs), min(ys), max(xs) - min(xs), max(ys) - min(ys))
 
 
-def fan(tiles, cx, cy, r1, r2, a_start, a_end, gap, idp, rings=()):
+def fan(tiles, cx, cy, r1, r2, a_start, a_end, gap, idp, rings=(), prefix=""):
     n = len(tiles)
     w = (a_end - a_start - gap * (n - 1)) / n
     defs, imgs = [], []
@@ -84,7 +84,7 @@ def fan(tiles, cx, cy, r1, r2, a_start, a_end, gap, idp, rings=()):
     for i, (key, gs) in enumerate(tiles):
         a1 = a_start + i * (w + gap)
         d, (x, y, bw, bh) = sector(cx, cy, r1, r2, a1, a1 + w)
-        href = make_crop(key, bw / bh, gs)
+        href = make_crop(key, bw / bh, gs, prefix)
         defs.append(f'<clipPath id="{idp}{i}"><path d="{d}"/></clipPath>')
         imgs.append(f'<image href="{href}" x="{x:.0f}" y="{y:.0f}" width="{bw:.0f}" height="{bh:.0f}" '
                     f'preserveAspectRatio="xMidYMid slice" clip-path="url(#{idp}{i})"/>')
@@ -93,13 +93,13 @@ def fan(tiles, cx, cy, r1, r2, a_start, a_end, gap, idp, rings=()):
             f'<defs>{"".join(defs)}</defs>{"".join(imgs)}</svg>')
 
 
-def bg_blur():
+def bg_blur(name="bg-prasmanan.jpg"):
     im = Image.open(PHOTOS / "02-prasmanan-sudut-samping.jpg").convert("RGB")
     W, H = im.size; w = H * 1080 / 1920
     im = im.crop((int(W * .30), 0, int(W * .30 + w), H)).resize((540, 960), Image.LANCZOS)
     im = grade(im, 1.0).filter(ImageFilter.GaussianBlur(6))
-    im.save(OUT / "bg-prasmanan.jpg", quality=88)
-    return f"{SRC}bg-prasmanan.jpg"
+    im.save(OUT / name, quality=88)
+    return f"{SRC}{name}"
 
 
 OUT.mkdir(parents=True, exist_ok=True)
@@ -169,57 +169,59 @@ CSS = """
 
 ORN = '<div class="orn{c}"><i></i><b></b><i class="r"></i></div>'
 
-f1 = f"""<div class="s" id="paket-dinner-1">
-<img class="bg" src="{bg_blur()}" alt=""><div class="wash"></div>
-{fan([("ikan", 1.0), ("udang", 1.0), ("prasmanan", .9), ("sate", 1.0), ("tahu", 1.0)],
-     -900, 960, 1400, 1720, -46, 46, 1.3, 'c', rings=(1370, 1750))}
-<img class="c-logo" src="../assets/logo-sunari-color-dark.png" alt="SunaRi">
-<div class="c-tx">
- {ORN.format(c='')}
- <div class="kick">Paket Dinner</div>
- <div class="pf c-h1">Satu meja,</div><div class="it c-h2">banyak tawa.</div>
- <div class="body">Makan malam prasmanan untuk kantor, arisan, dan keluarga.</div>
- <div class="c-price"><div class="pf">Menu Komplit</div><div class="kick">{HARGA} / orang</div></div>
-</div>
-<div class="c-next"><div class="it">Intip menunya</div><div class="kick">Ketuk &nbsp;→</div></div>
-</div>"""
+if __name__ == "__main__":
 
-menu = "".join(f"<div><span>{a}</span><b></b><span>{b}</span></div>" for a, b in MENU)
-f2 = f"""<div class="s" id="paket-dinner-2">
-{fan([("ikan-bakar", 1.0), ("ikan-duo", .9), ("kangkung", .55)], 540, 2500, 2110, 2500, -90 - 14.6, -90 + 14.6, .9, 'b', rings=(2085,))}
-<div class="d-body">
- <div class="kick">Menu Komplit · Prasmanan</div>
- <div class="pf d-h1">Hangat dari dapur,</div><div class="it d-h2">langsung ke meja.</div>
- {ORN.format(c=' c')}
- <div class="menu pf">{menu}</div>
- {ORN.format(c=' c')}
- <div class="price"><i class="sun"></i><span class="pf">{HARGA}</span></div>
- <div class="kick d-sub">per orang · sudah termasuk pajak</div>
-</div>
-<div class="d-end">{ORN.format(c=" c")}<div class="it">Makan bersama, pulang membawa cerita.</div></div>
-<div class="foot"><span>SUNARI · SELAYAR</span><span>02 — 03</span></div>
-</div>"""
+    f1 = f"""<div class="s" id="paket-dinner-1">
+    <img class="bg" src="{bg_blur()}" alt=""><div class="wash"></div>
+    {fan([("ikan", 1.0), ("udang", 1.0), ("prasmanan", .9), ("sate", 1.0), ("tahu", 1.0)],
+         -900, 960, 1400, 1720, -46, 46, 1.3, 'c', rings=(1370, 1750))}
+    <img class="c-logo" src="../assets/logo-sunari-color-dark.png" alt="SunaRi">
+    <div class="c-tx">
+     {ORN.format(c='')}
+     <div class="kick">Paket Dinner</div>
+     <div class="pf c-h1">Satu meja,</div><div class="it c-h2">banyak tawa.</div>
+     <div class="body">Makan malam prasmanan untuk kantor, arisan, dan keluarga.</div>
+     <div class="c-price"><div class="pf">Menu Komplit</div><div class="kick">{HARGA} / orang</div></div>
+    </div>
+    <div class="c-next"><div class="it">Intip menunya</div><div class="kick">Ketuk &nbsp;→</div></div>
+    </div>"""
 
-li = "".join(f"<li><b></b>{x}</li>" for x in TERMASUK)
-f3 = f"""<div class="s" id="paket-dinner-3">
-<svg class="fan" width="1080" height="1920" viewBox="0 0 1080 1920">
- <circle cx="540" cy="-1180" r="1560" fill="none" stroke="rgba(230,200,155,.30)" stroke-width="1.2"/>
- <circle cx="540" cy="-1180" r="1600" fill="none" stroke="rgba(230,200,155,.18)" stroke-width="1.2"/>
-</svg>
-<img class="e-logo" src="../assets/logo-sunari-color-dark.png" alt="SunaRi">
-<div class="e-body">
- <div class="kick">Sudah termasuk</div>
- <div class="pf d-h1" style="font-size:78px">Kamu cukup datang,</div><div class="it d-h2" style="font-size:78px;margin-bottom:0">sisanya biar kami.</div>
- <ul class="list">{li}</ul>
- <div class="notes"><div><small>Minimal</small>20 orang</div><div><small>Pesan</small>Paling lambat H-1</div></div>
- <div class="cta"><div class="pf">Ceritakan rencana acaramu,</div><div class="it">kami bantu siapkan.</div>
-  <div class="wa"><div class="kick">Reservasi via WhatsApp</div><div class="pf">{WA}</div></div></div>
-</div>
-<div class="foot"><span>SUNARI · SELAYAR</span><span>03 — 03</span></div>
-</div>"""
+    menu = "".join(f"<div><span>{a}</span><b></b><span>{b}</span></div>" for a, b in MENU)
+    f2 = f"""<div class="s" id="paket-dinner-2">
+    {fan([("ikan-bakar", 1.0), ("ikan-duo", .9), ("kangkung", .55)], 540, 2500, 2110, 2500, -90 - 14.6, -90 + 14.6, .9, 'b', rings=(2085,))}
+    <div class="d-body">
+     <div class="kick">Menu Komplit · Prasmanan</div>
+     <div class="pf d-h1">Hangat dari dapur,</div><div class="it d-h2">langsung ke meja.</div>
+     {ORN.format(c=' c')}
+     <div class="menu pf">{menu}</div>
+     {ORN.format(c=' c')}
+     <div class="price"><i class="sun"></i><span class="pf">{HARGA}</span></div>
+     <div class="kick d-sub">per orang · sudah termasuk pajak</div>
+    </div>
+    <div class="d-end">{ORN.format(c=" c")}<div class="it">Makan bersama, pulang membawa cerita.</div></div>
+    <div class="foot"><span>SUNARI · SELAYAR</span><span>02 — 03</span></div>
+    </div>"""
 
-html = f"""<!doctype html><html lang="id"><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
-<style>{CSS}</style></head><body>{f1}{f2}{f3}</body></html>"""
-(HERE / "paket_dinner.html").write_text(html, encoding="utf-8")
-print("ok")
+    li = "".join(f"<li><b></b>{x}</li>" for x in TERMASUK)
+    f3 = f"""<div class="s" id="paket-dinner-3">
+    <svg class="fan" width="1080" height="1920" viewBox="0 0 1080 1920">
+     <circle cx="540" cy="-1180" r="1560" fill="none" stroke="rgba(230,200,155,.30)" stroke-width="1.2"/>
+     <circle cx="540" cy="-1180" r="1600" fill="none" stroke="rgba(230,200,155,.18)" stroke-width="1.2"/>
+    </svg>
+    <img class="e-logo" src="../assets/logo-sunari-color-dark.png" alt="SunaRi">
+    <div class="e-body">
+     <div class="kick">Sudah termasuk</div>
+     <div class="pf d-h1" style="font-size:78px">Kamu cukup datang,</div><div class="it d-h2" style="font-size:78px;margin-bottom:0">sisanya biar kami.</div>
+     <ul class="list">{li}</ul>
+     <div class="notes"><div><small>Minimal</small>20 orang</div><div><small>Pesan</small>Paling lambat H-1</div></div>
+     <div class="cta"><div class="pf">Ceritakan rencana acaramu,</div><div class="it">kami bantu siapkan.</div>
+      <div class="wa"><div class="kick">Reservasi via WhatsApp</div><div class="pf">{WA}</div></div></div>
+    </div>
+    <div class="foot"><span>SUNARI · SELAYAR</span><span>03 — 03</span></div>
+    </div>"""
+
+    html = f"""<!doctype html><html lang="id"><head><meta charset="utf-8">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>{CSS}</style></head><body>{f1}{f2}{f3}</body></html>"""
+    (HERE / "paket_dinner.html").write_text(html, encoding="utf-8")
+    print("ok")

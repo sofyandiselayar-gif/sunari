@@ -15,6 +15,13 @@ python3 social/build_paket_dinner.py && node social/render_paket_dinner.js && py
 
 Foto tidak berulang dalam satu seri. Foto 09 & 11 berisi wajah tamu: yang dipakai hanya potongan meja (tanpa wajah).
 
+## Versi 1 gambar (Full HD)
+Semua isi digabung dalam satu gambar 1080×1920: `social/paket-dinner/SunaRi_Paket_Dinner_FullHD.png` dan `.jpg` (q98).
+Dirender 2× (2160×3840) lalu diperkecil ke Full HD agar teks & foto tajam.
+```
+python3 social/build_paket_dinner_poster.py && node social/render_paket_dinner_poster.js && python3 social/export_paket_dinner_poster.py
+```
+
 ## Stiker tautan (frame 3)
 Teks stiker: **Rencanakan acaramu**
 ```
