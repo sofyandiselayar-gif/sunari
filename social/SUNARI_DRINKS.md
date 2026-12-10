@@ -15,6 +15,7 @@ Semua file PNG, 1080x1920 (9:16), sRGB.
 | Black Coffee | `story-black-coffee/sunari-black-coffee-story-1080x1920.png` | `assets/photos/resto/black-coffee.jpg` |
 | Dragon Fruit Juice | `story-dragon-fruit/sunari-dragon-fruit-story-1080x1920.png` | `assets/photos/resto/dragon-fruit-juice.jpg` |
 | Mango Juice | `story-mango/sunari-mango-story-1080x1920.png` | `assets/photos/resto/mango-juice.jpg` |
+| Ice Coffee Milk | `story-ice-coffee-milk/sunari-ice-coffee-milk-story-1080x1920.png` | `assets/photos/resto/ice-coffee-milk.jpg` |
 
 ## Teks per produk
 
@@ -30,6 +31,7 @@ Semua file PNG, 1080x1920 (9:16), sRGB.
 | Black Coffee | 100% biji kopi Robusta murni, dipanen langsung dari petani lokal Lampung | Kafein alami, bikin semangat | Lagi mager? Pesan ini. |
 | Dragon Fruit Juice | Fresh, Red Dragon Fruit | Antioksidan & serat alami | Butuh glow up? Pesan ini. |
 | Mango Juice | Fresh, Sweet Mango | Vitamin A & C, sehat mata | Mata capek scrolling? Pesan ini. |
+| Ice Coffee Milk | 100% biji kopi Robusta murni, dipanen langsung dari petani lokal Lampung | Kafein alami, dingin & bikin seger | Gerah plus ngantuk? Pesan ini. |
 
 Aturan teks:
 - Pada minuman teh, manfaat yang ditonjolkan adalah manfaat tehnya.
@@ -56,6 +58,8 @@ Aturan teks:
 - Label kiri dan kanan sejajar di ketinggian yang sama.
 - Tidak ada teks yang menutupi gelas.
 - Kalau objek terlalu dekat ke tepi foto, area kosongnya diperpanjang dengan pantulan, lalu diblur dan diberi vignette tipis di kedua sisi.
+- Gelas selalu tampil utuh dari bibir sampai dasar. Dasar gelas berada di atas tulisan resort (y ≤ 1620). Kalau perlu, foto diperkecil dan tepinya diperpanjang.
+- Mug bergagang: gagang + badan dihitung sebagai satu objek di tengah. Sisi yang dekat gagang diperpanjang dengan warna tepi, bukan pantulan, supaya gagang tidak muncul dua kali. Background makin blur menjauhi mug, jadi tidak ada garis sambungan (lihat `grade_ice_coffee_milk.py`).
 
 **Grading SunaRi** (`sunari_grade.py`):
 - Hitam pekat, tanpa shadow lift.
@@ -78,7 +82,7 @@ node social/render_story_coffee_milk.js       # render HTML 2x
 python3 social/export_story_coffee_milk.py    # ekspor PNG 1080x1920
 ```
 
-Nama script untuk story lain mengikuti pola `*_tiga_minuman`, `*_coklat_milkshake`, `*_es_teh`, `*_black_coffee`, `*_dragon_fruit`, dan `*_mango`. Teks setiap story ada di `story_<nama>.html`.
+Nama script untuk story lain mengikuti pola `*_tiga_minuman`, `*_coklat_milkshake`, `*_es_teh`, `*_black_coffee`, `*_dragon_fruit`, `*_mango`, dan `*_ice_coffee_milk`. Teks setiap story ada di `story_<nama>.html`.
 
 ## Tips upload
 
