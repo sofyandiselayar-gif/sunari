@@ -1,0 +1,8 @@
+# Foto/video mentah dan hasil render tidak dimasukkan ke git
+mentah/*
+!mentah/.gitkeep
+output/*
+!output/.gitkeep
+_uji/
+__pycache__/
+*.pyc

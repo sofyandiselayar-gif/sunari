@@ -1,0 +1,174 @@
+"""Render carousel / story dari konten.json ke PNG (gaya: template/gaya.css).
+
+Tipe slide ("tipe"):
+  foto     : foto, label, judul, teks
+  daftar   : judul, poin[ ], foto (opsional, diredupkan)
+  harga    : judul, baris[[item, harga], ...], total, catatan, foto (opsional)
+  kutipan  : kutipan, nama, foto
+  kuis     : judul, pilihan[ ], foto
+  banding  : foto_atas, foto_bawah, tag_atas, tag_bawah, judul
+  cta      : judul, teks, tombol, foto (opsional)
+
+Contoh konten.json:
+{
+  "format": "feed",                 # feed 1080x1350 | story 1080x1920
+  "logo": "brand/logo.png",         # opsional, tampil di slide terakhir
+  "slides": [
+    {"tipe": "foto", "foto": "output/x/pantai_feed.jpg", "label": "Hidden gem",
+     "judul": "Jam berapa senja di Selayar?", "teks": "Tebak dulu sebelum geser"},
+    {"tipe": "daftar", "judul": "5 hal sebelum ke Selayar", "poin": ["...", "..."]},
+    {"tipe": "harga", "judul": "Biaya trip 3 hari", "baris": [["Transport", "Rp ..."]],  # BUKAN tarif kamar
+     "total": "Rp ...", "catatan": "Harga per orang"},
+    {"tipe": "cta", "judul": "Simpan untuk liburanmu", "teks": "Tag teman perjalananmu", "tombol": "WhatsApp 0821-8903-3044"}
+  ]
+}
+Jalankan: python scripts/render.py output/<folder>/konten.json
+"""
+import html
+import json
+import os
+import sys
+from pathlib import Path
+
+from playwright.sync_api import sync_playwright
+
+UKURAN = {"feed": (1080, 1350), "story": (1080, 1920)}
+AKAR = Path(__file__).resolve().parent.parent
+
+
+def uri(path):
+    p = Path(path)
+    if not p.is_absolute():
+        p = AKAR / p
+    if not p.exists():
+        raise SystemExit(f"File tidak ditemukan: {p}")
+    return p.resolve().as_uri()
+
+
+def e(t):
+    return html.escape(str(t or "")).replace("\n", "<br>")
+
+
+def latar(s, kunci="foto", redup=False):
+    if not s.get(kunci):
+        return ""
+    lapis = '<div class="redup"></div>' if redup else '<div class="gradasi"></div>'
+    return f'<div class="latar" style="background-image:url(\'{uri(s[kunci])}\')"></div>{lapis}'
+
+
+def ukuran_judul(t, besar=110):
+    n = len(t or "")
+    return besar if n <= 18 else int(besar * .84) if n <= 32 else int(besar * .7) if n <= 50 else int(besar * .58)
+
+
+def bawah(fmt):
+    return 260 if fmt == "story" else 200
+
+
+def t_foto(s, fmt):
+    lbl = f'<div class="label">{e(s["label"])}</div>' if s.get("label") else ""
+    teks = f"<p>{e(s['teks'])}</p>" if s.get("teks") else ""
+    return (latar(s) + f'<div class="isi" style="bottom:{bawah(fmt)}px">{lbl}'
+            f'<h1 style="font-size:{ukuran_judul(s.get("judul"))}px">{e(s.get("judul"))}</h1>{teks}</div>')
+
+
+def t_daftar(s, fmt):
+    poin = "".join(f"<li><b>{i}</b><span>{e(p)}</span></li>" for i, p in enumerate(s.get("poin", []), 1))
+    return (latar(s, redup=True) + f'<div class="isi" style="top:170px">'
+            f'<h1 style="font-size:{ukuran_judul(s.get("judul"), 84)}px">{e(s.get("judul"))}</h1>'
+            f'<ol class="poin">{poin}</ol></div>')
+
+
+def t_harga(s, fmt):
+    baris = "".join(f'<div class="baris"><span>{e(a)}</span><span>{e(b)}</span></div>' for a, b in s.get("baris", []))
+    total = f'<div class="total"><span>Total</span><span>{e(s["total"])}</span></div>' if s.get("total") else ""
+    cat = f'<div class="catatan">{e(s["catatan"])}</div>' if s.get("catatan") else ""
+    top = 300 if fmt == "story" else 160
+    return (latar(s, redup=True) + f'<div class="isi" style="top:{top}px"><div class="kartu">'
+            f'<h1 style="font-size:{ukuran_judul(s.get("judul"), 72)}px">{e(s.get("judul"))}</h1>'
+            f"{baris}{total}{cat}</div></div>")
+
+
+def t_kutipan(s, fmt):
+    return (latar(s, redup=True) + f'<div class="isi" style="bottom:{bawah(fmt) + 40}px">'
+            f'<div class="tanda">“</div><blockquote>{e(s.get("kutipan"))}</blockquote>'
+            f'<div class="nama">— {e(s.get("nama"))}</div></div>')
+
+
+def t_kuis(s, fmt):
+    pil = "".join(f"<div><b>{chr(65 + i)}</b>{e(p)}</div>" for i, p in enumerate(s.get("pilihan", [])))
+    return (latar(s) + f'<div class="isi" style="bottom:{bawah(fmt)}px"><div class="label">Kuis</div>'
+            f'<h1 style="font-size:{ukuran_judul(s.get("judul"), 88)}px">{e(s.get("judul"))}</h1>'
+            f'<div class="pilihan">{pil}</div></div>')
+
+
+def t_banding(s, fmt):
+    return (f'<div class="separuh atas" style="background-image:url(\'{uri(s["foto_atas"])}\')"></div>'
+            f'<div class="separuh bawah" style="background-image:url(\'{uri(s["foto_bawah"])}\')"></div>'
+            f'<div class="tag" style="top:60px">{e(s.get("tag_atas"))}</div>'
+            f'<div class="tag" style="bottom:60px">{e(s.get("tag_bawah"))}</div>'
+            '<div class="garis"></div>'
+            + (f'<div class="judul-tengah">{e(s["judul"])}</div>' if s.get("judul") else ""))
+
+
+def t_cta(s, fmt, logo):
+    lg = f'<img class="logo-besar" src="{uri(logo)}">' if logo else ""
+    tombol = f'<div class="tombol">{e(s["tombol"])}</div>' if s.get("tombol") else ""
+    teks = f"<p>{e(s['teks'])}</p>" if s.get("teks") else ""
+    return (latar(s, redup=True) + f'<div class="cta">{lg}'
+            f'<h1 style="font-size:{ukuran_judul(s.get("judul"), 96)}px">{e(s.get("judul"))}</h1>{teks}{tombol}</div>')
+
+
+TIPE = {"foto": t_foto, "daftar": t_daftar, "harga": t_harga, "kutipan": t_kutipan,
+        "kuis": t_kuis, "banding": t_banding}
+
+
+def halaman(s, i, total, fmt, logo):
+    w, h = UKURAN[fmt]
+    tipe = s.get("tipe", "foto")
+    if tipe == "cta":
+        tubuh = t_cta(s, fmt, logo)
+    elif tipe in TIPE:
+        tubuh = TIPE[tipe](s, fmt)
+    else:
+        raise SystemExit(f"Tipe slide tidak dikenal: {tipe}. Pilihan: {', '.join([*TIPE, 'cta'])}")
+    if fmt == "feed" and total > 1 and tipe != "banding":
+        tubuh += f'<div class="nomor">{i}/{total}</div>'
+        if i == 1:
+            tubuh += '<div class="geser">Geser →</div>'
+    if logo and i == total and tipe != "cta":
+        tubuh += f'<img class="logo" src="{uri(logo)}">'
+    css = (AKAR / "template" / "gaya.css").resolve().as_uri()
+    return (f'<!DOCTYPE html><html lang="id"><head><meta charset="utf-8">'
+            f'<link rel="stylesheet" href="{css}"><style>:root{{--w:{w}px;--h:{h}px}}</style></head>'
+            f"<body>{tubuh}</body></html>")
+
+
+def main():
+    if len(sys.argv) != 2:
+        raise SystemExit(__doc__)
+    jalur = Path(sys.argv[1])
+    data = json.loads(jalur.read_text(encoding="utf-8"))
+    fmt = data.get("format", "feed")
+    w, h = UKURAN[fmt]
+    slides, keluar = data["slides"], jalur.parent
+
+    with sync_playwright() as pw:
+        # CHROMIUM_PATH opsional: pakai Chromium yang sudah terpasang bila versi Playwright berbeda
+        browser = pw.chromium.launch(executable_path=os.environ.get("CHROMIUM_PATH") or None)
+        page = browser.new_page(viewport={"width": w, "height": h})
+        for i, s in enumerate(slides, 1):
+            tmp = keluar / f"_slide{i}.html"
+            tmp.write_text(halaman(s, i, len(slides), fmt, data.get("logo")), encoding="utf-8")
+            page.goto(tmp.resolve().as_uri())
+            page.wait_for_load_state("networkidle")
+            page.evaluate("document.fonts.ready")  # pastikan font brand sudah termuat
+            tujuan = keluar / f"{fmt}_{i:02d}.png"
+            page.screenshot(path=str(tujuan))
+            tmp.unlink()
+            print("✓", tujuan)
+        browser.close()
+
+
+if __name__ == "__main__":
+    main()
