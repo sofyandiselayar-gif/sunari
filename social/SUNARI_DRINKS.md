@@ -59,7 +59,7 @@ Aturan teks:
 - Tidak ada teks yang menutupi gelas.
 - Kalau objek terlalu dekat ke tepi foto, area kosongnya diperpanjang dengan pantulan, lalu diblur dan diberi vignette tipis di kedua sisi.
 - Gelas selalu tampil utuh dari bibir sampai dasar. Dasar gelas berada di atas tulisan resort (y ≤ 1620). Kalau perlu, foto diperkecil dan tepinya diperpanjang.
-- Mug bergagang: gagang + badan dihitung sebagai satu objek di tengah. Sisi yang dekat gagang diperpanjang dengan warna tepi, bukan pantulan, supaya gagang tidak muncul dua kali. Background makin blur menjauhi mug, jadi tidak ada garis sambungan (lihat `grade_ice_coffee_milk.py`).
+- Mug bergagang: badan mug yang diletakkan di tengah (gagang tidak dihitung), jadi garis putus-putus jatuh di tengah bibir mug. Sisi yang dekat gagang diperpanjang dengan warna tepi, bukan pantulan, supaya gagang tidak muncul dua kali. Background makin blur menjauhi mug, jadi tidak ada garis sambungan (lihat `grade_ice_coffee_milk.py`).
 
 **Grading SunaRi** (`sunari_grade.py`):
 - Hitam pekat, tanpa shadow lift.

@@ -1,5 +1,5 @@
 """Grade SunaRi + crop 9:16 Ice Coffee Milk -> 2160x3840. Run: python3 social/grade_ice_coffee_milk.py
-Mug utuh, gagang + badan di tengah frame (pusat objek x=927, bibir y=1343, dasar y~3599).
+Mug utuh, badan mug di tengah frame (pusat badan x=1145, bibir y=1343, dasar y~3599).
 Foto diperkecil. Tepi yang kurang diperpanjang (atas/bawah pantulan, kiri/kanan warna tepi, karena
 pantulan akan menggandakan gagang), diblur. Background makin blur menjauhi mug (depth-of-field),
 jadi tidak ada garis sambungan."""
@@ -11,7 +11,7 @@ R = pathlib.Path(__file__).resolve().parent.parent
 im = grade_sunari(ImageOps.exif_transpose(Image.open(R / "assets/photos/resto/ice-coffee-milk.jpg")).convert("RGB"))
 W, H = im.size; s = 0.700                       # skala foto -> kanvas 2x
 CW, CH = round(2160 / s), round(3840 / s)
-ox = CW // 2 - 927; oy = round(1660 / s) - 1343  # bibir mug di y=1660 (2x) = 830 (1x)
+ox = CW // 2 - 1145; oy = round(1660 / s) - 1343  # bibir mug di y=1660 (2x) = 830 (1x)
 a = np.asarray(im)
 pad = ((oy, CH - H - oy), (ox, CW - W - ox), (0, 0))
 v = np.pad(a, (pad[0], (0, 0), (0, 0)), mode="symmetric")
