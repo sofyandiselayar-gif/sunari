@@ -8,11 +8,11 @@ from PIL import Image, ImageOps
 sys.path.insert(0, str(Path(__file__).parent))
 from sunari_grade import grade_sunari
 P = Path(__file__).resolve().parent.parent / "assets/photos"; T = P / "sunari-tone"
-FOTO = [("senja/148-afterglow-jingga-lampu-dan-kelapa-1807.jpg", 0, 0.28), ("hujan/03-ketapang-menaungi-laut-tenang.jpg", 0, None),
-        ("senja/151-matahari-di-cakrawala-dan-awan-kecil-1754.jpg", 0, 0.28), ("senja/150-tamu-di-meja-payung-dan-awan-besar-1750.jpg", 0, 0.28),
-        ("senja/159-meja-gazebo-menghadap-senja.jpg", 0, 0.28), ("senja/154-payung-dan-kursi-kosong-menghadap-matahari-1751.jpg", 0, 0.28),
-        ("senja/156-empat-tamu-bawah-payung-matahari-setengah-1751.jpg", 0, 0.28),
-        # foto lama untuk story
+FOTO = [("senja/145-rombongan-di-meja-bawah-payung-1755.jpg", 0, 0.28), ("hujan/11-meja-kursi-kayu-menghadap-pulau.jpg", 0, None),
+        ("senja/123-dua-orang-dan-kayak-di-air-surut-1754.jpg", 0, 0.28), ("senja/134-tamu-di-bawah-payung-matahari-kanan-1749.jpg", 0, 0.28),
+        ("senja/120-kayak-di-laut-merah-muda-1822.jpg", 0, 0.28), ("senja/155-dua-tamu-di-meja-lampu-gantung-matahari-kanan-1754.jpg", 0, 0.28),
+        ("senja/133-deretan-kelapa-ayunan-dan-matahari-b-1748.jpg", 0, 0.28),
+        # foto story
         ("senja/75-afterglow-dua-sahabat.jpg", 0, 0.28), ("senja/60-berdua-bawah-payung-kelapa-1753.jpg", 0, 0.28),
         ("senja/37-afterglow-kayak-pelampung-1814.jpg", 0, 0.28)]
 for rel, rot, tg in FOTO:
