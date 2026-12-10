@@ -12,7 +12,19 @@ Tulis sumber & tanggal verifikasi. Tanda [ISI] = belum diketahui, tanyakan sebel
 - 3 Sep: matahari masih di atas laut pukul 17.51
 - 11 Sep: 17.49
 - 20 Nov: 17.46
-- Jam senja per bulan: [ISI: tabel jam terbenam per bulan di lokasi]
+- Jam matahari terbenam per bulan (WITA, dihitung astronomis 6.13°LS 120.47°BT, sama dengan
+  ../social/build_kalender_harian.py; cocok ±beberapa menit dengan foto ber-jam). Buat ulang:
+  `python scripts/kalender_senja.py ...` (lihat docstring).
+  | Bulan | 1 | 15 | akhir | | Bulan | 1 | 15 | akhir |
+  |---|---|---|---|---|---|---|---|---|
+  | Jan | 18.15 | 18.20 | 18.22 | | Jul | 17.55 | 17.58 | 18.00 |
+  | Feb | 18.22 | 18.21 | 18.18 | | Agu | 18.00 | 18.00 | 17.58 |
+  | Mar | 18.18 | 18.12 | 18.05 | | Sep | 17.58 | 17.55 | 17.52 |
+  | Apr | 18.04 | 17.58 | 17.52 | | Okt | 17.52 | 17.51 | 17.51 |
+  | Mei | 17.52 | 17.49 | 17.49 | | Nov | 17.51 | 17.55 | 18.00 |
+  | Jun | 17.49 | 17.51 | 17.54 | | Des | 18.01 | 18.07 | 18.15 |
+- Saran resmi (../social/SUNSET_GUIDE.md): datang ke pantai 30 menit sebelum jam terbenam;
+  afterglow ±20 menit setelahnya; bulan terbaik menikmati senja April–Desember.
 
 ## Rute & transportasi
 - Rute dari Makassar: lihat ../assets/maps/ dan ../location-carousel/ (3 rute)

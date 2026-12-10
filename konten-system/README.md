@@ -8,15 +8,14 @@ Folder mandiri di dalam repo SunaRi. Repo induk (brand, assets, social) hanya di
    (jika Chromium sudah ada: `export CHROMIUM_PATH=/path/ke/chromium`)
 3. Pasang ffmpeg: Mac `brew install ffmpeg` · Windows `winget install ffmpeg` · Linux `sudo apt install ffmpeg`
 4. Opsional foto iPhone: `pip install pillow-heif`
-5. Taruh font brand di `brand/fonts/` (judul.ttf, judul-italic.ttf = Playfair Display;
-   isi.ttf, isi-bold.ttf = Montserrat). Tanpa itu, render memakai font cadangan.
+5. Font brand (Playfair Display & Montserrat, lisensi SIL OFL) sudah ada di `brand/fonts/`.
 6. Lengkapi `[ISI]` di `data/fakta.md` dan `brand/brand-guide.md`.
 7. Jalankan `claude` di folder ini.
 
 ## Pemakaian mingguan
 - Senin   : /riset-tren, /kompetitor (2 minggu sekali), /ide, /kalender
 - Memotret: lihat daftar bahan dari /ide → /seleksi mentah/sesi-xx (tambah --senja untuk golden hour)
-- Sel–Jum : /produksi IDE-xxx → /caption → /lint → posting
+- Sel–Jum : /produksi IDE-xxx → /caption → /lint → render `--ig` → upload file di `output/<folder>/ig/`
 - Minggu  : isi metrik di data/performa.csv (termasuk klik WA & DM) → /evaluasi
 
 ## Perbaikan dibanding blueprint awal

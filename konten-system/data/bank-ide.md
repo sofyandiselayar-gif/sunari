@@ -11,6 +11,7 @@ IDE-004 | Senja Terakhir 2026: ajakan Natal–Tahun Baru tanpa harga (#80) | Pro
 IDE-006 | Checklist Bawa Apa ke SunaRi (Template #98) | Tips & biaya | Carousel 8 slide | 40* | siap | foto ada; isi checklist dicek pemilik (hanya barang umum, tanpa klaim fasilitas ❓)
 IDE-005 | Dari Laut ke Meja Bajoy (behind-the-scenes #40) | Cerita manusia | Reels 12 detik | 38* | perbaiki | butuh video baru, izin staf/nelayan, fakta sumber ikan
 IDE-007 | Ajak Teman, Senja Lebih Seru (two-sided referral #137) | Promo & musiman | Story + carousel | 33* | perbaiki | hadiah belum diputuskan pemilik
+IDE-008 | Kalender Senja Januari–Desember: jam matahari terbenam per bulan (permintaan pemilik) | Senja & suasana | Carousel 15 slide (12 slide bulan bisa diposting terpisah) | – | diproduksi | senja/15,16,74,35,09,33,11,14,24,31,32,19,70,66,75
 
 *skor perkiraan (rubrik sistem/skor-viral.md); belum dinilai agen kritikus, data performa masih kosong.
 

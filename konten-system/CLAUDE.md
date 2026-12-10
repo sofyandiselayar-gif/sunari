@@ -35,9 +35,12 @@ induk (brand, assets, social, dll.) hanya dibaca.
 - scripts/seleksi_foto.py → ketajaman/eksposur/warna, buang burst mirip, lembar kontak.
   Mode `--senja` untuk foto golden hour/siluet (jangan dibuang karena "gelap").
 - scripts/edit_foto.py → koreksi warna, crop feed/story, logo (massal)
-- scripts/render.py    → carousel/story PNG; 7 tipe slide; gaya di template/gaya.css
+- scripts/render.py    → carousel/story PNG; 9 tipe slide (termasuk jam & kalender); gaya di template/gaya.css
 - scripts/reels.py     → Reels 9:16 MP4 dari klip video + foto, teks hook, audio, cover
 - scripts/lint.py      → periksa konten.json + caption.txt terhadap aturan brand
+- scripts/kalender_senja.py → konten.json "Kalender Senja" Jan–Des (jam terbenam astronomis)
+- Ekspor untuk upload: `python scripts/render.py <folder>/konten.json --ig` → <folder>/ig/NN.jpg
+  (dirender 2x lalu diperkecil ke 1080x1350, JPEG q95: kualitas terbaik untuk Instagram)
 
 ## Aturan tetap (urut prioritas)
 1. **Soft selling, permanen.** Teks slide & caption hangat, mengajak, bercerita;

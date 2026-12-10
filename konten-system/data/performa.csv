@@ -1,3 +1,4 @@
 id,tanggal_posting,jam,platform,format,pilar,formula_hook,hook,jangkauan,tayangan,suka,komentar,simpan,share,kunjungan_profil,klik_link,klik_wa,dm_pertanyaan,tamu_menyebut_ig,tambah_followers,durasi_tonton_rata2,catatan
 IDE-001,2026-12-11,,instagram,carousel,Senja & suasana,Tebakan,Jam berapa senja di Selayar? Kami mencatatnya bukan menebak,,,,,,,,,,,,,,metrik dikosongkan; diproduksi 2026-12-10
 IDE-003,2026-12-13,,instagram,carousel,Pasangan / Senja,Tag,Siapa yang pantas duduk di kursi sebelah?,,,,,,,,,,,,,,metrik dikosongkan; diproduksi 2026-12-10
+IDE-008,,,instagram,carousel,Senja & suasana,Tebakan,"Jam berapa senja di Selayar, tiap bulan?",,,,,,,,,,,,,,metrik dikosongkan; diproduksi 2026-12-10

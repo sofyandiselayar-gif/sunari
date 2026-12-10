@@ -154,7 +154,7 @@ def main():
         W(f"Klaim superlatif '{m.group(0)}': pastikan ada bukti di data/fakta.md.")
     for m in HARD_SELL.finditer(gabung):
         E(f"Gaya hard selling: '{m.group(0)}'. Akun memakai soft selling.")
-    for m in re.finditer(r"(?<![#\w])(?:Sunari|sunari)\b", gabung):
+    for m in re.finditer(r"(?<![#\w])(?<!Pantai )(?:Sunari|sunari)\b", gabung):
         W("Tulis brand sebagai 'SunaRi' (bukan 'Sunari'/'sunari'), kecuali dalam hashtag.")
         break
 

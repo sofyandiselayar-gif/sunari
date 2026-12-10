@@ -8,6 +8,9 @@ Tipe slide ("tipe"):
   kuis     : judul, pilihan[ ], foto
   banding  : foto_atas, foto_bawah, tag_atas, tag_bawah, judul
   cta      : judul, teks, tombol, foto (opsional)
+  jam      : foto, bulan, jam, keterangan, info[[label, nilai], ...], nomor (mis. "01 / 12"),
+             letak ("bawah" default | "atas" bila matahari/subjek ada di bawah)
+  kalender : judul, bulan[[nama, jam, rentang], ...] (12 kartu), catatan, foto (opsional)
 
 Contoh konten.json:
 {
@@ -22,7 +25,10 @@ Contoh konten.json:
     {"tipe": "cta", "judul": "Simpan untuk liburanmu", "teks": "Tag teman perjalananmu", "tombol": "WhatsApp 0821-8903-3044"}
   ]
 }
-Jalankan: python scripts/render.py output/<folder>/konten.json
+Jalankan: python scripts/render.py output/<folder>/konten.json [--ig]
+
+--ig : kualitas terbaik untuk Instagram. Dirender 2x lalu diperkecil (Lanczos) ke ukuran
+       resmi 1080x1350 / 1080x1920 agar teks tajam; simpan juga JPEG q95 di <folder>/ig/.
 """
 import html
 import json
@@ -119,7 +125,29 @@ def t_cta(s, fmt, logo):
             f'<h1 style="font-size:{ukuran_judul(s.get("judul"), 96)}px">{e(s.get("judul"))}</h1>{teks}{tombol}</div>')
 
 
-TIPE = {"foto": t_foto, "daftar": t_daftar, "harga": t_harga, "kutipan": t_kutipan,
+def t_jam(s, fmt):
+    info = "".join(f'<div><span>{e(a)}</span><b>{e(b)}</b></div>' for a, b in s.get("info", []))
+    posisi = "top:150px" if s.get("letak") == "atas" else f"bottom:{bawah(fmt) - 40}px"
+    return (latar(s) + '<div class="kicker">Kalender Senja · Selayar</div>'
+            f'<div class="isi jam-isi" style="{posisi}">'
+            f'<div class="bulan">{e(s.get("bulan"))}</div>'
+            f'<div class="angka">{e(s.get("jam"))}</div>'
+            f'<div class="ket">{e(s.get("keterangan"))}</div>'
+            f'<div class="info">{info}</div></div>'
+            f'<div class="kaki"><span>SunaRi · Selayar</span><span>{e(s.get("nomor"))}</span></div>')
+
+
+def t_kalender(s, fmt):
+    kartu = "".join(f'<div class="kk"><span>{e(n)}</span><b>{e(j)}</b><i>{e(r)}</i></div>'
+                    for n, j, r in s.get("bulan", []))
+    cat = f'<div class="kal-cat">{e(s["catatan"])}</div>' if s.get("catatan") else ""
+    return (latar(s, redup=True) + '<div class="kicker">Kalender Senja · Selayar</div>'
+            f'<div class="isi" style="top:150px"><h1 style="font-size:{ukuran_judul(s.get("judul"), 84)}px">'
+            f'{e(s.get("judul"))}</h1><div class="kal">{kartu}</div>{cat}</div>'
+            '<div class="kaki"><span>SunaRi · Selayar</span><span>Simpan ✦</span></div>')
+
+
+TIPE = {"jam": t_jam, "kalender": t_kalender, "foto": t_foto, "daftar": t_daftar, "harga": t_harga, "kutipan": t_kutipan,
         "kuis": t_kuis, "banding": t_banding}
 
 
@@ -132,7 +160,7 @@ def halaman(s, i, total, fmt, logo):
         tubuh = TIPE[tipe](s, fmt)
     else:
         raise SystemExit(f"Tipe slide tidak dikenal: {tipe}. Pilihan: {', '.join([*TIPE, 'cta'])}")
-    if fmt == "feed" and total > 1 and tipe != "banding":
+    if fmt == "feed" and total > 1 and tipe not in ("banding", "jam", "kalender"):
         tubuh += f'<div class="nomor">{i}/{total}</div>'
         if i == 1:
             tubuh += '<div class="geser">Geser →</div>'
@@ -145,9 +173,11 @@ def halaman(s, i, total, fmt, logo):
 
 
 def main():
-    if len(sys.argv) != 2:
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    ig = "--ig" in sys.argv[1:]
+    if len(args) != 1:
         raise SystemExit(__doc__)
-    jalur = Path(sys.argv[1])
+    jalur = Path(args[0])
     data = json.loads(jalur.read_text(encoding="utf-8"))
     fmt = data.get("format", "feed")
     w, h = UKURAN[fmt]
@@ -156,7 +186,7 @@ def main():
     with sync_playwright() as pw:
         # CHROMIUM_PATH opsional: pakai Chromium yang sudah terpasang bila versi Playwright berbeda
         browser = pw.chromium.launch(executable_path=os.environ.get("CHROMIUM_PATH") or None)
-        page = browser.new_page(viewport={"width": w, "height": h})
+        page = browser.new_page(viewport={"width": w, "height": h}, device_scale_factor=2 if ig else 1)
         for i, s in enumerate(slides, 1):
             tmp = keluar / f"_slide{i}.html"
             tmp.write_text(halaman(s, i, len(slides), fmt, data.get("logo")), encoding="utf-8")
@@ -164,7 +194,16 @@ def main():
             page.wait_for_load_state("networkidle")
             page.evaluate("document.fonts.ready")  # pastikan font brand sudah termuat
             tujuan = keluar / f"{fmt}_{i:02d}.png"
-            page.screenshot(path=str(tujuan))
+            if ig:
+                import io
+                from PIL import Image
+                besar = Image.open(io.BytesIO(page.screenshot())).convert("RGB")
+                img = besar.resize((w, h), Image.LANCZOS)
+                img.save(tujuan, optimize=True)
+                (keluar / "ig").mkdir(exist_ok=True)
+                img.save(keluar / "ig" / f"{i:02d}.jpg", "JPEG", quality=95, subsampling=0, optimize=True)
+            else:
+                page.screenshot(path=str(tujuan))
             tmp.unlink()
             print("✓", tujuan)
         browser.close()

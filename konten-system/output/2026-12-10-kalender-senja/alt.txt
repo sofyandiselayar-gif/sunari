@@ -1,0 +1,15 @@
+1: Foto senja (dua kayak di laut jingga) dengan judul: Jam berapa senja di Selayar, tiap bulan?
+2: Foto senja (perahu nelayan di bawah matahari). Januari: matahari terbenam sekitar pukul 18.20 WITA di pertengahan bulan; golden hour sekitar 17.20.
+3: Foto senja (matahari menyentuh laut dan kapal). Februari: matahari terbenam sekitar pukul 18.21 WITA di pertengahan bulan; golden hour sekitar 17.21.
+4: Foto senja (matahari merah menyentuh cakrawala). Maret: matahari terbenam sekitar pukul 18.12 WITA di pertengahan bulan; golden hour sekitar 17.12.
+5: Foto senja (pasangan mendayung kayak). April: matahari terbenam sekitar pukul 17.58 WITA di pertengahan bulan; golden hour sekitar 16.58.
+6: Foto senja (payung dan pohon kelapa di pantai). Mei: matahari terbenam sekitar pukul 17.49 WITA di pertengahan bulan; golden hour sekitar 16.49.
+7: Foto senja (kayak di depan pulau). Juni: matahari terbenam sekitar pukul 17.51 WITA di pertengahan bulan; golden hour sekitar 16.51.
+8: Foto senja (matahari di laut dengan bingkai daun). Juli: matahari terbenam sekitar pukul 17.58 WITA di pertengahan bulan; golden hour sekitar 16.58.
+9: Foto senja (pohon di tepi pantai). Agustus: matahari terbenam sekitar pukul 18.00 WITA di pertengahan bulan; golden hour sekitar 17.00.
+10: Foto senja (siluet kayak dan matahari merah). September: matahari terbenam sekitar pukul 17.55 WITA di pertengahan bulan; golden hour sekitar 16.55.
+11: Foto senja (siluet tamu di bawah payung dan lampu gantung). Oktober: matahari terbenam sekitar pukul 17.51 WITA di pertengahan bulan; golden hour sekitar 16.51.
+12: Foto senja (pantai di bawah bingkai daun). November: matahari terbenam sekitar pukul 17.55 WITA di pertengahan bulan; golden hour sekitar 16.55.
+13: Foto senja (perahu nelayan dan daun kelapa). Desember: matahari terbenam sekitar pukul 18.07 WITA di pertengahan bulan; golden hour sekitar 17.07.
+14: Tabel jam senja 12 bulan: Jan 18.20, Feb 18.21, Mar 18.12, Apr 17.58, Mei 17.49, Jun 17.51, Jul 17.58, Agu 18.00, Sep 17.55, Okt 17.51, Nov 17.55, Des 18.07.
+15: Siluet dua orang berjalan di tepi pantai saat afterglow, ajakan menyimpan dan WhatsApp SunaRi.
