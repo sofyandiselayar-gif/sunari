@@ -8,10 +8,13 @@ from PIL import Image, ImageOps
 sys.path.insert(0, str(Path(__file__).parent))
 from sunari_grade import grade_sunari
 P = Path(__file__).resolve().parent.parent / "assets/photos"; T = P / "sunari-tone"
-FOTO = [("senja/75-afterglow-dua-sahabat.jpg", 0, 0.28), ("hujan/03-ketapang-menaungi-laut-tenang.jpg", 0, None),
-        ("senja/100-dua-kursi-dan-sinar-matahari.jpg", 0, None), ("senja/60-berdua-bawah-payung-kelapa-1753.jpg", 0, 0.28),
-        ("senja/37-afterglow-kayak-pelampung-1814.jpg", 0, 0.28), ("pantai/14-awan-merah-muda-dan-perahu-nelayan.jpg", 0, 0.28),
-        ("senja/59-makan-senja-payung-1810.jpg", 0, 0.28)]
+FOTO = [("senja/148-afterglow-jingga-lampu-dan-kelapa-1807.jpg", 0, 0.28), ("hujan/03-ketapang-menaungi-laut-tenang.jpg", 0, None),
+        ("senja/151-matahari-di-cakrawala-dan-awan-kecil-1754.jpg", 0, 0.28), ("senja/150-tamu-di-meja-payung-dan-awan-besar-1750.jpg", 0, 0.28),
+        ("senja/159-meja-gazebo-menghadap-senja.jpg", 0, 0.28), ("senja/154-payung-dan-kursi-kosong-menghadap-matahari-1751.jpg", 0, 0.28),
+        ("senja/156-empat-tamu-bawah-payung-matahari-setengah-1751.jpg", 0, 0.28),
+        # foto lama untuk story
+        ("senja/75-afterglow-dua-sahabat.jpg", 0, 0.28), ("senja/60-berdua-bawah-payung-kelapa-1753.jpg", 0, 0.28),
+        ("senja/37-afterglow-kayak-pelampung-1814.jpg", 0, 0.28)]
 for rel, rot, tg in FOTO:
     im = ImageOps.exif_transpose(Image.open(P / rel)).convert("RGB")
     if rot: im = im.rotate(rot, expand=True)

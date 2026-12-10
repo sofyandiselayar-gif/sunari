@@ -8,9 +8,10 @@ from ig_kit import page, full, framed, cta
 H = pathlib.Path(__file__).parent
 N = 7; F = "Pantai SunaRi · Selayar"; ID = "hujan-senja"
 FT = {75: "senja__75-afterglow-dua-sahabat.jpg", 3: "hujan__03-ketapang-menaungi-laut-tenang.jpg",
-      100: "senja__100-dua-kursi-dan-sinar-matahari.jpg", 60: "senja__60-berdua-bawah-payung-kelapa-1753.jpg",
-      37: "senja__37-afterglow-kayak-pelampung-1814.jpg", 14: "pantai__14-awan-merah-muda-dan-perahu-nelayan.jpg",
-      59: "senja__59-makan-senja-payung-1810.jpg"}
+      60: "senja__60-berdua-bawah-payung-kelapa-1753.jpg", 37: "senja__37-afterglow-kayak-pelampung-1814.jpg",
+      148: "senja__148-afterglow-jingga-lampu-dan-kelapa-1807.jpg", 151: "senja__151-matahari-di-cakrawala-dan-awan-kecil-1754.jpg",
+      150: "senja__150-tamu-di-meja-payung-dan-awan-besar-1750.jpg", 159: "senja__159-meja-gazebo-menghadap-senja.jpg",
+      154: "senja__154-payung-dan-kursi-kosong-menghadap-matahari-1751.jpg", 156: "senja__156-empat-tamu-bawah-payung-matahari-setengah-1751.jpg"}
 def src(n): return "sunari-tone/" + FT[n]
 def fr(n, kicker, title, body, photo, pos):
     x = framed(f"{ID}-{n:02d}", src(photo), pos, f"{n:02d} / {N:02d}", kicker, title, body, F)
@@ -22,19 +23,19 @@ TIPIS = """<style>
 .bt{left:48px;right:48px;bottom:30px}
 </style>"""
 GELAP_ATAS = "background:linear-gradient(180deg,rgba(30,18,10,.7) 0%,rgba(30,18,10,.35) 28%,rgba(30,18,10,0) 45%)"
-S = [full(f"{ID}-01", src(75), "50% 50%", "Catatan senja SunaRi",
+S = [full(f"{ID}-01", src(148), "50% 40%", "Catatan senja SunaRi",
           'Hujan siang ini?<br><i>Tunggu senjanya.</i>', "", top=(230, 274), shade=GELAP_ATAS),
      fr(2, "Siang · hujan turun", 'Hujan menyapu <i>debu di udara.</i>',
         "Butiran hujan membawa turun debu dan polusi. Udara sore jadi lebih bersih.", 3, "50% 50%"),
      fr(3, "Sore · langit membersih", 'Langit jadi <i>lebih jernih.</i>',
-        "Cahaya matahari menembus celah awan tanpa banyak penghalang di udara.", 100, "50% 78%"),
+        "Cahaya matahari menembus celah awan tanpa banyak penghalang di udara.", 151, "50% 62%"),
      fr(4, "Menjelang senja · awan pecah", 'Celah awan, <i>panggung cahaya.</i>',
-        "Saat awan mulai pecah dan matahari turun, warnanya biasanya makin menyala.", 60, "50% 70%"),
+        "Saat awan mulai pecah dan matahari turun, warnanya biasanya makin menyala.", 150, "50% 40%"),
      fr(5, "Setelah matahari tenggelam", 'Inilah <i>afterglow.</i>',
-        "Sisa kelembapan membiaskan cahaya jadi jingga, ungu, dan merah muda. Biasanya muncul beberapa menit setelah matahari hilang.", 37, "50% 62%"),
+        "Sisa kelembapan membiaskan cahaya jadi jingga, ungu, dan merah muda. Biasanya muncul beberapa menit setelah matahari hilang.", 159, "50% 55%"),
      fr(6, "Cara menikmatinya", 'Dari tepi pantai, <i>sambil bersantai.</i>',
-        "Pesan minuman hangat, duduk di bawah payung, dan biarkan langit berganti warna.", 59, "50% 60%"),
-     cta(f"{ID}-07", src(14), "50% 30%", "Simpan untuk liburanmu", 'Hujan reda, <i>senja menunggu.</i>',
+        "Pesan minuman hangat, duduk di bawah payung, dan biarkan langit berganti warna.", 154, "50% 45%"),
+     cta(f"{ID}-07", src(156), "50% 40%", "Simpan untuk liburanmu", 'Hujan reda, <i>senja menunggu.</i>',
          ["Hujan siang sering jadi tanda senja yang indah", "Tanyakan tanggal kosong lewat WhatsApp"],
          wa_label="Info dan reservasi WA",
          shade="background:linear-gradient(180deg,rgba(30,18,10,.78),rgba(30,18,10,.3) 30%,rgba(30,18,10,0) 45%)")]
