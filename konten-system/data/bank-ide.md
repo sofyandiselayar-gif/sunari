@@ -3,3 +3,14 @@
 Format: ID | judul | pilar | format | skor | status (siap/diproduksi/diposting) | bahan
 
 <!-- /ide menambahkan entri di bawah ini -->
+IDE-001 | Catatan Senja SunaRi: jam matahari tercatat Jun–Sep (Year Wrap #106) | Senja & suasana | Carousel 9 slide | 42* | diproduksi | senja/57,52,49,47,42,44,53,37,30,22
+  hook: (A) "Jam berapa senja di Selayar? Kami mencatatnya, bukan menebak" [Tebakan] · (B) "17.43 atau 17.58? Tebak jam matahari di depan SunaRi" [Angka] · (C) "Jam 6 sore di kantor vs jam 6 sore di SunaRi" [Waktu]
+IDE-002 | Tebak Jam Senja: kuis story, jawaban = foto dengan jam asli (Challenge #111) | Senja & suasana | Story 4 frame + stiker kuis | 41* | siap | foto senja bertanda jam (katalog); jangan pakai jam Desember sebelum diukur
+IDE-003 | Dua Kursi, Satu Senja: "tag orang yang pantas duduk di kursi sebelah" (#102) | Pasangan / Senja | Carousel 7 slide | 41* | siap | senja/29, 50, 60 (hindari 69 botol, 58/62/63 wajah/anak)
+IDE-004 | Senja Terakhir 2026: ajakan Natal–Tahun Baru tanpa harga (#80) | Promo & musiman | Reels 10 detik | 40* | siap | butuh klip baru; butuh fakta di data/fakta.md (tanggal & ketersediaan) sebelum produksi
+IDE-006 | Checklist Bawa Apa ke SunaRi (Template #98) | Tips & biaya | Carousel 8 slide | 40* | siap | foto ada; isi checklist dicek pemilik (hanya barang umum, tanpa klaim fasilitas ❓)
+IDE-005 | Dari Laut ke Meja Bajoy (behind-the-scenes #40) | Cerita manusia | Reels 12 detik | 38* | perbaiki | butuh video baru, izin staf/nelayan, fakta sumber ikan
+IDE-007 | Ajak Teman, Senja Lebih Seru (two-sided referral #137) | Promo & musiman | Story + carousel | 33* | perbaiki | hadiah belum diputuskan pemilik
+
+*skor perkiraan (rubrik sistem/skor-viral.md); belum dinilai agen kritikus, data performa masih kosong.
+
