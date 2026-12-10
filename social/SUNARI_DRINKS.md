@@ -12,6 +12,7 @@ Semua file PNG, 1080x1920 (9:16), sRGB.
 | Coklat Milk Shake | `story-coklat-milkshake/sunari-coklat-milkshake-story-1080x1920.png` | `assets/photos/resto/coklat-milkshake-2-gelas.jpg` |
 | Ice Tea · Ice Lemon Tea | `story-es-teh/sunari-es-teh-story-1080x1920.png` | `assets/photos/resto/es-teh-lemon-tea.jpg` |
 | Coffee Milk | `story-coffee-milk/sunari-coffee-milk-story-1080x1920.png` | `assets/photos/resto/coffee-milk.jpg` |
+| Black Coffee | `story-black-coffee/sunari-black-coffee-story-1080x1920.png` | `assets/photos/resto/black-coffee.jpg` |
 
 ## Teks per produk
 
@@ -24,6 +25,7 @@ Semua file PNG, 1080x1920 (9:16), sRGB.
 | Ice Tea | Fresh, Classic Iced Tea | Antioksidan teh | Lagi gerah? Pesan ini. |
 | Ice Lemon Tea | Fresh, Tea & Lemon | Vitamin C dari lemon | Butuh fresh start? Pesan ini. |
 | Coffee Milk | 100% biji kopi Robusta murni, dipanen langsung dari petani lokal Lampung | Bikin melek & fokus | Ngantuk berat? Pesan ini. |
+| Black Coffee | 100% biji kopi Robusta murni, dipanen langsung dari petani lokal Lampung | Kafein alami, bikin semangat | Lagi mager? Pesan ini. |
 
 Aturan teks:
 - Pada minuman teh, manfaat yang ditonjolkan adalah manfaat tehnya.
@@ -72,7 +74,7 @@ node social/render_story_coffee_milk.js       # render HTML 2x
 python3 social/export_story_coffee_milk.py    # ekspor PNG 1080x1920
 ```
 
-Nama script untuk story lain mengikuti pola `*_tiga_minuman`, `*_coklat_milkshake`, dan `*_es_teh`. Teks setiap story ada di `story_<nama>.html`.
+Nama script untuk story lain mengikuti pola `*_tiga_minuman`, `*_coklat_milkshake`, `*_es_teh`, dan `*_black_coffee`. Teks setiap story ada di `story_<nama>.html`.
 
 ## Tips upload
 
