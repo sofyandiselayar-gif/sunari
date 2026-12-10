@@ -7,6 +7,7 @@ Sudah dicocokkan dengan foto ber-jam resort (Jun–Sep, Nov): selisih beberapa m
 Pakai:
   python scripts/kalender_senja.py <keluar> --tahun 2027 --foto <15 foto berurutan>
   urutan foto: sampul, Jan, Feb, ..., Des, latar kalender, CTA
+Story 1080x1920: tambah --format story (foto hasil edit_foto --format story).
 Lalu: python scripts/render.py <keluar>/konten.json --ig
 """
 import argparse
@@ -43,10 +44,12 @@ def main():
     ap.add_argument("keluar")
     ap.add_argument("--tahun", type=int, default=dt.date.today().year + 1)
     ap.add_argument("--foto", nargs=15, required=True)
+    ap.add_argument("--format", choices=["feed", "story"], default="feed")
     a = ap.parse_args()
     f = a.foto
     slides = [{"tipe": "foto", "foto": f[0], "label": "Kalender senja",
-               "judul": "Jam berapa senja di Selayar, tiap bulan?", "teks": "Geser sampai bulan liburanmu"}]
+               "judul": "Jam berapa senja di Selayar, tiap bulan?",
+               "teks": "Ketuk sampai bulan liburanmu" if a.format == "story" else "Geser sampai bulan liburanmu"}]
     kal = []
     for i in range(12):
         n = calendar.monthrange(a.tahun, i + 1)[1]
@@ -61,12 +64,13 @@ def main():
         print(f"{BULAN[i]:<10} 1: {jam(v[0])}  15: {jam(tengah)}  {n}: {jam(v[-1])}")
     slides.append({"tipe": "kalender", "foto": f[13], "judul": "Jam senja 12 bulan", "bulan": kal,
                    "catatan": "WITA, pertengahan bulan (rentang sebulan di bawahnya). Dihitung astronomis "
-                              "untuk Pantai Sunari; bisa bergeser beberapa menit, dan awan bisa menutup matahari."})
+                              "untuk Pantai Sunari; bisa bergeser beberapa menit, dan awan bisa menutup matahari.",
+                   "kaki_kanan": "Screenshot ✦" if a.format == "story" else "Simpan ✦"})
     slides.append({"tipe": "cta", "foto": f[14], "judul": "Simpan untuk liburanmu",
                    "teks": "Tag orang yang mau kamu ajak", "tombol": "WhatsApp 0821-8903-3044"})
     keluar = Path(a.keluar)
     keluar.mkdir(parents=True, exist_ok=True)
-    data = {"format": "feed", "logo": "../assets/logo-sunari-color-dark.png", "slides": slides}
+    data = {"format": a.format, "logo": "../assets/logo-sunari-color-dark.png", "slides": slides}
     (keluar / "konten.json").write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
     print("✓", keluar / "konten.json")
 

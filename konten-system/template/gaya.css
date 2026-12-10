@@ -98,3 +98,9 @@ blockquote { font-family: var(--font-judul); font-variant-numeric: lining-nums; 
 .kk b { font-family: var(--font-judul); font-weight: 400; font-size: 64px; line-height: 1.05; font-variant-numeric: lining-nums; }
 .kk i { font-style: normal; font-size: 22px; opacity: .8; font-variant-numeric: lining-nums; }
 .kal-cat { font-size: 24px; line-height: 1.4; opacity: .9; }
+
+/* story 1080x1920: area aman Instagram (profil di atas, kolom balas di bawah) */
+body.story .kicker { top: 250px; }
+body.story .kaki { bottom: 300px; }
+body.story .logo { bottom: 340px; }
+body.story .cta { padding: 300px 100px 380px; }

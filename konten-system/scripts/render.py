@@ -11,7 +11,7 @@ Tipe slide ("tipe"):
   jam      : foto, bulan, jam, keterangan, info[[label, nilai], ...], nomor (mis. "01 / 12"),
              letak ("bawah" default | "atas" bila matahari/subjek ada di bawah),
              gelap (0-1, default 0.6: kepekatan lapisan gelap di belakang teks)
-  kalender : judul, bulan[[nama, jam, rentang], ...] (12 kartu), catatan, foto (opsional)
+  kalender : judul, bulan[[nama, jam, rentang], ...] (12 kartu), catatan, kaki_kanan, foto (opsional)
 
 Contoh konten.json:
 {
@@ -69,7 +69,7 @@ def ukuran_judul(t, besar=110):
 
 
 def bawah(fmt):
-    return 260 if fmt == "story" else 200
+    return 400 if fmt == "story" else 200  # story: hindari kolom balas IG (±340 px bawah)
 
 
 def t_foto(s, fmt):
@@ -129,7 +129,10 @@ def t_cta(s, fmt, logo):
 def t_jam(s, fmt):
     info = "".join(f'<div><span>{e(a)}</span><b>{e(b)}</b></div>' for a, b in s.get("info", []))
     atas = s.get("letak") == "atas"
-    posisi = "top:150px" if atas else f"bottom:{bawah(fmt) - 40}px"
+    if fmt == "story":
+        posisi = "top:340px" if atas else "bottom:440px"
+    else:
+        posisi = "top:150px" if atas else f"bottom:{bawah(fmt) - 40}px"
     g = float(s.get("gelap", 0.6))  # kepekatan lapisan gelap di area teks (0-1), per slide
     w = "28,18,12"  # cokelat sangat gelap: menjaga warna senja tetap hidup
     if atas:
@@ -154,9 +157,9 @@ def t_kalender(s, fmt):
                     for n, j, r in s.get("bulan", []))
     cat = f'<div class="kal-cat">{e(s["catatan"])}</div>' if s.get("catatan") else ""
     return (latar(s, redup=True) + '<div class="kicker">Kalender Senja · Selayar</div>'
-            f'<div class="isi" style="top:150px"><h1 style="font-size:{ukuran_judul(s.get("judul"), 84)}px">'
+            f'<div class="isi" style="top:{340 if fmt == "story" else 150}px"><h1 style="font-size:{ukuran_judul(s.get("judul"), 84)}px">'
             f'{e(s.get("judul"))}</h1><div class="kal">{kartu}</div>{cat}</div>'
-            '<div class="kaki"><span>SunaRi · Selayar</span><span>Simpan ✦</span></div>')
+            f'<div class="kaki"><span>SunaRi · Selayar</span><span>{e(s.get("kaki_kanan", "Simpan ✦"))}</span></div>')
 
 
 TIPE = {"jam": t_jam, "kalender": t_kalender, "foto": t_foto, "daftar": t_daftar, "harga": t_harga, "kutipan": t_kutipan,
@@ -181,7 +184,7 @@ def halaman(s, i, total, fmt, logo):
     css = (AKAR / "template" / "gaya.css").resolve().as_uri()
     return (f'<!DOCTYPE html><html lang="id"><head><meta charset="utf-8">'
             f'<link rel="stylesheet" href="{css}"><style>:root{{--w:{w}px;--h:{h}px}}</style></head>'
-            f"<body>{tubuh}</body></html>")
+            f'<body class="{fmt}">{tubuh}</body></html>')
 
 
 def main():
