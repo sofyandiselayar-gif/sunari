@@ -9,7 +9,8 @@ Tipe slide ("tipe"):
   banding  : foto_atas, foto_bawah, tag_atas, tag_bawah, judul
   cta      : judul, teks, tombol, foto (opsional)
   jam      : foto, bulan, jam, keterangan, info[[label, nilai], ...], nomor (mis. "01 / 12"),
-             letak ("bawah" default | "atas" bila matahari/subjek ada di bawah)
+             letak ("bawah" default | "atas" bila matahari/subjek ada di bawah),
+             gelap (0-1, default 0.6: kepekatan lapisan gelap di belakang teks)
   kalender : judul, bulan[[nama, jam, rentang], ...] (12 kartu), catatan, foto (opsional)
 
 Contoh konten.json:
@@ -127,8 +128,19 @@ def t_cta(s, fmt, logo):
 
 def t_jam(s, fmt):
     info = "".join(f'<div><span>{e(a)}</span><b>{e(b)}</b></div>' for a, b in s.get("info", []))
-    posisi = "top:150px" if s.get("letak") == "atas" else f"bottom:{bawah(fmt) - 40}px"
-    return (latar(s) + '<div class="kicker">Kalender Senja · Selayar</div>'
+    atas = s.get("letak") == "atas"
+    posisi = "top:150px" if atas else f"bottom:{bawah(fmt) - 40}px"
+    g = float(s.get("gelap", 0.6))  # kepekatan lapisan gelap di area teks (0-1), per slide
+    w = "28,18,12"  # cokelat sangat gelap: menjaga warna senja tetap hidup
+    if atas:
+        lapis = (f"linear-gradient(180deg, rgba({w},{g}) 0%, rgba({w},{g * .75:.2f}) 30%, rgba({w},0) 58%),"
+                 f"linear-gradient(0deg, rgba({w},.35) 0%, rgba({w},0) 14%)")
+    else:
+        lapis = (f"linear-gradient(0deg, rgba({w},{g}) 0%, rgba({w},{g * .75:.2f}) 32%, rgba({w},0) 60%),"
+                 f"linear-gradient(180deg, rgba({w},.35) 0%, rgba({w},0) 14%)")
+    bg = (f'<div class="latar" style="background-image:url(\'{uri(s["foto"])}\')"></div>'
+          f'<div class="lapis" style="background:{lapis}"></div>')
+    return (bg + '<div class="kicker">Kalender Senja · Selayar</div>'
             f'<div class="isi jam-isi" style="{posisi}">'
             f'<div class="bulan">{e(s.get("bulan"))}</div>'
             f'<div class="angka">{e(s.get("jam"))}</div>'

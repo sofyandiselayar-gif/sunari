@@ -79,11 +79,12 @@ blockquote { font-family: var(--font-judul); font-variant-numeric: lining-nums; 
   text-transform: uppercase; color: var(--terang); opacity: .92; text-shadow: 0 2px 12px rgba(0,0,0,.35); }
 .kaki { position: absolute; left: 80px; right: 80px; bottom: 64px; display: flex; justify-content: space-between;
   font-weight: 500; font-size: 22px; letter-spacing: .3em; text-transform: uppercase; opacity: .85; }
-.jam-isi { gap: 0; }
+.lapis { position: absolute; inset: 0; }
+.jam-isi { gap: 0; text-shadow: 0 2px 18px rgba(0,0,0,.45); }
 .bulan { font-family: var(--font-judul); font-style: italic; font-size: 80px; line-height: 1; color: var(--terang);
   text-shadow: 0 4px 24px rgba(0,0,0,.35); }
 .angka { font-family: var(--font-judul); font-size: 230px; line-height: .95; letter-spacing: -3px;
-  font-variant-numeric: lining-nums; text-shadow: 0 6px 30px rgba(0,0,0,.35); margin-top: 6px; }
+  font-variant-numeric: lining-nums; text-shadow: 0 4px 36px rgba(0,0,0,.5); margin-top: 6px; }
 .ket { font-size: 28px; letter-spacing: .06em; opacity: .92; margin-top: 10px; }
 .info { display: flex; gap: 0; margin-top: 30px; border-top: 1px solid rgba(251,244,236,.45); padding-top: 28px; }
 .info div { flex: 1; display: flex; flex-direction: column; gap: 6px; }
