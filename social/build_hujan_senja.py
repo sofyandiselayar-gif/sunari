@@ -7,8 +7,8 @@ import pathlib
 from ig_kit import page, full, framed, cta
 H = pathlib.Path(__file__).parent
 N = 7; F = "Pantai SunaRi · Selayar"; ID = "hujan-senja"
-FT = {75: "senja__75-afterglow-dua-sahabat.jpg", 60: "senja__60-berdua-bawah-payung-kelapa-1753.jpg",
-      37: "senja__37-afterglow-kayak-pelampung-1814.jpg", 145: "senja__145-rombongan-di-meja-bawah-payung-1755.jpg",
+FT = {128: "senja__128-berdua-di-bawah-payung-dan-kelapa-1756.jpg", 103: "senja__103-dua-orang-di-air-surut-berpantulan.jpg",
+      146: "senja__146-pasangan-berjalan-di-tepi-pantai-1756.jpg", 145: "senja__145-rombongan-di-meja-bawah-payung-1755.jpg",
       11: "hujan__11-meja-kursi-kayu-menghadap-pulau.jpg", 123: "senja__123-dua-orang-dan-kayak-di-air-surut-1754.jpg",
       134: "senja__134-tamu-di-bawah-payung-matahari-kanan-1749.jpg", 120: "senja__120-kayak-di-laut-merah-muda-1822.jpg",
       155: "senja__155-dua-tamu-di-meja-lampu-gantung-matahari-kanan-1754.jpg", 133: "senja__133-deretan-kelapa-ayunan-dan-matahari-b-1748.jpg"}
@@ -40,12 +40,12 @@ S = [full(f"{ID}-01", src(145), "50% 50%", "Catatan senja SunaRi",
          wa_label="Info dan reservasi WA",
          shade="background:linear-gradient(180deg,rgba(30,18,10,.78),rgba(30,18,10,.3) 30%,rgba(30,18,10,0) 45%)")]
 # Story 9:16: teks di antara area aman (atas 250, bawah 350)
-ST = [full(f"{ID}-story-01", src(75), "50% 50%", "Catatan senja SunaRi",
+ST = [full(f"{ID}-story-01", src(128), "50% 50%", "Catatan senja SunaRi",
            'Hujan siang ini?<br><i>Tunggu senjanya.</i>', "", right="", story=True, top=(440, 484), shade=GELAP_ATAS),
-      full(f"{ID}-story-02", src(37), "85% 50%", "Afterglow",
+      full(f"{ID}-story-02", src(103), "50% 50%", "Afterglow",
            'Sudah tenggelam?<br><i>Tetap duduk dulu.</i>',
            "", right="", story=True, top=(440, 484), shade=GELAP_ATAS),
-      cta(f"{ID}-story-03", src(60), "50% 50%", "Senja di Pantai SunaRi", 'Hujan reda, <i>senja menunggu.</i>',
+      cta(f"{ID}-story-03", src(146), "50% 50%", "Senja di Pantai SunaRi", 'Hujan reda, <i>senja menunggu.</i>',
           ["Warna terbaik biasanya muncul setelah matahari hilang", "Tanyakan tanggal kosong lewat WhatsApp"],
           wa_label="Info dan reservasi WA", story=True, top=True)]
 (H / f"{ID}.html").write_text(page(S + ST).replace("</head>", TIPIS + "</head>", 1), encoding="utf-8")

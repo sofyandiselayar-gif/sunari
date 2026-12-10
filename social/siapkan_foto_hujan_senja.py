@@ -13,8 +13,8 @@ FOTO = [("senja/145-rombongan-di-meja-bawah-payung-1755.jpg", 0, 0.28), ("hujan/
         ("senja/120-kayak-di-laut-merah-muda-1822.jpg", 0, 0.28), ("senja/155-dua-tamu-di-meja-lampu-gantung-matahari-kanan-1754.jpg", 0, 0.28),
         ("senja/133-deretan-kelapa-ayunan-dan-matahari-b-1748.jpg", 0, 0.28),
         # foto story
-        ("senja/75-afterglow-dua-sahabat.jpg", 0, 0.28), ("senja/60-berdua-bawah-payung-kelapa-1753.jpg", 0, 0.28),
-        ("senja/37-afterglow-kayak-pelampung-1814.jpg", 0, 0.28)]
+        ("senja/128-berdua-di-bawah-payung-dan-kelapa-1756.jpg", 0, 0.28), ("senja/103-dua-orang-di-air-surut-berpantulan.jpg", 0, 0.28),
+        ("senja/146-pasangan-berjalan-di-tepi-pantai-1756.jpg", 0, 0.28)]
 for rel, rot, tg in FOTO:
     im = ImageOps.exif_transpose(Image.open(P / rel)).convert("RGB")
     if rot: im = im.rotate(rot, expand=True)
