@@ -11,7 +11,7 @@
   },
   {
    "tipe": "jam",
-   "foto": "output/2026-12-10-kalender-senja/edit/16-perahu-nelayan_feed.jpg",
+   "foto": "output/2026-12-10-kalender-senja/edit/28-matahari-di-bawah-daun_feed.jpg",
    "bulan": "Januari",
    "jam": "18.20",
    "keterangan": "WITA · matahari terbenam, pertengahan Januari",
@@ -167,7 +167,7 @@
   },
   {
    "tipe": "jam",
-   "foto": "output/2026-12-10-kalender-senja/edit/24-pohon-tepi-pantai-senja_feed.jpg",
+   "foto": "output/2026-12-10-kalender-senja/edit/73-kayak-pelampung-perahu_feed.jpg",
    "bulan": "Agustus",
    "jam": "18.00",
    "keterangan": "WITA · matahari terbenam, pertengahan Agustus",
@@ -185,7 +185,9 @@
      "±17.00"
     ]
    ],
-   "nomor": "08 / 12"
+   "nomor": "08 / 12",
+   "letak": "atas",
+   "gelap": 0.75
   },
   {
    "tipe": "jam",
