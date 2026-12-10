@@ -13,6 +13,7 @@ Semua file PNG, 1080x1920 (9:16), sRGB.
 | Ice Tea · Ice Lemon Tea | `story-es-teh/sunari-es-teh-story-1080x1920.png` | `assets/photos/resto/es-teh-lemon-tea.jpg` |
 | Coffee Milk | `story-coffee-milk/sunari-coffee-milk-story-1080x1920.png` | `assets/photos/resto/coffee-milk.jpg` |
 | Black Coffee | `story-black-coffee/sunari-black-coffee-story-1080x1920.png` | `assets/photos/resto/black-coffee.jpg` |
+| Dragon Fruit Juice | `story-dragon-fruit/sunari-dragon-fruit-story-1080x1920.png` | `assets/photos/resto/dragon-fruit-juice.jpg` |
 
 ## Teks per produk
 
@@ -26,12 +27,13 @@ Semua file PNG, 1080x1920 (9:16), sRGB.
 | Ice Lemon Tea | Fresh, Tea & Lemon | Vitamin C dari lemon | Butuh fresh start? Pesan ini. |
 | Coffee Milk | 100% biji kopi Robusta murni, dipanen langsung dari petani lokal Lampung | Bikin melek & fokus | Ngantuk berat? Pesan ini. |
 | Black Coffee | 100% biji kopi Robusta murni, dipanen langsung dari petani lokal Lampung | Kafein alami, bikin semangat | Lagi mager? Pesan ini. |
+| Dragon Fruit Juice | Fresh, Red Dragon Fruit | Antioksidan & serat alami | Butuh glow up? Pesan ini. |
 
 Aturan teks:
 - Pada minuman teh, manfaat yang ditonjolkan adalah manfaat tehnya.
 - Mood memakai bahasa Gen Z dan harus nyambung dengan manfaat.
 - Harga tidak ditampilkan.
-- Klaim manfaat hanya dipakai kalau bahannya asli: jeruk asli untuk vitamin C, teh atau matcha asli untuk antioksidan, kakao asli untuk cokelat.
+- Klaim manfaat hanya dipakai kalau bahannya asli: jeruk asli untuk vitamin C, buah naga asli untuk antioksidan dan serat, teh atau matcha asli untuk antioksidan, kakao asli untuk cokelat.
 
 ## Pakem desain
 
@@ -74,7 +76,7 @@ node social/render_story_coffee_milk.js       # render HTML 2x
 python3 social/export_story_coffee_milk.py    # ekspor PNG 1080x1920
 ```
 
-Nama script untuk story lain mengikuti pola `*_tiga_minuman`, `*_coklat_milkshake`, `*_es_teh`, dan `*_black_coffee`. Teks setiap story ada di `story_<nama>.html`.
+Nama script untuk story lain mengikuti pola `*_tiga_minuman`, `*_coklat_milkshake`, `*_es_teh`, `*_black_coffee`, dan `*_dragon_fruit`. Teks setiap story ada di `story_<nama>.html`.
 
 ## Tips upload
 
