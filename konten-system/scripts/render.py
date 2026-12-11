@@ -1,7 +1,7 @@
 """Render carousel / story dari konten.json ke PNG (gaya: template/gaya.css).
 
 Tipe slide ("tipe"):
-  foto     : foto, label, judul, teks, letak ("bawah" default | "atas")
+  foto     : foto, label, judul, teks, letak ("bawah" default | "atas"), polos (true: tanpa teks)
   daftar   : judul, poin[ ], foto (opsional, diredupkan)
   harga    : judul, baris[[item, harga], ...], total, catatan, foto (opsional)
   kutipan  : kutipan, nama, foto
@@ -73,6 +73,8 @@ def bawah(fmt):
 
 
 def t_foto(s, fmt):
+    if s.get("polos"):  # foto tanpa teks & tanpa gradasi (mis. foto yang sudah "bicara" sendiri)
+        return latar(s).replace('<div class="gradasi"></div>', '')
     lbl = f'<div class="label">{e(s["label"])}</div>' if s.get("label") else ""
     teks = f"<p>{e(s['teks'])}</p>" if s.get("teks") else ""
     if s.get("letak") == "atas":  # teks di atas bila subjek foto ada di bawah
