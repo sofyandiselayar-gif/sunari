@@ -1,0 +1,132 @@
+{
+ "format": "story",
+ "logo": "../assets/logo-sunari-color-dark.png",
+ "slides": [
+  {
+   "tipe": "kolase",
+   "latar": "output/2026-12-11-ramah-anak/edit/kolase-rombongan_feed.jpg",
+   "nav": [
+    "Keluarga",
+    "Outbound",
+    "Pantai"
+   ],
+   "label": "Ramah anak",
+   "judul": "Hari ceria",
+   "judul_miring": "di SunaRi",
+   "tag": [
+    "TKIT Annida",
+    "Selayar"
+   ],
+   "lokasi": "Pantai Sunari",
+   "utama": {
+    "foto": "output/2026-12-11-ramah-anak/edit/06-senyum-teman-baru_feed.jpg",
+    "posisi": "30% 60%"
+   },
+   "samping": [
+    {
+     "foto": "output/2026-12-11-ramah-anak/edit/03-tertawa-depan-spanduk_feed.jpg",
+     "label": "Tertawa",
+     "posisi": "40% 70%"
+    },
+    {
+     "foto": "output/2026-12-11-ramah-anak/edit/04-lompat-ceria_feed.jpg",
+     "label": "Lompat",
+     "posisi": "50% 75%"
+    },
+    {
+     "foto": "output/2026-12-11-ramah-anak/edit/05-bergandengan-tangan_feed.jpg",
+     "label": "Bergandengan",
+     "posisi": "50% 70%"
+    }
+   ],
+   "panel": {
+    "avatar": "../assets/logo-sunari-color.png",
+    "judul": "Outbound di SunaRi",
+    "teks": "Halaman luas, pantai landai, tawa tak berhenti",
+    "foto": [
+     "output/2026-12-11-ramah-anak/edit/02-outbound-halaman-kelapa_feed.jpg",
+     "output/2026-12-11-ramah-anak/edit/kolase-teman_feed.jpg",
+     "output/2026-12-11-ramah-anak/edit/kolase-senam_feed.jpg",
+     "output/2026-12-11-ramah-anak/edit/07-terima-kasih_feed.jpg"
+    ]
+   }
+  },
+  {
+   "tipe": "foto",
+   "foto": "output/2026-12-11-ramah-anak-story/edit/01-tas-anak-pendopo_story.jpg",
+   "label": "Ramah anak",
+   "judul": "Tas-tas kecil ini ditinggal sebentar",
+   "teks": "Pemiliknya sedang sibuk bermain"
+  },
+  {
+   "tipe": "foto",
+   "letak": "atas",
+   "foto": "output/2026-12-11-ramah-anak-story/edit/02-outbound-halaman-kelapa_story.jpg",
+   "label": "Pagi di SunaRi",
+   "judul": "Satu TK datang untuk outbound",
+   "teks": "Halaman rumput luas di bawah pohon kelapa"
+  },
+  {
+   "tipe": "foto",
+   "polos": true,
+   "foto": "output/2026-12-11-ramah-anak-story/edit/03-tertawa-depan-spanduk_story.jpg"
+  },
+  {
+   "tipe": "foto",
+   "letak": "atas",
+   "foto": "output/2026-12-11-ramah-anak-story/edit/04-lompat-ceria_story.jpg",
+   "label": "Ketangkasan",
+   "judul": "Lompat, tertawa, ulangi",
+   "teks": "Di halaman rumput yang lapang"
+  },
+  {
+   "tipe": "foto",
+   "foto": "output/2026-12-11-ramah-anak-story/edit/05-bergandengan-tangan_story.jpg",
+   "label": "Taman luas",
+   "judul": "Lapang dan teduh",
+   "teks": "Cukup untuk senam dan berlarian"
+  },
+  {
+   "tipe": "foto",
+   "letak": "atas",
+   "foto": "output/2026-12-11-ramah-anak-story/edit/06-senyum-teman-baru_story.jpg",
+   "label": "Teman baru",
+   "judul": "Senyum yang dibawa pulang",
+   "teks": "Cerita untuk ayah dan ibu di rumah"
+  },
+  {
+   "tipe": "foto",
+   "letak": "atas",
+   "foto": "output/2026-12-11-ramah-anak-story/edit/07-terima-kasih_story.jpg",
+   "label": "Dari kami di SunaRi",
+   "judul": "Terima kasih, TKIT Annida!",
+   "teks": "Untuk adik-adik dan ibu guru"
+  },
+  {
+   "tipe": "foto",
+   "foto": "output/2026-12-11-ramah-anak-story/edit/08-pantai-landai_story.jpg",
+   "label": "Pantai Sunari",
+   "judul": "Pantainya landai, aman untuk anak",
+   "teks": "Tetap didampingi orang tua, ya"
+  },
+  {
+   "tipe": "daftar",
+   "foto": "output/2026-12-11-ramah-anak-story/edit/09-family-eksterior_story.jpg",
+   "judul": "Kenapa keluarga betah di SunaRi",
+   "poin": [
+    "Pantai Sunari yang landai",
+    "Taman luas yang teduh",
+    "Ayunan raksasa, gratis",
+    "Bungalow keluarga untuk 6 orang",
+    "Resto buka 07.00–21.00"
+   ]
+  },
+  {
+   "tipe": "cta",
+   "foto": "output/2026-12-11-ramah-anak-story/edit/10-taman-view-laut_story.jpg",
+   "judul": "Liburan keluarga atau acara sekolah?",
+   "teks": "Tanya tanggal dan kamar dulu",
+   "tombol": "WhatsApp 0821-8903-3044"
+  }
+ ]
+}

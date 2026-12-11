@@ -148,3 +148,9 @@ body.story .cta { padding: 300px 100px 380px; }
 .kol-titik { margin-left: auto; font-size: 40px; font-weight: 700; align-self: flex-start; }
 .kol-thumb { flex: 1; display: flex; gap: 14px; }
 .kol-thumb i { flex: 1; border-radius: 14px; background-size: cover; background-position: center; border: 1.5px solid rgba(251,244,236,.5); }
+/* kolase versi story 1080x1920: hindari ±250 px atas & ±340 px bawah (UI Instagram) */
+body.story .kol-nav { top: 255px; }
+body.story .kol-utama { top: 335px; height: 880px; }
+body.story .kol-lokasi { top: 335px; }
+body.story .kol-samping { top: 387px; height: 828px; }
+body.story .kol-panel { top: 1245px; }
