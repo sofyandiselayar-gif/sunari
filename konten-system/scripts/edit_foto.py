@@ -1,12 +1,22 @@
-"""Edit foto massal: koreksi warna per preset, crop ke feed/story, pasang logo.
+"""Edit foto massal: konversi warna ke sRGB, koreksi warna per preset, crop ke feed/story, pasang logo.
 
 Contoh:
   python scripts/edit_foto.py mentah/sesi-1 output/2026-12-10-edit --preset pantai --format semua --logo brand/logo.png
+
+Kualitas tertinggi untuk Instagram (dipakai mulai seri Ramah Anak):
+  python scripts/edit_foto.py <folder> <keluar> --format feed --maks --jernih 0.5
+  --maks   : simpan potongan resolusi PENUH (tanpa diperkecil). render.py --ig memperkecilnya SATU kali
+             (Lanczos) ke 1080 px lalu menajamkan di ukuran akhir ("tajam_akhir" di konten.json).
+  --jernih : kontras lokal (clarity) untuk foto mendung/berkabut, 0-1 (0.5 = halus).
+Profil warna foto (mis. Display P3 dari HP) selalu dikonversi ke sRGB; hasil memuat profil sRGB.
+Masukan boleh satu file atau satu folder.
 """
 import argparse
 from pathlib import Path
 
 from PIL import ImageFilter, Image, ImageEnhance, ImageOps
+
+from warna import icc_dari, jernihkan, ke_srgb, potong_rasio, simpan
 
 FORMAT = {"feed": (1080, 1350), "story": (1080, 1920)}
 
@@ -81,6 +91,12 @@ def main():
     ap.add_argument("--kekuatan", type=float, default=1.0, help="0-1.5, default 1.0")
     ap.add_argument("--hd", action="store_true", help="simpan 2x (2160 lebar) agar render --ig tetap tajam")
     ap.add_argument("--tajam", type=float, default=0, help="unsharp mask setelah resize, 0-2 (mis. 1.0)")
+    ap.add_argument("--maks", action="store_true",
+                    help="simpan potongan resolusi penuh; render.py --ig yang memperkecil + menajamkan (terbaik)")
+    ap.add_argument("--jernih", type=float, default=0, help="kontras lokal/clarity 0-1 (mis. 0.5)")
+    ap.add_argument("--crop", help="potong dulu x0,y0,x1,y1 (piksel, setelah orientasi EXIF dibenahi)")
+    ap.add_argument("--icc-cadangan", help="profil warna untuk foto TANPA profil (file .icc atau foto asli dari HP yang sama)")
+    ap.add_argument("--nama", help="nama file hasil (tanpa _feed/_story); hanya untuk masukan satu file")
     a = ap.parse_args()
 
     masuk, keluar = Path(a.masuk), Path(a.keluar)
@@ -91,23 +107,41 @@ def main():
     fx, fy = (float(v) for v in a.fokus.split(","))
     formats = ["feed", "story"] if a.format == "semua" else [a.format]
 
-    files = [f for f in sorted(masuk.iterdir()) if f.suffix.lower() in EKSTENSI]
+    if masuk.is_file():
+        files = [masuk]
+    else:
+        files = [f for f in sorted(masuk.iterdir()) if f.suffix.lower() in EKSTENSI]
     if not files:
         raise SystemExit(f"Tidak ada foto di {masuk}")
+    if a.nama and len(files) != 1:
+        raise SystemExit("--nama hanya untuk masukan satu file")
+    cadangan = icc_dari(a.icc_cadangan) if a.icc_cadangan else None
     for f in files:
         # catatan: foto ✂️ (cap tanggal) di KATALOG_FOTO.md harus dipotong lewat --fokus/crop manual
-        img = ImageOps.exif_transpose(Image.open(f)).convert("RGB")
+        asli = Image.open(f)
+        icc = asli.info.get("icc_profile") or cadangan
+        img = ImageOps.exif_transpose(asli).convert("RGB")
+        if a.crop:
+            img = img.crop(tuple(int(v) for v in a.crop.split(",")))
+        img = ke_srgb(img, icc)  # Display P3 (HP) -> sRGB: warna sama dengan yang terlihat di galeri HP
         img = koreksi(img, PRESET[a.preset], a.kekuatan)
+        img = jernihkan(img, a.jernih)
         for fmt in formats:
-            ukuran = tuple(v * (2 if a.hd else 1) for v in FORMAT.get(fmt, (0, 0)))
-            out = img if fmt == "asli" else ImageOps.fit(img, ukuran, Image.LANCZOS, centering=(fx, fy))
-            if a.tajam > 0:  # pertajam di ukuran akhir: detail tidak hilang saat diperkecil
-                out = out.filter(ImageFilter.UnsharpMask(radius=1.4, percent=int(90 * a.tajam), threshold=2))
+            if fmt == "asli":
+                out = img
+            elif a.maks:  # resolusi penuh, potongan berkoordinat bulat (tanpa resampling)
+                w, h = FORMAT[fmt]
+                out = potong_rasio(img, w / h, (fx, fy))
+            else:
+                ukuran = tuple(v * (2 if a.hd else 1) for v in FORMAT[fmt])
+                out = ImageOps.fit(img, ukuran, Image.LANCZOS, centering=(fx, fy))
+                if a.tajam > 0:  # pertajam di ukuran akhir: detail tidak hilang saat diperkecil
+                    out = out.filter(ImageFilter.UnsharpMask(radius=1.4, percent=int(90 * a.tajam), threshold=2))
             if logo:
                 out = pasang_logo(out, logo)
-            tujuan = keluar / f"{f.stem}_{fmt}.jpg"
-            out.save(tujuan, "JPEG", quality=95, subsampling=0, optimize=True, progressive=True)
-            print("✓", tujuan)
+            tujuan = keluar / f"{a.nama or f.stem}_{fmt}.jpg"
+            simpan(out, tujuan, kualitas=97 if a.maks else 95)
+            print("✓", tujuan, f"{out.size[0]}x{out.size[1]}")
     print(f"Selesai: {len(files)} foto x {len(formats)} format")
 
 

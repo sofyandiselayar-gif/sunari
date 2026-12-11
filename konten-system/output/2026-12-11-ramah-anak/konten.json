@@ -1,6 +1,7 @@
 {
  "format": "feed",
  "logo": "../assets/logo-sunari-color-dark.png",
+ "tajam_akhir": 0.8,
  "slides": [
   {
    "tipe": "kolase",
@@ -60,18 +61,10 @@
   },
   {
    "tipe": "foto",
-   "letak": "atas",
-   "foto": "output/2026-12-11-ramah-anak/edit/02-outbound-halaman-kelapa_feed.jpg",
+   "foto": "output/2026-12-11-ramah-anak/edit/11-halaman-bungalow_feed.jpg",
    "label": "Pagi di SunaRi",
    "judul": "Satu TK datang untuk outbound",
    "teks": "Halaman rumput luas di bawah pohon kelapa"
-  },
-  {
-   "tipe": "foto",
-   "foto": "output/2026-12-11-ramah-anak/edit/11-halaman-bungalow_feed.jpg",
-   "label": "Halaman SunaRi",
-   "judul": "Lapangan rumput di depan bungalow",
-   "teks": "Ruang lari yang tetap terlihat guru"
   },
   {
    "tipe": "foto",
@@ -104,9 +97,9 @@
   {
    "tipe": "foto",
    "letak": "atas",
-   "foto": "output/2026-12-11-ramah-anak/edit/14-sorak-kerja-sama_feed.jpg",
+   "foto": "output/2026-12-11-ramah-anak/edit/21-taman-bugenvil_feed.jpg",
    "label": "Kerja sama",
-   "judul": "Sorak untuk tim sendiri",
+   "judul": "Bergerak bersama, satu tim",
    "teks": "Keberanian tumbuh dari permainan kecil"
   },
   {
@@ -119,7 +112,6 @@
   },
   {
    "tipe": "foto",
-   "letak": "atas",
    "foto": "output/2026-12-11-ramah-anak/edit/16-giliran-berlari_feed.jpg",
    "label": "Giliran lari",
    "judul": "Siap, ambil posisi, lari!",
@@ -154,6 +146,14 @@
    "label": "Teman baru",
    "judul": "Senyum yang dibawa pulang",
    "teks": "Cerita untuk ayah dan ibu di rumah"
+  },
+  {
+   "tipe": "foto",
+   "letak": "atas",
+   "foto": "output/2026-12-11-ramah-anak/edit/20-belum-mau-pulang_feed.jpg",
+   "label": "Permintaan kecil",
+   "judul": "Belum mau pulang, boleh?",
+   "teks": "Taman SunaRi terlalu seru untuk ditinggal"
   },
   {
    "tipe": "foto",
@@ -193,8 +193,8 @@
   {
    "tipe": "cta",
    "foto": "output/2026-12-11-ramah-anak/edit/10-taman-view-laut_feed.jpg",
-   "judul": "Liburan keluarga atau acara sekolah?",
-   "teks": "Tanya tanggal dan kamar dulu",
+   "judul": "Simpan untuk liburanmu",
+   "teks": "Tag keluarga atau guru si kecil",
    "tombol": "WhatsApp 0821-8903-3044"
   }
  ]

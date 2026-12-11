@@ -12,7 +12,7 @@ IDE-006 | Checklist Bawa Apa ke SunaRi (Template #98) | Tips & biaya | Carousel 
 IDE-005 | Dari Laut ke Meja Bajoy (behind-the-scenes #40) | Cerita manusia | Reels 12 detik | 38* | perbaiki | butuh video baru, izin staf/nelayan, fakta sumber ikan
 IDE-007 | Ajak Teman, Senja Lebih Seru (two-sided referral #137) | Promo & musiman | Story + carousel | 33* | perbaiki | hadiah belum diputuskan pemilik
 IDE-008 | Kalender Senja Januari–Desember: jam matahari terbenam per bulan (permintaan pemilik) | Senja & suasana | Carousel 15 slide (12 slide bulan bisa diposting terpisah) | – | diproduksi | senja/15,28,74,35,39,65,11,14,73,31,41,19,70,66,75
-IDE-009 | SunaRi ramah anak: tas kecil di pendopo, outbound TK, pantai landai, bungalow keluarga (permintaan pemilik) | Keluarga | Carousel 20 slide (sampul kolase) | – | diproduksi | foto unggahan pemilik (izin wajah: data/izin.md), pantai/04, family/01, taman/05
+IDE-009 | SunaRi ramah anak: tas kecil di pendopo, outbound TK, pantai landai, bungalow keluarga (permintaan pemilik) | Keluarga | Carousel 20 slide (sampul kolase) + Story 20 frame | – | diproduksi | foto unggahan pemilik (izin wajah: data/izin.md), pantai/04, family/01, taman/05
 
 *skor perkiraan (rubrik sistem/skor-viral.md); belum dinilai agen kritikus, data performa masih kosong.
 

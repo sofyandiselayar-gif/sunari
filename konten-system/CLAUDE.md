@@ -34,14 +34,19 @@ induk (brand, assets, social, dll.) hanya dibaca.
 ## Alat
 - scripts/seleksi_foto.py → ketajaman/eksposur/warna, buang burst mirip, lembar kontak.
   Mode `--senja` untuk foto golden hour/siluet (jangan dibuang karena "gelap").
-- scripts/edit_foto.py → koreksi warna, crop feed/story, logo (massal). Untuk hasil paling tajam
-  di IG pakai `--hd --tajam 1.0` (foto 2x + unsharp mask setelah resize)
+- scripts/edit_foto.py → koreksi warna, crop feed/story, logo (massal atau satu file + `--nama`).
+  Foto ber-profil Display P3 (HP Samsung/iPhone) otomatis dikonversi ke sRGB, kalau tidak warnanya pudar.
+  Hasil paling jernih: `--maks --jernih 0.5` (potongan resolusi penuh + kontras lokal; render.py --ig
+  yang memperkecil sekali dan menajamkan). `--crop x0,y0,x1,y1` untuk potong manual dulu.
+  Cara lama `--hd --tajam 1.0` tetap bisa dipakai.
+- scripts/warna.py → modul bersama edit_foto/render: P3→sRGB, jernihkan, pertajam, simpan + profil sRGB
 - scripts/render.py    → carousel/story PNG; 9 tipe slide (termasuk jam & kalender); gaya di template/gaya.css
 - scripts/reels.py     → Reels 9:16 MP4 dari klip video + foto, teks hook, audio, cover
 - scripts/lint.py      → periksa konten.json + caption.txt terhadap aturan brand
 - scripts/kalender_senja.py → konten.json "Kalender Senja" Jan–Des (jam terbenam astronomis)
 - Ekspor untuk upload: `python scripts/render.py <folder>/konten.json --ig` → <folder>/ig/NN.jpg
-  (dirender 2x lalu diperkecil ke 1080x1350, JPEG q95: kualitas terbaik untuk Instagram)
+  (teks dirender 2x lalu diperkecil; foto dipasang dari resolusi penuh dengan satu kali perkecil Lanczos;
+  `"tajam_akhir": 0.8` di konten.json = penajaman di ukuran akhir; JPEG q95 4:4:4 + profil sRGB)
 
 ## Aturan tetap (urut prioritas)
 1. **Soft selling, permanen.** Teks slide & caption hangat, mengajak, bercerita;

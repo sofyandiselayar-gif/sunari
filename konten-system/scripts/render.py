@@ -32,8 +32,14 @@ Contoh konten.json:
 }
 Jalankan: python scripts/render.py output/<folder>/konten.json [--ig]
 
---ig : kualitas terbaik untuk Instagram. Dirender 2x lalu diperkecil (Lanczos) ke ukuran
-       resmi 1080x1350 / 1080x1920 agar teks tajam; simpan juga JPEG q95 di <folder>/ig/.
+--ig : kualitas terbaik untuk Instagram, disimpan juga sebagai JPEG q95 (4:4:4, profil sRGB) di <folder>/ig/.
+       - Slide berfoto latar: teks/gradasi dirender 2x di atas latar transparan lalu diperkecil (Lanczos);
+         foto diperkecil SATU kali dari resolusi penuh ke 1080 px, ditajamkan di ukuran akhir
+         ("tajam_akhir" di konten.json, 0-2; 0.8 = halus), lalu keduanya ditumpuk. Pakai foto
+         edit_foto.py --maks agar detail asli kamera terbawa.
+       - Slide lain (kolase, banding): gambar latar CSS lebih dulu diperkecil dengan Lanczos ke ukuran
+         piksel layar persis, supaya tidak dikecilkan kasar oleh browser.
+       Kunci opsional konten.json: "tajam_akhir": 0.8
 """
 import html
 import json
@@ -42,6 +48,8 @@ import sys
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
+
+from warna import buka_srgb, perkecil, pertajam, simpan
 
 UKURAN = {"feed": (1080, 1350), "story": (1080, 1920)}
 AKAR = Path(__file__).resolve().parent.parent
@@ -206,7 +214,7 @@ TIPE = {"jam": t_jam, "kalender": t_kalender, "foto": t_foto, "daftar": t_daftar
 GRADASI = 1.0  # kepekatan gradasi slide foto (peredup daftar/cta tetap); diatur "gradasi" di konten.json (0-1)
 
 
-def halaman(s, i, total, fmt, logo):
+def halaman(s, i, total, fmt, logo, komposit=False):
     w, h = UKURAN[fmt]
     tipe = s.get("tipe", "foto")
     if tipe == "cta":
@@ -223,8 +231,57 @@ def halaman(s, i, total, fmt, logo):
         tubuh += f'<img class="logo" src="{uri(logo)}">'
     css = (AKAR / "template" / "gaya.css").resolve().as_uri()
     return (f'<!DOCTYPE html><html lang="id"><head><meta charset="utf-8">'
-            f'<link rel="stylesheet" href="{css}"><style>:root{{--w:{w}px;--h:{h}px;--gradasi:{GRADASI}}}</style></head>'
+            f'<link rel="stylesheet" href="{css}"><style>:root{{--w:{w}px;--h:{h}px;--gradasi:{GRADASI}}}'
+            + ('html,body{background:transparent!important}.latar{visibility:hidden!important}' if komposit else '')
+            + '</style></head>'
             f'<body class="{fmt}">{tubuh}</body></html>')
+
+
+def jalur_foto(path):
+    p = Path(path)
+    return p if p.is_absolute() else AKAR / p
+
+
+PRASKALA_JS = """() => [...document.querySelectorAll('*')].flatMap((el, i) => {
+  const cs = getComputedStyle(el);
+  const m = cs.backgroundImage.match(/^url\\("?(file:[^"]*)"?\\)$/);
+  if (!m || cs.backgroundSize !== 'cover') return [];
+  const r = el.getBoundingClientRect();
+  el.dataset.ps = i;
+  return [{i, url: m[1], w: r.width, h: r.height}];
+})"""
+GANTI_JS = """async (items) => {
+  for (const it of items) {
+    const el = document.querySelector(`[data-ps="${it.i}"]`);
+    el.style.backgroundImage = `url("${it.url}")`;
+    el.style.backgroundSize = `${it.w}px ${it.h}px`;
+  }
+  await Promise.all(items.map(it => { const im = new Image(); im.src = it.url; return im.decode().catch(() => {}); }));
+  await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+}"""
+
+
+def praskala(page, folder, skala, tajam):
+    """Perkecil gambar latar CSS (background-size: cover) dengan Lanczos ke ukuran piksel layar persis."""
+    import math
+    from urllib.parse import unquote, urlparse
+    from PIL import Image
+    ganti, cache = [], {}
+    for it in page.evaluate(PRASKALA_JS):
+        src = Path(unquote(urlparse(it["url"]).path))
+        if src not in cache:
+            cache[src] = buka_srgb(src)
+        img = cache[src]
+        k = max(it["w"] * skala / img.width, it["h"] * skala / img.height)
+        if k >= 1:  # gambar lebih kecil dari tampilan: biarkan browser
+            continue
+        tw, th = math.ceil(img.width * k), math.ceil(img.height * k)
+        tujuan = folder / f"{src.stem}_{tw}x{th}.png"
+        if not tujuan.exists():
+            pertajam(img.resize((tw, th), Image.LANCZOS), tajam).save(tujuan)
+        ganti.append({"i": it["i"], "url": tujuan.resolve().as_uri(), "w": tw / skala, "h": th / skala})
+    if ganti:
+        page.evaluate(GANTI_JS, ganti)
 
 
 def main():
@@ -237,16 +294,22 @@ def main():
     fmt = data.get("format", "feed")
     global GRADASI
     GRADASI = float(data.get("gradasi", 1.0))
+    tajam = float(data.get("tajam_akhir", 0))  # penajaman foto di ukuran unggah (mode --ig)
     w, h = UKURAN[fmt]
     slides, keluar = data["slides"], jalur.parent
 
     with sync_playwright() as pw:
         # CHROMIUM_PATH opsional: pakai Chromium yang sudah terpasang bila versi Playwright berbeda
-        browser = pw.chromium.launch(executable_path=os.environ.get("CHROMIUM_PATH") or None)
+        # warna layar dipatok sRGB: hasil sama di mesin mana pun
+        browser = pw.chromium.launch(executable_path=os.environ.get("CHROMIUM_PATH") or None,
+                                     args=["--force-color-profile=srgb"])
         page = browser.new_page(viewport={"width": w, "height": h}, device_scale_factor=2 if ig else 1)
+        sementara = keluar / "_praskala"
         for i, s in enumerate(slides, 1):
+            # foto latar penuh -> ditumpuk di Python (mode --ig); kolase/banding tetap dirender browser
+            foto = s.get("foto") if ig and s.get("tipe", "foto") not in ("banding", "kolase") else None
             tmp = keluar / f"_slide{i}.html"
-            tmp.write_text(halaman(s, i, len(slides), fmt, data.get("logo")), encoding="utf-8")
+            tmp.write_text(halaman(s, i, len(slides), fmt, data.get("logo"), komposit=bool(foto)), encoding="utf-8")
             page.goto(tmp.resolve().as_uri())
             page.wait_for_load_state("networkidle")
             page.evaluate("document.fonts.ready")  # pastikan font brand sudah termuat
@@ -254,16 +317,26 @@ def main():
             if ig:
                 import io
                 from PIL import Image
-                besar = Image.open(io.BytesIO(page.screenshot())).convert("RGB")
-                img = besar.resize((w, h), Image.LANCZOS)
-                img.save(tujuan, optimize=True)
+                if foto:
+                    lapis = Image.open(io.BytesIO(page.screenshot(omit_background=True))).convert("RGBA")
+                    lapis = lapis.resize((w, h), Image.LANCZOS)  # RGBA diperkecil dengan alfa premultiplied
+                    dasar = pertajam(perkecil(buka_srgb(jalur_foto(foto)), (w, h)), tajam).convert("RGBA")
+                    img = Image.alpha_composite(dasar, lapis).convert("RGB")
+                else:
+                    sementara.mkdir(exist_ok=True)
+                    praskala(page, sementara, 2, tajam)
+                    img = Image.open(io.BytesIO(page.screenshot())).convert("RGB").resize((w, h), Image.LANCZOS)
+                simpan(img, tujuan)
                 (keluar / "ig").mkdir(exist_ok=True)
-                img.save(keluar / "ig" / f"{i:02d}.jpg", "JPEG", quality=95, subsampling=0, optimize=True)
+                simpan(img, keluar / "ig" / f"{i:02d}.jpg")
             else:
                 page.screenshot(path=str(tujuan))
             tmp.unlink()
             print("✓", tujuan)
         browser.close()
+        if sementara.exists():
+            import shutil
+            shutil.rmtree(sementara)
 
 
 if __name__ == "__main__":
