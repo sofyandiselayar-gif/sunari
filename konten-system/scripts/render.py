@@ -89,7 +89,7 @@ def t_foto(s, fmt):
 
 def t_daftar(s, fmt):
     poin = "".join(f"<li><b>{i}</b><span>{e(p)}</span></li>" for i, p in enumerate(s.get("poin", []), 1))
-    return (latar(s, redup=True) + f'<div class="isi" style="top:170px">'
+    return (latar(s, redup=True).replace('class="redup"', 'class="redup redup-atas"') + f'<div class="isi" style="top:170px">'
             f'<h1 style="font-size:{ukuran_judul(s.get("judul"), 84)}px">{e(s.get("judul"))}</h1>'
             f'<ol class="poin">{poin}</ol></div>')
 
@@ -130,7 +130,7 @@ def t_cta(s, fmt, logo):
     lg = f'<img class="logo-besar" src="{uri(logo)}">' if logo else ""
     tombol = f'<div class="tombol">{e(s["tombol"])}</div>' if s.get("tombol") else ""
     teks = f"<p>{e(s['teks'])}</p>" if s.get("teks") else ""
-    return (latar(s, redup=True) + f'<div class="cta">{lg}'
+    return (latar(s, redup=True).replace('class="redup"', 'class="redup redup-tengah"') + f'<div class="cta">{lg}'
             f'<h1 style="font-size:{ukuran_judul(s.get("judul"), 96)}px">{e(s.get("judul"))}</h1>{teks}{tombol}</div>')
 
 
