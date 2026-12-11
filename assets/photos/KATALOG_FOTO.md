@@ -290,3 +290,8 @@ Pasangan mirip (60/61, 66/67): pakai salah satu dalam satu seri, atau beda crop.
 | `pantai/17-laut-pulau-awan-zoom-9des-1624.jpg` | Laut tenang, pulau di cakrawala, awan tebal (9 Des 2026, 16.24 WITA, zoom 5x) | Story sore 9 Des s5 |
 | `pantai/18-ketapang-kursi-perahu-laut-zoom-9des-1627.jpg` | Dahan ketapang di atas, kursi & meja kayu di depan, perahu kecil di laut, pulau di cakrawala (9 Des 2026, 16.27 WITA, zoom 3x) | Story sore 9 Des (2) s1 |
 | `pantai/19-perahu-nelayan-kursi-zoom-9des-1627.jpg` | Perahu nelayan melaju, pulau & kampung di seberang, sandaran kursi blur di depan (9 Des 2026, 16.27 WITA, zoom 5x) | Story sore 9 Des (2) s2 |
+| `senja/121-matahari-pelepah-tamu-jalan-9des-1802.jpg` | Matahari menyentuh laut, pelepah kelapa blur di depan, siluet tamu berjalan (9 Des 2026, 18.02 WITA, zoom 5x) | Story senja 9 Des s1 |
+| `senja/122-bingkai-dahan-tamu-meja-matahari-9des-1804.jpg` | Dahan ketapang membingkai senja, tamu berhijab di meja & memotret di pantai (9 Des 2026, 18.04 WITA, zoom 3x, foto landscape) | Story senja 9 Des s2 (crop cx .62); perlu izin tamu |
+| `senja/123-awan-jingga-kayak-kecil-pulau-9des-1814.jpg` | Awan jingga besar di atas pulau, kayak kecil di laut (9 Des 2026, 18.14 WITA, zoom 5x) | Story senja 9 Des s3 |
+| `senja/124-kayak-pendayung-bawah-daun-9des-1814.jpg` | Pendayung kayak siluet di laut emas, daun gelap di atas (9 Des 2026, 18.14 WITA, zoom 5x) | Story senja 9 Des s4 |
+| `senja/125-kelapa-siluet-pergola-lampu-9des-1829.jpg` | Siluet kelapa, pergola bambu & lampu bohlam menyala, langit biru-jingga (9 Des 2026, 18.29 WITA, lensa 1x) | Story senja 9 Des s5 |
