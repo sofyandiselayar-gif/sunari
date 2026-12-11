@@ -3,6 +3,55 @@
  "logo": "../assets/logo-sunari-color-dark.png",
  "slides": [
   {
+   "tipe": "kolase",
+   "latar": "output/2026-12-11-ramah-anak/edit/kolase-rombongan_feed.jpg",
+   "nav": [
+    "Keluarga",
+    "Outbound",
+    "Pantai"
+   ],
+   "label": "Ramah anak",
+   "judul": "Hari ceria",
+   "judul_miring": "di SunaRi",
+   "tag": [
+    "TKIT Annida",
+    "Selayar"
+   ],
+   "lokasi": "Pantai Sunari",
+   "utama": {
+    "foto": "output/2026-12-11-ramah-anak/edit/06-senyum-teman-baru_feed.jpg",
+    "posisi": "30% 60%"
+   },
+   "samping": [
+    {
+     "foto": "output/2026-12-11-ramah-anak/edit/03-tertawa-depan-spanduk_feed.jpg",
+     "label": "Tertawa",
+     "posisi": "40% 70%"
+    },
+    {
+     "foto": "output/2026-12-11-ramah-anak/edit/04-lompat-ceria_feed.jpg",
+     "label": "Lompat",
+     "posisi": "50% 75%"
+    },
+    {
+     "foto": "output/2026-12-11-ramah-anak/edit/05-bergandengan-tangan_feed.jpg",
+     "label": "Bergandengan",
+     "posisi": "50% 70%"
+    }
+   ],
+   "panel": {
+    "avatar": "../assets/logo-sunari-color.png",
+    "judul": "Outbound di SunaRi",
+    "teks": "Halaman luas, pantai landai, tawa tak berhenti",
+    "foto": [
+     "output/2026-12-11-ramah-anak/edit/02-outbound-halaman-kelapa_feed.jpg",
+     "output/2026-12-11-ramah-anak/edit/kolase-teman_feed.jpg",
+     "output/2026-12-11-ramah-anak/edit/kolase-senam_feed.jpg",
+     "output/2026-12-11-ramah-anak/edit/07-terima-kasih_feed.jpg"
+    ]
+   }
+  },
+  {
    "tipe": "foto",
    "foto": "output/2026-12-11-ramah-anak/edit/01-tas-anak-pendopo_feed.jpg",
    "label": "Ramah anak",

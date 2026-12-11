@@ -110,3 +110,41 @@ body.story .kicker { top: 250px; }
 body.story .kaki { bottom: 300px; }
 body.story .logo { bottom: 340px; }
 body.story .cta { padding: 300px 100px 380px; }
+
+/* ---- Sampul kolase (tipe "kolase") ---- */
+.kol-latar { position: absolute; inset: -40px; background-size: cover; filter: blur(14px) saturate(1.05); }
+.kol-kabut { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(45,30,22,.30), rgba(45,30,22,.18) 50%, rgba(45,30,22,.40)); }
+.kol-nav { position: absolute; top: 58px; left: 0; right: 0; display: flex; justify-content: center; gap: 34px;
+  font-size: 24px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; text-shadow: 0 1px 6px rgba(0,0,0,.5); }
+.kol-nav span { padding: 8px 18px; opacity: .85; }
+.kol-nav span.aktif { border: 2px solid var(--terang); border-radius: 6px; opacity: 1; }
+.kol-utama { position: absolute; left: 50px; top: 130px; width: 610px; height: 800px; border-radius: 28px; overflow: hidden;
+  background-size: cover; box-shadow: 0 18px 50px rgba(0,0,0,.35); }
+.kol-utama::after { content: ""; position: absolute; inset: 0;
+  background: linear-gradient(0deg, rgba(45,30,22,.78) 0%, rgba(45,30,22,.45) 28%, rgba(45,30,22,0) 52%); }
+.kol-utama-isi { position: absolute; left: 40px; right: 30px; bottom: 36px; z-index: 1; display: flex; flex-direction: column; gap: 18px; }
+.kol-kicker { align-self: flex-start; background: var(--aksen); color: var(--gelap); font-weight: 700; font-size: 26px;
+  letter-spacing: 2px; text-transform: uppercase; padding: 8px 20px; border-radius: 40px; }
+.kol-utama h1 { font-size: 96px; line-height: 1.0; }
+.kol-utama h1 em { font-style: italic; color: var(--krem); }
+.kol-tag { display: flex; gap: 14px; }
+.kol-tag span { font-size: 24px; font-weight: 600; padding: 8px 22px; border-radius: 40px;
+  background: rgba(251,244,236,.22); border: 1.5px solid rgba(251,244,236,.6); backdrop-filter: blur(8px); }
+.kol-lokasi { position: absolute; left: 690px; top: 130px; display: flex; align-items: center; gap: 8px;
+  font-size: 24px; font-weight: 600; text-shadow: 0 1px 6px rgba(0,0,0,.6); }
+.kol-samping { position: absolute; left: 690px; right: 50px; top: 182px; height: 748px; display: flex; flex-direction: column; gap: 16px;
+  padding: 16px; border-radius: 26px; background: rgba(251,244,236,.16); border: 1.5px solid rgba(251,244,236,.45); backdrop-filter: blur(10px); }
+.kol-kartu { position: relative; flex: 1; border-radius: 18px; overflow: hidden; background-size: cover; }
+.kol-kartu::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(45,30,22,.65), rgba(45,30,22,0) 55%); }
+.kol-kartu b { position: absolute; left: 20px; bottom: 14px; z-index: 1; font-family: var(--font-judul); font-weight: 400;
+  font-size: 40px; text-shadow: 0 2px 10px rgba(0,0,0,.5); }
+.kol-panel { position: absolute; left: 50px; right: 50px; top: 956px; height: 300px; border-radius: 26px; padding: 24px 28px;
+  background: rgba(45,30,22,.38); border: 1.5px solid rgba(251,244,236,.45); backdrop-filter: blur(14px);
+  display: flex; flex-direction: column; gap: 18px; }
+.kol-panel-kepala { display: flex; align-items: center; gap: 18px; }
+.kol-panel-kepala img { width: 160px; height: 80px; border-radius: 40px; background: var(--terang); padding: 6px 12px; object-fit: contain; flex: none; }
+.kol-panel-kepala b { font-size: 32px; font-weight: 700; }
+.kol-panel-kepala p { font-size: 28px; line-height: 1.25; text-shadow: none; opacity: .95; }
+.kol-titik { margin-left: auto; font-size: 40px; font-weight: 700; align-self: flex-start; }
+.kol-thumb { flex: 1; display: flex; gap: 14px; }
+.kol-thumb i { flex: 1; border-radius: 14px; background-size: cover; background-position: center; border: 1.5px solid rgba(251,244,236,.5); }

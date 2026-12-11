@@ -11,6 +11,9 @@ Tipe slide ("tipe"):
   jam      : foto, bulan, jam, keterangan, info[[label, nilai], ...], nomor (mis. "01 / 12"),
              letak ("bawah" default | "atas" bila matahari/subjek ada di bawah),
              gelap (0-1, default 0.6: kepekatan lapisan gelap di belakang teks)
+  kolase   : sampul kolase: latar, nav[ ], label, judul, judul_miring, tag[ ], lokasi,
+             utama{foto,posisi}, samping[{foto,label,posisi}] (3), panel{avatar,judul,teks,foto[ ]} (4)
+             (foto kolase boleh mengulang foto slide lain: ini rangkuman seri)
   kalender : judul, bulan[[nama, jam, rentang], ...] (12 kartu), catatan, kaki_kanan, foto (opsional)
 
 Contoh konten.json:
@@ -170,8 +173,34 @@ def t_kalender(s, fmt):
             f'<div class="kaki"><span>SunaRi · Selayar</span><span>{e(s.get("kaki_kanan", "Simpan ✦"))}</span></div>')
 
 
+
+def t_kolase(s, fmt):
+    """Sampul kolase: kartu foto utama + kolom kartu kecil + panel kaca (gaya 'typography feed')."""
+    bg = lambda f, pos="center": f"background-image:url('{uri(f)}');background-position:{pos}"
+    nav = "".join(f'<span class="{"aktif" if i == 1 else ""}">{e(n)}</span>' for i, n in enumerate(s.get("nav", [])))
+    u = s["utama"]
+    tag = "".join(f"<span>{e(x)}</span>" for x in s.get("tag", []))
+    samping = "".join(f'<div class="kol-kartu" style="{bg(k["foto"], k.get("posisi", "center"))}"><b>{e(k["label"])}</b></div>'
+                      for k in s.get("samping", []))
+    p = s.get("panel", {})
+    thumb = "".join(f'<i style="{bg(f)}"></i>' for f in p.get("foto", []))
+    avatar = f'<img src="{uri(p["avatar"])}">' if p.get("avatar") else ""
+    pin = ('<svg viewBox="0 0 24 24" width="30" height="30"><path fill="#FF8A5C" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 '
+           '7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>')
+    return (f'<div class="kol-latar" style="{bg(s["latar"])}"></div><div class="kol-kabut"></div>'
+            f'<div class="kol-nav">{nav}</div>'
+            f'<div class="kol-utama" style="{bg(u["foto"], u.get("posisi", "center"))}"><div class="kol-utama-isi">'
+            f'<div class="kol-kicker">{e(s.get("label"))}</div>'
+            f'<h1>{e(s.get("judul"))}<br><em>{e(s.get("judul_miring"))}</em></h1>'
+            f'<div class="kol-tag">{tag}</div></div></div>'
+            f'<div class="kol-lokasi">{pin}{e(s.get("lokasi"))}</div>'
+            f'<div class="kol-samping">{samping}</div>'
+            f'<div class="kol-panel"><div class="kol-panel-kepala">{avatar}<div><b>{e(p.get("judul"))}</b>'
+            f'<p>{e(p.get("teks"))}</p></div><span class="kol-titik">⋮</span></div>'
+            f'<div class="kol-thumb">{thumb}</div></div>')
+
 TIPE = {"jam": t_jam, "kalender": t_kalender, "foto": t_foto, "daftar": t_daftar, "harga": t_harga, "kutipan": t_kutipan,
-        "kuis": t_kuis, "banding": t_banding}
+        "kuis": t_kuis, "banding": t_banding, "kolase": t_kolase}
 
 
 GRADASI = 1.0  # kepekatan gradasi slide foto (peredup daftar/cta tetap); diatur "gradasi" di konten.json (0-1)
