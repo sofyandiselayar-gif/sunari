@@ -23,7 +23,7 @@ CSS = """*{margin:0;padding:0;box-sizing:border-box}body{background:#bbb;font-fa
 .nav{top:92px;left:96px;right:96px;display:flex;justify-content:space-between;font-size:22px;letter-spacing:.18em;font-weight:500}
 .nav span{padding:8px 22px;border:2px solid transparent;border-radius:30px}.nav .on{border-color:#FBF4EC;font-weight:700}
 .ttl{right:0;top:430px;text-align:right}
-.ttl h1{font-family:'Playfair Display',serif;font-weight:600;font-size:76px;line-height:1;padding:10px 96px 14px 40px;background:linear-gradient(90deg,rgba(253,177,93,0) 0,rgba(253,177,93,.92) 46%,#FDB15D)}
+.ttl h1{font-family:'Playfair Display',serif;font-weight:600;font-size:76px;line-height:1;padding:10px 96px 14px 40px;background:linear-gradient(90deg,rgba(253,177,93,0) 0,rgba(253,177,93,0) 40%,rgba(253,177,93,.92) 58%,#FDB15D)}
 .ttl h1 i{font-weight:400;color:#1E0D03}.ttl h1 b{font-weight:600;color:#FBF4EC}
 .ttl p{font-size:22px;letter-spacing:.3em;font-weight:500;margin:14px 96px 0 0}
 .card{overflow:hidden;box-shadow:0 14px 34px rgba(0,0,0,.55);border:1px solid rgba(251,244,236,.25)}
@@ -45,7 +45,7 @@ html = f'''<!doctype html><html lang="id"><head><meta charset="utf-8"><link href
 <img class="abs bg cover" src="{G['bg']}" style="object-position:50% 70%" alt=""><div class="abs bgdim"></div>
 <div class="abs hero"><img class="cover" src="{G['hero']}" alt=""><div class="abs herofade"></div></div>
 <div class="abs nav sh"><span>PAGI</span><span>SIANG</span><span>SORE</span><span class="on">SENJA</span><span>MALAM</span></div>
-<div class="abs ttl"><h1><b>Senja</b> <i>9 Desember.</i></h1><p class="sh">SUNARI BEACH RESORT · SELAYAR</p></div>
+<div class="abs ttl"><h1><b>Tempat senja</b> <i>pulang.</i></h1><p class="sh">SUNARI BEACH RESORT · SELAYAR</p></div>
 <div class="abs card" style="left:96px;top:650px;width:356px;height:475px"><img class="cover" src="{G['k1']}" style="object-position:50% 62%" alt=""></div>
 <div class="abs pills sh"><span class="on">IDE FOTO</span><span>KAYAK</span><span>SILUET</span></div>
 <div class="abs cred sh">Lensa: <b>zoom 5x</b></div>
@@ -61,6 +61,6 @@ html = f'''<!doctype html><html lang="id"><head><meta charset="utf-8"><link href
 <div class="abs bar"></div>
 <div class="abs cap sh" style="left:96px;top:1709px">Awan menyala, kayak mungil</div>
 <div class="abs cap sh" style="left:628px;top:1709px">Senja dari balik dahan</div>
-<div class="abs ft sh"><b>SunaRi Beach Resort Selayar</b><i></i>9 Des · 18.02–18.29 WITA</div>
+<div class="abs ft sh"><b>SunaRi Beach Resort Selayar</b><i></i>18.02–18.29 WITA</div>
 </div></body></html>'''
 (D / "story_kolase_9des.html").write_text(html); print("ok")
