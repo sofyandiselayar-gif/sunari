@@ -68,6 +68,28 @@
   },
   {
    "tipe": "foto",
+   "foto": "output/2026-12-11-ramah-anak/edit/11-halaman-bungalow_feed.jpg",
+   "label": "Halaman SunaRi",
+   "judul": "Lapangan rumput di depan bungalow",
+   "teks": "Ruang lari yang tetap terlihat guru"
+  },
+  {
+   "tipe": "foto",
+   "foto": "output/2026-12-11-ramah-anak/edit/12-senam-bu-guru_feed.jpg",
+   "label": "Pemanasan",
+   "judul": "Ikuti gerakan Bu Guru!",
+   "teks": "Senam pagi di bawah pohon kamboja"
+  },
+  {
+   "tipe": "foto",
+   "letak": "atas",
+   "foto": "output/2026-12-11-ramah-anak/edit/13-duduk-melingkar_feed.jpg",
+   "label": "Permainan kelompok",
+   "judul": "Duduk melingkar, tunggu giliran",
+   "teks": "Belajar sabar sambil tertawa"
+  },
+  {
+   "tipe": "foto",
    "polos": true,
    "foto": "output/2026-12-11-ramah-anak/edit/03-tertawa-depan-spanduk_feed.jpg"
   },
@@ -81,10 +103,49 @@
   },
   {
    "tipe": "foto",
+   "letak": "atas",
+   "foto": "output/2026-12-11-ramah-anak/edit/14-sorak-kerja-sama_feed.jpg",
+   "label": "Kerja sama",
+   "judul": "Sorak untuk tim sendiri",
+   "teks": "Keberanian tumbuh dari permainan kecil"
+  },
+  {
+   "tipe": "foto",
+   "letak": "atas",
+   "foto": "output/2026-12-11-ramah-anak/edit/15-spons-basah_feed.jpg",
+   "label": "Estafet spons",
+   "judul": "Basah sedikit, tawa banyak",
+   "teks": "Permainan air di halaman rumput"
+  },
+  {
+   "tipe": "foto",
+   "letak": "atas",
+   "foto": "output/2026-12-11-ramah-anak/edit/16-giliran-berlari_feed.jpg",
+   "label": "Giliran lari",
+   "judul": "Siap, ambil posisi, lari!",
+   "teks": "Satu per satu dapat giliran"
+  },
+  {
+   "tipe": "foto",
    "foto": "output/2026-12-11-ramah-anak/edit/05-bergandengan-tangan_feed.jpg",
    "label": "Taman luas",
    "judul": "Lapang dan teduh",
    "teks": "Cukup untuk senam dan berlarian"
+  },
+  {
+   "tipe": "foto",
+   "foto": "output/2026-12-11-ramah-anak/edit/17-lari-berpegangan_feed.jpg",
+   "label": "Kejar-kejaran",
+   "judul": "Berlari sambil berpegangan tangan",
+   "teks": "Bungalow SunaRi jadi latarnya"
+  },
+  {
+   "tipe": "foto",
+   "letak": "atas",
+   "foto": "output/2026-12-11-ramah-anak/edit/18-tertawa-bersama_feed.jpg",
+   "label": "Tawa bersama",
+   "judul": "Ada yang lucu, semua ikut tertawa",
+   "teks": "Hari ini milik mereka"
   },
   {
    "tipe": "foto",
@@ -93,6 +154,14 @@
    "label": "Teman baru",
    "judul": "Senyum yang dibawa pulang",
    "teks": "Cerita untuk ayah dan ibu di rumah"
+  },
+  {
+   "tipe": "foto",
+   "letak": "atas",
+   "foto": "output/2026-12-11-ramah-anak/edit/19-kembali-ke-pendopo_feed.jpg",
+   "label": "Waktunya istirahat",
+   "judul": "Kembali ke pendopo, menjemput tas",
+   "teks": "Hari yang panjang, hati yang penuh"
   },
   {
    "tipe": "foto",
