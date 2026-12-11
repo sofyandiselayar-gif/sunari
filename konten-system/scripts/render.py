@@ -1,7 +1,7 @@
 """Render carousel / story dari konten.json ke PNG (gaya: template/gaya.css).
 
 Tipe slide ("tipe"):
-  foto     : foto, label, judul, teks
+  foto     : foto, label, judul, teks, letak ("bawah" default | "atas")
   daftar   : judul, poin[ ], foto (opsional, diredupkan)
   harga    : judul, baris[[item, harga], ...], total, catatan, foto (opsional)
   kutipan  : kutipan, nama, foto
@@ -75,7 +75,12 @@ def bawah(fmt):
 def t_foto(s, fmt):
     lbl = f'<div class="label">{e(s["label"])}</div>' if s.get("label") else ""
     teks = f"<p>{e(s['teks'])}</p>" if s.get("teks") else ""
-    return (latar(s) + f'<div class="isi" style="bottom:{bawah(fmt)}px">{lbl}'
+    if s.get("letak") == "atas":  # teks di atas bila subjek foto ada di bawah
+        bg = latar(s).replace('<div class="gradasi"></div>', '<div class="gradasi" style="transform:scaleY(-1)"></div>')
+        pos = "top:340px" if fmt == "story" else "top:140px"
+    else:
+        bg, pos = latar(s), f"bottom:{bawah(fmt)}px"
+    return (bg + f'<div class="isi" style="{pos}">{lbl}'
             f'<h1 style="font-size:{ukuran_judul(s.get("judul"))}px">{e(s.get("judul"))}</h1>{teks}</div>')
 
 

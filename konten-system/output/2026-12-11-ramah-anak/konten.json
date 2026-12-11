@@ -1,0 +1,69 @@
+{
+ "format": "feed",
+ "logo": "../assets/logo-sunari-color-dark.png",
+ "slides": [
+  {
+   "tipe": "foto",
+   "foto": "output/2026-12-11-ramah-anak/edit/01-tas-anak-pendopo_feed.jpg",
+   "label": "Ramah anak",
+   "judul": "Tas-tas kecil ini ditinggal sebentar",
+   "teks": "Pemiliknya sedang sibuk bermain"
+  },
+  {
+   "tipe": "foto",
+   "foto": "output/2026-12-11-ramah-anak/edit/02-rombongan-tk-taman_feed.jpg",
+   "label": "Pagi di SunaRi",
+   "judul": "Satu TK datang untuk outbound",
+   "teks": "Taman langsung riuh dan ceria",
+   "letak": "atas"
+  },
+  {
+   "tipe": "foto",
+   "foto": "output/2026-12-11-ramah-anak/edit/03-senam-pagi-taman_feed.jpg",
+   "label": "Taman luas",
+   "judul": "Lapang dan teduh",
+   "teks": "Cukup untuk senam dan berlarian",
+   "letak": "atas"
+  },
+  {
+   "tipe": "foto",
+   "foto": "output/2026-12-11-ramah-anak/edit/04-pantai-landai_feed.jpg",
+   "label": "Pantai Sunari",
+   "judul": "Pantainya landai, aman untuk anak",
+   "teks": "Tetap didampingi orang tua, ya"
+  },
+  {
+   "tipe": "foto",
+   "foto": "output/2026-12-11-ramah-anak/edit/05-ayunan-raksasa_feed.jpg",
+   "label": "Gratis untuk tamu",
+   "judul": "Ayunan raksasa menjelang senja",
+   "teks": "Naik bergantian, dibantu staf"
+  },
+  {
+   "tipe": "foto",
+   "foto": "output/2026-12-11-ramah-anak/edit/06-family-lantai-atas_feed.jpg",
+   "label": "Family Superior",
+   "judul": "Satu rumah, dua lantai, semua bersama",
+   "teks": "Empat kasur di lantai atas"
+  },
+  {
+   "tipe": "daftar",
+   "foto": "output/2026-12-11-ramah-anak/edit/07-family-eksterior_feed.jpg",
+   "judul": "Kenapa keluarga betah di SunaRi",
+   "poin": [
+    "Pantai Sunari yang landai",
+    "Taman luas yang teduh",
+    "Ayunan raksasa, gratis",
+    "Bungalow keluarga untuk 6 orang",
+    "Resto buka 07.00–21.00"
+   ]
+  },
+  {
+   "tipe": "cta",
+   "foto": "output/2026-12-11-ramah-anak/edit/08-taman-view-laut_feed.jpg",
+   "judul": "Liburan keluarga atau acara sekolah?",
+   "teks": "Tanya tanggal dan kamar dulu",
+   "tombol": "WhatsApp 0821-8903-3044"
+  }
+ ]
+}
