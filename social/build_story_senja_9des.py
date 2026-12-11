@@ -8,11 +8,11 @@ CSS = re.search(r'CSS = """(.*?)"""', (D / "build_story_senja_4des.py").read_tex
 TOP = 790  # tiap foto punya top sendiri: blok ditaruh di bidang tenang (langit/bayangan) agar subjek tidak tertutup
 SOFT = {"s5"}  # langit biru bersih: backdrop tipis, gelap pekat terlihat seperti noda
 S = [
- ("s1", "senja/121-matahari-pelepah-tamu-jalan-9des-1802.jpg", "18.02", .5, "Ide foto", "Pelepah jadi", "bingkai blur.", "zoom 5x, pelepah dekat lensa, ketuk matahari", 300),
- ("s2", "senja/122-bingkai-dahan-tamu-meja-matahari-9des-1804.jpg", "18.04", .62, "Ide foto", "Senja dari", "balik dahan.", "zoom 3x, dahan di tepi, tamu jadi siluet", 300),
- ("s3", "senja/123-awan-jingga-kayak-kecil-pulau-9des-1814.jpg", "18.14", .5, "Ide foto", "Awan menyala,", "kayak mungil.", "zoom 5x, kayak kecil di sepertiga bawah", 1550),
+ ("s1", "senja/121-matahari-pelepah-tamu-jalan-9des-1802.jpg", "18.02", .5, "Ide foto", "Pelepah jadi", "bingkai blur.", "zoom 5x, pelepah dekat lensa lalu ketuk matahari", 300),
+ ("s2", "senja/122-bingkai-dahan-tamu-meja-matahari-9des-1804.jpg", "18.04", .62, "Ide foto", "Senja dari", "balik dahan.", "zoom 3x dari bawah pohon, biarkan tamu jadi siluet", 300),
+ ("s3", "senja/123-awan-jingga-kayak-kecil-pulau-9des-1814.jpg", "18.14", .5, "Ide foto", "Awan menyala,", "kayak mungil.", "zoom 5x, taruh kayak di sepertiga bawah", 1550),
  ("s4", "senja/124-kayak-pendayung-bawah-daun-9des-1814.jpg", "18.14", .5, "Ide foto", "Kayak di", "bawah daun.", "zoom 5x, sisakan daun gelap di atas frame", 1500),
- ("s5", "senja/125-kelapa-siluet-pergola-lampu-9des-1829.jpg", "18.29", .5, "Ide foto", "Siluet kelapa,", "lampu hangat.", "lensa 1x, ketuk langit terang, rumput biarkan gelap", 1350),
+ ("s5", "senja/125-kelapa-siluet-pergola-lampu-9des-1829.jpg", "18.29", .5, "Ide foto", "Tunggu lampu", "menyala.", "lensa 1x, ketuk langit terang agar rumput tetap gelap", 1350),
 ]
 html = ['<!doctype html><html lang="id"><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,400&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet"><style>' + CSS + '.rg{height:400px;background:radial-gradient(ellipse 66% 46% at 50% 50%,rgba(30,13,3,.5),rgba(30,13,3,0))}.vt{height:240px;background:linear-gradient(180deg,rgba(30,13,3,.32),rgba(30,13,3,0))}.vb{height:300px;background:linear-gradient(0deg,rgba(30,13,3,.5),rgba(30,13,3,0))}\n.rg.soft{height:380px;background:radial-gradient(ellipse 60% 45% at 50% 50%,rgba(30,13,3,.45),rgba(30,13,3,0))}</style></head><body>']
 for sid, src, t, cx, k, b, i, sm, top in S:
