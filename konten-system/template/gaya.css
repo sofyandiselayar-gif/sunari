@@ -22,11 +22,12 @@ body { position: relative; font-family: var(--font-isi); color: var(--terang); b
 .gradasi { position: absolute; inset: 0;
   background: linear-gradient(180deg, rgba(90,62,49,.55) 0%, rgba(90,62,49,0) 35%, rgba(90,62,49,0) 50%, rgba(90,62,49,.88) 100%); }
 .redup { position: absolute; inset: 0; background: rgba(90,62,49,.62); }
+.gradasi { opacity: var(--gradasi, 1); }  /* .redup (daftar/cta) tetap pekat agar teks terbaca */
 .isi { position: absolute; left: 80px; right: 80px; display: flex; flex-direction: column; gap: 28px; }
 .label { align-self: flex-start; background: var(--aksen); color: var(--gelap); font-weight: 700; font-size: 30px;
   letter-spacing: 2px; text-transform: uppercase; padding: 10px 22px; border-radius: 40px; }
 h1 { font-family: var(--font-judul); font-weight: 400; font-variant-numeric: lining-nums; line-height: 1.08; text-shadow: 0 4px 24px rgba(0,0,0,.35); }
-p { font-size: 40px; line-height: 1.35; opacity: .95; }
+p { font-size: 40px; line-height: 1.35; opacity: .95; text-shadow: 0 2px 14px rgba(0,0,0,.45); }
 .nomor { position: absolute; top: 70px; right: 80px; font-size: 30px; font-weight: 600;
   background: rgba(0,0,0,.35); padding: 8px 20px; border-radius: 30px; }
 .geser { position: absolute; top: 70px; left: 80px; font-size: 30px; font-weight: 600; }

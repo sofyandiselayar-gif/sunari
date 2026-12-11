@@ -6,7 +6,7 @@ Contoh:
 import argparse
 from pathlib import Path
 
-from PIL import Image, ImageEnhance, ImageOps
+from PIL import ImageFilter, Image, ImageEnhance, ImageOps
 
 FORMAT = {"feed": (1080, 1350), "story": (1080, 1920)}
 
@@ -79,6 +79,8 @@ def main():
     ap.add_argument("--logo", help="mis. ../assets/logo-sunari-color-dark.png (hanya foto lepasan)")
     ap.add_argument("--fokus", default="0.5,0.5", help="titik fokus crop x,y (0-1), default tengah")
     ap.add_argument("--kekuatan", type=float, default=1.0, help="0-1.5, default 1.0")
+    ap.add_argument("--hd", action="store_true", help="simpan 2x (2160 lebar) agar render --ig tetap tajam")
+    ap.add_argument("--tajam", type=float, default=0, help="unsharp mask setelah resize, 0-2 (mis. 1.0)")
     a = ap.parse_args()
 
     masuk, keluar = Path(a.masuk), Path(a.keluar)
@@ -97,11 +99,14 @@ def main():
         img = ImageOps.exif_transpose(Image.open(f)).convert("RGB")
         img = koreksi(img, PRESET[a.preset], a.kekuatan)
         for fmt in formats:
-            out = img if fmt == "asli" else ImageOps.fit(img, FORMAT[fmt], Image.LANCZOS, centering=(fx, fy))
+            ukuran = tuple(v * (2 if a.hd else 1) for v in FORMAT.get(fmt, (0, 0)))
+            out = img if fmt == "asli" else ImageOps.fit(img, ukuran, Image.LANCZOS, centering=(fx, fy))
+            if a.tajam > 0:  # pertajam di ukuran akhir: detail tidak hilang saat diperkecil
+                out = out.filter(ImageFilter.UnsharpMask(radius=1.4, percent=int(90 * a.tajam), threshold=2))
             if logo:
                 out = pasang_logo(out, logo)
             tujuan = keluar / f"{f.stem}_{fmt}.jpg"
-            out.save(tujuan, "JPEG", quality=92, optimize=True, progressive=True)
+            out.save(tujuan, "JPEG", quality=95, subsampling=0, optimize=True, progressive=True)
             print("✓", tujuan)
     print(f"Selesai: {len(files)} foto x {len(formats)} format")
 

@@ -49,7 +49,7 @@
   {
    "tipe": "foto",
    "letak": "atas",
-   "foto": "output/2026-12-11-ramah-anak/edit/07-antre-ceria_feed.jpg",
+   "foto": "output/2026-12-11-ramah-anak/edit/07-terima-kasih_feed.jpg",
    "label": "Dari kami di SunaRi",
    "judul": "Terima kasih, TKIT Annida!",
    "teks": "Untuk adik-adik dan ibu guru"
@@ -80,5 +80,6 @@
    "teks": "Tanya tanggal dan kamar dulu",
    "tombol": "WhatsApp 0821-8903-3044"
   }
- ]
+ ],
+ "gradasi": 0.5
 }

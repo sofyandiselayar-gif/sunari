@@ -34,7 +34,8 @@ induk (brand, assets, social, dll.) hanya dibaca.
 ## Alat
 - scripts/seleksi_foto.py → ketajaman/eksposur/warna, buang burst mirip, lembar kontak.
   Mode `--senja` untuk foto golden hour/siluet (jangan dibuang karena "gelap").
-- scripts/edit_foto.py → koreksi warna, crop feed/story, logo (massal)
+- scripts/edit_foto.py → koreksi warna, crop feed/story, logo (massal). Untuk hasil paling tajam
+  di IG pakai `--hd --tajam 1.0` (foto 2x + unsharp mask setelah resize)
 - scripts/render.py    → carousel/story PNG; 9 tipe slide (termasuk jam & kalender); gaya di template/gaya.css
 - scripts/reels.py     → Reels 9:16 MP4 dari klip video + foto, teks hook, audio, cover
 - scripts/lint.py      → periksa konten.json + caption.txt terhadap aturan brand

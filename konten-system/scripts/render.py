@@ -17,6 +17,7 @@ Contoh konten.json:
 {
   "format": "feed",                 # feed 1080x1350 | story 1080x1920
   "logo": "brand/logo.png",         # opsional, tampil di slide terakhir
+  "gradasi": 0.6,                   # opsional, 0-1: kurangi lapisan gelap di belakang teks
   "slides": [
     {"tipe": "foto", "foto": "output/x/pantai_feed.jpg", "label": "Hidden gem",
      "judul": "Jam berapa senja di Selayar?", "teks": "Tebak dulu sebelum geser"},
@@ -173,6 +174,9 @@ TIPE = {"jam": t_jam, "kalender": t_kalender, "foto": t_foto, "daftar": t_daftar
         "kuis": t_kuis, "banding": t_banding}
 
 
+GRADASI = 1.0  # kepekatan gradasi slide foto (peredup daftar/cta tetap); diatur "gradasi" di konten.json (0-1)
+
+
 def halaman(s, i, total, fmt, logo):
     w, h = UKURAN[fmt]
     tipe = s.get("tipe", "foto")
@@ -190,7 +194,7 @@ def halaman(s, i, total, fmt, logo):
         tubuh += f'<img class="logo" src="{uri(logo)}">'
     css = (AKAR / "template" / "gaya.css").resolve().as_uri()
     return (f'<!DOCTYPE html><html lang="id"><head><meta charset="utf-8">'
-            f'<link rel="stylesheet" href="{css}"><style>:root{{--w:{w}px;--h:{h}px}}</style></head>'
+            f'<link rel="stylesheet" href="{css}"><style>:root{{--w:{w}px;--h:{h}px;--gradasi:{GRADASI}}}</style></head>'
             f'<body class="{fmt}">{tubuh}</body></html>')
 
 
@@ -202,6 +206,8 @@ def main():
     jalur = Path(args[0])
     data = json.loads(jalur.read_text(encoding="utf-8"))
     fmt = data.get("format", "feed")
+    global GRADASI
+    GRADASI = float(data.get("gradasi", 1.0))
     w, h = UKURAN[fmt]
     slides, keluar = data["slides"], jalur.parent
 
