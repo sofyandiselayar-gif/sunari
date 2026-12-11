@@ -8,7 +8,7 @@ CSS = re.search(r'CSS = """(.*?)"""', (D / "build_story_senja_4des.py").read_tex
 TOP = 790  # tiap foto punya top sendiri: blok ditaruh di bidang tenang (langit/bayangan) agar subjek tidak tertutup
 SOFT = {"s5"}  # langit biru bersih: backdrop tipis, gelap pekat terlihat seperti noda
 S = [
- ("s1", "senja/121-matahari-pelepah-tamu-jalan-9des-1802.jpg", "18.02", .5, "Ide foto", "Pelepah jadi", "bingkai blur.", "zoom 5x, pelepah dekat lensa lalu ketuk matahari", 300),
+ ("s1", "senja/121-matahari-pelepah-tamu-jalan-9des-1802.jpg", "18.02", .5, "Ide foto", "Daun kelapa", "jadi bingkai.", "zoom 5x, daun dekat lensa lalu ketuk matahari", 300),
  ("s2", "senja/122-bingkai-dahan-tamu-meja-matahari-9des-1804.jpg", "18.04", .62, "Ide foto", "Senja dari", "balik dahan.", "zoom 3x dari bawah pohon, biarkan tamu jadi siluet", 300),
  ("s3", "senja/123-awan-jingga-kayak-kecil-pulau-9des-1814.jpg", "18.14", .5, "Ide foto", "Awan menyala,", "kayak mungil.", "zoom 5x, taruh kayak di sepertiga bawah", 1550),
  ("s4", "senja/124-kayak-pendayung-bawah-daun-9des-1814.jpg", "18.14", .5, "Ide foto", "Kayak di", "bawah daun.", "zoom 5x, sisakan daun gelap di atas frame", 1500),
