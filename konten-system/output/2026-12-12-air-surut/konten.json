@@ -1,0 +1,17 @@
+{
+ "format": "feed",
+ "logo": "../assets/logo-sunari-color-dark.png",
+ "tajam_akhir": 0.8,
+ "slides": [
+  {"tipe": "foto", "foto": "output/2026-12-12-air-surut/edit/01-cermin-pagi_feed.jpg", "label": "Pagi di depan SunaRi", "judul": "Saat air surut, laut jadi cermin", "teks": "Cukup turun dari pantai"},
+  {"tipe": "foto", "foto": "output/2026-12-12-air-surut/edit/02-langit-di-laut_feed.jpg", "label": "Air surut", "judul": "Langit turun ke laut", "teks": "Lamun terlihat jelas dari permukaan"},
+  {"tipe": "foto", "letak": "atas", "foto": "output/2026-12-12-air-surut/edit/03-air-sebetis_feed.jpg", "label": "Jalan di air dangkal", "judul": "Airnya hanya sebatas betis", "teks": "Pelan-pelan, sambil lihat ke bawah"},
+  {"tipe": "foto", "letak": "atas", "foto": "output/2026-12-12-air-surut/edit/04-bintang-biru_feed.jpg", "label": "Temuan pertama", "judul": "Bintang laut biru di antara lamun", "teks": "Cukup dilihat, biarkan di tempatnya"},
+  {"tipe": "foto", "letak": "atas", "foto": "output/2026-12-12-air-surut/edit/05-bintang-oranye_feed.jpg", "label": "Temuan kedua", "judul": "Oranye, bertotol cokelat", "teks": "Seperti kue cokelat chip di atas pasir"},
+  {"tipe": "foto", "letak": "atas", "foto": "output/2026-12-12-air-surut/edit/06-ikan-badut_feed.jpg", "label": "Coba cari", "judul": "Ada ikan badut di anemon ini", "teks": "Kecil, oranye, bersembunyi di tentakel"},
+  {"tipe": "foto", "letak": "atas", "foto": "output/2026-12-12-air-surut/edit/07-kima-biru_feed.jpg", "label": "Kima biru", "judul": "Menempel di karang, bersinar biru", "teks": "Kima dilindungi, jangan disentuh atau diambil"},
+  {"tipe": "foto", "letak": "atas", "foto": "output/2026-12-12-air-surut/edit/08-cangkang-totol_feed.jpg", "label": "Cangkang bertotol", "judul": "Foto boleh, bawa pulang jangan", "teks": "Biar tetap ada untuk tamu berikutnya"},
+  {"tipe": "daftar", "foto": "output/2026-12-12-air-surut/edit/09-bayangan-pagi_feed.jpg", "judul": "Sebelum jalan saat air surut", "poin": ["Cek jadwal pasang surut dulu", "Pakai alas kaki air", "Hindari karang dan bulu babi", "Jangan ambil biota laut", "Kembali sebelum air naik"]},
+  {"tipe": "cta", "foto": "output/2026-12-12-air-surut/edit/10-garis-pantai_feed.jpg", "judul": "Simpan untuk liburanmu", "teks": "Tag orang yang mau kamu ajak jalan pagi", "tombol": "WhatsApp 0821-8903-3044"}
+ ]
+}
