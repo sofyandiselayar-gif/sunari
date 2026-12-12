@@ -1,6 +1,7 @@
 <!doctype html><html lang="id"><head><meta charset="utf-8">
-<!-- Story "Cuaca Hari Ini" Pantai SunaRi, Sabtu 12 Des 2026.
-     Data: Google Cuaca, Kab. Kepulauan Selayar (dicatat sekitar 14.30 WITA). Jam senja: kalender senja Desember. -->
+<!-- Story "Prediksi cuaca hari ini" area SunaRi Beach Resort Selayar, Sabtu 12 Des 2026. 1080x1920.
+     Zona aman IG Story: semua teks di antara y=250 dan y=1580 (atas: nama akun, bawah: kolom balas).
+     Data: Google Cuaca, Kab. Kepulauan Selayar (±14.30 WITA). Jam senja: kalender senja Desember. -->
 <style>
 @font-face{font-family:Judul;src:url("../../konten-system/brand/fonts/playfair-display-latin-400-normal.woff2")}
 @font-face{font-family:Judul;font-style:italic;src:url("../../konten-system/brand/fonts/playfair-display-latin-400-italic.woff2")}
@@ -11,34 +12,35 @@
 :root{--drift:#A67C64;--coral:#FF8A5C;--gold:#FDB15D;--ocean:#7BA7B6;--sand:#E6C89B;--cream:#FBF4EC;--deep:#5A3E31}
 *{margin:0;padding:0;box-sizing:border-box}
 body{width:1080px;height:1920px;overflow:hidden;background:var(--cream);font-family:Isi,sans-serif;color:var(--deep);position:relative}
-.foto{position:absolute;left:0;right:0;top:0;height:760px;background:url("../../assets/photos/graded/pantai__05-kursi-santai-dan-kayak.jpg") center 38%/cover}
-.foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(45,30,22,.55) 0%,rgba(45,30,22,.35) 25%,rgba(45,30,22,.45) 45%,rgba(45,30,22,.5) 65%,rgba(45,30,22,.8) 100%)}
-.logo{position:absolute;top:110px;left:64px;width:230px;z-index:2}
-.kicker{position:absolute;top:150px;right:64px;z-index:2;color:var(--cream);font-weight:700;font-size:22px;letter-spacing:6px;text-align:right;line-height:1.7}
-.hero{position:absolute;left:64px;right:64px;top:290px;z-index:2;color:var(--cream)}
-.suhu{display:flex;align-items:flex-start;gap:26px}
-.suhu b{font-family:Judul;font-weight:400;font-size:170px;line-height:.85;font-variant-numeric:lining-nums;text-shadow:0 2px 18px rgba(0,0,0,.35)}
-.suhu .ket{padding-top:22px;font-size:34px;line-height:1.4;text-shadow:0 1px 8px rgba(0,0,0,.5)}
-.suhu .ket strong{display:block;font-family:Judul;font-style:italic;font-weight:400;font-size:58px;color:var(--gold);line-height:1.1}
-.hero p{margin-top:34px;font-size:33px;line-height:1.45;text-shadow:0 1px 8px rgba(0,0,0,.55);max-width:900px}
-.judul{margin-bottom:26px;text-shadow:0 1px 10px rgba(0,0,0,.55)}
-.judul b{display:block;font-family:Judul;font-weight:400;font-size:62px;line-height:1.1}
+.foto{position:absolute;left:0;right:0;top:0;height:700px;background:url("../../assets/photos/graded/pantai__05-kursi-santai-dan-kayak.jpg") center 40%/cover}
+.foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(45,30,22,.5) 0%,rgba(45,30,22,.45) 40%,rgba(45,30,22,.55) 70%,rgba(45,30,22,.8) 100%)}
+.atas{position:absolute;top:262px;left:64px;right:64px;display:flex;justify-content:space-between;align-items:center;z-index:2}
+.atas img{width:210px}
+.atas div{color:var(--cream);font-weight:700;font-size:22px;letter-spacing:5px;text-align:right;line-height:1.6;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.hero{position:absolute;left:64px;right:64px;top:390px;z-index:2;color:var(--cream)}
+.judul{text-shadow:0 1px 10px rgba(0,0,0,.55)}
+.judul b{display:block;font-family:Judul;font-weight:400;font-size:64px;line-height:1.05}
 .judul span{display:block;margin-top:10px;font-weight:700;font-size:24px;letter-spacing:5px;color:var(--gold)}
-.panel{position:absolute;left:0;right:0;top:760px;bottom:0;padding:40px 64px 0}
-h2{font-weight:700;font-size:22px;letter-spacing:6px;color:var(--drift);margin-bottom:18px;display:flex;justify-content:space-between}
+.suhu{display:flex;align-items:center;gap:30px;margin-top:22px}
+.suhu b{font-family:Judul;font-weight:400;font-size:150px;line-height:.9;font-variant-numeric:lining-nums;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.suhu .ket{font-size:30px;line-height:1.35;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.suhu .ket strong{display:block;font-family:Judul;font-style:italic;font-weight:400;font-size:52px;color:var(--gold);line-height:1.1}
+.panel{position:absolute;left:64px;right:64px;top:728px}
+h2{font-weight:700;font-size:21px;letter-spacing:6px;color:var(--drift);margin-bottom:16px;display:flex;justify-content:space-between}
 h2 span{letter-spacing:2px;font-weight:600}
-.list{display:flex;flex-direction:column;gap:16px}
-.row{display:grid;grid-template-columns:150px 80px 1fr 110px 120px;align-items:center;background:#fff;border-radius:26px;padding:22px 32px;box-shadow:0 2px 10px rgba(90,62,49,.06)}
-.row .t{font-size:30px;font-weight:700}
-.row svg{width:66px;height:66px}
-.row .k{font-size:29px;padding-left:18px}
-.row .d{font-family:Judul;font-size:50px;font-variant-numeric:lining-nums;text-align:right}
-.row .p{font-size:24px;font-weight:600;color:var(--ocean);text-align:right}
+.list{display:flex;flex-direction:column;gap:12px}
+.row{display:grid;grid-template-columns:140px 76px 1fr 110px 110px;align-items:center;height:90px;background:#fff;border-radius:24px;padding:0 30px;box-shadow:0 2px 10px rgba(90,62,49,.07)}
+.row .t{font-size:29px;font-weight:700}
+.row svg{width:62px;height:62px}
+.row .k{font-size:29px;padding-left:16px;line-height:1.15}
+.row .k small{display:block;font-size:21px;font-weight:600;margin-top:4px}
+.row .d{font-family:Judul;font-size:48px;font-variant-numeric:lining-nums;text-align:right}
+.row .p{font-size:23px;font-weight:600;color:var(--ocean);text-align:right}
 .row.senja{background:linear-gradient(90deg,var(--gold),var(--coral));color:#fff}
-.row.senja .p{color:#fff}
-.row.senja .k b{font-weight:700}
-.kaki{position:absolute;left:64px;right:64px;bottom:110px;border-top:2px solid rgba(166,124,100,.3);padding-top:24px;display:flex;justify-content:space-between;font-weight:700;font-size:20px;letter-spacing:4px;color:var(--drift)}
-.sumber{position:absolute;left:64px;right:64px;bottom:180px;font-size:20px;color:var(--drift);opacity:.85}
+.inti{margin-top:26px;font-size:28px;line-height:1.4}
+.inti b{color:var(--coral)}
+.sumber{margin-top:18px;font-size:19px;color:var(--drift);opacity:.85}
+.kaki{margin-top:18px;border-top:2px solid rgba(166,124,100,.3);padding-top:18px;display:flex;justify-content:space-between;font-weight:700;font-size:19px;letter-spacing:4px;color:var(--drift)}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><defs>
  <g id="awan"><path d="M18 46h30a11 11 0 0 0 0-22 15 15 0 0 0-29-3A12 12 0 0 0 18 46z" fill="currentColor"/></g>
@@ -48,30 +50,24 @@ h2 span{letter-spacing:2px;font-weight:600}
  <symbol id="badai" viewBox="0 0 64 64"><use href="#awan" color="#A67C64"/><path d="M34 46l-8 10h8l-5 8 12-12h-8l5-6z" fill="#FDB15D"/><path d="M18 52l-3 7M48 52l-3 7" stroke="#7BA7B6" stroke-width="4" stroke-linecap="round"/></symbol>
  <symbol id="sunset" viewBox="0 0 64 64"><circle cx="32" cy="40" r="16" fill="#FF8A5C"/><rect x="0" y="40" width="64" height="24" fill="#E6C89B"/><g stroke="#5A3E31" stroke-width="3.5" stroke-linecap="round"><path d="M6 44h52M14 52h36M22 59h20"/></g></symbol>
 </defs></svg>
-
 <div class="foto"></div>
-<img class="logo" src="../../assets/logo-sunari-color-dark.png" alt="SunaRi">
-<div class="kicker">SABTU<br>12 DES 2026</div>
-
+<div class="atas"><img src="../../assets/logo-sunari-color-dark.png" alt="SunaRi"><div>SABTU<br>12 DES 2026</div></div>
 <div class="hero">
  <div class="judul"><b>Prediksi cuaca hari ini</b><span>AREA SUNARI BEACH RESORT SELAYAR</span></div>
- <div class="suhu"><b>29°</b>
-  <div class="ket"><strong>Hujan ringan</strong>terasa seperti 34°<br>hari ini 30° / 28°</div></div>
- <p>Gerimis reda pukul 16.00, lalu cerah berawan.<br>Senja hari ini masih berpeluang terlihat.</p>
+ <div class="suhu"><b>29°</b><div class="ket"><strong>Hujan ringan</strong>terasa seperti 34° · hari ini 30°/28°</div></div>
 </div>
-
 <div class="panel">
- <h2>HARI INI, JAM DEMI JAM <span>WITA</span></h2>
+ <h2>JAM DEMI JAM <span>WITA</span></h2>
  <div class="list">
   <div class="row"><div class="t">Kini</div><svg><use href="#hujan"/></svg><div class="k">Hujan ringan</div><div class="p">💧50%</div><div class="d">29°</div></div>
   <div class="row"><div class="t">15.00</div><svg><use href="#hujan"/></svg><div class="k">Hujan ringan</div><div class="p">💧40%</div><div class="d">29°</div></div>
   <div class="row"><div class="t">16.00</div><svg><use href="#cerah"/></svg><div class="k">Cerah berawan</div><div class="p"></div><div class="d">29°</div></div>
   <div class="row"><div class="t">17.00</div><svg><use href="#cerah"/></svg><div class="k">Cerah berawan</div><div class="p"></div><div class="d">29°</div></div>
-  <div class="row senja"><div class="t">18.00</div><svg><use href="#cerah"/></svg><div class="k">Senja <b>18.06</b><br><small style="font-size:22px;font-weight:600">golden hour mulai ±17.25</small></div><div class="p"></div><div class="d">29°</div></div>
+  <div class="row senja"><div class="t">18.00</div><svg><use href="#cerah"/></svg><div class="k">Senja <b>18.06</b><small>golden hour mulai ±17.25</small></div><div class="p"></div><div class="d">29°</div></div>
   <div class="row"><div class="t">19.00</div><svg><use href="#malam"/></svg><div class="k">Cerah berawan</div><div class="p"></div><div class="d">28°</div></div>
  </div>
+ <p class="inti">Gerimis reda pukul 16.00, lalu cerah berawan. <b>Senja hari ini masih berpeluang terlihat.</b></p>
+ <p class="sumber">Data: Google Cuaca, Kab. Kepulauan Selayar, ±14.30 WITA. Prakiraan dapat berubah.</p>
+ <div class="kaki"><span>PANTAI SUNARI · SELAYAR</span><span>#SUNARISUNSETMOMENT</span></div>
 </div>
-
-<div class="sumber">Data: Google Cuaca, Kab. Kepulauan Selayar, ±14.30 WITA. Prakiraan dapat berubah sewaktu-waktu.</div>
-<div class="kaki"><span>PANTAI SUNARI · SELAYAR</span><span>#SUNARISUNSETMOMENT</span></div>
 </body></html>
