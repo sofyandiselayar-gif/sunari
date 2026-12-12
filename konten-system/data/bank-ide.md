@@ -13,7 +13,7 @@ IDE-005 | Dari Laut ke Meja Bajoy (behind-the-scenes #40) | Cerita manusia | Ree
 IDE-007 | Ajak Teman, Senja Lebih Seru (two-sided referral #137) | Promo & musiman | Story + carousel | 33* | perbaiki | hadiah belum diputuskan pemilik
 IDE-008 | Kalender Senja Januari–Desember: jam matahari terbenam per bulan (permintaan pemilik) | Senja & suasana | Carousel 15 slide (12 slide bulan bisa diposting terpisah) | – | diproduksi | senja/15,28,74,35,39,65,11,14,73,31,41,19,70,66,75
 IDE-009 | SunaRi ramah anak: tas kecil di pendopo, outbound TK, pantai landai, bungalow keluarga (permintaan pemilik) | Keluarga | Carousel 20 slide (sampul kolase) + Story 20 frame | – | diproduksi | foto unggahan pemilik (izin wajah: data/izin.md), pantai/04, family/01, taman/05
-IDE-010 | Aktivitas di depan resort saat air surut: laut cermin, bintang laut, ikan badut, kima, tips aman | Pengalaman di resort | Carousel 23 slide (sampul kolase) | – | diproduksi | foto unggahan pemilik 2026-12-12 (tanpa wajah; d07624de dipotong di bawah wajah)
+IDE-010 | Aktivitas di depan resort saat air surut: laut cermin, bintang laut, ikan badut, kima, tips aman | Pengalaman di resort | Carousel 20 slide (sampul kolase, 2 slide dua foto) | – | diproduksi | foto unggahan pemilik 2026-12-12 (tanpa wajah; d07624de dipotong di bawah wajah)
 
 *skor perkiraan (rubrik sistem/skor-viral.md); belum dinilai agen kritikus, data performa masih kosong.
 

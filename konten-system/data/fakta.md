@@ -51,7 +51,7 @@ Tulis sumber & tanggal verifikasi. Tanda [ISI] = belum diketahui, tanyakan sebel
 - Kima dilindungi: jangan disentuh atau diambil.
 - Panduan jalan saat air surut (dari pemilik, 2026-12-12): turun ±1–2 jam sebelum air paling surut, pulang sebelum air naik.
   Bawa: sepatu karang bersol tebal (jangan nyeker/sandal jepit), sarung tangan tebal, tongkat untuk menusuk dasar, ember/keranjang
-  berlubang + pisau kecil/sekop, topi, baju lengan panjang, sunscreen, air minum, HP di kantong anti air, senter, P3K, termos air panas, teman.
+  berlubang + pisau kecil/sekop, topi, baju lengan panjang, sunscreen, air minum, HP di kantong anti air, teman.
   Hindari: siput kerucut (sengatan bisa mematikan), gurita cincin biru, ikan batu & lepu (seret kaki pelan), bulu babi, karang tajam,
   ubur-ubur, memasukkan tangan ke lubang/celah batu, tepi tubir (apalagi saat air naik), menginjak karang hidup, mengambil kerang kecil,
   makan kerang mati/berbau.

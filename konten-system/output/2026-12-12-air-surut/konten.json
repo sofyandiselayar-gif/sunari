@@ -12,11 +12,11 @@
     "Pantai"
    ],
    "label": "Air surut",
-   "judul": "Laut jadi cermin",
-   "judul_miring": "di depan SunaRi",
+   "judul": "Laut mundur,",
+   "judul_miring": "dunia kecil muncul",
    "tag": [
-    "Pagi hari",
-    "Selayar"
+    "Depan SunaRi",
+    "Pagi hari"
    ],
    "lokasi": "Pantai Sunari",
    "utama": {
@@ -57,14 +57,7 @@
    "foto": "output/2026-12-12-air-surut/edit/01-cermin-pagi_feed.jpg",
    "label": "Pagi di depan SunaRi",
    "judul": "Saat air surut, laut jadi cermin",
-   "teks": "Cukup turun dari pantai"
-  },
-  {
-   "tipe": "foto",
-   "foto": "output/2026-12-12-air-surut/edit/02-langit-di-laut_feed.jpg",
-   "label": "Air surut",
-   "judul": "Langit turun ke laut",
-   "teks": "Lamun terlihat jelas dari permukaan"
+   "teks": "Di bawahnya, banyak yang menunggu ditemukan"
   },
   {
    "tipe": "foto",
@@ -122,35 +115,27 @@
    "letak": "atas"
   },
   {
-   "tipe": "foto",
-   "letak": "atas",
-   "foto": "output/2026-12-12-air-surut/edit/07-kima-biru_feed.jpg",
-   "label": "Kima biru",
-   "judul": "Menempel di karang, bersinar biru",
-   "teks": "Kima dilindungi, jangan disentuh atau diambil"
+   "tipe": "banding",
+   "foto_atas": "output/2026-12-12-air-surut/edit/07-kima-biru_feed.jpg",
+   "foto_bawah": "output/2026-12-12-air-surut/edit/11b-kima-cokelat-banding_asli.jpg",
+   "tag_atas": "Kima biru",
+   "tag_bawah": "Kima cokelat",
+   "judul": "Dilindungi, jangan diambil"
   },
   {
-   "tipe": "foto",
-   "foto": "output/2026-12-12-air-surut/edit/11-kima-cokelat_feed.jpg",
-   "label": "Kima kedua",
-   "judul": "Yang ini cokelat keemasan",
-   "teks": "Tiap kima punya corak sendiri",
-   "letak": "atas"
-  },
-  {
-   "tipe": "foto",
-   "letak": "atas",
-   "foto": "output/2026-12-12-air-surut/edit/08-cangkang-totol_feed.jpg",
-   "label": "Cangkang bertotol",
-   "judul": "Yang ini cukup difoto",
-   "teks": "Biar tetap ada untuk tamu berikutnya"
+   "tipe": "banding",
+   "foto_atas": "output/2026-12-12-air-surut/edit/08-cangkang-totol_feed.jpg",
+   "foto_bawah": "output/2026-12-12-air-surut/edit/15-bulat-berbulu_feed.jpg",
+   "tag_atas": "Cangkang bertotol",
+   "tag_bawah": "Bulat berbulu halus",
+   "judul": "Cukup difoto, biarkan di sana"
   },
   {
    "tipe": "foto",
    "foto": "output/2026-12-12-air-surut/edit/12-siput-gonggong_feed.jpg",
-   "label": "Gempang",
-   "judul": "Kerang laut, gempang kata orang Selayar",
-   "teks": "Enak dimasak, boleh dibawa pulang",
+   "label": "Bisa dibawa pulang",
+   "judul": "Gempang, kerang laut kata orang Selayar",
+   "teks": "Enak dimasak",
    "letak": "atas"
   },
   {
@@ -165,24 +150,16 @@
    "tipe": "foto",
    "letak": "atas",
    "foto": "output/2026-12-12-air-surut/edit/19-bulu-babi-hitam_feed.jpg",
-   "label": "Hati-hati",
-   "judul": "Ini bulu babi, durinya tajam",
+   "label": "Tapi awas",
+   "judul": "Yang ini bulu babi, durinya tajam",
    "teks": "Lihat dulu sebelum melangkah"
   },
   {
    "tipe": "foto",
-   "foto": "output/2026-12-12-air-surut/edit/15-bulat-berbulu_feed.jpg",
-   "label": "Jangan disentuh",
-   "judul": "Bulat dan berbulu halus",
-   "teks": "Yang tampak lembut belum tentu aman dipegang",
-   "letak": "atas"
-  },
-  {
-   "tipe": "foto",
    "foto": "output/2026-12-12-air-surut/edit/17-pelan-pelan_feed.jpg",
-   "label": "Pelan-pelan saja",
+   "label": "Mau coba?",
    "judul": "Tidak perlu jauh, tidak perlu buru-buru",
-   "teks": "Pagi di sini berjalan santai",
+   "teks": "Siapkan dulu bekalnya",
    "letak": "atas"
   },
   {
@@ -204,9 +181,8 @@
    "judul": "Bawa juga",
    "poin": [
     "Topi, baju lengan panjang, sunscreen",
-    "Air minum dan termos air panas",
-    "HP di kantong anti air, plus senter",
-    "Kotak P3K",
+    "Air minum",
+    "HP di kantong anti air",
     "Teman: jangan pergi sendirian"
    ],
    "gelap": 0.8
