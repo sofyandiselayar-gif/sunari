@@ -42,3 +42,10 @@ Tulis sumber & tanggal verifikasi. Tanda [ISI] = belum diketahui, tanyakan sebel
 ## Musim & momen
 - Musim ombak/angin & jadwal kapal: [ISI]
 - Ramadan/Lebaran/libur sekolah: [ISI tahun ini]
+
+## Air surut di depan resort (dari pemilik, 2026-12-12)
+- Saat air surut, tamu bisa jalan di air dangkal depan resort (foto pemilik 12 Des 2026, pagi 08.40–09.50).
+- Gempang (sebutan Selayar untuk kerang laut bercangkang merah muda, foto f1849f85): enak, boleh dibawa pulang dan dimakan.
+- Biota bulat berduri di foto dd5c53eb BUKAN bulu babi: enak, boleh dibawa pulang dan dimakan. Nama lokal: [ISI: tanyakan pemilik]
+- Bulu babi (hitam, duri panjang, foto e8bdd674) durinya tajam: hindari.
+- Kima dilindungi: jangan disentuh atau diambil.

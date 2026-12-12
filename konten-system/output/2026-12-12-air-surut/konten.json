@@ -142,24 +142,32 @@
    "letak": "atas",
    "foto": "output/2026-12-12-air-surut/edit/08-cangkang-totol_feed.jpg",
    "label": "Cangkang bertotol",
-   "judul": "Foto boleh, bawa pulang jangan",
+   "judul": "Yang ini cukup difoto",
    "teks": "Biar tetap ada untuk tamu berikutnya"
   },
   {
    "tipe": "foto",
    "foto": "output/2026-12-12-air-surut/edit/12-siput-gonggong_feed.jpg",
-   "label": "Siput laut",
-   "judul": "Merah muda di balik cangkang",
-   "teks": "Cantik di tempatnya, biarkan di sana",
+   "label": "Gempang",
+   "judul": "Kerang laut, gempang kata orang Selayar",
+   "teks": "Enak dimasak, boleh dibawa pulang",
    "letak": "atas"
   },
   {
    "tipe": "foto",
    "foto": "output/2026-12-12-air-surut/edit/14-bulu-babi_feed.jpg",
-   "label": "Hati-hati",
-   "judul": "Bulu babi, durinya tajam",
-   "teks": "Lihat dulu sebelum melangkah",
+   "label": "Bukan bulu babi",
+   "judul": "Bulat berduri, isinya enak",
+   "teks": "Boleh dibawa pulang untuk dimasak",
    "letak": "atas"
+  },
+  {
+   "tipe": "foto",
+   "letak": "atas",
+   "foto": "output/2026-12-12-air-surut/edit/19-bulu-babi-hitam_feed.jpg",
+   "label": "Hati-hati",
+   "judul": "Ini bulu babi, durinya tajam",
+   "teks": "Lihat dulu sebelum melangkah"
   },
   {
    "tipe": "foto",
@@ -180,22 +188,14 @@
   {
    "tipe": "daftar",
    "foto": "output/2026-12-12-air-surut/edit/09-bayangan-pagi_feed.jpg",
-   "judul": "Sebelum turun ke air",
+   "judul": "Tips jalan saat air surut",
    "poin": [
     "Cek jadwal pasang surut dulu",
     "Pakai alas kaki air",
-    "Ajak teman, jangan sendirian",
-    "Kembali sebelum air naik"
-   ]
-  },
-  {
-   "tipe": "daftar",
-   "judul": "Selama di air",
-   "poin": [
     "Hindari karang dan bulu babi",
-    "Foto boleh, sentuh jangan",
-    "Jangan ambil biota laut",
-    "Bawa pulang sampahmu"
+    "Kima dan bintang laut, biarkan",
+    "Ambil secukupnya untuk dimasak",
+    "Kembali sebelum air naik"
    ]
   },
   {
