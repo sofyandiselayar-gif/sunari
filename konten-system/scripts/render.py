@@ -2,7 +2,7 @@
 
 Tipe slide ("tipe"):
   foto     : foto, label, judul, teks, letak ("bawah" default | "atas"), polos (true: tanpa teks)
-  daftar   : judul, poin[ ], foto (opsional, diredupkan)
+  daftar   : judul, poin[ ], foto (opsional, diredupkan), gelap (0-1, opsional: foto ramai)
   harga    : judul, baris[[item, harga], ...], total, catatan, foto (opsional)
   kutipan  : kutipan, nama, foto
   kuis     : judul, pilihan[ ], foto
@@ -100,7 +100,12 @@ def t_foto(s, fmt):
 
 def t_daftar(s, fmt):
     poin = "".join(f"<li><b>{i}</b><span>{e(p)}</span></li>" for i, p in enumerate(s.get("poin", []), 1))
-    return (latar(s, redup=True).replace('class="redup"', 'class="redup redup-atas"') + f'<div class="isi" style="top:170px">'
+    bg = latar(s, redup=True).replace('class="redup"', 'class="redup redup-atas"')
+    if s.get("gelap") and s.get("foto"):  # foto ramai: lapisan atas lebih pekat, tetap memudar ke bawah
+        g, w = float(s["gelap"]), "45,30,22"
+        bg = bg.replace('class="redup redup-atas"', f'class="redup" style="background:linear-gradient(180deg, rgba({w},{g}) 0%, '
+                        f'rgba({w},{g * .95:.2f}) 52%, rgba({w},{g * .55:.2f}) 68%, rgba({w},0) 88%)"')
+    return (bg + f'<div class="isi" style="top:170px">'
             f'<h1 style="font-size:{ukuran_judul(s.get("judul"), 84)}px">{e(s.get("judul"))}</h1>'
             f'<ol class="poin">{poin}</ol></div>')
 
