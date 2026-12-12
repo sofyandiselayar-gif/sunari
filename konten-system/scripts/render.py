@@ -105,7 +105,7 @@ def t_daftar(s, fmt):
         g, w = float(s["gelap"]), "45,30,22"
         bg = bg.replace('class="redup redup-atas"', f'class="redup" style="background:linear-gradient(180deg, rgba({w},{g}) 0%, '
                         f'rgba({w},{g * .95:.2f}) 52%, rgba({w},{g * .55:.2f}) 68%, rgba({w},0) 88%)"')
-    return (bg + f'<div class="isi" style="top:170px">'
+    return (bg + f'<div class="isi" style="top:{300 if fmt == "story" else 170}px">'
             f'<h1 style="font-size:{ukuran_judul(s.get("judul"), 84)}px">{e(s.get("judul"))}</h1>'
             f'<ol class="poin">{poin}</ol></div>')
 
@@ -136,8 +136,8 @@ def t_kuis(s, fmt):
 def t_banding(s, fmt):
     return (f'<div class="separuh atas" style="background-image:url(\'{uri(s["foto_atas"])}\')"></div>'
             f'<div class="separuh bawah" style="background-image:url(\'{uri(s["foto_bawah"])}\')"></div>'
-            f'<div class="tag" style="top:60px">{e(s.get("tag_atas"))}</div>'
-            f'<div class="tag" style="bottom:60px">{e(s.get("tag_bawah"))}</div>'
+            f'<div class="tag" style="top:{270 if fmt == "story" else 60}px">{e(s.get("tag_atas"))}</div>'
+            f'<div class="tag" style="bottom:{360 if fmt == "story" else 60}px">{e(s.get("tag_bawah"))}</div>'
             '<div class="garis"></div>'
             + (f'<div class="judul-tengah">{e(s["judul"])}</div>' if s.get("judul") else ""))
 
