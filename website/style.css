@@ -71,9 +71,9 @@ em{font-style:italic;color:var(--coral-ink)}
 /* booking bar */
 .book{position:relative;z-index:5;margin-top:-130px;padding:0 28px}
 .book-bar{max-width:1080px;margin:0 auto;background:var(--cream);box-shadow:0 24px 60px rgba(90,62,49,.22);display:grid;grid-template-columns:1fr 1fr .7fr 1.3fr auto;align-items:stretch}
-.field{padding:18px 24px;border-right:1px solid rgba(90,62,49,.12);display:flex;flex-direction:column;justify-content:center}
+.field{min-width:0;padding:18px 24px;border-right:1px solid rgba(90,62,49,.12);display:flex;flex-direction:column;justify-content:center}
 .field label{font-size:10px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:var(--wood-ink);margin-bottom:4px}
-.field input,.field select{font:500 15px var(--sans);color:var(--deep);background:transparent;border:0;outline:0;width:100%;cursor:pointer;appearance:none}
+.field input,.field select{min-width:0;font:500 15px var(--sans);color:var(--deep);background:transparent;border:0;outline:0;width:100%;cursor:pointer;appearance:none}
 .field:focus-within{background:#fff}
 .book-bar .btn{border-radius:0;padding:0 34px}
 .book-note{text-align:center;font-size:13px;color:var(--wood-ink);margin-top:18px}
@@ -178,7 +178,7 @@ address{font-style:normal;margin:22px 0 28px;color:var(--wood-ink);line-height:1
   .nav-right .btn-sm{display:none}
   .hero-copy{padding:0 24px 190px}
   .book{margin-top:-150px}
-  .book-bar{grid-template-columns:1fr 1fr}
+  .book-bar{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .field{border-bottom:1px solid rgba(90,62,49,.12)}
   .field.wide{grid-column:span 2}
   .book-bar .btn{grid-column:span 2;padding:20px}
@@ -584,6 +584,7 @@ address{font-style:normal;margin:22px 0 28px;color:var(--wood-ink);line-height:1
 .nf .actions .link{margin-top:0}
 .story-text p em,.sec-head p em{color:var(--wood-ink)}
 .band .story-text p em{color:var(--gold)}
+.page-hero h1 em{color:var(--gold)}
 @media(prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
   .reveal,.hero-copy>*{opacity:1;transform:none}
