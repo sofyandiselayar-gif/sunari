@@ -2,6 +2,9 @@
 - Logo PNG -> WebP (lebih ringan), PNG tetap disimpan untuk keperluan lain.
 - width/height pada setiap <img> lokal, supaya tata letak tidak bergeser saat foto dimuat.
 - srcset versi kecil (-s.webp, 800 px) untuk foto yang punya versi itu, supaya ponsel memuat file kecil.
+- Alamat tanpa .html (kamar.html -> kamar, index.html -> /), sama dengan cara Cloudflare Pages
+  menyajikan halaman, supaya tautan, canonical, dan sitemap tidak melewati pengalihan.
+  Pratinjau lokal: python3 preview.py (bukan dibuka langsung sebagai file).
 Jalankan manual:  python3 postbuild.py
 """
 import glob, os, re
@@ -43,15 +46,29 @@ def fix_img(m):
     return tag
 
 
+DOMAIN = "https://sunaribeachresortselayar.com/"
+
+
+def clean_urls(text):
+    def rel(m):
+        name, frag = m.group(1), m.group(2) or ""
+        return f'href="{"/" if name == "index" else name}{frag}"'
+    text = re.sub(r'href="([a-z0-9-]+)\.html(#[^"]*)?"', rel, text)
+    text = re.sub(re.escape(DOMAIN) + r"index\.html", DOMAIN, text)
+    return re.sub(re.escape(DOMAIN) + r"([a-z0-9-]+)\.html", DOMAIN + r"\1", text)
+
+
 def run():
     here = os.getcwd()
     os.chdir(os.path.dirname(os.path.abspath(__file__)))
     try:
         for f in sorted(glob.glob("*.html")):
             html = open(f).read()
-            new = re.sub(r"<img\b[^>]*>", fix_img, html)
+            new = clean_urls(re.sub(r"<img\b[^>]*>", fix_img, html))
             if new != html:
                 open(f, "w").write(new)
+        sm = open("sitemap.xml").read()
+        open("sitemap.xml", "w").write(clean_urls(sm))
     finally:
         os.chdir(here)
 

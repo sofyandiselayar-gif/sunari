@@ -12,3 +12,5 @@
   Cache-Control: public, max-age=86400
 /*.js
   Cache-Control: public, max-age=86400
+/*.py
+  X-Robots-Tag: noindex
