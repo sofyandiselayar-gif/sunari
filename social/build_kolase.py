@@ -70,8 +70,8 @@ CONTENT = [
        sub="Pagi ini tas sudah di bagasi, alat snorkeling siap. Akhir pekan dimulai: berangkat ke Pinang Beach.",
        date="WEEKEND · PAGI", credit="", handle="@sunaribeachresortselayar",
        nav=["Pagi.", "Kumpul.", "Dan.", "Berangkat"],
-       tl="trip/06-mobil-bawah-kelapa.jpg|50% 42%", tr="trip/02-awan-pagi-pantulan-laut.jpg|45% 52%",
-       mid="trip/05-jalan-ke-parkir.jpg|50% 42%", bl="trip/01-kursi-meja-pagi.jpg|38% 62%", br="trip/09-alat-snorkeling-dayung.jpg|60% 95%",
+       tl="trip/06-mobil-bawah-kelapa.jpg|50% 42%", tr="trip/05-jalan-ke-parkir.jpg|40% 50%",
+       mid="trip/07-muat-tas-freedive.jpg|50% 56%", bl="trip/01-kursi-meja-pagi.jpg|38% 62%", br="trip/09-alat-snorkeling-dayung.jpg|60% 95%",
        cap_top="START TRIP DARI SUNARI", cap_bottom="SUNARI BEACH RESORT SELAYAR"),
 ]
 # ---- akhir CONTENT ----
