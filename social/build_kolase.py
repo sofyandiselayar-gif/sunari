@@ -32,6 +32,15 @@ CONTENT = [
        tl="trip/04-gazebo-berangkat.jpg|50% 55%", tr="trip/07-muat-tas-freedive.jpg|38% 55%",
        mid="trip/02-awan-pantulan-laut.jpg|50% 52%", bl="trip/06-mobil-bawah-kelapa.jpg|30% 50%", br="trip/01-kursi-meja-senja.jpg|50% 62%",
        cap_top="NEXT STOP: PINANG BEACH", cap_bottom="SUNARI BEACH RESORT SELAYAR"),
+  # Gabungan dua tema di atas dalam satu story
+  dict(id="trip-03-gabungan",
+       title=["Weekend Trip", "Pinang Beach"], underline=True,
+       sub="Tas di bagasi, alat snorkeling siap. Akhir pekan ini ke Pinang Beach, pulangnya disambut senja.",
+       date="WEEKEND · SNORKELING", credit="Foto oleh tim SunaRi", handle="@sunaribeachresortselayar",
+       nav=["Berangkat.", "Snorkeling.", "Dan.", "Senjanya"],
+       tl="trip/06-mobil-bawah-kelapa.jpg|50% 42%", tr="trip/05-jalan-ke-parkir.jpg|40% 50%",
+       mid="trip/02-awan-pantulan-laut.jpg|50% 52%", bl="trip/04-gazebo-berangkat.jpg|30% 55%", br="trip/01-kursi-meja-senja.jpg|50% 62%",
+       cap_top="START TRIP DARI SUNARI", cap_bottom="SUNARI BEACH RESORT SELAYAR"),
 ]
 # ---- akhir CONTENT ----
 
@@ -60,7 +69,7 @@ body{background:#ccc;font-family:Montserrat,sans-serif;color:#fff}
 .rule{position:absolute;left:154px;top:1065px;width:200px;height:4px;background:#fff;z-index:4}
 .date{position:absolute;left:154px;top:1100px;z-index:4;font-size:22px}
 .credit{position:absolute;left:154px;top:1215px;z-index:4;font-size:20px;line-height:1.35}
-.nav{position:absolute;right:48px;top:1218px;z-index:4;display:flex;gap:56px;align-items:center;font-size:21px}
+.nav{position:absolute;right:48px;top:1218px;z-index:4;display:flex;gap:40px;align-items:center;font-size:21px}
 .nav span.on{background:#FBF4EC;color:#5A3E31;padding:9px 22px;border-radius:30px;font-weight:600}
 .logo{position:absolute;right:56px;top:150px;width:210px;z-index:4;filter:drop-shadow(0 2px 6px rgba(0,0,0,.4))}
 """
