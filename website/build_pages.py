@@ -22,7 +22,38 @@ def wa_link(room, cls="btn", label=("Tanyakan ketersediaan", "Check availability
             f'{t(label)}</a>')
 
 
+# Bagian <head> yang sama di semua halaman (font lokal, ikon, manifest)
+HEAD_COMMON = """<meta name="theme-color" content="#FBF4EC">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="fonts/montserrat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/playfair-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+"""
+OG_JOBS = []  # (nama file og, gambar sumber): dibuat oleh make_og()
+
+
+def og_tags(title, desc, url, stem, alt):
+    return f"""<meta property="og:site_name" content="SunaRi Beach Resort Selayar">
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(desc)}">
+<meta property="og:image" content="{DOMAIN}og/{stem}.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{e(alt)}">
+<meta property="og:url" content="{url}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="id_ID">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+"""
+
+
 def head(title, desc, canon, image):
+    stem = canon.rsplit(".", 1)[0]
+    OG_JOBS.append((stem, image))
     return f"""<!DOCTYPE html>
 <html lang="id">
 <head>
@@ -31,18 +62,29 @@ def head(title, desc, canon, image):
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{DOMAIN}{canon}">
-<meta property="og:title" content="{e(title)}">
-<meta property="og:description" content="{e(desc)}">
-<meta property="og:image" content="{DOMAIN}{image}">
-<meta property="og:url" content="{DOMAIN}{canon}">
-<meta property="og:type" content="website">
-<meta name="theme-color" content="#FBF4EC">
-<link rel="icon" href="img/mark-sunari-cream.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-"""
+{og_tags(title, desc, DOMAIN + canon, stem, title.split(" | ")[0])}{HEAD_COMMON}"""
+
+
+def make_og():
+    """Gambar pratinjau tautan 1200×630 (WhatsApp, Facebook, X) dengan logo."""
+    from PIL import Image, ImageDraw
+    import os
+    os.makedirs("og", exist_ok=True)
+    # aturan brand: di atas foto, logo berwarna diletakkan di kotak Shell Cream bersudut membulat
+    logo = Image.open("img/logo-sunari-color.png").convert("RGBA")
+    logo = logo.resize((round(logo.width * 116 / logo.height), 116), Image.LANCZOS)
+    pad = 20
+    box = Image.new("RGBA", (logo.width + 2 * pad, logo.height + 2 * pad), (0, 0, 0, 0))
+    ImageDraw.Draw(box).rounded_rectangle((0, 0, box.width - 1, box.height - 1), 16, fill=(251, 244, 236, 236))
+    box.alpha_composite(logo, (pad, pad))
+    for stem, src in OG_JOBS:
+        im = Image.open(src).convert("RGB")
+        r = max(1200 / im.width, 630 / im.height)
+        im = im.resize((round(im.width * r), round(im.height * r)), Image.LANCZOS)
+        x, y = (im.width - 1200) // 2, (im.height - 630) // 2
+        im = im.crop((x, y, x + 1200, y + 630))
+        im.paste(box, (44, 630 - box.height - 40), box)
+        im.save(f"og/{stem}.jpg", "JPEG", quality=74, optimize=True, progressive=True)
 
 
 def nav(active=""):
@@ -335,7 +377,7 @@ def tl(pair):
 
 
 def pengalaman():
-    out = head("Pengalaman: Senja, Kayak & Tur Pulau | SunaRi Beach Resort Selayar",
+    out = head("Senja, Kayak & Tur Pulau | SunaRi Beach Resort Selayar",
                "Panduan senja di Pantai Sunari (jam terbenam per bulan dan spot foto), sewa kayak dan snorkeling, ayunan raksasa, serta tur Pulau Gusung, Bahuluang, Polassi dan Tambolongan.",
                "pengalaman.html", "img/pg-hero.webp")
     ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "Tur pulau dari SunaRi Beach Resort",
@@ -543,8 +585,8 @@ def bajoy():
 
 
 def lokasi():
-    out = head("Menuju SunaRi: Rute, Antar-jemput & FAQ | SunaRi Beach Resort Selayar",
-               "Cara ke SunaRi Beach Resort di Kepulauan Selayar dari Makassar: pesawat ke Bandara H. Aroeppala, darat dan feri Bira–Pamatata, atau kapal langsung ke Benteng. Antar-jemput, cara reservasi, dan FAQ.",
+    out = head("Rute ke Selayar & Antar-jemput | SunaRi Beach Resort Selayar",
+               "Cara ke SunaRi Beach Resort, Selayar, dari Makassar: pesawat, feri Bira–Pamatata, atau kapal ke Benteng. Info antar-jemput, cara reservasi, dan FAQ.",
                "lokasi.html", "img/lk-hero.webp")
     ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q[0], "acceptedAnswer": {"@type": "Answer", "text": a[0]}} for q, a in FAQ]}
@@ -681,7 +723,7 @@ def breadcrumb_ld(name, slug):
 
 
 def tentang():
-    out = head("Tentang Kami: Tempat Senja Pulang | SunaRi Beach Resort Selayar",
+    out = head("Tentang Kami | SunaRi Beach Resort Selayar",
                "SunaRi = Sun + Nari, matahari yang menari turun ke laut Selayar. Kenali cerita, visi, dan nilai SunaRi Beach Resort di pesisir barat Pulau Selayar.",
                "tentang.html", "img/tt-hero.webp")
     ld = {"@context": "https://schema.org", "@graph": [
@@ -761,8 +803,8 @@ def tentang():
 
 
 def kebijakan():
-    out = head("Kebijakan Menginap: Pembayaran & Pembatalan | SunaRi Beach Resort Selayar",
-               "Kebijakan menginap SunaRi Beach Resort Selayar: DP 50% lewat transfer bank, sisa saat check-in, ganti tanggal satu kali, check-in 14.00, check-out 12.00, sarapan termasuk, dan extra bed.",
+    out = head("Kebijakan Menginap | SunaRi Beach Resort Selayar",
+               "DP 50% lewat transfer bank, sisa saat check-in, ganti tanggal satu kali. Check-in 14.00, check-out 12.00, sarapan termasuk, dan ketentuan extra bed.",
                "kebijakan.html", "img/kb-hero.webp")
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "WebPage", "name": "Kebijakan Menginap SunaRi Beach Resort Selayar", "url": DOMAIN + "kebijakan.html"},
@@ -806,6 +848,46 @@ def kebijakan():
     return out
 
 
+def not_found():
+    """404.html: <base href="/"> supaya tautan tetap benar di alamat sedalam apa pun."""
+    out = f"""<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="/">
+<title>Halaman tidak ditemukan | SunaRi Beach Resort Selayar</title>
+<meta name="robots" content="noindex">
+{HEAD_COMMON}</head>
+<body>
+{nav().replace('class="nav"', 'class="nav solid"', 1)}<main id="top">
+<section class="nf">
+  <div class="wrap reveal">
+    <p class="eyebrow dark">404</p>
+    <h1 {tl(("Senjanya ada, <em>halamannya tidak.</em>", "The sunset is here, <em>the page isn't.</em>"))}</h1>
+    <p data-en="The page you are looking for has moved or no longer exists.">Halaman yang Anda cari sudah pindah atau tidak ada lagi.</p>
+    <p class="actions"><a class="btn" href="index.html" data-en="Back to home">Kembali ke beranda</a> <a class="link" href="kamar.html" data-en="See our rooms →">Lihat kamar →</a></p>
+  </div>
+</section>
+</main>
+{FOOT}<script src="main.js"></script>
+</body>
+</html>
+"""
+    return out
+
+
+PAGES = ["", "kamar.html"] + [f"kamar-{r['slug']}.html" for r in ROOMS] + [
+    "pengalaman.html", "bajoy.html", "lokasi.html", "tentang.html", "kebijakan.html"]
+
+
+def sitemap():
+    import datetime
+    today = datetime.date.today().isoformat()
+    urls = "".join(f"  <url><loc>{DOMAIN}{u}</loc><lastmod>{today}</lastmod></url>\n" for u in PAGES)
+    return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n'
+
+
 if __name__ == "__main__":
     open("kamar.html", "w").write(overview())
     for r in ROOMS:
@@ -815,4 +897,11 @@ if __name__ == "__main__":
     open("lokasi.html", "w").write(lokasi())
     open("tentang.html", "w").write(tentang())
     open("kebijakan.html", "w").write(kebijakan())
+    open("404.html", "w").write(not_found())
+    open("sitemap.xml", "w").write(sitemap())
+    open("robots.txt", "w").write(f"User-agent: *\nAllow: /\n\nSitemap: {DOMAIN}sitemap.xml\n")
+    OG_JOBS.append(("index", "img/hero.webp"))  # beranda ditulis tangan
+    make_og()
+    import postbuild
+    postbuild.run()
     print("dibuat: kamar.html +", ", ".join(f"kamar-{r['slug']}.html" for r in ROOMS))

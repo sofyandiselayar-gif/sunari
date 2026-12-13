@@ -124,7 +124,8 @@
 
   /* ---------- nav ---------- */
   var nav = $('#nav');
-  function onScroll() { nav.classList.toggle('solid', window.scrollY > 60); }
+  var alwaysSolid = nav.classList.contains('solid');  // halaman tanpa foto hero (404)
+  function onScroll() { nav.classList.toggle('solid', alwaysSolid || window.scrollY > 60); }
   window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
   var burger = $('#burger');
   burger.addEventListener('click', function () {

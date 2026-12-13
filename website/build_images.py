@@ -100,9 +100,12 @@ def build(k, f, w, prof, crop=None):
         t.save(f"img/{k}-t.webp","WEBP",quality=74,method=6)
     else:
         im.save(f"img/{k}.webp","WEBP",quality=82 if not k.startswith("kamar/") else 70,method=6)
-        if k.endswith("-hero"):  # versi ponsel
+        if k.endswith("-hero") or k == "hero":  # versi ponsel
             m=im.resize((900,round(im.height*900/im.width)),Image.LANCZOS)
             m.save(f"img/{k}-m.webp","WEBP",quality=72,method=6)
+        elif im.width > 900:  # versi kecil untuk srcset (ponsel & kartu)
+            m=im.resize((800,round(im.height*800/im.width)),Image.LANCZOS)
+            m.save(f"img/{k}-s.webp","WEBP",quality=74,method=6)
 
 if __name__ == "__main__":
     import sys
