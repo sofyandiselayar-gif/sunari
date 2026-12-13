@@ -1,0 +1,359 @@
+{
+ "format": "story",
+ "logo": "../assets/logo-sunari-color-dark.png",
+ "slides": [
+  {
+   "tipe": "foto",
+   "foto": "output/2026-12-10-kalender-senja-story/edit/15-dua-kayak-oranye_story.jpg",
+   "label": "Kalender senja",
+   "judul": "Jam berapa senja di Selayar, tiap bulan?",
+   "teks": "Ketuk sampai bulan liburanmu"
+  },
+  {
+   "tipe": "jam",
+   "foto": "output/2026-12-10-kalender-senja-story/edit/28-matahari-di-bawah-daun_story.jpg",
+   "bulan": "Januari",
+   "jam": "18.20",
+   "keterangan": "WITA · matahari terbenam, pertengahan Januari",
+   "info": [
+    [
+     "1 Jan",
+     "18.15"
+    ],
+    [
+     "31 Jan",
+     "18.22"
+    ],
+    [
+     "Golden hour",
+     "±17.20"
+    ]
+   ],
+   "nomor": "01 / 12"
+  },
+  {
+   "tipe": "jam",
+   "foto": "output/2026-12-10-kalender-senja-story/edit/74-matahari-menyentuh-laut-kapal_story.jpg",
+   "bulan": "Februari",
+   "jam": "18.21",
+   "keterangan": "WITA · matahari terbenam, pertengahan Februari",
+   "info": [
+    [
+     "1 Feb",
+     "18.22"
+    ],
+    [
+     "28 Feb",
+     "18.18"
+    ],
+    [
+     "Golden hour",
+     "±17.21"
+    ]
+   ],
+   "nomor": "02 / 12"
+  },
+  {
+   "tipe": "jam",
+   "foto": "output/2026-12-10-kalender-senja-story/edit/35-matahari-cakrawala-1751_story.jpg",
+   "bulan": "Maret",
+   "jam": "18.12",
+   "keterangan": "WITA · matahari terbenam, pertengahan Maret",
+   "info": [
+    [
+     "1 Mar",
+     "18.18"
+    ],
+    [
+     "31 Mar",
+     "18.05"
+    ],
+    [
+     "Golden hour",
+     "±17.12"
+    ]
+   ],
+   "nomor": "03 / 12"
+  },
+  {
+   "tipe": "jam",
+   "foto": "output/2026-12-10-kalender-senja-story/edit/06-di-bawah-daun_story.jpg",
+   "bulan": "April",
+   "jam": "17.58",
+   "keterangan": "WITA · matahari terbenam, pertengahan April",
+   "info": [
+    [
+     "1 Apr",
+     "18.04"
+    ],
+    [
+     "30 Apr",
+     "17.52"
+    ],
+    [
+     "Golden hour",
+     "±16.58"
+    ]
+   ],
+   "nomor": "04 / 12",
+   "letak": "atas"
+  },
+  {
+   "tipe": "jam",
+   "foto": "output/2026-12-10-kalender-senja-story/edit/65-kayak-single-matahari-terbenam-1753_story.jpg",
+   "bulan": "Mei",
+   "jam": "17.49",
+   "keterangan": "WITA · matahari terbenam, pertengahan Mei",
+   "info": [
+    [
+     "1 Mei",
+     "17.52"
+    ],
+    [
+     "31 Mei",
+     "17.49"
+    ],
+    [
+     "Golden hour",
+     "±16.49"
+    ]
+   ],
+   "nomor": "05 / 12",
+   "letak": "atas"
+  },
+  {
+   "tipe": "jam",
+   "foto": "output/2026-12-10-kalender-senja-story/edit/11-kayak-dan-pulau_story.jpg",
+   "bulan": "Juni",
+   "jam": "17.51",
+   "keterangan": "WITA · matahari terbenam, pertengahan Juni",
+   "info": [
+    [
+     "1 Jun",
+     "17.49"
+    ],
+    [
+     "30 Jun",
+     "17.54"
+    ],
+    [
+     "Golden hour",
+     "±16.51"
+    ]
+   ],
+   "nomor": "06 / 12",
+   "letak": "atas"
+  },
+  {
+   "tipe": "jam",
+   "foto": "output/2026-12-10-kalender-senja-story/edit/14-daun-matahari-story_story.jpg",
+   "bulan": "Juli",
+   "jam": "17.58",
+   "keterangan": "WITA · matahari terbenam, pertengahan Juli",
+   "info": [
+    [
+     "1 Jul",
+     "17.55"
+    ],
+    [
+     "31 Jul",
+     "18.00"
+    ],
+    [
+     "Golden hour",
+     "±16.58"
+    ]
+   ],
+   "nomor": "07 / 12"
+  },
+  {
+   "tipe": "jam",
+   "foto": "output/2026-12-10-kalender-senja-story/edit/73-kayak-pelampung-perahu_story.jpg",
+   "bulan": "Agustus",
+   "jam": "18.00",
+   "keterangan": "WITA · matahari terbenam, pertengahan Agustus",
+   "info": [
+    [
+     "1 Agu",
+     "18.00"
+    ],
+    [
+     "31 Agu",
+     "17.58"
+    ],
+    [
+     "Golden hour",
+     "±17.00"
+    ]
+   ],
+   "nomor": "08 / 12",
+   "letak": "atas",
+   "gelap": 0.75
+  },
+  {
+   "tipe": "jam",
+   "foto": "output/2026-12-10-kalender-senja-story/edit/31-kayak-siluet-matahari-merah-story_story.jpg",
+   "bulan": "September",
+   "jam": "17.55",
+   "keterangan": "WITA · matahari terbenam, pertengahan September",
+   "info": [
+    [
+     "1 Sep",
+     "17.58"
+    ],
+    [
+     "30 Sep",
+     "17.52"
+    ],
+    [
+     "Golden hour",
+     "±16.55"
+    ]
+   ],
+   "nomor": "09 / 12"
+  },
+  {
+   "tipe": "jam",
+   "foto": "output/2026-12-10-kalender-senja-story/edit/41-kayak-single-belakang-b-1753_story.jpg",
+   "bulan": "Oktober",
+   "jam": "17.51",
+   "keterangan": "WITA · matahari terbenam, pertengahan Oktober",
+   "info": [
+    [
+     "1 Okt",
+     "17.52"
+    ],
+    [
+     "31 Okt",
+     "17.51"
+    ],
+    [
+     "Golden hour",
+     "±16.51"
+    ]
+   ],
+   "nomor": "10 / 12",
+   "letak": "atas"
+  },
+  {
+   "tipe": "jam",
+   "foto": "output/2026-12-10-kalender-senja-story/edit/19-pantai-di-bawah-daun_story.jpg",
+   "bulan": "November",
+   "jam": "17.55",
+   "keterangan": "WITA · matahari terbenam, pertengahan November",
+   "info": [
+    [
+     "1 Nov",
+     "17.51"
+    ],
+    [
+     "30 Nov",
+     "18.00"
+    ],
+    [
+     "Golden hour",
+     "±16.55"
+    ]
+   ],
+   "nomor": "11 / 12"
+  },
+  {
+   "tipe": "jam",
+   "foto": "output/2026-12-10-kalender-senja-story/edit/70-perahu-nelayan-daun-kelapa_story.jpg",
+   "bulan": "Desember",
+   "jam": "18.07",
+   "keterangan": "WITA · matahari terbenam, pertengahan Desember",
+   "info": [
+    [
+     "1 Des",
+     "18.01"
+    ],
+    [
+     "31 Des",
+     "18.15"
+    ],
+    [
+     "Golden hour",
+     "±17.07"
+    ]
+   ],
+   "nomor": "12 / 12"
+  },
+  {
+   "tipe": "kalender",
+   "foto": "output/2026-12-10-kalender-senja-story/edit/66-matahari-setengah-kayak-1754_story.jpg",
+   "judul": "Jam senja 12 bulan",
+   "bulan": [
+    [
+     "Jan",
+     "18.20",
+     "18.15–18.22"
+    ],
+    [
+     "Feb",
+     "18.21",
+     "18.18–18.23"
+    ],
+    [
+     "Mar",
+     "18.12",
+     "18.05–18.18"
+    ],
+    [
+     "Apr",
+     "17.58",
+     "17.52–18.04"
+    ],
+    [
+     "Mei",
+     "17.49",
+     "17.49–17.52"
+    ],
+    [
+     "Jun",
+     "17.51",
+     "17.49–17.54"
+    ],
+    [
+     "Jul",
+     "17.58",
+     "17.55–18.00"
+    ],
+    [
+     "Agu",
+     "18.00",
+     "17.58–18.00"
+    ],
+    [
+     "Sep",
+     "17.55",
+     "17.52–17.58"
+    ],
+    [
+     "Okt",
+     "17.51",
+     "17.51–17.52"
+    ],
+    [
+     "Nov",
+     "17.55",
+     "17.51–18.00"
+    ],
+    [
+     "Des",
+     "18.07",
+     "18.01–18.15"
+    ]
+   ],
+   "catatan": "WITA, pertengahan bulan (rentang sebulan di bawahnya). Dihitung astronomis untuk Pantai Sunari; bisa bergeser beberapa menit, dan awan bisa menutup matahari.",
+   "kaki_kanan": "Screenshot ✦"
+  },
+  {
+   "tipe": "cta",
+   "foto": "output/2026-12-10-kalender-senja-story/edit/75-afterglow-dua-sahabat_story.jpg",
+   "judul": "Simpan untuk liburanmu",
+   "teks": "Tag orang yang mau kamu ajak",
+   "tombol": "WhatsApp 0821-8903-3044"
+  }
+ ]
+}

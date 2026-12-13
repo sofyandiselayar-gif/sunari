@@ -1,0 +1,16 @@
+# Aturan cache & keamanan (dibaca oleh Netlify / Cloudflare Pages; diabaikan hosting lain)
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+/img/*
+  Cache-Control: public, max-age=2592000
+/og/*
+  Cache-Control: public, max-age=604800
+/*.css
+  Cache-Control: public, max-age=86400
+/*.js
+  Cache-Control: public, max-age=86400
+/*.py
+  X-Robots-Tag: noindex
