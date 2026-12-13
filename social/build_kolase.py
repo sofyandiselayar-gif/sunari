@@ -1,9 +1,41 @@
 """Template Story "Kolase Tipografi" (1080x1920): 5 foto kolase + judul kuning besar + subjudul + ikon + menu kata.
 Gaya diadaptasi dari referensi kolase foto jalanan (judul besar di pertemuan foto, kotak transparan, caption tipis).
-Edit CONTENT lalu jalankan: python3 social/build_kolase.py && node social/render_kolase.js  -> social/story-kolase/*.png"""
-import pathlib
+Edit CONTENT lalu jalankan:
+  python3 social/build_kolase.py && node social/render_kolase.js && python3 social/build_kolase.py --final
+  -> social/story-kolase/<id>.jpg (1080x1920, JPEG q95 4:4:4 sRGB, siap unggah) + <id>.png
+
+Kualitas HD: tiap foto dipotong di Python dari file resolusi penuh tepat ke ukuran kotak x2 (Lanczos + clarity
++ penajaman), sehingga browser tidak memperbesar/memperkecil foto. Halaman dirender 2x (2160x3840), lalu
+diperkecil Lanczos ke 1080x1920 dan ditajamkan sedikit di ukuran unggah."""
+import pathlib, sys
+from PIL import Image
 H = pathlib.Path(__file__).parent
+sys.path.insert(0, str(H.parent / "konten-system" / "scripts"))
+from warna import buka_srgb, jernihkan, pertajam, simpan
 P = "../assets/photos/"
+SKALA = 2
+SLOT = {"tl": (644, 640), "tr": (430, 640), "mid": (1080, 636), "bl": (430, 632), "br": (644, 632)}
+CACHE = H / "story-kolase" / "_slot"
+OUT = H / "story-kolase"
+
+
+def potong_slot(file, pos, cls, jernih):
+    """Potong seperti object-fit:cover + object-position, langsung ke ukuran kotak x SKALA."""
+    W, Hh = (v * SKALA for v in SLOT[cls])
+    px, py = (float(v.strip("%")) / 100 for v in (pos or "50% 50%").split())
+    tujuan = CACHE / f"{pathlib.Path(file).stem}_{cls}_{int(px*100)}-{int(py*100)}_{W}x{Hh}.jpg"
+    if not tujuan.exists():
+        img = buka_srgb(H.parent / "assets" / "photos" / file)
+        k = max(W / img.width, Hh / img.height)
+        cw, ch = W / k, Hh / k
+        x, y = (img.width - cw) * px, (img.height - ch) * py
+        if k > 1:
+            print(f"  peringatan: {file} diperbesar {k:.2f}x untuk kotak {cls} (kurang tajam)")
+        img = img.resize((W, Hh), Image.LANCZOS, box=(x, y, x + cw, y + ch))
+        img = pertajam(jernihkan(img, jernih), 0.5)
+        CACHE.mkdir(parents=True, exist_ok=True)
+        simpan(img, tujuan, kualitas=96)
+    return "story-kolase/_slot/" + tujuan.name
 
 # ---- CONTENT: ganti teks & foto di sini ----
 CONTENT = [
@@ -88,7 +120,8 @@ def slide(c):
     ul = '<div class="ul"></div>' if c.get("underline") else ""
     def ph(k, cls):
         f, _, pos = c[k].partition("|")
-        return f'<div class="ph {cls}"><img src="{P}{f}" style="object-position:{pos or "50% 50%"}" alt=""></div>'
+        src = potong_slot(f, pos, cls, c.get("jernih", 0.35))
+        return f'<div class="ph {cls}"><img src="{src}" alt=""></div>'
     nav = "".join(f'<span class="{"on" if i == len(c["nav"])-1 else ""}">{n}</span>' for i, n in enumerate(c["nav"]))
     ico = "".join(f'<i><svg viewBox="0 0 24 24">{x}</svg></i>' for x in ICONS)
     return f'''<div class="s{" pagi" if c.get("pagi") else ""}" id="{c["id"]}">
@@ -108,5 +141,15 @@ def slide(c):
 html = f'''<!DOCTYPE html><html><head><meta charset="utf-8"><title>Story Kolase SunaRi</title>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>{CSS}</style></head><body>{"".join(slide(c) for c in CONTENT)}</body></html>'''
-(H / "kolase.html").write_text(html, encoding="utf-8")
-print("kolase.html ditulis,", len(CONTENT), "slide")
+if "--final" in sys.argv:
+    # render_kolase.js menyimpan versi 2x di story-kolase/_2x/; di sini diperkecil ke ukuran unggah IG
+    for c in CONTENT:
+        src = OUT / "_2x" / f'{c["id"]}.png'
+        img = Image.open(src).convert("RGB").resize((1080, 1920), Image.LANCZOS)
+        img = pertajam(img, 0.35)
+        simpan(img, OUT / f'{c["id"]}.jpg', kualitas=95)
+        simpan(img, OUT / f'{c["id"]}.png')
+        print("final", c["id"] + ".jpg", img.size)
+else:
+    (H / "kolase.html").write_text(html, encoding="utf-8")
+    print("kolase.html ditulis,", len(CONTENT), "slide")
