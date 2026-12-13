@@ -83,7 +83,7 @@ FOOT = f"""<footer class="foot">
   <div class="wrap foot-in">
     <img src="img/logo-sunari-color-dark.png" alt="SunaRi Beach Resort Selayar" class="foot-logo">
     <p class="tag-line">Where every day ends beautifully.</p>
-    <nav class="foot-nav" aria-label="Footer"><a href="kamar.html" data-i18n="nav_rooms">Kamar</a><a href="pengalaman.html" data-i18n="nav_exp">Pengalaman</a><a href="bajoy.html">Bajoy Resto</a><a href="lokasi.html" data-en="Getting here">Menuju SunaRi</a><a href="lokasi.html#faq">FAQ</a></nav>
+    <nav class="foot-nav" aria-label="Footer"><a href="kamar.html" data-i18n="nav_rooms">Kamar</a><a href="pengalaman.html" data-i18n="nav_exp">Pengalaman</a><a href="bajoy.html">Bajoy Resto</a><a href="lokasi.html" data-en="Getting here">Menuju SunaRi</a><a href="lokasi.html#faq">FAQ</a><a href="tentang.html" data-en="About">Tentang</a><a href="kebijakan.html" data-en="Policies">Kebijakan</a></nav>
     <p><a href="https://wa.me/{WA}" target="_blank" rel="noopener">+62 821-8903-3044</a> · <a href="https://www.instagram.com/sunaribeachresortselayar" target="_blank" rel="noopener">Instagram</a></p>
     <p class="copy">© <span id="yr"></span> SunaRi Beach Resort Selayar</p>
   </div>
@@ -319,7 +319,7 @@ def overview():
 # =====================================================================
 # Halaman Pengalaman & Bajoy Beach Resto
 # =====================================================================
-from content_data import TIMELINE, KALENDER, SPOTS, KAYAK_PRICES, KAYAK_TIPS, TOURS, MENU, ROUTES, PICKUPS, TRANSFER_OPTS, TRANSFER_NOTES, STEPS, FAQ
+from content_data import TIMELINE, KALENDER, SPOTS, KAYAK_PRICES, KAYAK_TIPS, TOURS, MENU, ROUTES, PICKUPS, TRANSFER_OPTS, TRANSFER_NOTES, STEPS, FAQ, POLICIES, POLICY_NOTE, VALUES, MISSION
 
 
 def wa_msg(msg, cls, label):
@@ -636,7 +636,8 @@ def lokasi():
       <h2 {tl(("Cukup tiga langkah, <em>lewat WhatsApp.</em>", "Three steps, <em>all on WhatsApp.</em>"))}</h2>
     </header>
     <ol class="steps">{steps}</ol>
-    <p class="center more reveal"><a class="btn" href="index.html#reservasi" data-en="Start a booking">Mulai reservasi</a></p>
+    <p class="center more reveal"><a class="btn" href="index.html#reservasi" data-en="Start a booking">Mulai reservasi</a>
+      <a class="link" href="kebijakan.html" data-en="Payment &amp; cancellation policy →">Kebijakan pembayaran &amp; pembatalan →</a></p>
   </div>
 </section>
 """
@@ -656,6 +657,155 @@ def lokasi():
     out += FINAL + "</main>\n" + FOOT + '<script src="main.js"></script>\n</body>\n</html>\n'
     return out
 
+# =====================================================================
+# Halaman Tentang & Kebijakan Menginap
+# =====================================================================
+GMAPS = "https://maps.app.goo.gl/iUWWHNCT7Vyu4i537"
+
+REVIEWS = f"""<section class="reviews" id="ulasan">
+  <div class="wrap reviews-in reveal">
+    <span class="quote-mark" aria-hidden="true">&ldquo;</span>
+    <p class="eyebrow dark" data-en="Guest reviews">Ulasan tamu</p>
+    <h2 {tl(("Cerita terbaik datang <em>dari tamu kami.</em>", "The best stories come <em>from our guests.</em>"))}</h2>
+    <p data-en="Read what past guests say, in their own words, on Google Maps. Stayed with us before? We'd love to read your review.">Baca pengalaman tamu yang pernah menginap, dengan kata-kata mereka sendiri, di Google Maps. Pernah menginap di sini? Kami senang sekali membaca ulasan Anda.</p>
+    <a class="btn btn-dark" href="{GMAPS}" target="_blank" rel="noopener" data-en="Read reviews on Google">Baca ulasan di Google</a>
+  </div>
+</section>
+"""
+
+
+def breadcrumb_ld(name, slug):
+    return {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Beranda", "item": DOMAIN},
+        {"@type": "ListItem", "position": 2, "name": name, "item": DOMAIN + slug}]}
+
+
+def tentang():
+    out = head("Tentang Kami: Tempat Senja Pulang | SunaRi Beach Resort Selayar",
+               "SunaRi = Sun + Nari, matahari yang menari turun ke laut Selayar. Kenali cerita, visi, dan nilai SunaRi Beach Resort di pesisir barat Pulau Selayar.",
+               "tentang.html", "img/tt-hero.webp")
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "AboutPage", "name": "Tentang SunaRi Beach Resort Selayar", "url": DOMAIN + "tentang.html",
+         "about": {"@type": "Resort", "name": "SunaRi Beach Resort Selayar", "url": DOMAIN}},
+        breadcrumb_ld("Tentang", "tentang.html")]}
+    out += f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n</head>\n<body>\n{nav()}<main id="top">\n'
+    crumbs = '<a href="index.html" data-en="Home">Beranda</a><span>/</span><span data-en="About">Tentang</span>'
+    out += hero("img/tt-hero", crumbs, '<p class="eyebrow" data-en="About SunaRi">Tentang SunaRi</p>',
+                '<span data-en="Where every day &lt;em&gt;ends beautifully.&lt;/em&gt;">Tempat senja <em>pulang.</em></span>',
+                '<p class="lead" data-en="A beachfront resort on the west coast of Selayar Island, built around one daily moment: the sunset.">Resort tepi pantai di pesisir barat Pulau Selayar, dibangun di sekitar satu momen setiap hari: matahari terbenam.</p>',
+                "50% 58%")
+    # nama
+    out += f"""<section class="section" id="nama">
+  <div class="wrap two">
+    <div class="story-text reveal">
+      <p class="eyebrow dark" data-en="Our name">Nama kami</p>
+      <h2 class="name-eq">Sun <i>+</i> Nari</h2>
+      <p data-en="&lt;em&gt;Sun&lt;/em&gt; is the sun, &lt;em&gt;nari&lt;/em&gt; means to dance. SunaRi is the sun dancing down into the Selayar sea, every evening, right in front of our beach.">
+        <em>Sun</em> adalah matahari, <em>nari</em> berarti menari. SunaRi adalah matahari yang menari turun ke laut Selayar, setiap sore, tepat di depan pantai kami.</p>
+      <p data-en="The palm leaf in our logo is the first welcome you see on a tropical beach. It shades you through the hot afternoon, then frames the sun as it sets.">Daun kelapa pada logo kami adalah sambutan pertama yang Anda lihat di pantai tropis. Ia menaungi siang yang terik, lalu membingkai matahari saat terbenam.</p>
+    </div>
+    <figure class="story-img reveal"><img src="img/tt-perahu.webp" alt="Perahu nelayan melintas di jalur cahaya matahari terbenam, dibingkai daun kelapa" data-en-alt="A fishing boat crossing the path of the setting sun, framed by palm leaves" loading="lazy"></figure>
+  </div>
+</section>
+"""
+    # selayar
+    out += f"""<section class="band" id="selayar">
+  <div class="wrap two rev">
+    <figure class="story-img reveal"><img src="img/tt-nelayan.webp" alt="Perahu nelayan biru di laut tenang Selayar pada pagi hari" data-en-alt="A blue fishing boat on the calm Selayar sea in the morning" loading="lazy"></figure>
+    <div class="story-text reveal">
+      <p class="eyebrow" data-en="Why Selayar">Mengapa Selayar</p>
+      <h2 {tl(("Senja yang <em>masih sunyi.</em>", "Sunsets that are <em>still quiet.</em>"))}</h2>
+      <p data-en="The Selayar Islands in South Sulawesi have long white-sand beaches, clear water and few crowds. Taka Bonerate Marine National Park is here too.">Kepulauan Selayar di Sulawesi Selatan punya pantai pasir putih yang panjang, laut yang jernih, dan wisata yang belum ramai. Taman Nasional Laut Taka Bonerate juga ada di sini.</p>
+      <p data-en="We chose this coast so your evenings can be spent on the sand, coffee in hand, waiting for the sun to go down, far from the crowds of the big destinations.">Kami memilih pesisir ini supaya sore Anda bisa dihabiskan di pasir, dengan secangkir kopi, menunggu matahari tenggelam, jauh dari keramaian destinasi besar.</p>
+    </div>
+  </div>
+</section>
+"""
+    # visi
+    out += f"""<section class="vision">
+  <div class="wrap reveal">
+    <p class="eyebrow dark" data-en="Our vision">Visi kami</p>
+    <blockquote {tl(("Menjadi resort tepi pantai paling dikenang di Selayar <em>karena senjanya.</em>", "To be the most remembered beachfront resort in Selayar, <em>for its sunsets.</em>"))}</blockquote>
+  </div>
+</section>
+"""
+    # nilai
+    vals = "".join(f'<li class="reveal"><span class="vn">0{i + 1}</span>{t(h, "h3")}{t(d, "p")}</li>' for i, (h, d) in enumerate(VALUES))
+    out += f"""<section class="section tint" id="nilai">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <p class="eyebrow dark" data-en="What we stand for">Yang kami pegang</p>
+      <h2 {tl(("Lima nilai, <em>satu senja.</em>", "Five values, <em>one sunset.</em>"))}</h2>
+    </header>
+    <ol class="values">{vals}</ol>
+  </div>
+</section>
+"""
+    # misi
+    mis = "".join(f'<li>{t(m)}</li>' for m in MISSION)
+    out += f"""<section class="section" id="misi">
+  <div class="wrap two">
+    <figure class="story-img tall reveal"><img src="img/tt-taman.webp" alt="Taman SunaRi dengan bougenvil dan deretan pohon kelapa saat matahari terbenam" data-en-alt="The SunaRi garden with bougainvillea and a row of palms at sunset" loading="lazy"></figure>
+    <div class="story-text reveal">
+      <p class="eyebrow dark" data-en="Our promise">Janji kami</p>
+      <h2 {tl(("Setiap hari di SunaRi <em>berakhir dengan indah.</em>", "Every day at SunaRi <em>ends beautifully.</em>"))}</h2>
+      <p data-en="That promise guides four things we do:">Janji itu kami jaga lewat empat hal:</p>
+      <ol class="mission">{mis}</ol>
+      <p class="actions"><a class="btn" href="kamar.html" data-en="See our rooms">Lihat kamar</a> <a class="link" href="pengalaman.html#senja" data-en="Sunset guide →">Panduan senja →</a></p>
+    </div>
+  </div>
+</section>
+"""
+    out += REVIEWS + FINAL + "</main>\n" + FOOT + '<script src="main.js"></script>\n</body>\n</html>\n'
+    return out
+
+
+def kebijakan():
+    out = head("Kebijakan Menginap: Pembayaran & Pembatalan | SunaRi Beach Resort Selayar",
+               "Kebijakan menginap SunaRi Beach Resort Selayar: DP 50% lewat transfer bank, sisa saat check-in, ganti tanggal satu kali, check-in 14.00, check-out 12.00, sarapan termasuk, dan extra bed.",
+               "kebijakan.html", "img/kb-hero.webp")
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "WebPage", "name": "Kebijakan Menginap SunaRi Beach Resort Selayar", "url": DOMAIN + "kebijakan.html"},
+        breadcrumb_ld("Kebijakan Menginap", "kebijakan.html")]}
+    out += f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n</head>\n<body>\n{nav()}<main id="top">\n'
+    crumbs = '<a href="index.html" data-en="Home">Beranda</a><span>/</span><span data-en="Stay policies">Kebijakan Menginap</span>'
+    out += hero("img/kb-hero", crumbs, '<p class="eyebrow" data-en="Stay policies">Kebijakan Menginap</p>',
+                '<span data-en="Clear &lt;em&gt;from the start.&lt;/em&gt;">Jelas <em>sejak awal.</em></span>',
+                '<p class="lead" data-en="Everything you need to know before you book, on one page.">Semua yang perlu Anda tahu sebelum memesan, dalam satu halaman.</p>',
+                "50% 60%")
+    summ = [(("DP 50%", "50% deposit"), ("untuk mengunci kamar", "to secure your room")),
+            (("Sisa 50%", "Remaining 50%"), ("dibayar saat check-in", "paid at check-in")),
+            (("1× ganti tanggal", "1 date change"), ("sesuai ketersediaan", "subject to availability")),
+            (("14.00 / 12.00", "2 pm / 12 pm"), ("check-in / check-out WITA", "check-in / check-out WITA"))]
+    tiles = "".join(f'<li>{t(a, "b")}{t(b)}</li>' for a, b in summ)
+    secs = ""
+    for i, pol in enumerate(POLICIES):
+        items = "".join(f"<li>{CHECK}{t(x)}</li>" for x in pol["items"])
+        secs += f"""<article class="policy reveal" id="{pol['id']}">
+  <span class="vn">0{i + 1}</span>
+  <div>{t(pol['h'], 'h2')}<ul class="ticks">{items}</ul></div>
+</article>"""
+    links = "".join(f'<a href="#{p["id"]}" data-en="{e(p["h"][1])}">{p["h"][0]}</a>' for p in POLICIES)
+    out += f"""<nav class="subnav reveal" aria-label="Bagian halaman">{links}</nav>
+<section class="section">
+  <div class="wrap narrow">
+    <ul class="policy-sum reveal">{tiles}</ul>
+    <div class="policies">{secs}</div>
+    {t(POLICY_NOTE, 'p', 'policy-note reveal')}
+    <p class="policy-note reveal" data-en="Last updated: December 2026">Terakhir diperbarui: Desember 2026</p>
+    <div class="policy-ask reveal">
+      <h3 data-en="Something not covered here?">Ada yang belum terjawab?</h3>
+      <p data-en="Ask us before you book and we will answer on WhatsApp.">Tanyakan sebelum memesan, kami jawab lewat WhatsApp.</p>
+      {wa_msg(("Halo SunaRi, saya ingin bertanya tentang kebijakan menginap: ", "Hello SunaRi, I have a question about your stay policies: "), "btn", ("Tanya lewat WhatsApp", "Ask on WhatsApp"))}
+      <a class="link" href="lokasi.html#faq" data-en="Read the FAQ →">Baca FAQ →</a>
+    </div>
+  </div>
+</section>
+"""
+    out += FINAL + "</main>\n" + FOOT + '<script src="main.js"></script>\n</body>\n</html>\n'
+    return out
+
+
 if __name__ == "__main__":
     open("kamar.html", "w").write(overview())
     for r in ROOMS:
@@ -663,4 +813,6 @@ if __name__ == "__main__":
     open("pengalaman.html", "w").write(pengalaman())
     open("bajoy.html", "w").write(bajoy())
     open("lokasi.html", "w").write(lokasi())
+    open("tentang.html", "w").write(tentang())
+    open("kebijakan.html", "w").write(kebijakan())
     print("dibuat: kamar.html +", ", ".join(f"kamar-{r['slug']}.html" for r in ROOMS))

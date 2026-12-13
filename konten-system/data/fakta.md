@@ -55,3 +55,9 @@ Tulis sumber & tanggal verifikasi. Tanda [ISI] = belum diketahui, tanyakan sebel
   Hindari: siput kerucut (sengatan bisa mematikan), gurita cincin biru, ikan batu & lepu (seret kaki pelan), bulu babi, karang tajam,
   ubur-ubur, memasukkan tangan ke lubang/celah batu, tepi tubir (apalagi saat air naik), menginjak karang hidup, mengambil kerang kecil,
   makan kerang mati/berbau.
+
+## Pembayaran & pembatalan (dari pemilik, 2026-12-13)
+- Pembayaran: DP 50% lewat transfer bank untuk mengunci kamar; sisa 50% dibayar saat check-in.
+- Pembatalan: DP tidak dikembalikan (hangus). Tamu boleh ganti tanggal (reschedule) satu kali, sesuai ketersediaan.
+- Ulasan tamu: website hanya menautkan ke ulasan Google Maps; tidak ada kutipan testimoni.
+- Aturan rumah (merokok, hewan peliharaan, kebijakan anak, jam tenang): [ISI: belum dikonfirmasi, jangan dipublikasikan]

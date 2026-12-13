@@ -161,7 +161,7 @@ TRANSFER_NOTES = [
 STEPS = [
  (("Chat kami di WhatsApp", "Message us on WhatsApp"), ("Nomor resmi 0821-8903-3044, atau pakai formulir di beranda.", "Our official number is +62 821-8903-3044, or use the form on the home page.")),
  (("Kirim detail menginap", "Send your stay details"), ("Tanggal check-in dan check-out, jumlah tamu, tipe kamar, dan perlu antar-jemput atau tidak.", "Check-in and check-out dates, number of guests, room type, and whether you need a transfer.")),
- (("Terima tarif, transfer, selesai", "Get the rate, pay, done"), ("Kami kirim tarif. Setelah transfer dan bukti pembayaran diterima, reservasi Anda terkonfirmasi.", "We send the rate. Once your transfer and proof of payment arrive, your booking is confirmed.")),
+ (("Terima tarif, transfer, selesai", "Get the rate, pay, done"), ("Kami kirim tarif. Transfer DP 50%, dan reservasi terkonfirmasi setelah bukti transfer kami terima. Sisanya dibayar saat check-in.", "We send the rate. Transfer a 50% deposit, and your booking is confirmed once we receive proof of payment. The rest is paid at check-in.")),
 ]
 FAQ = [
  (("Jam berapa check-in dan check-out?", "What are the check-in and check-out times?"),
@@ -184,6 +184,68 @@ FAQ = [
   ("Ada, berbayar: dari Bandara H. Aroeppala, Pelabuhan Benteng, Pelabuhan Pamatata, dan paket dari Makassar. Tarif lengkap kami kirim lewat WhatsApp.", "Yes, at extra cost: from H. Aroeppala Airport, Benteng Port, Pamatata Port, and packages from Makassar. We send full rates on WhatsApp.")),
  (("Aktivitas apa saja yang tersedia?", "What activities are there?"),
   ("Kayak saat senja, ayunan raksasa (gratis), snorkeling, dan tur pulau ke Gusung, Bahuluang, Polassi dan Tambolongan, serta open trip 2 hari.", "Sunset kayaking, the giant swing (free), snorkeling, and island tours to Gusung, Bahuluang, Polassi and Tambolongan, plus a 2-day open trip.")),
+ (("Bagaimana cara pembayarannya?", "How do I pay?"),
+  ("DP 50% lewat transfer bank untuk mengunci kamar, sisanya dibayar saat check-in. Detail lengkap ada di halaman Kebijakan Menginap.", "A 50% deposit by bank transfer secures your room, and the rest is paid at check-in. Full details are on our Stay Policies page.")),
+ (("Bagaimana kalau saya batal atau ganti tanggal?", "What if I cancel or change dates?"),
+  ("DP tidak dapat dikembalikan jika reservasi dibatalkan, tetapi Anda boleh mengganti tanggal menginap satu kali, sesuai ketersediaan kamar.", "The deposit is non-refundable if you cancel, but you may move your stay to new dates once, subject to availability.")),
  (("Berapa harga kamar?", "How much are the rooms?"),
   ("Tarif tergantung tanggal dan tipe kamar, jadi kami kirimkan langsung lewat WhatsApp tanpa biaya pemesanan.", "Rates depend on your dates and room type, so we send them directly on WhatsApp, with no booking fee.")),
+]
+
+# ---------------------------------------------------------------- Kebijakan
+# Sumber: jawaban pemilik 13 Des 2026 (pembayaran & pembatalan) + BRAND_GUIDE §9.
+# Aturan rumah (rokok, hewan, anak, jam tenang) BELUM dikonfirmasi: jangan ditambahkan.
+POLICIES = [
+ {"id": "pembayaran", "h": ("Reservasi & pembayaran", "Booking & payment"), "items": [
+   ("Reservasi langsung lewat WhatsApp resmi kami, +62 821-8903-3044, atau formulir di beranda. Tanpa biaya pemesanan.",
+    "Book directly on our official WhatsApp, +62 821-8903-3044, or through the form on the home page. There is no booking fee."),
+   ("Untuk mengunci kamar, transfer <b>DP 50%</b> dari total menginap ke rekening bank yang kami kirimkan.",
+    "To secure your room, transfer a <b>50% deposit</b> of the total stay to the bank account we send you."),
+   ("Reservasi terkonfirmasi setelah bukti transfer DP kami terima.",
+    "Your booking is confirmed once we receive proof of the deposit transfer."),
+   ("<b>Sisa 50%</b> dibayar saat check-in.",
+    "The <b>remaining 50%</b> is paid at check-in."),
+   ("Demi keamanan, pastikan nomor rekening Anda terima dari nomor WhatsApp resmi di atas.",
+    "For your safety, make sure the bank details come from the official WhatsApp number above."),
+ ]},
+ {"id": "pembatalan", "h": ("Pembatalan & ganti tanggal", "Cancellation & date changes"), "items": [
+   ("DP <b>tidak dapat dikembalikan</b> jika reservasi dibatalkan.",
+    "The deposit is <b>non-refundable</b> if you cancel."),
+   ("Anda boleh <b>mengganti tanggal menginap satu kali</b>, sesuai ketersediaan kamar. DP yang sudah dibayar tetap berlaku untuk tanggal baru.",
+    "You may <b>move your stay to new dates once</b>, subject to availability. Your deposit carries over to the new dates."),
+   ("Kabari kami lewat WhatsApp sesegera mungkin agar pilihan tanggal masih banyak.",
+    "Let us know on WhatsApp as early as you can, while more dates are still open."),
+ ]},
+ {"id": "check-in", "h": ("Check-in & check-out", "Check-in & check-out"), "items": [
+   ("Check-in mulai <b>14.00 WITA</b>, check-out paling lambat <b>12.00 WITA</b>.",
+    "Check-in from <b>2 pm WITA</b>, check-out by <b>12 pm WITA</b>."),
+   ("Ingin datang lebih awal atau pulang lebih sore? Tanyakan dulu lewat WhatsApp, kami bantu sesuai ketersediaan.",
+    "Would you like to arrive early or leave later? Ask us on WhatsApp and we'll help if the room is free."),
+ ]},
+ {"id": "kamar", "h": ("Kamar, sarapan & extra bed", "Rooms, breakfast & extra beds"), "items": [
+   ("Standard, VIP Standard, Superior dan VIP Superior Bungalow untuk 2 orang. Family Superior Bungalow untuk 6 orang.",
+    "Standard, VIP Standard, Superior and VIP Superior Bungalows sleep 2. The Family Superior Bungalow sleeps 6."),
+   ("Extra bed tersedia dengan biaya tambahan: maksimal 1 per kamar (3 orang), dan 2 untuk Family Superior (8 orang).",
+    "Extra beds are available at extra cost: up to 1 per room (3 people), or 2 in the Family Superior (8 people)."),
+   ("Sarapan di Bajoy Beach Resto sudah termasuk di semua tipe kamar.",
+    "Breakfast at Bajoy Beach Resto is included with every room type."),
+ ]},
+]
+POLICY_NOTE = ("Ketentuan ini berlaku untuk reservasi langsung lewat WhatsApp. Pemesanan lewat agen perjalanan online mengikuti ketentuan di platform tersebut.",
+               "These terms apply to bookings made directly on WhatsApp. Bookings through online travel agents follow that platform's terms.")
+
+# ---------------------------------------------------------------- Tentang
+# Sumber: brand/BRAND_GUIDE.md §1–2 (cerita, visi, misi, nilai inti).
+VALUES = [
+ (("Tenang", "Calm"), ("Pantai yang belum ramai, taman yang teduh, dan waktu yang berjalan pelan.", "An uncrowded beach, a shady garden, and time that moves slowly.")),
+ (("Hangat", "Warm"), ("Kami menyambut seperti tuan rumah di pulau: ramah, santai, apa adanya.", "We welcome you like island hosts: friendly, relaxed and down to earth.")),
+ (("Segar & Tropis", "Fresh & Tropical"), ("Laut toska di siang hari, kelapa dan bougenvil di taman, angin laut di teras.", "A turquoise sea by day, palms and bougainvillea in the garden, a sea breeze on the terrace.")),
+ (("Lokal", "Local"), ("Rasa, budaya, dan warga Selayar menjadi bagian dari cerita menginap Anda.", "Selayar's flavours, culture and people become part of your stay.")),
+ (("Lestari", "Sustainable"), ("Pantai dan terumbu karang di depan kami harus tetap indah untuk tamu berikutnya.", "The beach and reef in front of us should stay beautiful for the next guests.")),
+]
+MISSION = [
+ ("Menghadapkan bungalow, restoran, dan area santai ke arah matahari terbenam.", "Facing our bungalows, restaurant and lounging spots towards the sunset."),
+ ("Menjadikan senja sebagai ritual harian.", "Making the sunset a daily ritual."),
+ ("Mengangkat budaya, kuliner, dan warga lokal Selayar.", "Celebrating Selayar's culture, food and people."),
+ ("Menjaga pantai dan terumbu karang tetap lestari.", "Keeping the beach and coral reef healthy."),
 ]

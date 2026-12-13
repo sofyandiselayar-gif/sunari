@@ -50,6 +50,12 @@ M = {
  "bj-milkshake":("resto/coklat-milkshake-2-gelas.jpg",900,"food"),
  "bj-esteh":("resto/es-teh-lemon-tea.jpg",900,"food"),
  "bj-greentea":("resto/green-tea-orange-milk-tea.jpg",900,"food"),
+ # --- halaman Tentang & Kebijakan (crop opsional: potongan atas–bawah, pecahan tinggi) ---
+ "tt-hero":("senja/57-matahari-cakrawala-emas-1753.jpg",1800,"sunset",(.27,.73)),
+ "tt-perahu":("senja/70-perahu-nelayan-daun-kelapa.jpg",1000,"sunset"),
+ "tt-nelayan":("pantai/02-perahu-nelayan-biru.jpg",1000,"day"),
+ "tt-taman":("senja/55-taman-bougenvil-kelapa-1748.jpg",900,"sunset"),
+ "kb-hero":("taman/05-meja-taman-view-laut-gazebo.jpg",1800,"day"),
 }
 # kontras, saturasi, kecerahan, hangat (+R/-B), angkat bayangan
 PROF = {
@@ -80,8 +86,9 @@ for r in ROOMS:
         M[f'kamar/{r["slug"]}-{code[:2]}'] = (src, 1280, prof)
     M[f'kamar/{r["slug"]}-hero'] = (f'{r["folder"]}/{r["hero"]}.jpg', 1800, "day")
 
-def build(k, f, w, prof):
+def build(k, f, w, prof, crop=None):
     im=ImageOps.exif_transpose(Image.open(P+f)).convert("RGB")
+    if crop: im=im.crop((0,round(im.height*crop[0]),im.width,round(im.height*crop[1])))
     if im.width>w: im=im.resize((w,round(im.height*w/im.width)),Image.LANCZOS)
     im=grade(im,PROF[prof])
     # pertajam setelah resize: unsharp halus
@@ -101,7 +108,7 @@ if __name__ == "__main__":
     import sys
     only = sys.argv[1] if len(sys.argv) > 1 else ""
     n = 0
-    for k,(f,w,prof) in M.items():
+    for k,v in M.items():
         if only and not k.startswith(only): continue
-        build(k,f,w,prof); n += 1
+        build(k,*v); n += 1
     print("selesai", n, "foto")
