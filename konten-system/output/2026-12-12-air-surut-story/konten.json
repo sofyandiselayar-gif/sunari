@@ -45,7 +45,7 @@
     "judul": "Jalan pagi saat surut",
     "teks": "Cukup turun dari pantai, lalu lihat ke bawah",
     "foto": [
-     "output/2026-12-12-air-surut/edit/17-pelan-pelan_feed.jpg",
+     "output/2026-12-12-air-surut/edit/10-garis-pantai_feed.jpg",
      "output/2026-12-12-air-surut/edit/08-cangkang-totol_feed.jpg",
      "output/2026-12-12-air-surut/edit/13-teripang_feed.jpg",
      "output/2026-12-12-air-surut/edit/12-siput-gonggong_feed.jpg"
@@ -156,7 +156,7 @@
   },
   {
    "tipe": "foto",
-   "foto": "output/2026-12-12-air-surut/edit/22-jeriken-kuning_story.jpg",
+   "foto": "output/2026-12-12-air-surut/edit/17-pelan-pelan_story.jpg",
    "label": "Mau coba?",
    "judul": "Tidak perlu jauh, tidak perlu buru-buru",
    "teks": "Siapkan dulu bekalnya",
@@ -210,7 +210,7 @@
   },
   {
    "tipe": "cta",
-   "foto": "output/2026-12-12-air-surut/edit/10-garis-pantai_story.jpg",
+   "foto": "output/2026-12-12-air-surut/edit/22-jeriken-kuning_story.jpg",
    "judul": "Simpan untuk liburanmu",
    "teks": "Tag orang yang mau kamu ajak jalan pagi",
    "tombol": "WhatsApp 0821-8903-3044"
