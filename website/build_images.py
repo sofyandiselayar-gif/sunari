@@ -1,0 +1,51 @@
+"""Optimalkan, color-grade, dan pertajam foto website SunaRi.
+Jalankan dari folder website/:  python3 build_images.py"""
+from PIL import Image, ImageOps, ImageEnhance, ImageFilter
+import numpy as np, os
+P = "../assets/photos/"
+# nama: (file, lebar, profil)
+M = {
+ "hero":("senja/33-payung-kelapa-senja-1749.jpg",2000,"sunset"),
+ "story":("senja/59-makan-senja-payung-1810.jpg",1800,"sunset"),
+ "room-vip-standard":("vip-standard-bungalow/01-eksterior-rumah-panggung.jpg",1100,"day"),
+ "room-standard":("standard-bungalow/01-teras-view-laut.jpg",1100,"day"),
+ "room-superior":("superior-bungalow/02-eksterior-depan.jpg",1100,"day"),
+ "room-vip-superior":("vip-superior-bungalow/01-eksterior-a-frame.jpg",1100,"day"),
+ "room-family":("family-superior-bungalow/01-eksterior-taman.jpg",1100,"day"),
+ "exp-kayak":("senja/45-dua-kayak-matahari-1751.jpg",1000,"sunset"),
+ "exp-ayunan":("aktivitas/05-ayunan-raksasa-senja.jpg",1000,"sunset"),
+ "exp-resto":("resto/02-bakar-cumi-ayam.jpg",1000,"food"),
+ "exp-pulau":("polassi-tambolongan/07-punggung-bukit-nane-dan-teluk.jpg",1400,"day"),
+ "g1":("senja/24-pohon-tepi-pantai-senja.jpg",900,"sunset"),
+ "g2":("senja/28-matahari-di-bawah-daun.jpg",900,"sunset"),
+ "g3":("senja/29-dua-kursi-menghadap-senja.jpg",900,"sunset"),
+ "g4":("senja/53-afterglow-lampu-gantung-1807.jpg",900,"sunset"),
+ "g5":("pantai/04-kursi-santai-bawah-pohon.jpg",900,"day"),
+ "g6":("malam/18-kelapa-dan-bintang.jpg",900,"night"),
+}
+# kontras, saturasi, kecerahan, hangat (+R/-B), angkat bayangan
+PROF = {
+ "sunset":dict(c=1.08,s=1.10,b=1.03,warm=4,shadow=.10),
+ "day":   dict(c=1.07,s=1.12,b=1.02,warm=3,shadow=.12),
+ "food":  dict(c=1.06,s=1.08,b=1.05,warm=5,shadow=.12),
+ "night": dict(c=1.05,s=1.08,b=1.10,warm=0,shadow=.06),
+}
+def grade(im,p):
+    a=np.asarray(im).astype(np.float32)/255
+    # angkat bayangan lembut (detail tidak hilang di area gelap)
+    lum=(a*[.299,.587,.114]).sum(2,keepdims=True)
+    a=a+p["shadow"]*(1-lum)**2*(1-a)*.5
+    a[...,0]*=1+p["warm"]/255*2; a[...,2]*=1-p["warm"]/255*2
+    im=Image.fromarray((np.clip(a,0,1)*255).astype(np.uint8))
+    im=ImageEnhance.Contrast(im).enhance(p["c"])
+    im=ImageEnhance.Color(im).enhance(p["s"])
+    im=ImageEnhance.Brightness(im).enhance(p["b"])
+    return im
+for k,(f,w,prof) in M.items():
+    im=ImageOps.exif_transpose(Image.open(P+f)).convert("RGB")
+    if im.width>w: im=im.resize((w,round(im.height*w/im.width)),Image.LANCZOS)
+    im=grade(im,PROF[prof])
+    # pertajam setelah resize: unsharp halus + sedikit detail lokal
+    im=im.filter(ImageFilter.UnsharpMask(radius=1.4,percent=85,threshold=2))
+    im.save(f"img/{k}.webp","WEBP",quality=84,method=6)
+print("selesai",len(M),"foto")
