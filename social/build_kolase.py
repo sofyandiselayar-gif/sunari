@@ -16,7 +16,7 @@ CONTENT = [
        mid="senja/28-matahari-di-bawah-daun.jpg", bl="aktivitas/01-kayak-sore.jpg", br="pantai/03-pulau-di-seberang.jpg",
        cap_top="DIAMBIL DI PANTAI SUNARI", cap_bottom="SUNARI BEACH RESORT SELAYAR"),
   # Seri trip akhir pekan (foto: assets/photos/trip/). Tambah "|x% y%" di nama foto untuk geser potongan.
-  dict(id="trip-01-weekend",
+  dict(id="trip-01-weekend", pagi=True,
        title=["Weekend,", "Start Trip"], underline=True,
        sub="Tas sudah di bagasi, kopi pagi sudah habis. Akhir pekan ini perjalanan dimulai dari halaman SunaRi.",
        date="WEEKEND TRIP", credit="Foto oleh tim SunaRi", handle="@sunaribeachresortselayar",
@@ -24,22 +24,22 @@ CONTENT = [
        tl="trip/06-mobil-bawah-kelapa.jpg|50% 42%", tr="trip/05-jalan-ke-parkir.jpg|40% 50%",
        mid="trip/07-muat-tas-freedive.jpg|50% 58%", bl="trip/03-kumpul-di-gazebo.jpg|45% 60%", br="trip/08-naik-mobil.jpg|60% 50%",
        cap_top="AKHIR PEKAN DI SUNARI", cap_bottom="SUNARI BEACH RESORT SELAYAR"),
-  dict(id="trip-02-snorkeling",
+  dict(id="trip-02-snorkeling", pagi=True,
        title=["Snorkeling", "Pinang Beach"], underline=True,
-       sub="Perlengkapan sudah naik mobil. Seharian di air jernih Pinang Beach, lalu pulang tepat waktu untuk senja.",
+       sub="Pagi-pagi perlengkapan sudah naik mobil. Tujuan hari ini: snorkeling di Pinang Beach.",
        date="TRIP SNORKELING", credit="Foto oleh tim SunaRi", handle="@sunaribeachresortselayar",
-       nav=["Snorkeling.", "Pantai.", "Dan.", "Senjanya"],
+       nav=["Pagi.", "Angkut.", "Dan.", "Snorkeling"],
        tl="trip/04-gazebo-berangkat.jpg|50% 55%", tr="trip/07-muat-tas-freedive.jpg|38% 55%",
-       mid="trip/02-awan-pantulan-laut.jpg|50% 52%", bl="trip/06-mobil-bawah-kelapa.jpg|30% 50%", br="trip/01-kursi-meja-senja.jpg|50% 62%",
+       mid="trip/02-awan-pagi-pantulan-laut.jpg|50% 52%", bl="trip/06-mobil-bawah-kelapa.jpg|30% 50%", br="trip/01-kursi-meja-pagi.jpg|50% 62%",
        cap_top="NEXT STOP: PINANG BEACH", cap_bottom="SUNARI BEACH RESORT SELAYAR"),
   # Gabungan dua tema di atas dalam satu story
-  dict(id="trip-03-gabungan",
+  dict(id="trip-03-gabungan", pagi=True,
        title=["Weekend Trip", "Pinang Beach"], underline=True,
-       sub="Tas di bagasi, alat snorkeling siap. Akhir pekan ini ke Pinang Beach, pulangnya disambut senja.",
-       date="WEEKEND · SNORKELING", credit="Foto oleh tim SunaRi", handle="@sunaribeachresortselayar",
-       nav=["Berangkat.", "Snorkeling.", "Dan.", "Senjanya"],
+       sub="Pagi ini tas sudah di bagasi, alat snorkeling siap. Akhir pekan dimulai: berangkat ke Pinang Beach.",
+       date="WEEKEND · PAGI", credit="Foto oleh tim SunaRi", handle="@sunaribeachresortselayar",
+       nav=["Pagi.", "Kumpul.", "Dan.", "Berangkat"],
        tl="trip/06-mobil-bawah-kelapa.jpg|50% 42%", tr="trip/05-jalan-ke-parkir.jpg|40% 50%",
-       mid="trip/02-awan-pantulan-laut.jpg|50% 52%", bl="trip/04-gazebo-berangkat.jpg|30% 55%", br="trip/01-kursi-meja-senja.jpg|50% 62%",
+       mid="trip/02-awan-pagi-pantulan-laut.jpg|50% 52%", bl="trip/04-gazebo-berangkat.jpg|30% 55%", br="trip/01-kursi-meja-pagi.jpg|50% 62%",
        cap_top="START TRIP DARI SUNARI", cap_bottom="SUNARI BEACH RESORT SELAYAR"),
 ]
 # ---- akhir CONTENT ----
@@ -58,6 +58,10 @@ body{background:#ccc;font-family:Montserrat,sans-serif;color:#fff}
 .bl{left:0;top:1288px;width:430px;height:632px}
 .br{left:436px;top:1288px;width:644px;height:632px}
 .mid::after{background:linear-gradient(90deg,rgba(20,12,8,.72),rgba(20,12,8,.35) 62%,rgba(20,12,8,.08))}
+ /* mode pagi: lebih terang & segar, tanpa nuansa sepia */
+.pagi .ph img{filter:contrast(1.05) saturate(1.05) brightness(1.02)}
+.pagi .ph::after{background:linear-gradient(180deg,rgba(10,20,30,0),rgba(10,20,30,.22))}
+.pagi .mid::after{background:linear-gradient(90deg,rgba(12,24,36,.62),rgba(12,24,36,.25) 62%,rgba(12,24,36,0))}
 .cap{position:absolute;font-size:17px;font-weight:500;letter-spacing:.42em;text-transform:uppercase;color:rgba(255,255,255,.85);z-index:3}
 .box{position:absolute;left:0;top:546px;width:142px;height:170px;background:rgba(251,244,236,.52);z-index:3}
 .title{position:absolute;left:154px;top:520px;z-index:4;font-weight:700;font-size:108px;line-height:1.08;color:#FDB15D;letter-spacing:-.01em;text-shadow:0 4px 18px rgba(0,0,0,.35)}
@@ -87,7 +91,7 @@ def slide(c):
         return f'<div class="ph {cls}"><img src="{P}{f}" style="object-position:{pos or "50% 50%"}" alt=""></div>'
     nav = "".join(f'<span class="{"on" if i == len(c["nav"])-1 else ""}">{n}</span>' for i, n in enumerate(c["nav"]))
     ico = "".join(f'<i><svg viewBox="0 0 24 24">{x}</svg></i>' for x in ICONS)
-    return f'''<div class="s" id="{c["id"]}">
+    return f'''<div class="s{" pagi" if c.get("pagi") else ""}" id="{c["id"]}">
   {ph("tl","tl")}{ph("tr","tr")}{ph("mid","mid")}{ph("bl","bl")}{ph("br","br")}
   <img class="logo" src="../assets/logo-sunari-cream.png" alt="">
   <div class="cap" style="left:150px;top:440px">{c["cap_top"]}</div>
