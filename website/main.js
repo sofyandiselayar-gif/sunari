@@ -26,7 +26,7 @@
       r3_meta: '2 tamu · King bed · Loteng · TV', r3_desc: 'A-frame di antara pohon kelapa dengan loteng dan kamar mandi semi-outdoor ber-rain shower.',
       r4_tag: 'Kelas tertinggi', r4_meta: '2 tamu · King bed · Bathtub · Air panas', r4_desc: 'Berendam air hangat di kamar mandi beratap kaca dengan pohon kelapa tepat di atas kepala.',
       r5_meta: '6 tamu (maks. 8) · Dua lantai · 2 kamar mandi', r5_desc: 'Satu rumah, dua lantai, semua bersama. Tipe terbesar kami untuk keluarga besar, dengan teras untuk berkumpul sebelum senja.',
-      r_cta: 'Tanyakan ketersediaan →',
+      r_cta: 'Tanyakan ketersediaan →', rooms_all: 'Lihat semua kamar & bandingkan',
       sun_eyebrow: 'Ritual harian',
       sun_title: 'Setiap hari berakhir <em>dengan indah.</em>',
       sun_p: 'Matahari terbenam tepat di depan pantai kami. Tiba sekitar satu jam sebelumnya, ambil kursi kayu, dan biarkan langit melakukan sisanya.',
@@ -67,7 +67,7 @@
       r3_meta: '2 guests · King bed · Loft · TV', r3_desc: 'An A-frame among coconut palms with a loft and a semi-outdoor bathroom with rain shower.',
       r4_tag: 'Top category', r4_meta: '2 guests · King bed · Bathtub · Hot water', r4_desc: 'Soak in warm water in a glass-roofed bathroom with coconut palms right above you.',
       r5_meta: '6 guests (max. 8) · Two floors · 2 bathrooms', r5_desc: 'One house, two floors, everyone together. Our largest type for big families, with a terrace to gather before sunset.',
-      r_cta: 'Check availability →',
+      r_cta: 'Check availability →', rooms_all: 'View all rooms & compare',
       sun_eyebrow: 'Daily ritual',
       sun_title: 'Every day ends <em>beautifully.</em>',
       sun_p: 'The sun sets right in front of our beach. Arrive about an hour early, take a wooden chair and let the sky do the rest.',
@@ -98,8 +98,22 @@
     document.documentElement.lang = l;
     $$('[data-i18n]').forEach(function (el) { if (d[el.dataset.i18n] != null) el.textContent = d[el.dataset.i18n]; });
     $$('[data-i18n-html]').forEach(function (el) { if (d[el.dataset.i18nHtml] != null) el.innerHTML = d[el.dataset.i18nHtml]; });
+    $$('[data-en]').forEach(function (el) {
+      if (el.dataset.id == null) el.dataset.id = el.innerHTML;
+      el.innerHTML = l === 'en' ? el.dataset.en : el.dataset.id;
+    });
+    $$('[data-en-alt]').forEach(function (el) {
+      if (el.dataset.idAlt == null) el.dataset.idAlt = el.alt;
+      el.alt = l === 'en' ? el.dataset.enAlt : el.dataset.idAlt;
+    });
+    $$('[data-wa-room]').forEach(function (a) {
+      var r = a.dataset.waRoom;
+      var m = l === 'en' ? 'Hello SunaRi Beach Resort, I would like to ask about availability and rates for the ' + r + '.'
+                         : 'Halo SunaRi Beach Resort, saya ingin menanyakan ketersediaan dan tarif ' + r + '.';
+      a.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(m);
+    });
     $$('.lang button').forEach(function (b) { b.classList.toggle('on', b.dataset.lang === l); });
-    document.title = l === 'en' ? 'SunaRi Beach Resort Selayar | Where Every Day Ends Beautifully' : 'SunaRi Beach Resort Selayar | Tempat Senja Pulang';
+    if (document.body.dataset.page === 'home') document.title = l === 'en' ? 'SunaRi Beach Resort Selayar | Where Every Day Ends Beautifully' : 'SunaRi Beach Resort Selayar | Tempat Senja Pulang';
     try { localStorage.setItem('sunari-lang', l); } catch (e) {}
   }
   $$('.lang button').forEach(function (b) { b.addEventListener('click', function () { setLang(b.dataset.lang); }); });
@@ -123,8 +137,9 @@
     $$('.reveal').forEach(function (el, i) { el.style.transitionDelay = (i % 3) * 90 + 'ms'; io.observe(el); });
   } else { $$('.reveal').forEach(function (el) { el.classList.add('in'); }); }
 
-  /* ---------- booking -> WhatsApp ---------- */
+  /* ---------- booking -> WhatsApp (beranda) ---------- */
   var inEl = $('#in'), outEl = $('#out'), guests = $('#guests'), room = $('#room');
+  if (inEl) {
   function iso(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
   var today = new Date(); inEl.min = iso(today); outEl.min = iso(today);
   inEl.addEventListener('change', function () {
@@ -166,5 +181,39 @@
     });
   });
 
-  $('#yr').textContent = new Date().getFullYear();
+  }
+
+  /* ---------- lightbox galeri kamar ---------- */
+  var lb = $('#lb');
+  if (lb) {
+    var items = $$('.gal-item'), idx = 0, lbImg = $('img', lb), lbCap = $('figcaption', lb), lastFocus;
+    function show(i) {
+      idx = (i + items.length) % items.length;
+      var it = items[idx];
+      lbImg.src = it.dataset.full;
+      lbImg.alt = lbCap.textContent = (lang === 'en' ? it.dataset.capEn : it.dataset.cap) + '  ·  ' + (idx + 1) + ' / ' + items.length;
+    }
+    function openLb(i) { lastFocus = document.activeElement; show(i); lb.hidden = false; document.body.style.overflow = 'hidden'; $('.lb-close', lb).focus(); }
+    function closeLb() { lb.hidden = true; document.body.style.overflow = ''; lbImg.removeAttribute('src'); if (lastFocus) lastFocus.focus(); }
+    items.forEach(function (it, i) { it.addEventListener('click', function () { openLb(i); }); });
+    $('.lb-close', lb).addEventListener('click', closeLb);
+    $('.lb-prev', lb).addEventListener('click', function () { show(idx - 1); });
+    $('.lb-next', lb).addEventListener('click', function () { show(idx + 1); });
+    lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
+    document.addEventListener('keydown', function (e) {
+      if (lb.hidden) return;
+      if (e.key === 'Escape') closeLb();
+      else if (e.key === 'ArrowLeft') show(idx - 1);
+      else if (e.key === 'ArrowRight') show(idx + 1);
+    });
+    var x0 = null;
+    lb.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    lb.addEventListener('touchend', function (e) {
+      if (x0 == null) return;
+      var dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 50) show(idx + (dx < 0 ? 1 : -1));
+    });
+  }
+
+  var yr = $('#yr'); if (yr) yr.textContent = new Date().getFullYear();
 })();

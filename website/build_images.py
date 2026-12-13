@@ -29,6 +29,7 @@ PROF = {
  "day":   dict(c=1.07,s=1.12,b=1.02,warm=3,shadow=.12),
  "food":  dict(c=1.06,s=1.08,b=1.05,warm=5,shadow=.12),
  "night": dict(c=1.05,s=1.08,b=1.10,warm=0,shadow=.06),
+ "interior": dict(c=1.05,s=1.00,b=1.03,warm=0,shadow=.14),
 }
 def grade(im,p):
     a=np.asarray(im).astype(np.float32)/255
@@ -41,11 +42,38 @@ def grade(im,p):
     im=ImageEnhance.Color(im).enhance(p["s"])
     im=ImageEnhance.Brightness(im).enhance(p["b"])
     return im
-for k,(f,w,prof) in M.items():
+# foto kamar (halaman Kamar): galeri 1400 px, hero 2000 px
+from rooms_data import ROOMS
+os.makedirs("img/kamar", exist_ok=True)
+for r in ROOMS:
+    for code, *_ in r["photos"]:
+        src = f'{r["folder"]}/{code}.jpg'
+        prof = "day" if ("eksterior" in code or code.startswith("0") and "teras" in code) else "interior"
+        M[f'kamar/{r["slug"]}-{code[:2]}'] = (src, 1280, prof)
+    M[f'kamar/{r["slug"]}-hero'] = (f'{r["folder"]}/{r["hero"]}.jpg', 1800, "day")
+
+def build(k, f, w, prof):
     im=ImageOps.exif_transpose(Image.open(P+f)).convert("RGB")
     if im.width>w: im=im.resize((w,round(im.height*w/im.width)),Image.LANCZOS)
     im=grade(im,PROF[prof])
-    # pertajam setelah resize: unsharp halus + sedikit detail lokal
+    # pertajam setelah resize: unsharp halus
     im=im.filter(ImageFilter.UnsharpMask(radius=1.4,percent=85,threshold=2))
-    im.save(f"img/{k}.webp","WEBP",quality=84,method=6)
-print("selesai",len(M),"foto")
+    if k.startswith("kamar/") and not k.endswith("-hero"):
+        # galeri kamar: versi besar untuk lightbox + thumbnail untuk grid
+        im.save(f"img/{k}.webp","WEBP",quality=74,method=6)
+        t=im.resize((720,round(im.height*720/im.width)),Image.LANCZOS)
+        t.save(f"img/{k}-t.webp","WEBP",quality=74,method=6)
+    else:
+        im.save(f"img/{k}.webp","WEBP",quality=82 if not k.startswith("kamar/") else 70,method=6)
+        if k.endswith("-hero"):  # versi ponsel
+            m=im.resize((900,round(im.height*900/im.width)),Image.LANCZOS)
+            m.save(f"img/{k}-m.webp","WEBP",quality=72,method=6)
+
+if __name__ == "__main__":
+    import sys
+    only = sys.argv[1] if len(sys.argv) > 1 else ""
+    n = 0
+    for k,(f,w,prof) in M.items():
+        if only and not k.startswith(only): continue
+        build(k,f,w,prof); n += 1
+    print("selesai", n, "foto")

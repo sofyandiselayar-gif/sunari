@@ -28,7 +28,7 @@ Aset brand untuk resort tepi pantai di Kepulauan Selayar dengan pemandangan mata
 | `social/TIKTOK_REELS.md` | Template caption Reels & TikTok (hook, shot, caption, hashtag) |
 | `social/INSTAGRAM_BULAN_1.md` | Bio Instagram, highlight, dan 30 caption bulan pertama |
 | `social/` | Template Instagram (feed, story, carousel room tour Superior / VIP Superior / Family Superior / Standard / VIP Standard) beserta sumber HTML-nya |
-| `website/` | Website resmi (beranda) ID/EN: HTML/CSS/JS statis, reservasi via WhatsApp dengan pesan terisi otomatis. Buka `website/index.html` atau hosting statis (GitHub Pages/Netlify) |
+| `website/` | Website resmi (beranda) ID/EN: HTML/CSS/JS statis, reservasi via WhatsApp dengan pesan terisi otomatis. Halaman Kamar: `kamar.html` (ringkasan & tabel perbandingan) + 5 halaman detail `kamar-<tipe>.html` dengan galeri & lightbox. Buka `website/index.html` atau hosting statis (GitHub Pages/Netlify). Data kamar di `rooms_data.py`; buat ulang foto `python3 build_images.py`, halaman `python3 build_pages.py` (jalankan dari `website/`) |
 | `assets/photos/` | Foto asli kamar, senja, resto, aktivitas, taman, acara, desa. Lihat `KATALOG_FOTO.md` |
 
 ## Palet
