@@ -42,7 +42,7 @@ CONTENT = [
   dict(id="kolase-01",
        title=["Ngobrol", "Bareng Senja"], underline=True,
        sub="Datanglah sebelum matahari turun, duduk tanpa rencana, dan biarkan sore yang menentukan sisanya.",
-       date="17.51 WITA", credit="Foto oleh tim SunaRi", handle="@sunaribeachresortselayar",
+       date="17.51 WITA", credit="", handle="@sunaribeachresortselayar",
        nav=["Pantai.", "Kayak.", "Dan.", "Senjanya"],
        tl="pantai/05-kursi-santai-dan-kayak.jpg", tr="pantai/02-perahu-nelayan-biru.jpg",
        mid="senja/28-matahari-di-bawah-daun.jpg", bl="aktivitas/01-kayak-sore.jpg", br="pantai/03-pulau-di-seberang.jpg",
@@ -51,7 +51,7 @@ CONTENT = [
   dict(id="trip-01-weekend", pagi=True,
        title=["Weekend,", "Start Trip"], underline=True,
        sub="Tas sudah di bagasi, kopi pagi sudah habis. Akhir pekan ini perjalanan dimulai dari halaman SunaRi.",
-       date="WEEKEND TRIP", credit="Foto oleh tim SunaRi", handle="@sunaribeachresortselayar",
+       date="WEEKEND TRIP", credit="", handle="@sunaribeachresortselayar",
        nav=["Kumpul.", "Angkut.", "Dan.", "Berangkat"],
        tl="trip/06-mobil-bawah-kelapa.jpg|50% 42%", tr="trip/05-jalan-ke-parkir.jpg|40% 50%",
        mid="trip/07-muat-tas-freedive.jpg|50% 58%", bl="trip/03-kumpul-di-gazebo.jpg|45% 60%", br="trip/08-naik-mobil.jpg|60% 50%",
@@ -59,7 +59,7 @@ CONTENT = [
   dict(id="trip-02-snorkeling", pagi=True,
        title=["Snorkeling", "Pinang Beach"], underline=True,
        sub="Pagi-pagi perlengkapan sudah naik mobil. Tujuan hari ini: snorkeling di Pinang Beach.",
-       date="TRIP SNORKELING", credit="Foto oleh tim SunaRi", handle="@sunaribeachresortselayar",
+       date="TRIP SNORKELING", credit="", handle="@sunaribeachresortselayar",
        nav=["Pagi.", "Angkut.", "Dan.", "Snorkeling"],
        tl="trip/04-gazebo-berangkat.jpg|50% 55%", tr="trip/07-muat-tas-freedive.jpg|38% 55%",
        mid="trip/02-awan-pagi-pantulan-laut.jpg|50% 52%", bl="trip/06-mobil-bawah-kelapa.jpg|30% 50%", br="trip/01-kursi-meja-pagi.jpg|50% 62%",
@@ -68,7 +68,7 @@ CONTENT = [
   dict(id="trip-03-gabungan", pagi=True,
        title=["Weekend Trip", "Pinang Beach"], underline=True,
        sub="Pagi ini tas sudah di bagasi, alat snorkeling siap. Akhir pekan dimulai: berangkat ke Pinang Beach.",
-       date="WEEKEND · PAGI", credit="Foto oleh tim SunaRi", handle="@sunaribeachresortselayar",
+       date="WEEKEND · PAGI", credit="", handle="@sunaribeachresortselayar",
        nav=["Pagi.", "Kumpul.", "Dan.", "Berangkat"],
        tl="trip/06-mobil-bawah-kelapa.jpg|50% 42%", tr="trip/05-jalan-ke-parkir.jpg|40% 50%",
        mid="trip/02-awan-pagi-pantulan-laut.jpg|50% 52%", bl="trip/01-kursi-meja-pagi.jpg|38% 62%", br="trip/09-alat-snorkeling-dayung.jpg|60% 95%",
@@ -104,7 +104,7 @@ body{background:#ccc;font-family:Montserrat,sans-serif;color:#fff}
 .ico svg{width:24px;height:24px}
 .rule{position:absolute;left:154px;top:1065px;width:200px;height:4px;background:#fff;z-index:4}
 .date{position:absolute;left:154px;top:1100px;z-index:4;font-size:22px}
-.credit{position:absolute;left:154px;top:1215px;z-index:4;font-size:20px;line-height:1.35}
+.credit{position:absolute;left:154px;top:1227px;z-index:4;font-size:20px;line-height:1.35}
 .nav{position:absolute;right:48px;top:1218px;z-index:4;display:flex;gap:40px;align-items:center;font-size:21px}
 .nav span.on{background:#FBF4EC;color:#5A3E31;padding:9px 22px;border-radius:30px;font-weight:600}
 .logo{position:absolute;right:56px;top:150px;width:210px;z-index:4;filter:drop-shadow(0 2px 6px rgba(0,0,0,.4))}
@@ -133,7 +133,7 @@ def slide(c):
   <div class="sub">{c["sub"]}</div>
   <div class="ico">{ico}</div><div class="rule"></div>
   <div class="date">{c["date"]}</div>
-  <div class="credit">{c["credit"]} :<br><b>{c["handle"]}</b></div>
+  <div class="credit">{(c["credit"] + " :<br>") if c.get("credit") else ""}<b>{c["handle"]}</b></div>
   <div class="nav">{nav}</div>
   <div class="cap" style="left:430px;top:1830px">{c["cap_bottom"]}</div>
 </div>'''
