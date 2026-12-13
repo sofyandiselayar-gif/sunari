@@ -1,6 +1,7 @@
 # Prediksi cuaca hari ini, area SunaRi Beach Resort Selayar (Story 1080×1920)
 
-Unggah `ig/prediksi-cuaca-2026-12-12.jpg`.
+Unggah `ig/prediksi-cuaca-<tanggal>.jpg` (12 Des: hujan ringan; 13 Des: badai petir, data Desa Patikarya).
+Untuk hari baru: salin HTML hari sebelumnya, ganti tanggal dan angka dari screenshot Google Cuaca, lalu render ulang.
 
 ## Kualitas
 Dirender 2× (2160×3840) dengan warna sRGB, lalu diperkecil satu kali (Lanczos) ke 1080×1920 Full HD
@@ -14,4 +15,4 @@ Area kosong di bawah bisa dipakai untuk stiker (mis. Polling "Ikut menunggu senj
 
 ## Data
 Google Cuaca, Kab. Kepulauan Selayar, ±14.30 WITA. Jam senja dari kalender senja Desember.
-Ubah angka di `cuaca-per-jam-2026-12-12.html` lalu render ulang bila prakiraan berubah.
+Ubah angka di `cuaca-per-jam-<tanggal>.html` lalu render ulang bila prakiraan berubah.
