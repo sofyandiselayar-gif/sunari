@@ -147,11 +147,17 @@ if "--final" in sys.argv:
     # render_kolase.js menyimpan versi 2x di story-kolase/_2x/; di sini diperkecil ke ukuran unggah IG
     for c in CONTENT:
         src = OUT / "_2x" / f'{c["id"]}.png'
-        img = Image.open(src).convert("RGB").resize((1080, 1920), Image.LANCZOS)
-        img = pertajam(img, 0.35)
+        besar = Image.open(src).convert("RGB")
+        img = pertajam(besar.resize((1080, 1920), Image.LANCZOS), 0.35)
         simpan(img, OUT / f'{c["id"]}.jpg', kualitas=95)
         simpan(img, OUT / f'{c["id"]}.png')
-        print("final", c["id"] + ".jpg", img.size)
+        # Folder ig/: siap unggah. 1080x1920 = ukuran tampil story biasa (Instagram tidak perlu memperkecil lagi);
+        # 1440x2560 = spesifikasi story/Reels iklan (Ads Manager). JPEG q95, 4:4:4, sRGB tertanam.
+        (OUT / "ig").mkdir(exist_ok=True)
+        simpan(img, OUT / "ig" / f'{c["id"]}_story_1080x1920.jpg', kualitas=95)
+        iklan = pertajam(besar.resize((1440, 2560), Image.LANCZOS), 0.3)
+        simpan(iklan, OUT / "ig" / f'{c["id"]}_iklan_1440x2560.jpg', kualitas=95)
+        print("final", c["id"], img.size, iklan.size)
 else:
     (H / "kolase.html").write_text(html, encoding="utf-8")
     print("kolase.html ditulis,", len(CONTENT), "slide")
