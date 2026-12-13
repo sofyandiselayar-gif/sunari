@@ -11,12 +11,12 @@
     "Pagi",
     "Pantai"
    ],
-   "label": "Air surut",
-   "judul": "Laut mundur,",
-   "judul_miring": "dunia kecil muncul",
+   "label": "Aktivitas",
+   "judul": "Air surut di SunaRi?",
+   "judul_miring": "Ini yang bisa kamu lakukan",
    "tag": [
-    "Depan SunaRi",
-    "Pagi hari"
+    "Pagi hari",
+    "Selayar"
    ],
    "lokasi": "Pantai Sunari",
    "utama": {
@@ -42,7 +42,7 @@
    ],
    "panel": {
     "avatar": "../assets/logo-sunari-color.png",
-    "judul": "Jalan pagi saat surut",
+    "judul": "Aktivitas saat air surut",
     "teks": "Cukup turun dari pantai, lalu lihat ke bawah",
     "foto": [
      "output/2026-12-12-air-surut/edit/10-garis-pantai_feed.jpg",
