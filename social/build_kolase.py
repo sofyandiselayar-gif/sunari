@@ -15,6 +15,23 @@ CONTENT = [
        tl="pantai/05-kursi-santai-dan-kayak.jpg", tr="pantai/02-perahu-nelayan-biru.jpg",
        mid="senja/28-matahari-di-bawah-daun.jpg", bl="aktivitas/01-kayak-sore.jpg", br="pantai/03-pulau-di-seberang.jpg",
        cap_top="DIAMBIL DI PANTAI SUNARI", cap_bottom="SUNARI BEACH RESORT SELAYAR"),
+  # Seri trip akhir pekan (foto: assets/photos/trip/). Tambah "|x% y%" di nama foto untuk geser potongan.
+  dict(id="trip-01-weekend",
+       title=["Weekend,", "Start Trip"], underline=True,
+       sub="Tas sudah di bagasi, kopi pagi sudah habis. Akhir pekan ini perjalanan dimulai dari halaman SunaRi.",
+       date="WEEKEND TRIP", credit="Foto oleh tim SunaRi", handle="@sunaribeachresortselayar",
+       nav=["Kumpul.", "Angkut.", "Dan.", "Berangkat"],
+       tl="trip/06-mobil-bawah-kelapa.jpg|50% 42%", tr="trip/05-jalan-ke-parkir.jpg|40% 50%",
+       mid="trip/07-muat-tas-freedive.jpg|50% 58%", bl="trip/03-kumpul-di-gazebo.jpg|45% 60%", br="trip/08-naik-mobil.jpg|60% 50%",
+       cap_top="AKHIR PEKAN DI SUNARI", cap_bottom="SUNARI BEACH RESORT SELAYAR"),
+  dict(id="trip-02-snorkeling",
+       title=["Snorkeling", "Pinang Beach"], underline=True,
+       sub="Perlengkapan sudah naik mobil. Seharian di air jernih Pinang Beach, lalu pulang tepat waktu untuk senja.",
+       date="TRIP SNORKELING", credit="Foto oleh tim SunaRi", handle="@sunaribeachresortselayar",
+       nav=["Snorkeling.", "Pantai.", "Dan.", "Senjanya"],
+       tl="trip/04-gazebo-berangkat.jpg|50% 55%", tr="trip/07-muat-tas-freedive.jpg|38% 55%",
+       mid="trip/02-awan-pantulan-laut.jpg|50% 52%", bl="trip/06-mobil-bawah-kelapa.jpg|30% 50%", br="trip/01-kursi-meja-senja.jpg|50% 62%",
+       cap_top="NEXT STOP: PINANG BEACH", cap_bottom="SUNARI BEACH RESORT SELAYAR"),
 ]
 # ---- akhir CONTENT ----
 
@@ -31,7 +48,7 @@ body{background:#ccc;font-family:Montserrat,sans-serif;color:#fff}
 .mid{left:0;top:646px;width:1080px;height:636px}
 .bl{left:0;top:1288px;width:430px;height:632px}
 .br{left:436px;top:1288px;width:644px;height:632px}
-.mid::after{background:linear-gradient(90deg,rgba(20,12,8,.55),rgba(20,12,8,.18) 60%,rgba(20,12,8,.05))}
+.mid::after{background:linear-gradient(90deg,rgba(20,12,8,.72),rgba(20,12,8,.35) 62%,rgba(20,12,8,.08))}
 .cap{position:absolute;font-size:17px;font-weight:500;letter-spacing:.42em;text-transform:uppercase;color:rgba(255,255,255,.85);z-index:3}
 .box{position:absolute;left:0;top:546px;width:142px;height:170px;background:rgba(251,244,236,.52);z-index:3}
 .title{position:absolute;left:154px;top:520px;z-index:4;font-weight:700;font-size:108px;line-height:1.08;color:#FDB15D;letter-spacing:-.01em;text-shadow:0 4px 18px rgba(0,0,0,.35)}
@@ -56,13 +73,14 @@ ICONS = ['<path d="M7 2h10a5 5 0 015 5v10a5 5 0 01-5 5H7a5 5 0 01-5-5V7a5 5 0 01
 def slide(c):
     t = "<br>".join(c["title"])
     ul = '<div class="ul"></div>' if c.get("underline") else ""
-    ph = lambda k, cls: f'<div class="ph {cls}"><img src="{P}{c[k]}" alt=""></div>'
+    def ph(k, cls):
+        f, _, pos = c[k].partition("|")
+        return f'<div class="ph {cls}"><img src="{P}{f}" style="object-position:{pos or "50% 50%"}" alt=""></div>'
     nav = "".join(f'<span class="{"on" if i == len(c["nav"])-1 else ""}">{n}</span>' for i, n in enumerate(c["nav"]))
     ico = "".join(f'<i><svg viewBox="0 0 24 24">{x}</svg></i>' for x in ICONS)
     return f'''<div class="s" id="{c["id"]}">
   {ph("tl","tl")}{ph("tr","tr")}{ph("mid","mid")}{ph("bl","bl")}{ph("br","br")}
   <img class="logo" src="../assets/logo-sunari-cream.png" alt="">
-  <div class="cap" style="left:150px;top:560px;display:none">{c["cap_top"]}</div>
   <div class="cap" style="left:150px;top:440px">{c["cap_top"]}</div>
   <div class="box"></div>
   <div class="title">{t}</div>{ul}
