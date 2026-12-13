@@ -1,6 +1,6 @@
 # Panduan Go-Live Website SunaRi
 
-Domain: **sunaribeachresortselayar.com** (dibeli di registrar lokal)
+Domain: **sunaribeachresortselayar.com** (dibeli di **Hostinger**, domain saja tanpa paket hosting)
 Hosting: **Cloudflare Pages** (gratis, HTTPS otomatis, server di Jakarta)
 Sumber file: folder `website/` di repo GitHub `sofyandiselayar-gif/sunari`
 
@@ -33,6 +33,14 @@ Contoh registrar: Niagahoster, Rumahweb, DomaiNesia, IDCloudHost, Jagoan Hosting
 6. Catat tanggal kedaluwarsa domain, lalu aktifkan **perpanjangan otomatis** kalau ada.
 7. Kalau ada menu **DNSSEC**, biarkan dalam keadaan **mati** untuk sekarang.
 
+### Di Hostinger (hPanel)
+- Beli lewat **hostinger.co.id → Domain**. Di keranjang, hapus paket hosting atau email yang ikut
+  ditawarkan. **Domain privacy protection** yang gratis biarkan aktif.
+- Setelah membayar, buka **hPanel → Domains → sunaribeachresortselayar.com**. Lengkapi data
+  pemilik jika diminta, lalu klik tautan di email verifikasi dari Hostinger.
+- Di halaman domain yang sama, pastikan **Auto-renewal** aktif dan **Domain lock** menyala.
+- Jangan pasang website builder atau "Connect website" di Hostinger. Website ada di Cloudflare.
+
 ## B. Buat akun Cloudflare dan hubungkan GitHub
 
 1. Daftar di **dash.cloudflare.com** memakai email pemilik, lalu aktifkan **verifikasi dua langkah (2FA)**.
@@ -59,8 +67,13 @@ utama repo lewat pull request, lalu pilih branch utama itu sebagai *Production b
 1. Di Cloudflare, buka **Add a domain** (atau *Add site*), isi `sunaribeachresortselayar.com`,
    lalu pilih paket **Free**.
 2. Cloudflare memberi **dua nameserver**, misalnya `xxx.ns.cloudflare.com` dan `yyy.ns.cloudflare.com`.
-3. Di panel registrar, buka **Domain → Nameserver / Ubah DNS**. Pilih *nameserver kustom*, ganti
-   semua nameserver lama dengan dua nameserver dari Cloudflare, lalu simpan.
+3. Di **hPanel → Domains → sunaribeachresortselayar.com → DNS / Nameservers**:
+   - Pastikan **DNSSEC** mati.
+   - Klik **Change nameservers** (Ubah nameserver), lalu pilih *Change nameservers* atau
+     *gunakan nameserver kustom*.
+   - Isi **Nameserver 1** dan **Nameserver 2** dengan dua nameserver dari Cloudflare, lalu hapus
+     isian lain kalau ada.
+   - Simpan. Kalau Hostinger memperingatkan bahwa domain tidak lagi memakai DNS Hostinger, setujui.
 4. Tunggu email dari Cloudflare yang menyatakan domain sudah **Active**.
 
 ## D. Sambungkan domain ke website
