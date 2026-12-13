@@ -43,7 +43,7 @@
       loc_eyebrow: 'Menuju SunaRi',
       loc_title: 'Selayar lebih dekat <em>dari yang Anda kira.</em>',
       loc_p: 'Kami berada di KM 14 jalan poros Benteng–Appatana. Antar-jemput dari Bandara H. Aroeppala dan pelabuhan tersedia dengan biaya tambahan. Hubungi kami untuk mengatur jemputan dan rute dari Makassar.',
-      loc_map: 'Buka di Google Maps', loc_transfer: 'Tanya antar-jemput →',
+      loc_map: 'Buka di Google Maps', loc_transfer: 'Tanya antar-jemput →', loc_guide: 'Panduan rute lengkap →',
       t_title: 'Informasi singkat', t_bf: 'Sarapan', t_bf_v: 'Termasuk di semua kamar', t_wifi: 'Gratis', t_resto: 'Restoran',
       fin_title: 'Senja menunggu <em>Anda.</em>', fin_p: 'Ceritakan rencana Anda, kami bantu mengaturnya.', fin_cta: 'Chat WhatsApp'
     },
@@ -84,7 +84,7 @@
       loc_eyebrow: 'Getting to SunaRi',
       loc_title: 'Selayar is closer <em>than you think.</em>',
       loc_p: 'We are at KM 14 on the Benteng–Appatana main road. Paid transfers from H. Aroeppala Airport and the ferry port are available. Contact us to arrange pickup and the route from Makassar.',
-      loc_map: 'Open in Google Maps', loc_transfer: 'Ask about transfers →',
+      loc_map: 'Open in Google Maps', loc_transfer: 'Ask about transfers →', loc_guide: 'Full route guide →',
       t_title: 'At a glance', t_bf: 'Breakfast', t_bf_v: 'Included in all rooms', t_wifi: 'Free', t_resto: 'Restaurant',
       fin_title: 'The sunset <em>is waiting.</em>', fin_p: 'Tell us your plans and we will help arrange them.', fin_cta: 'Chat on WhatsApp'
     }

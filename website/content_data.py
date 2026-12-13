@@ -127,3 +127,63 @@ MENU = [
    ("Apple", 25), ("Orange", 25)]),
  (("Minuman ringan", "Soft drinks"), [("Coke", 15), ("Fanta", 15), ("Sprite", 15), ("Fresh Tea", 15), ("Pulpy", 15), ("Mineral Water", 10)]),
 ]
+
+# ---------------- Menuju SunaRi ----------------
+# Sumber: location-carousel/, social/STORY_RUTE.md, services/build_docs_id.py
+ROUTES = [
+ dict(n="1", key="udara", name=("Jalur udara", "By air"), tag=("Tercepat", "Fastest"),
+  legs=[(("Bandara Sultan Hasanuddin, Makassar → Bandara H. Aroeppala, Selayar", "Sultan Hasanuddin Airport, Makassar → H. Aroeppala Airport, Selayar"), ("±45 menit terbang", "±45 min flight")),
+        (("Bandara H. Aroeppala → SunaRi (mobil)", "H. Aroeppala Airport → SunaRi (car)"), ("±10–15 menit", "±10–15 min"))],
+  note=("Jadwal penerbangan mengikuti maskapai; cek sekitar H-7.", "Flight schedules depend on the airline; check about a week ahead.")),
+ dict(n="2", key="darat", name=("Darat & feri", "Road & ferry"), tag=("Paling indah", "Most scenic"),
+  legs=[(("Terminal Malengkeri, Makassar → Pelabuhan Bira", "Malengkeri Terminal, Makassar → Bira Port"), ("±4–5 jam", "±4–5 hrs")),
+        (("Feri ASDP Bira → Pelabuhan Pamatata", "ASDP ferry Bira → Pamatata Port"), ("±2 jam", "±2 hrs")),
+        (("Pelabuhan Pamatata → SunaRi (mobil)", "Pamatata Port → SunaRi (car)"), ("±1–1,5 jam", "±1–1.5 hrs"))],
+  note=("Ada jadwal penyeberangan pagi dan siang.", "Ferries cross in the morning and around midday.")),
+ dict(n="3", key="kapal", name=("Kapal langsung", "Direct ship"), tag=("Tanpa transit", "No transfers"),
+  legs=[(("KM Dharma Kartika III: Pelabuhan Makassar → Pelabuhan Benteng", "KM Dharma Kartika III: Makassar Port → Benteng Port"), ("±10–11 jam", "±10–11 hrs")),
+        (("Pelabuhan Benteng → SunaRi (mobil)", "Benteng Port → SunaRi (car)"), ("±20–30 menit", "±20–30 min"))],
+  note=("Berangkat malam, tiba pagi, tidak setiap hari. Cek jadwal terbaru di PT DLU atau tanya kami.", "Sails overnight, arriving in the morning, not daily. Check the latest schedule with PT DLU or ask us.")),
+]
+PICKUPS = [("Bandara H. Aroeppala", "H. Aroeppala Airport"), ("Pelabuhan Benteng", "Benteng Port"), ("Pelabuhan Pamatata", "Pamatata Port")]
+TRANSFER_OPTS = [
+ (("Mobil privat penuh", "Private car, door to door"),
+  ("Mobil privat dari Makassar langsung ke resort, termasuk penyeberangan feri. Paling nyaman dan praktis.", "A private car from Makassar straight to the resort, ferry crossing included. The most comfortable option.")),
+ (("Bus premium + shuttle", "Premium bus + shuttle"),
+  ("Bus sleeper/eksekutif Makassar–Pamatata, ditambah shuttle privat di Makassar dan Selayar. Pilihan lebih hemat.", "A sleeper/executive bus from Makassar to Pamatata, plus private shuttles in Makassar and Selayar. The budget option.")),
+]
+TRANSFER_NOTES = [
+ ("Kendaraan privat khusus rombongan Anda, dengan sopir, BBM, dan parkir.", "A private vehicle just for your group, with driver, fuel and parking."),
+ ("1 mobil untuk maksimal 4 tamu dan 4 koper sedang; 5–8 tamu memakai 2 mobil.", "One car carries up to 4 guests and 4 medium suitcases; 5–8 guests travel in 2 cars."),
+ ("Tiket feri dan bus dihitung per orang sesuai tarif resmi operator.", "Ferry and bus tickets are charged per person at the operator's official fare."),
+ ("Kirim jadwal pesawat atau kapal Anda paling lambat H-1 agar penjemputan bisa kami atur.", "Send us your flight or ship details at least one day ahead so we can arrange the pickup."),
+]
+STEPS = [
+ (("Chat kami di WhatsApp", "Message us on WhatsApp"), ("Nomor resmi 0821-8903-3044, atau pakai formulir di beranda.", "Our official number is +62 821-8903-3044, or use the form on the home page.")),
+ (("Kirim detail menginap", "Send your stay details"), ("Tanggal check-in dan check-out, jumlah tamu, tipe kamar, dan perlu antar-jemput atau tidak.", "Check-in and check-out dates, number of guests, room type, and whether you need a transfer.")),
+ (("Terima tarif, transfer, selesai", "Get the rate, pay, done"), ("Kami kirim tarif. Setelah transfer dan bukti pembayaran diterima, reservasi Anda terkonfirmasi.", "We send the rate. Once your transfer and proof of payment arrive, your booking is confirmed.")),
+]
+FAQ = [
+ (("Jam berapa check-in dan check-out?", "What are the check-in and check-out times?"),
+  ("Check-in 14.00 dan check-out 12.00 WITA. Kalau ingin datang lebih awal atau pulang lebih sore, tanyakan dulu lewat WhatsApp.", "Check-in is 2 pm and check-out 12 pm (WITA). If you would like to arrive earlier or leave later, ask us on WhatsApp first.")),
+ (("Apakah sudah termasuk sarapan?", "Is breakfast included?"),
+  ("Ya, semua tipe kamar sudah termasuk sarapan di Bajoy Beach Resto.", "Yes, every room type includes breakfast at Bajoy Beach Resto.")),
+ (("Apakah ada Wi-Fi dan AC?", "Is there Wi-Fi and air conditioning?"),
+  ("Ada, di semua tipe bungalow.", "Yes, in every bungalow.")),
+ (("Kamar mana yang ada air panas?", "Which rooms have hot water?"),
+  ("Hanya VIP Superior Bungalow, lengkap dengan bathtub.", "Only the VIP Superior Bungalow, which also has a bathtub.")),
+ (("Bisa tambah extra bed?", "Can I add an extra bed?"),
+  ("Bisa, dengan biaya tambahan: maksimal 1 extra bed (3 orang per kamar), dan 2 extra bed untuk Family Superior (maksimal 8 orang).", "Yes, at extra cost: up to 1 extra bed (3 people per room), or 2 extra beds in the Family Superior (up to 8 people).")),
+ (("Apakah aman untuk anak-anak?", "Is it suitable for children?"),
+  ("Pantai kami landai dan aman untuk anak. Untuk keluarga besar, Family Superior Bungalow punya dua lantai dan dua kamar mandi.", "Our beach shelves gently and is safe for children. For big families, the Family Superior Bungalow has two floors and two bathrooms.")),
+ (("Jam berapa matahari terbenam?", "What time is sunset?"),
+  ("Sekitar 17.50–18.00 WITA, tepat di depan Pantai Sunari. Musim terbaik April sampai Desember.", "Around 5:50–6:00 pm WITA, right in front of Sunari Beach. The best season is April to December.")),
+ (("Apakah ada restoran?", "Is there a restaurant?"),
+  ("Bajoy Beach Resto buka 07.00–21.00 untuk tamu menginap dan 07.00–19.00 untuk tamu luar. Senja Dinner bisa dipesan sehari sebelumnya.", "Bajoy Beach Resto is open 7 am–9 pm for hotel guests and 7 am–7 pm for visitors. A Sunset Dinner can be booked a day ahead.")),
+ (("Apakah ada antar-jemput?", "Do you offer transfers?"),
+  ("Ada, berbayar: dari Bandara H. Aroeppala, Pelabuhan Benteng, Pelabuhan Pamatata, dan paket dari Makassar. Tarif lengkap kami kirim lewat WhatsApp.", "Yes, at extra cost: from H. Aroeppala Airport, Benteng Port, Pamatata Port, and packages from Makassar. We send full rates on WhatsApp.")),
+ (("Aktivitas apa saja yang tersedia?", "What activities are there?"),
+  ("Kayak saat senja, ayunan raksasa (gratis), snorkeling, dan tur pulau ke Gusung, Bahuluang, Polassi dan Tambolongan, serta open trip 2 hari.", "Sunset kayaking, the giant swing (free), snorkeling, and island tours to Gusung, Bahuluang, Polassi and Tambolongan, plus a 2-day open trip.")),
+ (("Berapa harga kamar?", "How much are the rooms?"),
+  ("Tarif tergantung tanggal dan tipe kamar, jadi kami kirimkan langsung lewat WhatsApp tanpa biaya pemesanan.", "Rates depend on your dates and room type, so we send them directly on WhatsApp, with no booking fee.")),
+]

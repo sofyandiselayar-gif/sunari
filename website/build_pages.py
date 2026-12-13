@@ -48,7 +48,7 @@ def head(title, desc, canon, image):
 def nav(active=""):
     items = [("kamar", "kamar.html", "nav_rooms", "Kamar"), ("senja", "pengalaman.html#senja", "nav_sunset", "Senja"),
              ("pengalaman", "pengalaman.html", "nav_exp", "Pengalaman"), ("bajoy", "bajoy.html", "nav_dine", "Bajoy Resto"),
-             ("galeri", "index.html#galeri", "nav_gallery", "Galeri"), ("lokasi", "index.html#lokasi", "nav_location", "Lokasi")]
+             ("galeri", "index.html#galeri", "nav_gallery", "Galeri"), ("lokasi", "lokasi.html", "nav_location", "Lokasi")]
     links = "\n".join(f'    <a href="{h}"{" class=\"active\"" if k == active else ""} data-i18n="{i}">{lbl}</a>' for k, h, i, lbl in items)
     return f"""<header class="nav" id="nav">
   <a class="brand" href="index.html" aria-label="SunaRi Beach Resort Selayar">
@@ -83,6 +83,7 @@ FOOT = f"""<footer class="foot">
   <div class="wrap foot-in">
     <img src="img/logo-sunari-color-dark.png" alt="SunaRi Beach Resort Selayar" class="foot-logo">
     <p class="tag-line">Where every day ends beautifully.</p>
+    <nav class="foot-nav" aria-label="Footer"><a href="kamar.html" data-i18n="nav_rooms">Kamar</a><a href="pengalaman.html" data-i18n="nav_exp">Pengalaman</a><a href="bajoy.html">Bajoy Resto</a><a href="lokasi.html" data-en="Getting here">Menuju SunaRi</a><a href="lokasi.html#faq">FAQ</a></nav>
     <p><a href="https://wa.me/{WA}" target="_blank" rel="noopener">+62 821-8903-3044</a> · <a href="https://www.instagram.com/sunaribeachresortselayar" target="_blank" rel="noopener">Instagram</a></p>
     <p class="copy">© <span id="yr"></span> SunaRi Beach Resort Selayar</p>
   </div>
@@ -318,7 +319,7 @@ def overview():
 # =====================================================================
 # Halaman Pengalaman & Bajoy Beach Resto
 # =====================================================================
-from content_data import TIMELINE, KALENDER, SPOTS, KAYAK_PRICES, KAYAK_TIPS, TOURS, MENU
+from content_data import TIMELINE, KALENDER, SPOTS, KAYAK_PRICES, KAYAK_TIPS, TOURS, MENU, ROUTES, PICKUPS, TRANSFER_OPTS, TRANSFER_NOTES, STEPS, FAQ
 
 
 def wa_msg(msg, cls, label):
@@ -540,10 +541,126 @@ def bajoy():
     out += FINAL + "</main>\n" + FOOT + '<script src="main.js"></script>\n</body>\n</html>\n'
     return out
 
+
+def lokasi():
+    out = head("Menuju SunaRi: Rute, Antar-jemput & FAQ | SunaRi Beach Resort Selayar",
+               "Cara ke SunaRi Beach Resort di Kepulauan Selayar dari Makassar: pesawat ke Bandara H. Aroeppala, darat dan feri Bira–Pamatata, atau kapal langsung ke Benteng. Antar-jemput, cara reservasi, dan FAQ.",
+               "lokasi.html", "img/lk-hero.webp")
+    ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q[0], "acceptedAnswer": {"@type": "Answer", "text": a[0]}} for q, a in FAQ]}
+    out += f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n</head>\n<body>\n{nav("lokasi")}<main id="top">\n'
+    crumbs = '<a href="index.html" data-en="Home">Beranda</a><span>/</span><span data-en="Getting here">Menuju SunaRi</span>'
+    out += hero("img/lk-hero", crumbs, '<p class="eyebrow" data-en="Getting here">Menuju SunaRi</p>',
+                '<span data-en="Selayar is closer &lt;em&gt;than you think.&lt;/em&gt;">Selayar lebih dekat <em>dari yang Anda kira.</em></span>',
+                '<p class="lead" data-en="Three ways from Makassar, and a car waiting for you on the island.">Tiga jalan dari Makassar, dan mobil yang menunggu Anda di pulau.</p>',
+                "50% 62%")
+    out += """<nav class="subnav reveal" aria-label="Bagian halaman">
+  <a href="#alamat" data-en="Address">Alamat</a><a href="#rute" data-en="Routes">Rute</a>
+  <a href="#antar-jemput" data-en="Transfers">Antar-jemput</a><a href="#reservasi" data-en="How to book">Cara reservasi</a><a href="#faq">FAQ</a>
+</nav>
+"""
+    # alamat + peta google
+    out += f"""<section class="section" id="alamat">
+  <div class="wrap two top">
+    <div class="story-text reveal">
+      <p class="eyebrow dark" data-en="Address">Alamat</p>
+      <h2 {tl(("Di pesisir barat <em>Pulau Selayar.</em>", "On the west coast <em>of Selayar Island.</em>"))}</h2>
+      <p data-en="We are at KM 14 on the Benteng–Appatana main road, about 10–15 minutes from H. Aroeppala Airport and 20–30 minutes from Benteng, the island's main town.">Kami berada di KM 14 jalan poros Benteng–Appatana, sekitar 10–15 menit dari Bandara H. Aroeppala dan 20–30 menit dari Benteng, kota utama di pulau ini.</p>
+      <address>SunaRi Beach Resort Selayar<br>Jl. Poros Benteng – Appatana KM 14<br>Dusun Tile-Tile Utara, Desa Patikarya<br>Kec. Bontosikuyu, Kab. Kepulauan Selayar<br>Sulawesi Selatan, Indonesia</address>
+      <p class="actions"><a class="btn btn-dark" href="https://maps.app.goo.gl/iUWWHNCT7Vyu4i537" target="_blank" rel="noopener" data-en="Open in Google Maps">Buka di Google Maps</a>
+      {wa_msg(("Halo SunaRi, boleh kirimkan lokasi resort? Saya akan datang pada tanggal …", "Hello SunaRi, could you send me the resort's location? I'm arriving on …"), "link", ("Minta share location →", "Ask for a location pin →"))}</p>
+    </div>
+    <div class="map-embed reveal">
+      <iframe title="Peta SunaRi Beach Resort Selayar" src="https://www.google.com/maps?q=SunaRi+Beach+Resort+Selayar&amp;z=11&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+    </div>
+  </div>
+</section>
+"""
+    # rute
+    cards = ""
+    for r in ROUTES:
+        legs = "".join(f'<li>{t(a, "span", "leg")}{t(d, "b")}</li>' for a, d in r["legs"])
+        cards += f"""<article class="route reveal" id="rute-{r['key']}">
+  <header><span class="num n{r['n']}">{r['n']}</span><div>{t(r['name'], 'h3')}{t(r['tag'], 'p', 'kind')}</div></header>
+  <ol>{legs}</ol>
+  {t(r['note'], 'p', 'note-sm')}
+</article>"""
+    out += f"""<section class="section tint" id="rute">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <p class="eyebrow dark" data-en="Routes from Makassar">Rute dari Makassar</p>
+      <h2 {tl(("Tiga jalan <em>menuju senja.</em>", "Three ways <em>to the sunset.</em>"))}</h2>
+      <p data-en="All routes start in Makassar. Arrive at the resort by 3 pm so you don't miss your first sunset.">Semua rute dimulai dari Makassar. Usahakan tiba di resort paling lambat 15.00 supaya senja pertama tidak terlewat.</p>
+    </header>
+    <div class="routes-wrap">
+      <figure class="map reveal"><img src="img/peta-rute.webp" alt="Peta tiga rute dari Makassar ke SunaRi Beach Resort di Pulau Selayar" data-en-alt="Map of three routes from Makassar to SunaRi Beach Resort on Selayar Island" loading="lazy"></figure>
+      <div class="routes">{cards}</div>
+    </div>
+    <div class="far reveal">
+      <img src="img/peta-jakarta.webp" alt="Peta penerbangan Jakarta ke Makassar" data-en-alt="Flight map from Jakarta to Makassar" loading="lazy">
+      <div>
+        <h3 data-en="Coming from Jakarta, Bali or abroad?">Datang dari Jakarta, Bali, atau luar negeri?</h3>
+        <p data-en="Fly to Sultan Hasanuddin International Airport in Makassar, then continue by one of the three routes above. Tell us your flight times and we will help you choose the connection.">Terbang ke Bandara Internasional Sultan Hasanuddin, Makassar, lalu lanjutkan dengan salah satu dari tiga rute di atas. Kirimkan jadwal penerbangan Anda dan kami bantu memilih sambungan yang pas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+"""
+    # antar-jemput
+    picks = "".join(f"<li>{CHECK}{t(p)}</li>" for p in PICKUPS)
+    opts = "".join(f'<div class="opt">{t(n, "h4")}{t(d, "p")}</div>' for n, d in TRANSFER_OPTS)
+    notes = "".join(f"<li>{CHECK}{t(x)}</li>" for x in TRANSFER_NOTES)
+    out += f"""<section class="section" id="antar-jemput">
+  <div class="wrap two top">
+    <figure class="map small reveal"><img src="img/peta-selayar.webp" alt="Peta Pulau Selayar: Bandara H. Aroeppala, Pelabuhan Benteng, Pelabuhan Pamatata, dan SunaRi Beach Resort" data-en-alt="Map of Selayar Island: H. Aroeppala Airport, Benteng Port, Pamatata Port and SunaRi Beach Resort" loading="lazy"></figure>
+    <div class="story-text reveal">
+      <p class="eyebrow dark" data-en="Transfers">Antar-jemput</p>
+      <h2 {tl(("Kami jemput <em>Anda.</em>", "We'll pick <em>you up.</em>"))}</h2>
+      <p data-en="Private pickups are available at extra cost. We send full rates on WhatsApp.">Penjemputan privat tersedia dengan biaya tambahan. Tarif lengkap kami kirim lewat WhatsApp.</p>
+      <h3 class="mini-h" data-en="On Selayar (one way)">Di Selayar (sekali jalan)</h3>
+      <ul class="ticks">{picks}</ul>
+      <h3 class="mini-h" data-en="From Makassar">Dari Makassar</h3>
+      <div class="opts">{opts}</div>
+      <ul class="ticks small">{notes}</ul>
+      {wa_msg(("Halo SunaRi, saya ingin memesan antar-jemput. Dari: …, tanggal & jam tiba: …, jumlah tamu: …", "Hello SunaRi, I would like to book a transfer. From: …, arrival date & time: …, number of guests: …"), "btn", ("Pesan antar-jemput", "Book a transfer"))}
+    </div>
+  </div>
+</section>
+"""
+    # cara reservasi
+    steps = "".join(f'<li class="reveal"><span class="step">{i + 1}</span>{t(h, "h3")}{t(d, "p")}</li>' for i, (h, d) in enumerate(STEPS))
+    out += f"""<section class="section tint" id="reservasi">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <p class="eyebrow dark" data-en="How to book">Cara reservasi</p>
+      <h2 {tl(("Cukup tiga langkah, <em>lewat WhatsApp.</em>", "Three steps, <em>all on WhatsApp.</em>"))}</h2>
+    </header>
+    <ol class="steps">{steps}</ol>
+    <p class="center more reveal"><a class="btn" href="index.html#reservasi" data-en="Start a booking">Mulai reservasi</a></p>
+  </div>
+</section>
+"""
+    # faq
+    qs = "".join(f'<details class="qa reveal">{t(q, "summary")}<div>{t(a, "p")}</div></details>' for q, a in FAQ)
+    out += f"""<section class="section" id="faq">
+  <div class="wrap narrow">
+    <header class="sec-head reveal">
+      <p class="eyebrow dark">FAQ</p>
+      <h2 {tl(("Yang sering <em>ditanyakan.</em>", "Frequently <em>asked.</em>"))}</h2>
+    </header>
+    <div class="faq">{qs}</div>
+    <p class="center faq-more reveal"><span data-en="Still have a question?">Masih ada pertanyaan?</span> {wa_msg(("Halo SunaRi, saya ingin bertanya: ", "Hello SunaRi, I have a question: "), "link", ("Tanya kami di WhatsApp →", "Ask us on WhatsApp →"))}</p>
+  </div>
+</section>
+"""
+    out += FINAL + "</main>\n" + FOOT + '<script src="main.js"></script>\n</body>\n</html>\n'
+    return out
+
 if __name__ == "__main__":
     open("kamar.html", "w").write(overview())
     for r in ROOMS:
         open(f"kamar-{r['slug']}.html", "w").write(detail(r))
     open("pengalaman.html", "w").write(pengalaman())
     open("bajoy.html", "w").write(bajoy())
+    open("lokasi.html", "w").write(lokasi())
     print("dibuat: kamar.html +", ", ".join(f"kamar-{r['slug']}.html" for r in ROOMS))

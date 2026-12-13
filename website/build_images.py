@@ -37,6 +37,8 @@ M = {
  "tur-polassi":("polassi-tambolongan/07-punggung-bukit-nane-dan-teluk.jpg",1000,"day"),
  "tur-opentrip":("bahuluang/12-berjalan-di-pasir-timbul.jpg",1000,"day"),
  "tur-gua":("bahuluang/06-gua-lipang-stalaktit.jpg",1000,"day"),
+ # --- halaman Menuju SunaRi ---
+ "lk-hero":("senja/36-jalan-setapak-taman-golden.jpg",1800,"sunset"),
  # --- halaman Bajoy Beach Resto ---
  "bj-hero":("senja/59-makan-senja-payung-1810.jpg",1800,"sunset"),
  "bj-grill":("resto/02-bakar-cumi-ayam.jpg",900,"food"),
