@@ -45,18 +45,18 @@ def head(title, desc, canon, image):
 """
 
 
-NAV = """<header class="nav" id="nav">
+def nav(active=""):
+    items = [("kamar", "kamar.html", "nav_rooms", "Kamar"), ("senja", "pengalaman.html#senja", "nav_sunset", "Senja"),
+             ("pengalaman", "pengalaman.html", "nav_exp", "Pengalaman"), ("bajoy", "bajoy.html", "nav_dine", "Bajoy Resto"),
+             ("galeri", "index.html#galeri", "nav_gallery", "Galeri"), ("lokasi", "index.html#lokasi", "nav_location", "Lokasi")]
+    links = "\n".join(f'    <a href="{h}"{" class=\"active\"" if k == active else ""} data-i18n="{i}">{lbl}</a>' for k, h, i, lbl in items)
+    return f"""<header class="nav" id="nav">
   <a class="brand" href="index.html" aria-label="SunaRi Beach Resort Selayar">
     <img class="logo-dark" src="img/logo-sunari-color-dark.png" alt="SunaRi Beach Resort Selayar">
     <img class="logo-light" src="img/logo-sunari-color.png" alt="">
   </a>
   <nav class="links" id="links">
-    <a href="kamar.html" class="active" data-i18n="nav_rooms">Kamar</a>
-    <a href="index.html#senja" data-i18n="nav_sunset">Senja</a>
-    <a href="index.html#pengalaman" data-i18n="nav_exp">Pengalaman</a>
-    <a href="index.html#bajoy" data-i18n="nav_dine">Bajoy Resto</a>
-    <a href="index.html#galeri" data-i18n="nav_gallery">Galeri</a>
-    <a href="index.html#lokasi" data-i18n="nav_location">Lokasi</a>
+{links}
   </nav>
   <div class="nav-right">
     <div class="lang" role="group" aria-label="Language">
@@ -153,7 +153,7 @@ def detail(r):
             {"@type": "ListItem", "position": 1, "name": "SunaRi", "item": DOMAIN},
             {"@type": "ListItem", "position": 2, "name": "Kamar", "item": DOMAIN + "kamar.html"},
             {"@type": "ListItem", "position": 3, "name": name, "item": f"{DOMAIN}kamar-{slug}.html"}]}]}
-    out += f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n</head>\n<body>\n{NAV}<main id="top">\n'
+    out += f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n</head>\n<body>\n{nav("kamar")}<main id="top">\n'
     out += hero(img, crumbs, eyebrow, name, t(r["tagline"], "p", "lead") + chips, r["hero_pos"])
 
     # intro + spesifikasi
@@ -245,7 +245,7 @@ def overview():
     ld = {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [
         {"@type": "ListItem", "position": i + 1, "name": r["name"], "url": f"{DOMAIN}kamar-{r['slug']}.html"}
         for i, r in enumerate(ROOMS)]}
-    out += f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n</head>\n<body>\n{NAV}<main id="top">\n'
+    out += f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n</head>\n<body>\n{nav("kamar")}<main id="top">\n'
     crumbs = '<a href="index.html" data-en="Home">Beranda</a><span>/</span><span data-en="Rooms">Kamar</span>'
     out += hero("img/kamar/vip-standard-hero", crumbs,
                 '<p class="eyebrow" data-en="Stay">Menginap</p>',
@@ -314,8 +314,236 @@ def overview():
     return out
 
 
+
+# =====================================================================
+# Halaman Pengalaman & Bajoy Beach Resto
+# =====================================================================
+from content_data import TIMELINE, KALENDER, SPOTS, KAYAK_PRICES, KAYAK_TIPS, TOURS, MENU
+
+
+def wa_msg(msg, cls, label):
+    """Tautan WhatsApp dengan pesan dua bahasa (ditukar oleh main.js)."""
+    href = f"https://wa.me/{WA}?text={urllib.parse.quote(msg[0])}"
+    return (f'<a class="{cls}" href="{href}" target="_blank" rel="noopener" '
+            f'data-wa-id="{e(msg[0])}" data-wa-en="{e(msg[1])}">{t(label)}</a>')
+
+
+def tl(pair):
+    """Teks dua bahasa yang boleh berisi HTML milik kita sendiri (mis. <em>)."""
+    return f'data-en="{e(pair[1])}">{pair[0]}'
+
+
+def pengalaman():
+    out = head("Pengalaman: Senja, Kayak & Tur Pulau | SunaRi Beach Resort Selayar",
+               "Panduan senja di Pantai Sunari (jam terbenam per bulan dan spot foto), sewa kayak dan snorkeling, ayunan raksasa, serta tur Pulau Gusung, Bahuluang, Polassi dan Tambolongan.",
+               "pengalaman.html", "img/pg-hero.webp")
+    ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "Tur pulau dari SunaRi Beach Resort",
+          "itemListElement": [{"@type": "ListItem", "position": i + 1,
+                               "item": {"@type": "TouristTrip", "name": tr["name"][1], "description": tr["sub"][1],
+                                        "provider": {"@type": "Resort", "name": "SunaRi Beach Resort Selayar", "url": DOMAIN}}}
+                              for i, tr in enumerate(TOURS)]}
+    out += f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n</head>\n<body>\n{nav("pengalaman")}<main id="top">\n'
+    crumbs = '<a href="index.html" data-en="Home">Beranda</a><span>/</span><span data-en="Experiences">Pengalaman</span>'
+    out += hero("img/pg-hero", crumbs, '<p class="eyebrow" data-en="Experiences">Pengalaman</p>',
+                '<span data-en="From slow mornings &lt;em&gt;to sunset.&lt;/em&gt;">Dari pagi yang pelan <em>hingga senja.</em></span>',
+                '<p class="lead" data-en="Sunset rituals, kayaks on golden water, a giant swing and the islands across the bay.">Ritual senja, kayak di air keemasan, ayunan raksasa, dan pulau-pulau di seberang teluk.</p>',
+                "50% 60%")
+    out += """<nav class="subnav reveal" aria-label="Bagian halaman">
+  <a href="#senja" data-en="Sunset">Senja</a><a href="#kayak" data-en="Kayak &amp; snorkeling">Kayak &amp; snorkeling</a>
+  <a href="#ayunan" data-en="Giant swing">Ayunan raksasa</a><a href="#tur" data-en="Island tours">Tur pulau</a>
+</nav>
+"""
+    # --- senja
+    steps = "".join(f'<li><b>{tm}</b><div>{t(ttl, "h3")}{t(d, "p")}</div></li>' for tm, ttl, d in TIMELINE)
+    cal = "".join(f'<li class="s{sc}"><span data-en="{en}">{idm}</span><b>{tm}</b></li>' for idm, en, tm, sc in KALENDER)
+    spots = ""
+    for key, name, jam, desc in SPOTS:
+        spots += (f'<figure class="spot reveal"><div class="ph"><img src="img/{key}.webp" alt="{e(name[0])}" data-en-alt="{e(name[1])}" loading="lazy">'
+                  f'<span class="time">{jam}</span></div><figcaption>{t(name, "h3")}{t(desc, "p")}</figcaption></figure>')
+    out += f"""<section class="section" id="senja">
+  <div class="wrap two top">
+    <div class="story-text reveal">
+      <p class="eyebrow dark" data-en="The sunset ritual">Ritual senja</p>
+      <h2 {tl(("Satu jam paling ditunggu <em>di Selayar.</em>", "The most awaited hour <em>in Selayar.</em>"))}</h2>
+      <p data-en="Sunari Beach faces west, so the sun goes down straight into the open sea, right in front of the resort. Here is how to spend the afternoon so you catch every phase of the light.">Pantai Sunari menghadap barat, jadi matahari turun lurus ke laut lepas, tepat di depan resort. Begini cara menghabiskan sore supaya setiap fase cahayanya tidak terlewat.</p>
+      <p class="note-sm" data-en="Times are approximate and shift a little through the year. Watch our #SenjaHariIni story for today's exact time.">Jam bersifat perkiraan dan bergeser sedikit sepanjang tahun. Pantau story #SenjaHariIni untuk jam hari ini.</p>
+    </div>
+    <ol class="timeline reveal">{steps}</ol>
+  </div>
+  <div class="wrap">
+    <div class="cal-wrap reveal">
+      <div class="cal-head">
+        <h3 data-en="Sunset calendar">Kalender senja</h3>
+        <p data-en="Approximate sunset time at Sunari Beach (WITA). Best season: April to December.">Perkiraan jam matahari terbenam di Pantai Sunari (WITA). Musim terbaik: April sampai Desember.</p>
+      </div>
+      <ol class="cal">{cal}</ol>
+      <p class="cal-legend"><i class="s2"></i><span data-en="Clearest skies">Langit paling cerah</span><i class="s1"></i><span data-en="Good">Baik</span><i class="s0"></i><span data-en="Rainy season, more cloud">Musim hujan, lebih berawan</span></p>
+    </div>
+    <header class="sec-head reveal spots-head">
+      <p class="eyebrow dark" data-en="Photo spots">Spot foto</p>
+      <h2 {tl(("Enam tempat favorit <em>untuk menunggu senja.</em>", "Six favourite places <em>to wait for sunset.</em>"))}</h2>
+    </header>
+    <div class="spots">{spots}</div>
+  </div>
+</section>
+"""
+    # --- kayak
+    prices = "".join(f'<div class="price">{t(n, "span", "k")}<b>{p}</b>{t(u, "span", "u")}</div>' for n, p, u in KAYAK_PRICES)
+    tips = "".join(f"<li>{CHECK}{t(x)}</li>" for x in KAYAK_TIPS)
+    out += f"""<section class="section tint" id="kayak">
+  <div class="wrap two">
+    <figure class="story-img reveal"><img src="img/pg-kayak.webp" alt="Dua tamu mendayung kayak saat senja" data-en-alt="Two guests kayaking at sunset" loading="lazy"></figure>
+    <div class="story-text reveal">
+      <p class="eyebrow dark" data-en="Kayak &amp; snorkeling">Kayak &amp; snorkeling</p>
+      <h2 {tl(("Mendayung <em>menyongsong senja.</em>", "Paddle <em>into the sunset.</em>"))}</h2>
+      <p data-en="The water in front of the resort is calm and the beach shelves gently, so kayaking here suits beginners and families. Rent at the beach in the late afternoon.">Air di depan resort tenang dan pantainya landai, jadi kayak di sini cocok untuk pemula dan keluarga. Sewa langsung di pantai pada sore hari.</p>
+      <div class="prices">{prices}</div>
+      <ul class="ticks">{tips}</ul>
+      {wa_msg(("Halo SunaRi, saya ingin menyewa kayak untuk sore ini.", "Hello SunaRi, I would like to rent a kayak this afternoon."), "link", ("Pesan kayak lewat WhatsApp →", "Book a kayak on WhatsApp →"))}
+    </div>
+  </div>
+</section>
+"""
+    # --- ayunan
+    out += f"""<section class="band" id="ayunan">
+  <div class="wrap two">
+    <div class="story-text reveal">
+      <p class="eyebrow" data-en="Giant swing">Ayunan raksasa</p>
+      <h2 {tl(("Berayun di depan <em>matahari terbenam.</em>", "Swing in front <em>of the setting sun.</em>"))}</h2>
+      <p data-en="Our giant swing stands on the beach facing west. It is the guests' favourite photo spot, and free for everyone staying with us.">Ayunan raksasa kami berdiri di pantai, menghadap barat. Ini spot foto favorit tamu, dan gratis untuk semua tamu yang menginap.</p>
+      <p data-en="Best between 5:30 and 6:10 pm. Take the photo from behind the swing so the horizon sits low in the frame.">Paling bagus pukul 17.30–18.10. Ambil foto dari belakang ayunan supaya cakrawala ada di bagian bawah bingkai.</p>
+      <p class="free" data-en="Free for guests">Gratis untuk tamu</p>
+    </div>
+    <figure class="story-img tall reveal"><img src="img/pg-ayunan.webp" alt="Siluet tamu bergaun merah di ayunan raksasa saat senja" data-en-alt="Silhouette of a guest in a red dress on the giant swing at sunset" loading="lazy"></figure>
+  </div>
+</section>
+"""
+    # --- tur
+    tours = ""
+    for i, tr in enumerate(TOURS):
+        hl = "".join(f"<li>{t(x)}</li>" for x in tr["hl"])
+        def th(tm):
+            # "Hari 1" -> dua bahasa; jam tetap
+            return t((tm, tm.replace("Hari", "Day")), "th", attrs=' scope="row"') if tm.startswith("Hari") else f'<th scope="row">{tm}</th>'
+        rows = "".join(f'<tr>{th(tm)}<td data-en="{e(en)}">{idt}</td></tr>' for tm, idt, en in tr["itin"])
+        incl = "".join(f"<li>{CHECK}{t(x)}</li>" for x in tr["incl"])
+        msg = (f"Halo SunaRi, saya ingin menanyakan harga dan jadwal tur {tr['name'][0]}. Jumlah peserta: …, tanggal: …",
+               f"Hello SunaRi, I would like to ask about prices and dates for the {tr['name'][1]} tour. Number of people: …, date: …")
+        tours += f"""<article class="tour reveal{' flip' if i % 2 else ''}" id="tur-{tr['key']}">
+  <div class="ph"><img src="img/{tr['img']}.webp" alt="{e(tr['name'][0])}" data-en-alt="{e(tr['name'][1])}" loading="lazy"></div>
+  <div class="txt">
+    {t(tr['kind'], 'p', 'kind')}
+    {t(tr['name'], 'h3')}
+    {t(tr['sub'], 'p', 'sub')}
+    <ul class="hl">{hl}</ul>
+    <details><summary data-en="See the itinerary">Lihat jadwal</summary><table class="itin">{rows}</table></details>
+    <details><summary data-en="What's included">Yang termasuk</summary><ul class="ticks">{incl}</ul></details>
+    {wa_msg(msg, "btn btn-dark", ("Tanyakan harga &amp; jadwal", "Ask for prices &amp; dates"))}
+  </div>
+</article>
+"""
+    out += f"""<section class="section tint" id="tur">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <p class="eyebrow dark" data-en="Island tours">Tur pulau</p>
+      <h2 {tl(("Pulau-pulau di seberang <em>pantai kami.</em>", "The islands across <em>our bay.</em>"))}</h2>
+      <p data-en="Private tours run for 1 to 8 people. The price per person depends on group size and whether you want a guide, so we send you the details on WhatsApp.">Tur privat untuk 1 sampai 8 orang. Harga per orang tergantung jumlah rombongan dan pilihan pemandu, jadi rinciannya kami kirim lewat WhatsApp.</p>
+    </header>
+    <div class="tours">{tours}</div>
+    <aside class="tour-note reveal">
+      <h3 data-en="Before you go">Sebelum berangkat</h3>
+      <p data-en="Breakfast is served from 7 am before departure. The captain and guide may adjust the route for weather, sea and tides. Bring swimwear, reef-safe sunscreen, a hat and a dry bag for your phone.">Sarapan tersedia mulai pukul 07.00 sebelum berangkat. Kapten dan pemandu dapat menyesuaikan rute mengikuti cuaca, kondisi laut, dan pasang-surut. Bawa baju renang, tabir surya ramah karang, topi, dan dry bag untuk ponsel.</p>
+    </aside>
+  </div>
+</section>
+"""
+    out += FINAL + "</main>\n" + FOOT + '<script src="main.js"></script>\n</body>\n</html>\n'
+    return out
+
+
+def rp(k):
+    return f"Rp {k}.000"
+
+
+def bajoy():
+    out = head("Bajoy Beach Resto & Senja Dinner | SunaRi Beach Resort Selayar",
+               "Bajoy Beach Resto di tepi Pantai Sunari, Selayar: ikan bakar, seafood, nasi goreng, kopi dan jus segar. Buka 07.00–21.00 WITA untuk tamu menginap. Senja Dinner pesan H-1.",
+               "bajoy.html", "img/bj-hero.webp")
+    ld = {"@context": "https://schema.org", "@type": "Restaurant", "name": "Bajoy Beach Resto",
+          "url": DOMAIN + "bajoy.html", "image": DOMAIN + "img/bj-hero.webp", "telephone": "+62 821-8903-3044",
+          "servesCuisine": ["Indonesian", "Seafood"], "priceRange": "Rp 10.000 – Rp 50.000",
+          "hasMenu": DOMAIN + "bajoy.html#menu", "openingHours": "Mo-Su 07:00-21:00",
+          "containedInPlace": {"@type": "Resort", "name": "SunaRi Beach Resort Selayar", "url": DOMAIN}}
+    out += f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n</head>\n<body>\n{nav("bajoy")}<main id="top">\n'
+    crumbs = '<a href="index.html" data-en="Home">Beranda</a><span>/</span><span>Bajoy Beach Resto</span>'
+    out += hero("img/bj-hero", crumbs, '<p class="eyebrow" data-en="Dining">Bersantap</p>', "Bajoy Beach Resto",
+                '<p class="lead" data-en="Grilled fish, seafood and good coffee, with the sea right in front of you.">Ikan bakar, seafood, dan kopi, dengan laut tepat di depan mata.</p>',
+                "50% 60%")
+    out += f"""<section class="section">
+  <div class="wrap two top">
+    <div class="story-text reveal">
+      <p class="eyebrow dark" data-en="By the beach">Di tepi pantai</p>
+      <h2 {tl(("Makan dengan kaki <em>hampir menyentuh pasir.</em>", "Dine with your feet <em>almost in the sand.</em>"))}</h2>
+      <p data-en="Bajoy is our open-air beach restaurant: breakfast in the morning, simple Indonesian dishes and fresh juice through the day, and string lights over the tables once the sun goes down.">Bajoy adalah restoran terbuka kami di tepi pantai: sarapan di pagi hari, hidangan Indonesia sederhana dan jus segar sepanjang hari, lalu lampu gantung di atas meja setelah matahari terbenam.</p>
+      <p data-en="Grilled fish and seafood depend on the day's catch. Ask our team what is on today.">Ikan bakar dan seafood mengikuti hasil tangkapan hari itu. Tanyakan menu hari ini kepada tim kami.</p>
+    </div>
+    <aside class="times reveal">
+      <h3 data-en="Opening hours">Jam buka</h3>
+      <dl>
+        <div><dt data-en="Hotel guests">Tamu menginap</dt><dd>07.00–21.00 WITA</dd></div>
+        <div><dt data-en="Visitors">Tamu tidak menginap</dt><dd>07.00–19.00 WITA</dd></div>
+        <div><dt data-en="Breakfast">Sarapan</dt><dd data-en="Included with your room">Termasuk dengan kamar</dd></div>
+        <div><dt>Senja Dinner</dt><dd data-en="6:30 pm, book a day ahead">18.30, pesan H-1</dd></div>
+      </dl>
+    </aside>
+  </div>
+  <div class="wrap strip reveal">
+    <img src="img/bj-grill.webp" alt="Cumi dan ayam di panggangan" data-en-alt="Squid and chicken on the grill" loading="lazy">
+    <img src="img/bj-meja.webp" alt="Dua gelas teh di meja saat senja" data-en-alt="Two glasses of tea on a table at sunset" loading="lazy">
+    <img src="img/bj-taman.webp" alt="Makan malam di taman tepi laut" data-en-alt="Dinner in the garden by the sea" loading="lazy">
+  </div>
+</section>
+<section class="band dinner" id="senja-dinner">
+  <div class="wrap two">
+    <figure class="story-img reveal"><img src="img/bj-lampu.webp" alt="Meja di tepi pantai dengan lampu gantung" data-en-alt="Beachside table under string lights" loading="lazy"></figure>
+    <div class="story-text reveal">
+      <p class="eyebrow" data-en="Sunset Dinner">Senja Dinner</p>
+      <h2 {tl(("Makan malam saat <em>langit berganti warna.</em>", "Dinner as <em>the sky changes colour.</em>"))}</h2>
+      <p data-en="A table set on the sand, string lights overhead and the afterglow over the sea. Ideal for anniversaries, honeymoons or simply your last night on Selayar.">Meja di atas pasir, lampu gantung di atas kepala, dan afterglow di atas laut. Pas untuk ulang tahun pernikahan, bulan madu, atau sekadar malam terakhir Anda di Selayar.</p>
+      <p data-en="Book at least one day ahead. We will send the menu and rate on WhatsApp.">Pesan paling lambat sehari sebelumnya. Menu dan tarifnya kami kirim lewat WhatsApp.</p>
+      {wa_msg(("Halo SunaRi, saya ingin memesan Senja Dinner. Tanggal: …, jumlah orang: …. Boleh info menu dan tarifnya?", "Hello SunaRi, I would like to book a Sunset Dinner. Date: …, number of people: …. Could you share the menu and rate?"), "btn", ("Pesan Senja Dinner", "Book a Sunset Dinner"))}
+    </div>
+  </div>
+</section>
+"""
+    cols = ""
+    for g, items in MENU:
+        lis = "".join(f'<li><span>{n}</span><i></i><b>{rp(p)}</b></li>' for n, p in items)
+        cols += f'<div class="menu-col reveal">{t(g, "h3")}<ul>{lis}</ul></div>'
+    out += f"""<section class="section tint" id="menu">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <p class="eyebrow dark">Menu</p>
+      <h2 {tl(("Dari nasi goreng <em>sampai jus segar.</em>", "From fried rice <em>to fresh juice.</em>"))}</h2>
+      <p data-en="Prices in Indonesian rupiah. Menu and prices may change.">Harga dalam rupiah. Menu dan harga dapat berubah.</p>
+    </header>
+    <div class="menu">{cols}</div>
+    <div class="drinks reveal">
+      <img src="img/bj-kopi.webp" alt="Kopi hitam" data-en-alt="Black coffee" loading="lazy">
+      <img src="img/bj-milkshake.webp" alt="Dua gelas milkshake cokelat" data-en-alt="Two chocolate milkshakes" loading="lazy">
+      <img src="img/bj-esteh.webp" alt="Es teh lemon" data-en-alt="Iced lemon tea" loading="lazy">
+      <img src="img/bj-greentea.webp" alt="Green tea, orange, dan milk tea" data-en-alt="Green tea, orange and milk tea" loading="lazy">
+    </div>
+  </div>
+</section>
+"""
+    out += FINAL + "</main>\n" + FOOT + '<script src="main.js"></script>\n</body>\n</html>\n'
+    return out
+
 if __name__ == "__main__":
     open("kamar.html", "w").write(overview())
     for r in ROOMS:
         open(f"kamar-{r['slug']}.html", "w").write(detail(r))
+    open("pengalaman.html", "w").write(pengalaman())
+    open("bajoy.html", "w").write(bajoy())
     print("dibuat: kamar.html +", ", ".join(f"kamar-{r['slug']}.html" for r in ROOMS))

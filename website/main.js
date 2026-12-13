@@ -38,7 +38,7 @@
       e3_t: 'Tur pulau', e3_d: 'Gusung, Bahuluang, Polassi & Tambolongan.',
       bj_title: 'Ikan bakar, <em>laut di depan mata.</em>',
       bj_p: 'Ikan bakar dan seafood segar, disajikan setiap hari pukul 07.00 sampai 21.00 WITA di tepi pantai. Untuk makan malam saat matahari terbenam, pesan Senja Dinner sehari sebelumnya.',
-      bj_cta: 'Pesan Senja Dinner →',
+      bj_cta: 'Pesan Senja Dinner →', bj_more: 'Lihat menu & Senja Dinner', exp_more: 'Semua pengalaman & tur pulau',
       g_eyebrow: 'Galeri', g_title: 'SunaRi dalam <em>cahaya.</em>',
       loc_eyebrow: 'Menuju SunaRi',
       loc_title: 'Selayar lebih dekat <em>dari yang Anda kira.</em>',
@@ -79,7 +79,7 @@
       e3_t: 'Island tours', e3_d: 'Gusung, Bahuluang, Polassi & Tambolongan.',
       bj_title: 'Grilled fish, <em>the sea in front of you.</em>',
       bj_p: 'Fresh grilled fish and seafood, served daily from 7 am to 9 pm WITA by the beach. For dinner at sunset, book a Sunset Dinner one day ahead.',
-      bj_cta: 'Book a Sunset Dinner →',
+      bj_cta: 'Book a Sunset Dinner →', bj_more: 'See the menu & Sunset Dinner', exp_more: 'All experiences & island tours',
       g_eyebrow: 'Gallery', g_title: 'SunaRi in <em>light.</em>',
       loc_eyebrow: 'Getting to SunaRi',
       loc_title: 'Selayar is closer <em>than you think.</em>',
@@ -111,6 +111,9 @@
       var m = l === 'en' ? 'Hello SunaRi Beach Resort, I would like to ask about availability and rates for the ' + r + '.'
                          : 'Halo SunaRi Beach Resort, saya ingin menanyakan ketersediaan dan tarif ' + r + '.';
       a.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(m);
+    });
+    $$('[data-wa-id]').forEach(function (a) {
+      a.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(l === 'en' ? a.dataset.waEn : a.dataset.waId);
     });
     $$('.lang button').forEach(function (b) { b.classList.toggle('on', b.dataset.lang === l); });
     if (document.body.dataset.page === 'home') document.title = l === 'en' ? 'SunaRi Beach Resort Selayar | Where Every Day Ends Beautifully' : 'SunaRi Beach Resort Selayar | Tempat Senja Pulang';

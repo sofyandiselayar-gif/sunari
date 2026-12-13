@@ -22,6 +22,32 @@ M = {
  "g4":("senja/53-afterglow-lampu-gantung-1807.jpg",900,"sunset"),
  "g5":("pantai/04-kursi-santai-bawah-pohon.jpg",900,"day"),
  "g6":("malam/18-kelapa-dan-bintang.jpg",900,"night"),
+ # --- halaman Pengalaman ---
+ "pg-hero":("senja/11-kayak-dan-pulau.jpg",1800,"sunset"),
+ "pg-kayak":("senja/09-kayak-pasangan.jpg",1100,"sunset"),
+ "pg-ayunan":("aktivitas/06-ayunan-gaun-merah-senja.jpg",1000,"sunset"),
+ "spot-pantai":("senja/35-matahari-cakrawala-1751.jpg",800,"sunset"),
+ "spot-ayunan":("aktivitas/07-ayunan-gaun-merah-tengah.jpg",800,"sunset"),
+ "spot-teras":("senja/43-teras-bingkai-daun-b-1743.jpg",800,"sunset"),
+ "spot-kayak":("senja/41-kayak-single-belakang-b-1753.jpg",800,"sunset"),
+ "spot-pohon":("senja/24-pohon-tepi-pantai-senja.jpg",800,"sunset"),
+ "spot-payung":("senja/32-payung-lampu-senja-1751.jpg",800,"sunset"),
+ "tur-gusung":("gusung/04-udara-teluk-dan-terumbu.jpg",900,"day"),
+ "tur-bahuluang":("bahuluang/10-air-dangkal-toska.jpg",1000,"day"),
+ "tur-polassi":("polassi-tambolongan/07-punggung-bukit-nane-dan-teluk.jpg",1000,"day"),
+ "tur-opentrip":("bahuluang/12-berjalan-di-pasir-timbul.jpg",1000,"day"),
+ "tur-gua":("bahuluang/06-gua-lipang-stalaktit.jpg",1000,"day"),
+ # --- halaman Bajoy Beach Resto ---
+ "bj-hero":("senja/59-makan-senja-payung-1810.jpg",1800,"sunset"),
+ "bj-grill":("resto/02-bakar-cumi-ayam.jpg",900,"food"),
+ "bj-malam":("resto/03-resto-malam.jpg",900,"night"),
+ "bj-taman":("resto/05-makan-malam-taman.jpg",900,"night"),
+ "bj-lampu":("malam/17-tepi-pantai-lampu-gantung.jpg",1100,"night"),
+ "bj-meja":("senja/50-meja-dua-gelas-bawah-daun-1752.jpg",900,"sunset"),
+ "bj-kopi":("resto/black-coffee.jpg",900,"food"),
+ "bj-milkshake":("resto/coklat-milkshake-2-gelas.jpg",900,"food"),
+ "bj-esteh":("resto/es-teh-lemon-tea.jpg",900,"food"),
+ "bj-greentea":("resto/green-tea-orange-milk-tea.jpg",900,"food"),
 }
 # kontras, saturasi, kecerahan, hangat (+R/-B), angkat bayangan
 PROF = {
