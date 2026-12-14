@@ -78,3 +78,8 @@ induk (brand, assets, social, dll.) hanya dibaca.
 13. Setelah export, buka PNG hasilnya dan periksa: teks terpotong, kontras teks,
     logo menutupi objek penting. Jalankan /lint. Perbaiki sebelum melapor selesai.
 14. Setiap ide yang diproduksi dicatat di data/performa.csv (kolom metrik kosong dulu).
+15. **Foto yang di-upload pengguna langsung masuk pull request.** Salin ke
+    mentah/<tahun-bulan>-<slug>/ dengan nama `<tgl><bln>-<jam>-<isi>.jpg` (jam dari EXIF),
+    `git add -f` (mentah/ di-.gitignore), commit, push, dan buka/perbarui PR.
+    Repo ini PUBLIK: foto dengan wajah jelas atau anak yang belum ada di data/izin.md
+    TIDAK di-commit; simpan lokal saja dan sebutkan ke pengguna.
