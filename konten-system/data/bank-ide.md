@@ -15,7 +15,7 @@ IDE-008 | Kalender Senja Januari–Desember: jam matahari terbenam per bulan (pe
 IDE-009 | SunaRi ramah anak: tas kecil di pendopo, outbound TK, pantai landai, bungalow keluarga (permintaan pemilik) | Keluarga | Carousel 20 slide (sampul kolase) + Story 20 frame | – | diproduksi | foto unggahan pemilik (izin wajah: data/izin.md), pantai/04, family/01, taman/05
 IDE-010 | Aktivitas di depan resort saat air surut: laut cermin, bintang laut, ikan badut, kima, tips aman | Pengalaman di resort | Carousel 20 slide (sampul kolase, 2 slide dua foto) + Story 20 frame | – | diproduksi | foto unggahan pemilik 2026-12-12 (tanpa wajah; d07624de dipotong di bawah wajah)
 
-IDE-015 | Mitos vs Fakta: "Selayar susah dijangkau?" (ide marketing 27+34) | Tips trip | Carousel 8 slide + Story 5 frame | 43* | siap | peta assets/maps/03–06, foto senja, butuh foto mobil jemput; konsep: data/konsep/IDE-015-mitos-fakta-rute.md
+IDE-015 | Mitos vs Fakta: "Selayar susah dijangkau?" (ide marketing 27+34) | Tips trip | Carousel 10 slide + Story 6 frame | 43* | siap | peta assets/maps/03–07, foto senja, butuh foto mobil jemput; naskah lengkap v2; konsep: data/konsep/IDE-015-mitos-fakta-rute.md
   hook: (A) "Selayar susah dijangkau? Ini faktanya." [Mitos] · (B) "45 menit dari Makassar. Lalu senja." [Angka] · (C) "Katanya ke Selayar harus naik kapal semalaman?" [Pertanyaan]
 
 *skor perkiraan (rubrik sistem/skor-viral.md); belum dinilai agen kritikus, data performa masih kosong.
