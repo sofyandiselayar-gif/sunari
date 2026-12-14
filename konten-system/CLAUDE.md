@@ -39,6 +39,7 @@ induk (brand, assets, social, dll.) hanya dibaca.
   Hasil paling jernih: `--maks --jernih 0.5` (potongan resolusi penuh + kontras lokal; render.py --ig
   yang memperkecil sekali dan menajamkan). `--crop x0,y0,x1,y1` untuk potong manual dulu.
   Cara lama `--hd --tajam 1.0` tetap bisa dipakai.
+- scripts/siap_ig.py → foto siap unggah IG (feed 4:5, rasio asli, story 9:16), 1080 px, tajam, sRGB. Untuk SETIAP foto upload.
 - scripts/warna.py → modul bersama edit_foto/render: P3→sRGB, jernihkan, pertajam, simpan + profil sRGB
 - scripts/render.py    → carousel/story PNG; 9 tipe slide (termasuk jam & kalender); gaya di template/gaya.css
 - scripts/reels.py     → Reels 9:16 MP4 dari klip video + foto, teks hook, audio, cover
@@ -84,3 +85,9 @@ induk (brand, assets, social, dll.) hanya dibaca.
     `git add -f` (mentah/ di-.gitignore), commit, push, dan buka/perbarui PR.
     Repo ini PUBLIK: foto dengan wajah jelas atau anak yang belum ada di data/izin.md
     TIDAK di-commit; simpan lokal saja dan sebutkan ke pengguna.
+16. **Setiap foto yang di-upload pengguna juga dibuat versi siap-IG: tajam, Full HD, tidak pecah**
+    (permintaan tetap pemilik akun, 2026-12-14; jalankan otomatis tanpa menunggu perintah):
+    `python3 scripts/siap_ig.py mentah/<folder> output/<tanggal>-foto-siap-ig[-slug] --lewati mentah/<folder>/lewati-ig.txt`
+    → feed/ 1080x1350, asli/ lebar 1080 rasio asli, story/ 1080x1920; sRGB, q95 4:4:4, ditajamkan di ukuran akhir.
+    Periksa beberapa hasil (potongan 100%), tulis CARA-UNGGAH.md, commit (`git add -f`), dan masukkan ke PR yang sama.
+    Foto wajah/anak tanpa izin dan bukan-foto (poster) masuk lewati-ig.txt.
