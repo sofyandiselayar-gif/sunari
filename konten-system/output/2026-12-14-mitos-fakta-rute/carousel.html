@@ -1,0 +1,101 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><style>@font-face{font-family:Playfair;src:url(../../brand/fonts/playfair-display-latin-400-normal.woff2)}
+@font-face{font-family:Playfair;font-style:italic;src:url(../../brand/fonts/playfair-display-latin-400-italic.woff2)}
+@font-face{font-family:Montserrat;font-weight:400;src:url(../../brand/fonts/montserrat-latin-400-normal.woff2)}
+@font-face{font-family:Montserrat;font-weight:500;src:url(../../brand/fonts/montserrat-latin-500-normal.woff2)}
+@font-face{font-family:Montserrat;font-weight:600;src:url(../../brand/fonts/montserrat-latin-600-normal.woff2)}
+@font-face{font-family:Montserrat;font-weight:700;src:url(../../brand/fonts/montserrat-latin-700-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#222}
+.s{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:Montserrat;color:#FBF4EC;margin-bottom:20px}
+.bg{position:absolute;inset:0;width:1080px;height:1350px;object-fit:cover}
+.veil{position:absolute;inset:0}
+.sh{text-shadow:0 2px 16px rgba(0,0,0,.55),0 1px 3px rgba(0,0,0,.5)}
+.txt{position:absolute;left:64px;right:64px}
+.kick{font-weight:600;font-size:24px;letter-spacing:.24em;text-transform:uppercase;color:#FDB15D}
+h1{font-family:Playfair;font-weight:400;font-size:92px;line-height:1.04;margin-top:16px}
+h2{font-family:Playfair;font-style:italic;font-weight:400;font-size:62px;line-height:1.1;color:#FDB15D}
+.txt p{margin-top:22px;font-size:32px;line-height:1.4;font-weight:500}
+.foot{position:absolute;left:0;right:0;bottom:0;height:88px;background:rgba(251,244,236,.94);display:flex;align-items:center;justify-content:space-between;padding:0 56px;font-weight:600;font-size:20px;letter-spacing:.24em;text-transform:uppercase;color:#5A3E31;text-shadow:none}
+
+/* slide krem: mitos / fakta */
+.cream{background:#FBF4EC;color:#5A3E31}
+.cream .foot{background:#F3E4D3}
+.top{position:absolute;left:72px;right:72px;top:64px}
+.mitos{display:flex;align-items:center;gap:18px}
+.pill{flex:none;font-weight:700;font-size:20px;letter-spacing:.2em;text-transform:uppercase;padding:9px 18px 8px;border-radius:999px}
+.pill.m{border:2px solid #A67C64;color:#A67C64}
+.pill.f{background:#FF8A5C;color:#FBF4EC}
+.mitos s{font-family:Playfair;font-style:italic;font-size:36px;color:#A67C64;text-decoration-thickness:2px;text-decoration-color:rgba(166,124,100,.8)}
+.fakta{margin-top:26px}
+.cream h1{font-size:68px;line-height:1.1;margin-top:14px;color:#5A3E31}
+.cream h1 em{font-style:italic;color:#C0592C}
+.frame{position:absolute;left:72px;width:936px;object-fit:cover;border-radius:28px;box-shadow:0 10px 30px rgba(90,62,49,.18)}
+.rows{position:absolute;left:72px;right:72px}
+.row{display:flex;align-items:center;gap:22px;padding:13px 0;border-bottom:1px solid rgba(166,124,100,.4)}
+.row:last-child{border-bottom:none}
+.num{flex:none;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:24px;color:#fff;background:#A67C64}
+.row .t{flex:1;font-size:30px;font-weight:500;line-height:1.25;color:#5A3E31}
+.row .t b{font-weight:700}
+.row .w{flex:none;font-family:Playfair;font-size:42px;color:#C0592C;line-height:1}
+.note{font-family:Playfair;font-style:italic;font-size:32px;color:#8A5F48;margin-top:10px}
+
+/* slide 9 ringkasan */
+.pilih .row{padding:30px 0}
+.pilih .row .t{font-size:34px}
+.pilih .row .w{font-size:48px}
+.ico{flex:none;width:76px;height:76px;border-radius:50%;background:#F3E4D3;display:flex;align-items:center;justify-content:center}
+.ico svg{width:44px;height:44px}
+
+/* CTA */
+.bar{position:absolute;left:0;right:0;bottom:0;height:262px;background:rgba(251,244,236,.96);color:#5A3E31;text-shadow:none;padding:30px 56px 0}
+.ajak{display:flex;gap:40px}
+.ajak div{display:flex;align-items:center;gap:14px;font-weight:600;font-size:24px;line-height:1.25}
+.ajak svg{width:42px;height:42px;flex:none}
+.cfoot{position:absolute;left:56px;right:56px;bottom:30px;display:flex;align-items:center;justify-content:space-between}
+.btn{display:flex;align-items:center;gap:14px;background:#FF8A5C;color:#FBF4EC;font-weight:700;font-size:30px;letter-spacing:.03em;padding:18px 32px;border-radius:999px}
+.btn svg{width:36px;height:36px}
+.small{font-weight:600;font-size:18px;letter-spacing:.08em;text-transform:uppercase;line-height:1.45;color:#5A3E31;text-align:right}
+</style></head><body><div class="s" id="s01"><img class="bg" src="edit/06des-1802-matahari-cakrawala-2160x2700.jpg" data-mentah="mentah/2026-12-senja-minggu-lalu/06des-1802-matahari-cakrawala.jpg" data-fx="0.5" data-fy="0.5" alt="">
+<div class="veil" style="background:linear-gradient(180deg,rgba(25,13,6,.62) 0%,rgba(25,13,6,.3) 34%,rgba(25,13,6,0) 50%,rgba(25,13,6,0) 84%,rgba(25,13,6,.3) 100%)"></div>
+<div class="txt sh" style="top:104px"><div class="kick">Mitos vs Fakta · Rute ke SunaRi</div>
+<h1>Selayar susah<br>dijangkau?</h1><h2>Geser, ini faktanya.</h2></div><div class="foot"><span>SunaRi · Selayar</span><span>01 / 10&nbsp;&nbsp;·&nbsp;&nbsp;Geser →</span></div></div><div class="s cream" id="s02"><div class="top">
+<div class="mitos"><span class="pill m">Mitos</span><s>“Cuma bisa lewat laut.”</s></div>
+<div class="fakta"><span class="pill f">Fakta</span><h1>Ada <em>3 jalan</em> dari Makassar.</h1></div></div>
+<img class="frame" src="edit/03_tiga_rute-580-1310.png" style="top:372px;height:633px" alt="">
+<div class="rows" style="top:1027px"><div class="row" style="justify-content:space-between;border:none"><div style="display:flex;align-items:center;gap:14px"><div class="num" style="background:#E8674A">1</div><div class="t"><b>Pesawat</b><br><span style="font-size:24px">paling cepat</span></div></div><div style="display:flex;align-items:center;gap:14px"><div class="num" style="background:#2B8289">2</div><div class="t"><b>Darat + feri</b><br><span style="font-size:24px">lewat pemandangan</span></div></div><div style="display:flex;align-items:center;gap:14px"><div class="num" style="background:#D8932D">3</div><div class="t"><b>Kapal</b><br><span style="font-size:24px">tanpa transit</span></div></div></div></div><div class="foot"><span>SunaRi · Selayar</span><span>02 / 10&nbsp;&nbsp;·&nbsp;&nbsp;Geser →</span></div></div><div class="s cream" id="s03"><div class="top">
+<div class="mitos"><span class="pill m">Mitos</span><s>“Terbangnya lama.”</s></div>
+<div class="fakta"><span class="pill f">Fakta</span><h1>Makassar–Selayar <em>±45 menit</em> di udara.</h1></div></div>
+<img class="frame" src="edit/04_rute1_pesawat-560-1340.png" style="top:372px;height:676px" alt="">
+<div class="rows" style="top:1070px"><div class="row"><div class="num" style="background:#E8674A">1</div><div class="t">Sultan Hasanuddin → <b>H. Aroeppala</b></div><div class="w">±45 mnt</div></div><div class="note">Jadwal mengikuti maskapai, cek dari H-7 ya.</div></div><div class="foot"><span>SunaRi · Selayar</span><span>03 / 10&nbsp;&nbsp;·&nbsp;&nbsp;Geser →</span></div></div><div class="s cream" id="s04"><div class="top">
+<div class="mitos"><span class="pill m">Mitos</span><s>“Tiba pagi, harus menunggu check-in.”</s></div>
+<div class="fakta"><span class="pill f">Fakta</span><h1><em>Titip barang</em> di resort, lalu lanjut land tour.</h1></div></div>
+<img class="frame" src="edit/36-jalan-setapak-taman-golden-1872x1040.jpg" style="top:372px;height:520px" alt="">
+<div class="rows" style="top:914px"><div class="row"><div class="num" style="background:#A67C64">1</div><div class="t">Pesawat tiba <b>pagi</b> di Selayar</div></div><div class="row"><div class="num" style="background:#A67C64">2</div><div class="t">Bandara ke SunaRi</div><div class="w">±10–15 mnt</div></div><div class="row"><div class="num" style="background:#A67C64">3</div><div class="t">Titip barang, <b>jalan-jalan dulu</b></div></div><div class="note">Kamar belum siap? Tenang, kopermu aman bersama kami.</div></div><div class="foot"><span>SunaRi · Selayar</span><span>04 / 10&nbsp;&nbsp;·&nbsp;&nbsp;Geser →</span></div></div><div class="s cream" id="s05"><div class="top">
+<div class="mitos"><span class="pill m">Mitos</span><s>“Jalur darat bikin capek.”</s></div>
+<div class="fakta"><span class="pill f">Fakta</span><h1>Anggap saja <em>road trip</em> lewat laut.</h1></div></div>
+<img class="frame" src="edit/05_rute2_darat_feri-590-1310.png" style="top:372px;height:624px" alt="">
+<div class="rows" style="top:1018px"><div class="row"><div class="num" style="background:#2B8289">1</div><div class="t">Terminal Malengkeri → <b>Bira</b></div><div class="w">±4–5 jam</div></div><div class="row"><div class="num" style="background:#2B8289">2</div><div class="t">Feri → <b>Pamatata</b> <span style='font-size:24px'>(pagi &amp; siang)</span></div><div class="w">±2 jam</div></div><div class="row"><div class="num" style="background:#2B8289">3</div><div class="t">Pamatata → <b>SunaRi</b></div><div class="w">±1–1,5 jam</div></div></div><div class="foot"><span>SunaRi · Selayar</span><span>05 / 10&nbsp;&nbsp;·&nbsp;&nbsp;Geser →</span></div></div><div class="s cream" id="s06"><div class="top">
+<div class="mitos"><span class="pill m">Mitos</span><s>“Lewat darat harus nyetir sendiri.”</s></div>
+<div class="fakta"><span class="pill f">Fakta</span><h1>Ada <em>bus premium</em> sampai Pamatata.</h1></div></div>
+<img class="frame" src="edit/02-perahu-nelayan-biru-1872x1400.jpg" style="top:372px;height:700px" alt="">
+<div class="rows" style="top:1094px"><div class="row"><div class="num" style="background:#2B8289">✓</div><div class="t">Bus Makassar → <b>Pamatata</b>, tiket sudah termasuk feri</div></div><div class="note">Tinggal duduk, nikmati jalannya.</div></div><div class="foot"><span>SunaRi · Selayar</span><span>06 / 10&nbsp;&nbsp;·&nbsp;&nbsp;Geser →</span></div></div><div class="s cream" id="s07"><div class="top">
+<div class="mitos"><span class="pill m">Mitos</span><s>“Kapal ke Selayar ada tiap hari.”</s></div>
+<div class="fakta"><span class="pill f">Fakta</span><h1>Kapal langsung <em>tidak tiap hari</em>. Cek dulu, ya.</h1></div></div>
+<img class="frame" src="edit/06_rute3_kapal_laut-590-1316.png" style="top:372px;height:629px" alt="">
+<div class="rows" style="top:1023px"><div class="row"><div class="num" style="background:#D8932D">1</div><div class="t">KM Dharma Kartika III → <b>Benteng</b></div><div class="w">±10–11 jam</div></div><div class="row"><div class="num" style="background:#D8932D">2</div><div class="t">Pelabuhan Benteng → <b>SunaRi</b></div><div class="w">±20–30 mnt</div></div><div class="note">Berangkat malam, tiba pagi. Tidur di laut, bangun di Selayar.</div></div><div class="foot"><span>SunaRi · Selayar</span><span>07 / 10&nbsp;&nbsp;·&nbsp;&nbsp;Geser →</span></div></div><div class="s cream" id="s08"><div class="top">
+<div class="mitos"><span class="pill m">Mitos</span><s>“Sampai Selayar, cari transport sendiri.”</s></div>
+<div class="fakta"><span class="pill f">Fakta</span><h1><em>Kami atur</em> dari Makassar sampai Selayar.</h1></div></div>
+<img class="frame" src="edit/07_pulau_selayar-440-1250.png" style="top:372px;height:702px" alt="">
+<div class="rows" style="top:1096px"><div class="row"><div class="num" style="background:#FF8A5C">✓</div><div class="t">Atau kami jemput di <b>Aroeppala · Benteng · Pamatata</b></div></div><div class="note">Mobil privat dengan sopir, 1 mobil untuk 4 tamu + 4 koper.</div></div><div class="foot"><span>SunaRi · Selayar</span><span>08 / 10&nbsp;&nbsp;·&nbsp;&nbsp;Geser →</span></div></div><div class="s cream pilih" id="s09"><div class="top" style="top:96px">
+<div class="kick" style="color:#A67C64">Simpan untuk rencana tripmu</div>
+<h1 style="font-size:104px;margin-top:20px">Pilih <em>jalanmu.</em></h1></div>
+<div class="rows" style="top:470px">
+<div class="row"><div class="ico"><svg viewBox="0 0 48 48"><path d="M4 26 L40 18 q6 -1 4 4 L10 30 Z M18 22 L12 8 h5 l10 12 M20 28 l-4 10 h4 l8 -10" stroke="#C0592C" stroke-width="2.4" fill="none" stroke-linejoin="round"/></svg></div><div class="t">Mau <b>cepat</b></div><div class="w">pesawat ±45 mnt</div></div>
+<div class="row"><div class="ico"><svg viewBox="0 0 48 48"><path d="M6 30 L42 30 L36 38 H12 Z M12 30 V20 H34 V30 M18 20 V13 H28 V20 M4 43 q5 -3 10 0 t10 0 t10 0 t10 0" stroke="#2B8289" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg></div><div class="t">Mau <b>lihat laut</b></div><div class="w">darat + feri</div></div>
+<div class="row"><div class="ico"><svg viewBox="0 0 48 48"><path d="M30 6 a16 16 0 1 0 12 26 a13 13 0 0 1 -12 -26 Z M10 8 l1 3 l3 1 l-3 1 l-1 3 l-1 -3 l-3 -1 l3 -1 Z" stroke="#D8932D" stroke-width="2.4" fill="none" stroke-linejoin="round"/></svg></div><div class="t">Mau <b>tidur di jalan</b></div><div class="w">kapal malam</div></div>
+<div class="note" style="margin-top:46px;font-size:38px;line-height:1.3">Tidak mau repot memilih?<br>Biar kami atur dari Makassar.</div></div><div class="foot"><span>SunaRi · Selayar</span><span>09 / 10&nbsp;&nbsp;·&nbsp;&nbsp;Geser →</span></div></div><div class="s" id="s10"><img class="bg" src="edit/04des-1802-kursi-santai-2160x2700.jpg" data-mentah="mentah/2026-12-senja-minggu-lalu/04des-1802-kursi-santai.jpg" data-fx="0.9" data-fy="0.5" alt="">
+<div class="veil" style="background:linear-gradient(180deg,rgba(25,13,6,.6) 0%,rgba(25,13,6,.28) 32%,rgba(25,13,6,0) 48%)"></div>
+<div class="txt sh" style="top:96px"><h1 style="font-size:84px">Perjalanannya<br>kami bantu.</h1><h2>Senjanya menunggumu.</h2></div>
+<div class="bar"><div class="ajak"><div><svg viewBox="0 0 40 40" fill="none" stroke="#C0592C" stroke-width="2.4" stroke-linejoin="round"><path d="M10 5 H30 V35 L20 27 L10 35 Z"/></svg>Simpan untuk<br>liburanmu</div><div><svg viewBox="0 0 40 40" fill="none" stroke="#C0592C" stroke-width="2.4" stroke-linecap="round"><circle cx="20" cy="14" r="7"/><path d="M7 35 q13 -16 26 0"/></svg>Tag orang yang<br>mau kamu ajak</div></div>
+<div class="cfoot"><div class="btn"><svg viewBox="0 0 32 32" fill="#FBF4EC"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7a.6.6 0 0 0 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.1-.3-.2-.6-.3z"/></svg>WhatsApp 0821-8903-3044</div>
+<div class="small">SunaRi Beach Resort<br>Selayar · Pantai Sunari</div></div></div></div></body></html>
