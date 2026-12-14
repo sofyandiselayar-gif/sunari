@@ -21,7 +21,7 @@ lalu bertanya rute lewat WhatsApp.
 | Terminal Malengkeri → Pelabuhan Bira | ±4–5 jam | location-carousel |
 | Feri Bira → Pamatata (ASDP) | ±2 jam, jadwal pagi & siang | location-carousel |
 | Pamatata → SunaRi | ±1–1,5 jam | location-carousel |
-| Bus premium/sleeper Makassar–Pamatata | tiket bus sudah termasuk penyeberangan feri | services/01_Tarif_Transfer_Shuttle.html |
+| Sleeper bus Makassar–Pamatata | tiket bus sudah termasuk penyeberangan feri | services/01_Tarif_Transfer_Shuttle.html |
 | KM Dharma Kartika III Makassar → Benteng | ±10–11 jam, berangkat malam tiba pagi, tidak setiap hari (cek PT DLU) | location-carousel |
 | Pelabuhan Benteng → SunaRi | ±20–30 menit | location-carousel |
 | Shuttle lokal SunaRi | jemput/antar Aroeppala · Benteng · Pamatata; kendaraan privat, sopir, BBM & parkir termasuk | services/01 |
@@ -103,13 +103,12 @@ karena bukan tarif kamar, tapi sengaja tidak dipakai agar tetap soft selling; ar
 - **Teks kecil:** Feri tersedia jadwal pagi & siang.
 - **Alt:** Peta rute darat Makassar ke Bira, feri ke Pamatata, lalu mobil ke SunaRi.
 
-### Slide 6 · Bus premium (pilihan santai)
-- **Visual:** foto laut siang dari kapal/pelabuhan [ISI: belum ada foto feri/pelabuhan; sementara pakai
-  `../assets/photos/pantai/02-perahu-nelayan-biru.jpg`].
+### Slide 6 · Sleeper bus (pilihan santai)
+- **Visual:** foto sleeper bus unggahan pemilik, `mentah/2026-12-transportasi/15des-0706-sleeper-bus.jpg`.
 - **Label:** MITOS: "Lewat darat harus nyetir sendiri."
-- **Teks besar:** FAKTA: ada *bus premium* sampai Pamatata.
-- **Teks kecil:** Tiket bus sudah termasuk penyeberangan feri. Tinggal duduk.
-- **Alt:** Perahu nelayan biru melintas di laut tenang Selayar.
+- **Teks besar:** FAKTA: ada *sleeper bus* sampai Pamatata.
+- **Teks kecil:** Sleeper bus Makassar → Pamatata, tiket sudah termasuk feri. Tinggal rebahan, nikmati jalannya.
+- **Alt:** Deretan sleeper bus terparkir di bawah atap pool bus.
 
 ### Slide 7 · Kapal langsung (slide jujur)
 - **Visual:** peta `../assets/maps/06_rute3_kapal_laut.png`.
@@ -155,7 +154,7 @@ karena bukan tarif kamar, tapi sengaja tidak dipakai agar tetap soft selling; ar
 Selayar jauh? Dari Makassar cuma ±45 menit terbang, lalu ±10–15 menit ke pantai kami. 🌴
 Pesawat tiba pagi dan kamar belum siap? Titip saja barangmu di resort, lalu lanjut land tour dulu.
 
-Lebih suka lewat darat? Ada feri Bira–Pamatata ±2 jam, bahkan bus premium yang tiketnya sudah termasuk feri.
+Lebih suka lewat darat? Ada feri Bira–Pamatata ±2 jam, bahkan sleeper bus yang tiketnya sudah termasuk feri.
 Mau tidur di perjalanan? Ada kapal malam langsung ke Benteng, tapi tidak setiap hari, jadi cek jadwalnya dulu ya.
 
 Bingung pilih yang mana? Kirim tanggal dan kota keberangkatanmu ke WhatsApp 0821-8903-3044.
