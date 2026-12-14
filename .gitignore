@@ -1,3 +1,4 @@
 export/
 __pycache__/
 social/*.zip
+social/upload/**/*.zip
