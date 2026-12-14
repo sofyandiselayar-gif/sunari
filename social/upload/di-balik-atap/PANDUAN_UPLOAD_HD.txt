@@ -23,3 +23,9 @@
 - Gunakan **Wi-Fi atau sinyal yang kuat**; Instagram menurunkan kualitas saat koneksi lemah.
 - Untuk feed, pastikan bingkai pratinjau **4:5 (potret)**, jangan biarkan terpotong menjadi persegi.
 - Jangan tambahkan filter atau zoom di Instagram.
+
+## TikTok (mode foto)
+- Pakai file di folder `tiktok/` (1080 × 1920, 9:16). Semua teks penting sudah berada di luar area tombol kanan (±140 px) dan keterangan bawah (±420 px).
+- TikTok → **+** → **Unggah** → pilih **Foto** → pilih 15 gambar berurutan (01 sampai 15).
+- Profil → ☰ → **Pengaturan dan privasi** → **Penghemat data**: matikan. Saat unggah, aktifkan **Unggah HD / Kualitas tinggi** bila muncul.
+- Tempel caption dari `CAPTION_TIKTOK.txt`.

@@ -3,8 +3,17 @@
 Gaya mengikuti referensi user (foto penuh, coretan garis putih, catatan berpanah, baris ikon dan tombol DM), dengan tema SunaRi: Playfair Display + Montserrat (tanpa font script), palet Sunset Beach.
 
 - Feed: 15 slide, 1080×1350 (4:5) PNG sRGB → `feed/`
-- Story/TikTok/WA: 15 frame, 1080×1920 (9:16) PNG sRGB → `story/`
-- Caption feed: `CAPTION_FEED.txt`
+- Story / WA Story: 15 frame, 1080×1920 (9:16) PNG sRGB → `story/`
+- TikTok (mode foto, geser): 15 frame, 1080×1920 (9:16) PNG sRGB → `tiktok/`
+- Caption: `CAPTION_FEED.txt` (Instagram), `CAPTION_TIKTOK.txt` (TikTok)
+
+## Versi HD (revisi 14 Des 2026)
+- Teks lebih besar dan tebal (catatan 42 px, label 24 px, bar 22 px), bayangan teks tipis dan tegas, garis panah 4 px tanpa glow buram.
+- Layout 9:16 aman untuk Story dan TikTok sekaligus: teks di dalam area atas 250 px, bawah 440 px, kanan 150 px (blok teks simetris 150 px kiri-kanan).
+- Slide dengan objek di bawah (7, 8, 14) memakai teks di atas pada 9:16.
+- Ikon yang melayang tanpa makna dibuang; kilau ditaruh di titik aksi; panah slide 2, 6 dan 9 diarahkan ke pekerja/lembar rumbia.
+- Teks kecil dibagi seimbang (tanpa satu kata sendirian di baris terakhir).
+- Render 2× lalu diperkecil LANCZOS + penajaman halus, ukuran tepat, sRGB.
 
 ## Alur
 1. Hook: Ada orang di atas atap? (foto 01)
