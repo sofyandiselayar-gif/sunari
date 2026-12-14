@@ -21,7 +21,7 @@ FOTO += [(f"senja/{n}.jpg", 0, 0.28) for n in (
     "170-kayak-di-bawah-ketapang-vertikal-a", "171-kayak-di-bawah-ketapang-vertikal-b",
     "172-kayak-di-bawah-ketapang-vertikal-c", "173-awan-hujan-jingga-sisa-sore", "174-awan-hujan-jingga-dan-daun-kelapa")]
 FOTO += [(f"senja/{n}.jpg", 0, 0.28) for n in (# tambahan kedua 14 Des 2026
-    "175-matahari-terbenam-di-bawah-daun-ketapang", "176-tiga-tamu-menatap-matahari-terbenam", "177-tamu-berfoto-dekat-pelampung-senja", "178-pelampung-dan-tamu-saat-matahari-terbenam", "179-tiga-tamu-di-tepi-pantai-senja-b", "180-tamu-berjalan-di-tepi-laut-senja", "181-matahari-terbenam-di-balik-daun-kelapa", "182-tamu-dan-kayak-di-pasir-gelap-senja", "183-tiga-kayak-saat-matahari-terbenam", "184-matahari-menyentuh-cakrawala", "185-berdua-menatap-matahari-dari-bale", "186-awan-jingga-di-atas-bungalow", "187-matahari-di-balik-awan-dan-daun", "188-afterglow-dari-teras-bungalow", "189-teras-bungalow-menghadap-afterglow")]
+    "175-matahari-terbenam-di-bawah-daun-ketapang", "176-tiga-tamu-menatap-matahari-terbenam", "177-tamu-berfoto-dekat-pelampung-senja", "178-pelampung-dan-tamu-saat-matahari-terbenam", "179-tiga-tamu-di-tepi-pantai-senja-b", "180-tamu-dan-kayak-di-pasir-gelap-senja", "181-tiga-kayak-saat-matahari-terbenam", "182-tamu-berjalan-di-tepi-laut-senja", "183-matahari-terbenam-di-balik-daun-kelapa", "184-matahari-menyentuh-cakrawala", "185-berdua-menatap-matahari-dari-bale", "186-awan-jingga-di-atas-bungalow", "187-matahari-di-balik-awan-dan-daun", "188-afterglow-dari-teras-bungalow", "189-teras-bungalow-menghadap-afterglow")]
 for rel, rot, tg in FOTO:
     im = ImageOps.exif_transpose(Image.open(P / rel)).convert("RGB")
     if rot: im = im.rotate(rot, expand=True)
