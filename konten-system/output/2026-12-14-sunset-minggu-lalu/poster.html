@@ -1,0 +1,77 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><style>
+@font-face{font-family:Playfair;src:url(../../brand/fonts/playfair-display-latin-400-normal.woff2)}
+@font-face{font-family:Playfair;font-style:italic;src:url(../../brand/fonts/playfair-display-latin-400-italic.woff2)}
+@font-face{font-family:Montserrat;font-weight:400;src:url(../../brand/fonts/montserrat-latin-400-normal.woff2)}
+@font-face{font-family:Montserrat;font-weight:500;src:url(../../brand/fonts/montserrat-latin-500-normal.woff2)}
+@font-face{font-family:Montserrat;font-weight:600;src:url(../../brand/fonts/montserrat-latin-600-normal.woff2)}
+@font-face{font-family:Montserrat;font-weight:700;src:url(../../brand/fonts/montserrat-latin-700-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#222}
+.s{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:Montserrat;color:#FBF4EC}
+.bg{position:absolute;left:0;top:0;width:1080px;height:1350px}
+.veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,16,8,.62) 0%,rgba(30,16,8,.32) 26%,rgba(30,16,8,0) 44%,rgba(30,16,8,0) 70%,rgba(30,16,8,.35) 86%,rgba(30,16,8,.7) 100%)}
+.sh{text-shadow:0 2px 14px rgba(0,0,0,.45)}
+.logo{position:absolute;left:64px;top:52px;width:280px}
+.kick{position:absolute;left:68px;top:200px;font-weight:500;font-size:20px;letter-spacing:.4em;text-transform:uppercase;color:#FDB15D}
+h1{position:absolute;left:64px;top:240px;font-family:Playfair;font-weight:400;font-size:124px;line-height:1;letter-spacing:-.01em}
+h2{position:absolute;left:66px;top:378px;font-family:Playfair;font-style:italic;font-weight:400;font-size:66px;line-height:1}
+.dash{position:absolute;left:38px;top:358px;width:46px;height:5px;border-radius:3px;background:#FDB15D}
+.sub{position:absolute;left:68px;top:478px;font-size:28px;line-height:1.4;font-weight:400}
+.note{position:absolute;font-family:Playfair;font-style:italic;font-size:34px;line-height:1.15;color:#FBF4EC}
+svg.art{position:absolute;inset:0;width:1080px;height:1350px}
+.bar{position:absolute;left:0;right:0;bottom:0;height:200px;background:rgba(251,244,236,.94);color:#5A3E31}
+.svc{display:flex;justify-content:space-between;align-items:center;padding:26px 48px 0}
+.svc div{display:flex;align-items:center;gap:12px;font-weight:600;font-size:15.5px;letter-spacing:.06em;text-transform:uppercase;line-height:1.25}
+.svc svg{width:40px;height:40px;flex:none}
+.sep{width:1px;height:44px;background:rgba(166,124,100,.45)}
+.foot{position:absolute;left:52px;right:52px;bottom:26px;display:flex;align-items:center;justify-content:space-between}
+.tag{font-family:Playfair;font-style:italic;font-size:32px;color:#5A3E31;position:relative}
+.tag:after{content:"";position:absolute;left:0;bottom:-8px;width:300px;height:4px;border-radius:3px;background:#FF8A5C}
+.cta{display:flex;align-items:center;gap:20px}
+.btn{display:flex;align-items:center;gap:12px;background:#FF8A5C;color:#5A3E31;font-weight:700;font-size:24px;letter-spacing:.04em;padding:14px 26px;border-radius:999px}
+.btn svg{width:30px;height:30px}
+.small{font-weight:600;font-size:15px;letter-spacing:.12em;text-transform:uppercase;line-height:1.35;color:#5A3E31}
+</style></head><body>
+<div class="s" id="poster">
+<img class="bg" src="edit/bg.jpg" alt="">
+<div class="veil"></div>
+<img class="logo" src="../../../assets/logo-sunari-color-dark.png" alt="">
+<div class="note sh" style="right:64px;top:62px;text-align:right;font-size:32px">Senja kita,<br>cerita kita</div>
+<div class="kick sh">#SenjaMingguLalu · 9 Des</div>
+<div class="dash"></div>
+<h1 class="sh">Minggu lalu?</h1>
+<h2 class="sh">langit jadi jingga</h2>
+<div class="sub sh">Hanya sebentar…<br>tapi dikenang lama!</div>
+<div class="note sh" style="left:780px;top:690px">Tepat<br>18.03 WITA</div>
+<div class="note sh" style="left:730px;top:900px">Menunggu<br>bersama</div>
+<svg class="art" viewBox="0 0 1080 1350" fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1 L8 5 L1 9" stroke="#FDB15D" stroke-width="1.8" fill="none"/></marker></defs>
+ <!-- underline top-right -->
+ <path d="M820 150 q70 -10 196 -18" stroke="#FDB15D" stroke-width="4"/>
+ <!-- arrows -->
+ <g stroke="#FDB15D" stroke-width="4" marker-end="url(#ah)">
+  <path d="M840 692 q10 -25 30 -50"/>
+  <path d="M720 960 q-30 0 -50 40"/>
+ </g>
+</svg>
+<div class="bar">
+ <div class="svc">
+  <div><svg viewBox="0 0 40 40" fill="none" stroke="#A67C64" stroke-width="2" stroke-linejoin="round"><path d="M6 20 L20 6 L34 20 M10 17 V34 H30 V17 M17 34 V25 H23 V34"/></svg>Bungalow<br>Tepi Pantai</div>
+  <span class="sep"></span>
+  <div><svg viewBox="0 0 40 40" fill="none" stroke="#A67C64" stroke-width="2" stroke-linecap="round"><path d="M12 6 V34 M8 6 V14 q0 4 4 4 q4 0 4 -4 V6 M28 34 V6 q-6 4 -6 14 h6"/></svg>Bajoy<br>Beach Resto</div>
+  <span class="sep"></span>
+  <div><svg viewBox="0 0 40 40" fill="none" stroke="#A67C64" stroke-width="2" stroke-linecap="round"><path d="M3 26 q17 8 34 0 q-17 -5 -34 0z M8 10 L32 32 M6 8 l4 -1 l1 4z"/><circle cx="20" cy="15" r="3"/></svg>Sewa<br>Kayak</div>
+  <span class="sep"></span>
+  <div><svg viewBox="0 0 40 40" fill="none" stroke="#A67C64" stroke-width="2" stroke-linecap="round"><path d="M8 24 a12 12 0 0 1 24 0 M4 24 H36 M10 30 H30 M15 35 H25 M20 6 v4 M9 11 l3 3 M31 11 l-3 3"/></svg>Senja<br>Dinner</div>
+  <span class="sep"></span>
+  <div><svg viewBox="0 0 40 40" fill="none" stroke="#A67C64" stroke-width="2" stroke-linejoin="round"><path d="M5 26 V20 l4 -8 H31 l4 8 V26 Z M5 20 H35"/><circle cx="12" cy="28" r="3"/><circle cx="28" cy="28" r="3"/></svg>Antar-Jemput<br>Bandara</div>
+ </div>
+ <div class="foot">
+  <div class="tag">Tempat senja pulang</div>
+  <div class="cta">
+   <div class="btn"><svg viewBox="0 0 32 32" fill="#5A3E31"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7a.6.6 0 0 0 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.1-.3-.2-.6-.3z"/></svg>WhatsApp</div>
+   <div class="small">0821-8903-3044<br>Info &amp; reservasi</div>
+  </div>
+ </div>
+</div>
+</div></body></html>
