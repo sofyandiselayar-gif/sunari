@@ -1,5 +1,6 @@
 """Carousel feed 15 slide "Senja Minggu Lalu" (1080x1350), gaya poster ilustrasi garis ala SunaRi.
 Foto asli 7–12 Des 2026 (jam dari EXIF kamera) di mentah/2026-12-senja-minggu-lalu/.
+Ekspor akhir HQ (dipakai untuk ig/): scripts/render_hq.py, lihat CLAUDE.md. Pratinjau cepat:
 Jalankan dari konten-system/:
   python3 output/2026-12-14-senja-minggu-lalu-carousel/build.py
   node output/2026-12-14-senja-minggu-lalu-carousel/render.js
@@ -12,6 +13,7 @@ import warna
 
 M = KS / "mentah/2026-12-senja-minggu-lalu"
 ED = H / "edit"; ED.mkdir(exist_ok=True)
+REG = {}  # edit/x.jpg -> (nama mentah, fx, fy), untuk scripts/render_hq.py
 N = 15
 WA = "0821-8903-3044"
 
@@ -25,6 +27,7 @@ def foto(nama, fx=.5, fy=.5, crop=None, size=(2160, 2700)):
             im = im.crop((round(crop[0] * w), round(crop[1] * h), round(crop[2] * w), round(crop[3] * h)))
         im = warna.jernihkan(warna.perkecil(im, size, (fx, fy)), 0.3)
         warna.simpan(im, out, 93)
+    REG[f"edit/{out.name}"] = (nama, fx, fy)
     return f"edit/{out.name}"
 
 ARROW = '<path d="{d}" stroke="#FDB15D" stroke-width="4" fill="none" stroke-linecap="round" marker-end="url(#ah)"/>'
@@ -41,7 +44,7 @@ def svg(inner):
 
 def foot(i, geser=True):
     kanan = f'{i:02d} / {N}' + ('&nbsp;&nbsp;·&nbsp;&nbsp;Geser →' if geser else '')
-    return f'<div class="foot"><span>Sunari · Selayar</span><span>{kanan}</span></div>'
+    return f'<div class="foot"><span>SunaRi · Selayar</span><span>{kanan}</span></div>'
 
 def note(t, x, y, align="left"):
     return f'<div class="note sh" style="left:{x}px;top:{y}px;text-align:{align}">{t}</div>'
@@ -69,7 +72,7 @@ S.append(f'''<div class="s" id="s01"><img class="bg" src="{foto('09des-1802-mata
 <div class="note sh" style="right:64px;top:64px;text-align:right">Senja kita,<br>cerita kita</div>
 <div class="txt sh" style="top:210px"><div class="kick">#SenjaMingguLalu · 7–12 Des</div>
 <div class="dash"></div><h1 class="xl">Minggu lalu?</h1><h2 class="xl">langit jadi jingga</h2>
-<p>Foto asli dari Pantai Sunari.<br>Geser, lihat sendiri jamnya.</p></div>
+<p>Foto asli dari pantai SunaRi.<br>Geser, lihat sendiri jamnya.</p></div>
 {note("Tepat di<br>garis laut", 760, 900)}
 {svg('<path d="M820 152 q70 -10 196 -18" stroke="#FDB15D" stroke-width="4" stroke-linecap="round"/>' + ARROW.format(d="M780 900 q-60 -50 -130 -170"))}
 {foot(1)}</div>''')
@@ -79,7 +82,7 @@ S.append(f'''<div class="s cream" id="s02"><div class="ctxt"><div class="kick dk
 <h1 class="dk">Jangan pulang dulu</h1><h2 class="dk">setelah matahari tenggelam</h2></div>
 <img class="frame" src="{foto('09des-1814-awan-pulau', .5, .42, size=(1872, 1040))}" alt="">
 <div class="rows">
-<div class="row"><b>18.05</b><span><em>Matahari tenggelam</em>Rabu, 9 Des, dihitung untuk Pantai Sunari</span></div>
+<div class="row"><b>18.05</b><span><em>Matahari tenggelam</em>Rabu, 9 Des, dihitung untuk pantai SunaRi</span></div>
 <div class="row hi"><b>18.13</b><span><em>Awan menyala jingga</em>Delapan menit kemudian (foto di atas)</span></div>
 <div class="row"><b>18.29</b><span><em>Blue hour, lampu menyala</em>Langit masih berwarna 24 menit kemudian</span></div>
 </div>{foot(2)}</div>''')
@@ -139,6 +142,12 @@ S.append(f'''<div class="s" id="s15"><img class="bg" src="{foto('09des-1829-blue
 </div></div>''')
 
 assert len(S) == N
+def tandai(html):
+    """Tandai foto latar dengan file mentah + fokus, agar render_hq.py memakai resolusi penuh."""
+    for src, (nama, fx, fy) in REG.items():
+        html = html.replace(f'class="bg" src="{src}"', f'class="bg" src="{src}" data-mentah="mentah/2026-12-senja-minggu-lalu/{nama}.jpg" data-fx="{fx}" data-fy="{fy}"')
+    return html
+S = [tandai(x) for x in S]
 CSS = (H / "gaya.css").read_text()
 (H / "carousel.html").write_text(f'<!doctype html><html lang="id"><head><meta charset="utf-8"><style>{CSS}</style></head><body>{"".join(S)}</body></html>')
 print(N, "slide ->", H / "carousel.html")

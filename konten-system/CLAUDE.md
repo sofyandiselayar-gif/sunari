@@ -39,6 +39,10 @@ induk (brand, assets, social, dll.) hanya dibaca.
   Hasil paling jernih: `--maks --jernih 0.5` (potongan resolusi penuh + kontras lokal; render.py --ig
   yang memperkecil sekali dan menajamkan). `--crop x0,y0,x1,y1` untuk potong manual dulu.
   Cara lama `--hd --tajam 1.0` tetap bisa dipakai.
+- scripts/render_hq.py → render feed/story Instagram HQ (WAJIB untuk ekspor akhir): tulisan dirender 2x di
+  latar transparan lalu diperkecil; foto latar diambil langsung dari file mentah resolusi penuh (data-mentah/fx/fy
+  di <img class="bg">), satu kali Lanczos ke 1080 px + ditajamkan; JPEG q95 4:4:4 sRGB.
+  `python3 scripts/render_hq.py output/<folder>/carousel.html output/<folder>/ig --ukuran 1080x1350` (story: 1080x1920)
 - scripts/siap_ig.py → foto siap unggah IG (feed 4:5, rasio asli, story 9:16), 1080 px, tajam, sRGB. Untuk SETIAP foto upload.
 - scripts/warna.py → modul bersama edit_foto/render: P3→sRGB, jernihkan, pertajam, simpan + profil sRGB
 - scripts/render.py    → carousel/story PNG; 9 tipe slide (termasuk jam & kalender); gaya di template/gaya.css
@@ -91,3 +95,7 @@ induk (brand, assets, social, dll.) hanya dibaca.
     → feed/ 1080x1350, asli/ lebar 1080 rasio asli, story/ 1080x1920; sRGB, q95 4:4:4, ditajamkan di ukuran akhir.
     Periksa beberapa hasil (potongan 100%), tulis CARA-UNGGAH.md, commit (`git add -f`), dan masukkan ke PR yang sama.
     Foto wajah/anak tanpa izin dan bukan-foto (poster) masuk lewati-ig.txt.
+17. **Feed & story Instagram selalu kualitas tinggi, Full HD** (permintaan tetap pemilik akun, 2026-12-14):
+    ekspor akhir lewat scripts/render_hq.py (bukan screenshot biasa). Teks isi ≥ 30 px, label ≥ 17 px,
+    kicker ≥ 23 px, bayangan teks cukup tebal agar terbaca di atas foto. Periksa potongan 100% sebelum lapor selesai.
+    PR diarahkan ke cabang Konten-Sunari dan tidak di-merge kecuali diminta.

@@ -1,4 +1,5 @@
 """Story IG 10 frame (1080x1920) "Senja minggu lalu" + bahan TikTok, foto asli 7–12 Des 2026.
+Ekspor akhir HQ (dipakai untuk ig/): scripts/render_hq.py, lihat CLAUDE.md. Pratinjau cepat:
 Jalankan dari konten-system/:
   python3 output/2026-12-14-senja-minggu-lalu-story/build.py
   node output/2026-12-14-senja-minggu-lalu-story/render.js [dsf]
@@ -12,6 +13,7 @@ import warna
 
 M = KS / "mentah/2026-12-senja-minggu-lalu"
 ED = H / "edit"; ED.mkdir(exist_ok=True)
+REG = {}  # edit/x.jpg -> (nama mentah, fx, fy), untuk scripts/render_hq.py
 WA = "0821-8903-3044"
 
 def foto(nama, fx=.5, fy=.5, size=(2160, 3840), tag=""):
@@ -20,6 +22,7 @@ def foto(nama, fx=.5, fy=.5, size=(2160, 3840), tag=""):
         im = warna.buka_srgb(M / f"{nama}.jpg")
         im = warna.jernihkan(warna.perkecil(im, size, (fx, fy)), 0.3)
         warna.simpan(im, out, 93)
+    REG[f"edit/{out.name}"] = (nama, fx, fy)
     return f"edit/{out.name}"
 
 ARROW = '<path d="{d}" stroke="#FDB15D" stroke-width="4" fill="none" stroke-linecap="round" marker-end="url(#ah)"/>'
@@ -34,7 +37,7 @@ VEIL = "linear-gradient(180deg,rgba(25,13,6,.25) 0%,rgba(25,13,6,.6) 14%,rgba(25
 def frame(i, src, kicker, h1, h2, sub, extra="", art=""):
     return f'''<div class="s" id="s{i:02d}"><img class="bg" src="{src}" alt=""><div class="veil" style="background:{VEIL}"></div>
 <div class="txt sh" style="top:270px"><div class="kick">{kicker}</div><h1>{h1}</h1><h2>{h2}</h2><p>{sub}</p></div>
-{extra}{svg(art)}<div class="brand sh">Sunari · Selayar</div></div>'''
+{extra}{svg(art)}</div>'''
 
 S = []
 S.append(f'''<div class="s" id="s01"><img class="bg" src="{foto('09des-1802-matahari-besar')}" alt="">
@@ -82,6 +85,12 @@ S.append(f'''<div class="s" id="s10"><img class="bg" src="{foto('09des-1829-blue
   <div class="btn"><svg viewBox="0 0 32 32" fill="#5A3E31"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6z"/></svg>WhatsApp {WA}</div></div>
 </div></div>''')
 
+def tandai(html):
+    """Tandai foto latar dengan file mentah + fokus, agar render_hq.py memakai resolusi penuh."""
+    for src, (nama, fx, fy) in REG.items():
+        html = html.replace(f'class="bg" src="{src}"', f'class="bg" src="{src}" data-mentah="mentah/2026-12-senja-minggu-lalu/{nama}.jpg" data-fx="{fx}" data-fy="{fy}"')
+    return html
+S = [tandai(x) for x in S]
 CSS = (H / "gaya.css").read_text()
 (H / "story.html").write_text(f'<!doctype html><html lang="id"><head><meta charset="utf-8"><style>{CSS}</style></head><body>\n' + "\n".join(S) + "\n</body></html>")
 print(len(S), "frame")
