@@ -1,5 +1,5 @@
 """Carousel feed 15 slide "Senja Minggu Lalu" (1080x1350), gaya poster ilustrasi garis ala SunaRi.
-Foto asli 5–12 Des 2026 (jam dari EXIF kamera) di mentah/2026-12-senja-minggu-lalu/.
+Foto asli 7–12 Des 2026 (jam dari EXIF kamera) di mentah/2026-12-senja-minggu-lalu/.
 Jalankan dari konten-system/:
   python3 output/2026-12-14-senja-minggu-lalu-carousel/build.py
   node output/2026-12-14-senja-minggu-lalu-carousel/render.js
@@ -67,7 +67,7 @@ S.append(f'''<div class="s" id="s01"><img class="bg" src="{foto('09des-1802-mata
 <div class="veil" style="background:linear-gradient(180deg,rgba(25,13,6,.6) 0%,rgba(25,13,6,.25) 34%,rgba(25,13,6,0) 48%,rgba(25,13,6,0) 85%,rgba(25,13,6,.3) 100%)"></div>
 <img class="logo" src="../../../assets/logo-sunari-color-dark.png" alt="">
 <div class="note sh" style="right:64px;top:64px;text-align:right">Senja kita,<br>cerita kita</div>
-<div class="txt sh" style="top:210px"><div class="kick">#SenjaMingguLalu · 5–12 Des</div>
+<div class="txt sh" style="top:210px"><div class="kick">#SenjaMingguLalu · 7–12 Des</div>
 <div class="dash"></div><h1 class="xl">Minggu lalu?</h1><h2 class="xl">langit jadi jingga</h2>
 <p>Foto asli dari Pantai Sunari.<br>Geser, lihat sendiri jamnya.</p></div>
 {note("Tepat di<br>garis laut", 760, 900)}
@@ -84,38 +84,36 @@ S.append(f'''<div class="s cream" id="s02"><div class="ctxt"><div class="kick dk
 <div class="row"><b>18.29</b><span><em>Blue hour, lampu menyala</em>Langit masih berwarna 24 menit kemudian</span></div>
 </div>{foot(2)}</div>''')
 
-# 03–14 urut jam sore (hari berbeda, jam asli dari kamera)
+# 03–14 urut jam sore (hanya 7–12 Des, jam asli dari kamera)
 S.append(slide_foto(3, foto('12des-1735-pohon-kayak', .5, .7), "Sabtu, 12 Des · 17.35 WITA", "Golden hour", "di bawah ketapang",
     "Kayak dan pelampung sudah menunggu di pasir.", "top",
     note("Pilih<br>kayakmu", 880, 620), ARROW.format(d="M920 720 q20 90 -50 180")))
 S.append(slide_foto(4, foto('07des-1747-ayunan-raksasa', .45, .55), "Senin, 7 Des · 17.47 WITA", "Berayun", "menghadap laut",
     "Ayunan raksasa, gratis untuk tamu.", "top",
     note("Kaki<br>menggantung", 700, 1060), ARROW.format(d="M690 1110 q-110 20 -220 60")))
-S.append(slide_foto(5, foto('06des-1749-dayung-bar', .5, .45), "Minggu, 6 Des · 17.49 WITA", "Dayung sudah", "bersandar",
-    "Tinggal pilih: mendayung atau duduk saja.", "top",
-    note("Siap<br>dipakai", 580, 800), ARROW.format(d="M580 870 q-40 10 -70 60")))
-S.append(slide_foto(6, foto('05des-1750-dua-kayak-matahari', .25, .5), "Sabtu, 5 Des · 17.50 WITA", "Berdua,", "satu kayak",
-    "Mendayung di jalur cahaya.", "mid"))
-S.append(slide_foto(7, foto('07des-1759-daun-kayak-merah-muda', .5, .5), "Senin, 7 Des · 17.59 WITA", "Mendayung dulu,", "sebelum gelap",
+S.append(slide_foto(5, foto('07des-1759-daun-kayak-merah-muda', .5, .5), "Senin, 7 Des · 17.59 WITA", "Mendayung dulu,", "sebelum gelap",
     "Langit merah muda, laut setenang kolam.", "top",
     note("Pelan<br>saja", 760, 720), ARROW.format(d="M790 810 q-30 60 -110 90")))
-S.append(slide_foto(8, foto('07des-1800-tamu-memotret-matahari', .5, .8), "Senin, 7 Des · 18.00 WITA", "Semua ingin", "menyimpannya",
+S.append(slide_foto(6, foto('07des-1800-tamu-memotret-matahari', .5, .8), "Senin, 7 Des · 18.00 WITA", "Semua ingin", "menyimpannya",
     "Jalur cahaya lurus sampai ke kaki.", "top",
     note("Satu foto<br>lagi", 660, 1000), ARROW.format(d="M650 1040 q-60 -10 -150 10")))
-S.append(slide_foto(9, foto('09des-1802-berdua-bawah-tirai', .5, .5), "Rabu, 9 Des · 18.02 WITA", "Berdua,", "menghadap laut",
+S.append(slide_foto(7, foto('09des-1802-matahari-tamu-berjalan', .5, .8), "Rabu, 9 Des · 18.02 WITA", "Jalan pelan", "ke bibir pantai",
+    "Matahari sudah bulat, tinggal beberapa menit.", "top"))
+S.append(slide_foto(8, foto('09des-1802-berdua-bawah-tirai', .5, .5), "Rabu, 9 Des · 18.02 WITA", "Berdua,", "menghadap laut",
     "Kursi kayu, tirai, dan matahari bulat.", "top"))
-S.append(slide_foto(10, foto('06des-1802-matahari-cakrawala', .5, .5), "Minggu, 6 Des · 18.02 WITA", "Lalu langit", "terbakar jingga",
-    "Matahari mengintip dari balik awan.", "top",
-    note("Masih<br>mengintip", 720, 880), ARROW.format(d="M740 880 q-40 -60 -110 -100")))
-S.append(slide_foto(11, foto('09des-1803-tiga-kayak-matahari', .85, .5), "Rabu, 9 Des · 18.03 WITA", "Masih sempat", "mendayung",
+S.append(slide_foto(9, foto('09des-1803-empat-tamu-kayak-pasir', .35, .5), "Rabu, 9 Des · 18.03 WITA", "Teman jalan,", "teman senja",
+    "Berdiri di bibir pantai, menunggu bersama."))
+S.append(slide_foto(10, foto('09des-1803-tiga-kayak-matahari', .85, .5), "Rabu, 9 Des · 18.03 WITA", "Masih sempat", "mendayung",
     "Tiga kayak, satu cakrawala.", "top",
     note("Siapa paling<br>dekat?", 120, 860), ARROW.format(d="M200 960 q60 70 200 60")))
-S.append(slide_foto(12, foto('11des-1805-tamu-resto-tirai', .5, .44), "Jumat, 11 Des · 18.05 WITA", "Matahari", "menyentuh laut",
+S.append(slide_foto(11, foto('11des-1805-tamu-resto-tirai', .5, .44), "Jumat, 11 Des · 18.05 WITA", "Matahari", "menyentuh laut",
     "Minuman dingin, kursi menghadap barat.", "top",
     note("Tepat<br>18.05", 64, 560), ARROW.format(d="M150 650 q90 60 270 20") + spark(486, 640, .8)))
-S.append(slide_foto(13, foto('05des-1805-dua-tamu-perahu', .5, .5), "Sabtu, 5 Des · 18.05 WITA", "Ngobrol pelan,", "perahu lewat",
-    "Duduk saja. Senja yang bercerita.", "top",
-    note("Perahu<br>pulang", 820, 420), ARROW.format(d="M850 510 q0 50 -60 80")))
+S.append(slide_foto(12, foto('07des-1806-perahu-layar', .5, .5), "Senin, 7 Des · 18.06 WITA", "Perahu layar", "pulang pelan",
+    "Satu layar terakhir sebelum langit gelap.", "top",
+    note("Lihat<br>layarnya", 740, 760), ARROW.format(d="M760 850 q-60 60 -170 70")))
+S.append(slide_foto(13, foto('07des-1807-kayak-oranye', .5, .6), "Senin, 7 Des · 18.07 WITA", "Kayak oranye,", "air keemasan",
+    "Ada yang memilih tetap di laut.", "top"))
 S.append(slide_foto(14, foto('09des-1820-dua-kayak', .47, .5), "Rabu, 9 Des · 18.20 WITA", "Beriringan", "pulang ke pantai",
     "Langit ungu, air tenang, dua kayak.", "top",
     note("Pelan saja,<br>pantai dekat", 600, 980), ARROW.format(d="M760 970 q40 -70 60 -150")))
