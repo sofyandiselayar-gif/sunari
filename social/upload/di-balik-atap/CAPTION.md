@@ -16,7 +16,7 @@ Gaya mengikuti referensi user (foto penuh, coretan garis putih, catatan berpanah
 7. Kerja berdua, saling menjaga (07)
 8. Ember dan tali, kurir paling setia (05)
 9. Disusun, lalu dirapatkan (10)
-10. Tambalan baru masih terang (13)
+10. Ganti atap baru, masih terang (13)
 11. Bagian bawah ikut dirapikan (11)
 12. Hampir tak terdengar (19)
 13. Atap alami, kamar terasa sejuk (VIP Superior 21, interior)

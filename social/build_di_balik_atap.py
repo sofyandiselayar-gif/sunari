@@ -163,7 +163,7 @@ S = [
       h='Disusun,<br><i>lalu dirapatkan.</i>', sub="Lembar demi lembar berlapis supaya air hujan mengalir ke bawah.",
       ann=[("Lembar<br>dipasang", (.74, .1), (.6, .3), -60)], ic=[("ombak", 110, 300, 100, 0, .8)]),
  dict(src=T + "13-tambalan-rumbia-baru-dan-tangga.jpg", pos=(.5, .5), k="Hasilnya", head="bottom",
-      h='Tambalan baru<br><i>masih terang.</i>', sub="Seiring waktu, warnanya menyatu dengan rumbia lama.",
+      h='Ganti atap baru,<br><i>masih terang.</i>', sub="Seiring waktu, warnanya menyatu dengan rumbia lama.",
       ann=[("Lembar<br>yang baru", (.18, .2), (.33, .4), 60), ("Pekerja<br>di puncak", (.66, .04), (.43, .12), -40)]),
  dict(src=T + "11-naik-tangga-dekat-pohon-palem.jpg", pos=(.5, .4), k="Sampai ke tepi", head="bottom",
       h='Bagian bawah<br><i>ikut dirapikan.</i>', sub="Ujung rumbia di tepi atap ditata ulang supaya rapi dilihat dari taman.",
