@@ -28,6 +28,9 @@ lalu bertanya rute lewat WhatsApp.
 | Kapasitas | 1 mobil maks. 4 tamu + 4 koper sedang | services/01 |
 | Transfer Makassar ↔ SunaRi | mobil privat langsung (termasuk feri) atau bus premium + shuttle | services/01 |
 | Check-in / check-out | 14.00 / 12.00 WITA | services/01 |
+| Pesawat tiba di Selayar | pagi | pemilik, 2026-12-14 |
+| Titip barang sebelum check-in | boleh, bila kamar belum siap; setelah itu tamu bisa lanjut land tour | pemilik, 2026-12-14 |
+| Atur transportasi Makassar → Selayar | SunaRi bisa mengatur seluruh perjalanan dari Makassar sampai Selayar | pemilik, 2026-12-14 |
 | Senja Desember | 18.01 (1 Des) – 18.15 (akhir Des) WITA | data/fakta.md |
 
 **Tidak dipakai di slide:** harga tiket pesawat/kapal ([ISI] di fakta.md) dan tarif transfer (boleh secara aturan
@@ -79,13 +82,15 @@ karena bukan tarif kamar, tapi sengaja tidak dipakai agar tetap soft selling; ar
 - **Teks kecil:** Jadwal mengikuti maskapai, cek dari H-7 ya.
 - **Alt:** Peta rute pesawat Makassar ke Bandara H. Aroeppala Selayar, sekitar 45 menit.
 
-### Slide 4 · Dari bandara ke pantai
+### Slide 4 · Tiba pagi, langsung jalan
 - **Visual:** foto jalan setapak menuju pantai, `../assets/photos/malam/22-jalan-setapak-ke-pantai.jpg` atau
   `../assets/photos/senja/36-jalan-setapak-taman-golden.jpg` (orang kecil/siluet).
-- **Label:** MITOS: "Dari bandara masih jauh."
-- **Teks besar:** FAKTA: bandara ke SunaRi *±10–15 menit*.
-- **Teks kecil:** Mendarat siang, check-in 14.00, senja menunggu sekitar 18.00.
-- **Alt:** Jalan setapak batu di SunaRi menuju pantai saat golden hour.
+- **Label:** MITOS: "Tiba pagi, harus menunggu check-in."
+- **Teks besar:** FAKTA: *titip barang* di resort, lalu lanjut land tour.
+- **Kartu (3 langkah):** Pesawat tiba pagi · bandara ke SunaRi ±10–15 menit · titip barang, jalan-jalan dulu
+- **Teks kecil:** Kamar belum siap? Tenang, kopermu aman bersama kami.
+- **Catatan:** pengganti versi lama "Mendarat siang, check-in 14.00" (permintaan pemilik 2026-12-14).
+- **Alt:** Jalan setapak batu di SunaRi menuju pantai saat golden hour; tamu yang tiba pagi bisa menitipkan barang lalu ikut land tour.
 
 ### Slide 5 · Rute darat + feri
 - **Visual:** peta `../assets/maps/05_rute2_darat_feri.png`.
@@ -116,14 +121,14 @@ karena bukan tarif kamar, tapi sengaja tidak dipakai agar tetap soft selling; ar
 - **Catatan:** slide ini sengaja mengakui kekurangan; itu yang membuat slide lain dipercaya.
 - **Alt:** Peta rute kapal langsung dari Pelabuhan Makassar ke Pelabuhan Benteng, Selayar.
 
-### Slide 8 · Penjemputan
+### Slide 8 · Transportasi kami atur
 - **Visual:** [ISI: foto mobil resort di gerbang/parkiran, tanpa wajah; minta pemilik]. Cadangan: peta
   `../assets/maps/07_pulau_selayar.png` dengan tiga titik jemput.
 - **Label:** MITOS: "Sampai Selayar, cari transport sendiri."
-- **Teks besar:** FAKTA: *kami jemput* di bandara dan pelabuhan.
-- **Kartu:** Aroeppala · Benteng · Pamatata
+- **Teks besar:** FAKTA: *kami atur* dari Makassar sampai Selayar.
+- **Kartu:** Dari Makassar, atau jemput di Aroeppala · Benteng · Pamatata
 - **Teks kecil:** Mobil privat dengan sopir; 1 mobil untuk 4 tamu + 4 koper.
-- **Alt:** Peta Pulau Selayar dengan titik penjemputan di Bandara Aroeppala, Pelabuhan Benteng, dan Pelabuhan Pamatata.
+- **Alt:** Ajakan bahwa SunaRi bisa mengatur transportasi dari Makassar sampai Selayar; peta Pulau Selayar dengan titik penjemputan di Bandara Aroeppala, Pelabuhan Benteng, dan Pelabuhan Pamatata.
 
 ### Slide 9 · Pilih jalanmu (slide yang membuat orang menyimpan)
 - **Visual:** latar Shell Cream polos dengan ikon garis tipis (tanpa foto), gaya kartu ringkasan.
@@ -133,7 +138,7 @@ karena bukan tarif kamar, tapi sengaja tidak dipakai agar tetap soft selling; ar
   - Mau cepat → *pesawat* ±45 menit
   - Mau lihat laut → *darat + feri*
   - Mau tidur di jalan → *kapal malam*
-- **Teks kecil:** Atau berangkat dari Makassar langsung bersama mobil kami.
+- **Teks kecil:** Tidak mau repot memilih? Biar kami atur dari Makassar.
 - **Alt:** Ringkasan memilih rute ke SunaRi: pesawat untuk cepat, darat dan feri untuk pemandangan, kapal malam untuk tidur di perjalanan.
 
 ### Slide 10 · CTA
@@ -148,16 +153,17 @@ karena bukan tarif kamar, tapi sengaja tidak dipakai agar tetap soft selling; ar
 ## Caption
 ```
 Selayar jauh? Dari Makassar cuma ±45 menit terbang, lalu ±10–15 menit ke pantai kami. 🌴
+Pesawat tiba pagi dan kamar belum siap? Titip saja barangmu di resort, lalu lanjut land tour dulu.
 
 Lebih suka lewat darat? Ada feri Bira–Pamatata ±2 jam, bahkan bus premium yang tiketnya sudah termasuk feri.
 Mau tidur di perjalanan? Ada kapal malam langsung ke Benteng, tapi tidak setiap hari, jadi cek jadwalnya dulu ya.
 
 Bingung pilih yang mana? Kirim tanggal dan kota keberangkatanmu ke WhatsApp 0821-8903-3044.
-Kami bantu pilihkan jalan yang cocok, sampai jemput di bandara atau pelabuhan. 🌅
+Kami bisa atur transportasimu dari Makassar sampai Selayar, atau jemput di bandara dan pelabuhan. 🌅
 
 Simpan dulu, biar liburanmu tinggal berangkat. Tag teman yang selalu bilang "Selayar itu jauh".
 
-Getting to Selayar is easier than you think: three routes from Makassar, and we'll pick you up.
+Getting to Selayar is easier than you think: three routes from Makassar, and we can arrange your whole trip there.
 
 #sunarisunsetmoment #selayar #kepulauanselayar #sulawesiselatan #wisataselayar #pantaiselayar
 #liburanselayar #travelsulawesi #explorselayar #sunaribeachresort #ruteselayar #makassar
@@ -168,7 +174,7 @@ Getting to Selayar is easier than you think: three routes from Makassar, and we'
 2. Jawaban: "±45 menit" + peta rute udara
 3. "3 jalan ke Selayar" + peta tiga rute
 4. "Kapal langsung tidak tiap hari, cek dulu ya" + peta rute kapal
-5. "Kami jemput di Aroeppala, Benteng, Pamatata"
+5. "Tiba pagi? Titip barang, lanjut land tour" + "Kami atur dari Makassar sampai Selayar"
 6. CTA: stiker tautan WhatsApp "Tanya rute terbaikmu" + stiker "bagikan ke teman"
 
 ## Catatan posting

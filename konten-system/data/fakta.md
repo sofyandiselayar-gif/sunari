@@ -30,6 +30,9 @@ Tulis sumber & tanggal verifikasi. Tanda [ISI] = belum diketahui, tanyakan sebel
 - Rute dari Makassar: lihat ../assets/maps/ dan ../location-carousel/ (3 rute)
 - Jadwal & tarif kapal/pesawat: [ISI: sebutkan sumber & tanggal]
 - Transfer & shuttle, paket tur: lihat ../services/ (tarif di sana, verifikasi sebelum dikutip)
+- Pesawat tiba di Selayar pagi hari (pemilik, 2026-12-14).
+- Tamu yang tiba sebelum check-in boleh menitip barang di resort bila kamar belum siap, lalu lanjut land tour (pemilik, 2026-12-14).
+- SunaRi bisa mengatur transportasi tamu dari Makassar sampai Selayar (pemilik, 2026-12-14).
 
 ## Fasilitas & tipe kamar
 - 5 tipe kamar: Superior, VIP Superior, Family Superior, Standard, VIP Standard (bungalow)
