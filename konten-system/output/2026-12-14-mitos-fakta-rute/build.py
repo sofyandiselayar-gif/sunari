@@ -64,7 +64,7 @@ R1, R2, R3 = "#E8674A", "#2B8289", "#D8932D"  # warna nomor rute di peta
 S = []
 
 # 01 HOOK
-S.append(f'''<div class="s" id="s01"><img class="bg" src="{foto(KS / 'mentah/2026-12-senja-minggu-lalu/06des-1802-matahari-cakrawala.jpg', .5, .5)}" alt="">
+S.append(f'''<div class="s" id="s01"><img class="bg" src="{foto(KS / 'mentah/2026-12-unggahan-15des/tanpajam-gazebo-meja-senja.jpg', .55, .5)}" alt="">
 <div class="veil" style="background:linear-gradient(180deg,rgba(25,13,6,.62) 0%,rgba(25,13,6,.3) 34%,rgba(25,13,6,0) 50%,rgba(25,13,6,0) 84%,rgba(25,13,6,.3) 100%)"></div>
 <div class="txt sh" style="top:104px"><div class="kick">Mitos vs Fakta · Rute ke SunaRi</div>
 <h1>Selayar susah<br>dijangkau?</h1><h2>Geser, ini faktanya.</h2></div>{foot(1)}</div>''')

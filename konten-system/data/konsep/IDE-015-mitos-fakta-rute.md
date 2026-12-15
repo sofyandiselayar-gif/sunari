@@ -59,12 +59,12 @@ karena bukan tarif kamar, tapi sengaja tidak dipakai agar tetap soft selling; ar
 ## Naskah per slide
 
 ### Slide 1 · Hook
-- **Visual:** foto `mentah/2026-12-senja-minggu-lalu/06des-1802-matahari-cakrawala.jpg` (matahari di cakrawala, belum dipakai di seri senja).
+- **Visual:** foto `mentah/2026-12-unggahan-15des/tanpajam-gazebo-meja-senja.jpg` (senja dari dalam gazebo, unggahan pemilik 15 Des).
 - **Kicker:** Mitos vs Fakta · Rute ke SunaRi
 - **Teks besar:** Selayar susah dijangkau? *Geser, ini faktanya.*
 - **Teks kecil:** Geser →
 - **Catatan:** teks di langit atas, matahari tetap terlihat utuh.
-- **Alt:** Matahari tepat di cakrawala laut Pantai Sunari, dengan tulisan "Selayar susah dijangkau? Geser, ini faktanya."
+- **Alt:** Senja jingga dilihat dari dalam gazebo kayu SunaRi, meja kayu menghadap laut, dengan tulisan "Selayar susah dijangkau? Geser, ini faktanya."
 
 ### Slide 2 · Jawaban langsung (sama kuat dengan slide 1)
 - **Visual:** peta `../assets/maps/03_tiga_rute.png`.

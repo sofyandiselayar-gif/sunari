@@ -26,7 +26,7 @@ Pada slide 2–8, bagian **Atas** adalah MITOS (dicoret tipis) dan bagian **Besa
 ---
 
 ### SLIDE 1 · Pembuka
-- **Gambar:** foto matahari di cakrawala Pantai Sunari (6 Des)
+- **Gambar:** senja dilihat dari dalam gazebo kayu, meja menghadap laut
 - **Atas:** Mitos vs Fakta · Rute ke SunaRi
 - **Besar:** Selayar susah dijangkau? Geser, ini faktanya.
 - **Bawah:** Geser →
