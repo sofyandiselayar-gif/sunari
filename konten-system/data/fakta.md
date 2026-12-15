@@ -65,4 +65,4 @@ Tulis sumber & tanggal verifikasi. Tanda [ISI] = belum diketahui, tanyakan sebel
 - Pemesanan lewat WhatsApp 0821-8903-3044; DP 50%; pemesanan & pelunasan paling lambat 28 Des 2026.
 - Pembatalan oleh tamu tidak ada refund; dibatalkan panitia (cuaca buruk, dll.) refund penuh paling lambat 1 minggu.
 - Hujan ringan: acara pindah ke Bajoy Beach Resto. Boleh bawa kembang api sendiri di area yang ditentukan petugas.
-- Acara 17.30–00.30 WITA. Isi tiket: biaya masuk area, tempat duduk untuk ngobrol santai, makan malam prasmanan BBQ, api unggun, minuman untuk bersulang (menu BBQ pasti = [ISI]). Kembang api tidak termasuk; tamu boleh bawa sendiri.
+- Acara 17.30–00.30 WITA. Isi tiket: biaya masuk area, tempat duduk untuk ngobrol santai, makan malam prasmanan BBQ, api unggun (menu BBQ pasti = [ISI]). Kembang api tidak termasuk; tamu boleh bawa sendiri.
