@@ -14,7 +14,7 @@ Enam foto Standard Bungalow. Versi berlabel memakai label cokelat Driftwood Deep
 | `whatsapp-status/` | 1080×1920 (9:16) | Berlabel ID/EN + **nomor WhatsApp reservasi** | Status WhatsApp Business |
 | `whatsapp-katalog/` | 1080×1080 (1:1) | Berlabel ID/EN + **nomor WhatsApp reservasi** | Foto item Katalog WhatsApp Business |
 
-**Nomor WhatsApp reservasi** (Story dan WhatsApp saja): kotak krem di bawah foto berisi ikon telepon hijau, "Reservasi kamar via WhatsApp", **0821-8903-3044** (besar), dan "Room reservation via WhatsApp · +62 821-8903-3044". Pada ukuran 9:16, kotak ini diletakkan 270 px dari bawah agar tidak tertutup kolom balasan Instagram/WhatsApp. Nomor diatur di `WA_LOKAL` dan `WA_INTL` pada `gbp/desain/standard.py`.
+**Nomor WhatsApp reservasi** (Story dan WhatsApp saja): dibuat kecil agar tidak mengganggu foto, berupa satu baris tipis semi-transparan di bawah: ikon telepon hijau kecil · "Reservasi kamar · Room reservation" · **0821-8903-3044**. Pada ukuran 9:16 diletakkan 270 px dari bawah agar tidak tertutup kolom balasan Instagram/WhatsApp. Nomor diatur di `WA_LOKAL` pada `gbp/desain/standard.py`.
 
 **Syarat Google Business Profile** (Bantuan Google): JPG/PNG, 10 KB–5 MB, rekomendasi minimal 720×720 px, minimum 250×250 px. Semua file di `google/` dan `google-foto/` sudah memenuhi syarat ini.
 

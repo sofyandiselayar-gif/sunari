@@ -25,4 +25,4 @@ Lihat `README.md` untuk peta folder.
 - Instagram feed 1080×1350 (4:5), Story 1080×1920 (9:16).
 - WhatsApp Business: Status 1080×1920 (9:16), foto Katalog 1080×1080 (1:1).
 - **Instagram Story dan WhatsApp Business wajib memuat nomor WhatsApp reservasi kamar**: 0821-8903-3044 (+62 821-8903-3044).
-  Di 9:16 letakkan ≥250 px dari bawah (zona aman kolom balasan). Platform lain (Google, Booking.com, feed) tanpa nomor di gambar.
+  Tampilkan **kecil dan tidak mengganggu desain utama** (satu baris tipis semi-transparan). Di 9:16 letakkan ≥250 px dari bawah (zona aman kolom balasan). Platform lain (Google, Booking.com, feed) tanpa nomor di gambar.

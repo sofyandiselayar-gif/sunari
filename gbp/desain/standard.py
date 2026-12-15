@@ -43,8 +43,8 @@ for fmt,(W,H) in FMT.items():
         else: fx,fy=foc.get(fmt,foc["story"]),50
         data=json.dumps({"W":W,"H":H,"fx":fx/100,"fy":fy/100,"ann":ann})
         tall=" tall" if H/W>1.6 else ""
-        cta=(f'<div class="wa"><div class="wi">{PHONE}</div><div class="wt"><span>Reservasi kamar via WhatsApp</span>'
-             f'<b>{WA_LOKAL}</b><span class="en">Room reservation via WhatsApp · {WA_INTL}</span></div></div>') if fmt in CTA else ""
+        cta=(f'<div class="wa"><span class="wi">{PHONE}</span><span>Reservasi kamar · Room reservation</span>'
+             f'<b>{WA_LOKAL}</b></div>') if fmt in CTA else ""
         cards.append(f'''<div class="tpl {fmt}{tall}{' cta' if cta else ''}" id="{fmt}--{slug}" data-a='{data}' style="width:{W}px;height:{H}px;background-image:url('file://{PH+src}');background-position:{fx}% {fy}%">
 <div class="shade"></div><img class="logo" src="{logo}"><svg class="ar" width="{W}" height="{H}"></svg>{cta}<div class="no">{k}/6</div></div>''')
 html=f'''<!doctype html><html><head><meta charset="utf-8">
@@ -63,16 +63,13 @@ body{{margin:0;background:#222}}
 .google .lb,.google-foto .lb{{font-size:27px;padding:9px 18px}}
 .no{{position:absolute;right:30px;bottom:24px;font-size:18px;letter-spacing:2px;color:rgba(251,244,236,.92);text-shadow:0 1px 4px rgba(0,0,0,.6);z-index:3}}
 .tall .no{{bottom:60px}}
-.wa{{position:absolute;left:50%;transform:translateX(-50%);bottom:270px;z-index:4;display:flex;align-items:center;gap:24px;
- background:rgba(251,244,236,.96);border-radius:28px;padding:22px 40px 22px 26px;box-shadow:0 10px 34px rgba(0,0,0,.35);white-space:nowrap}}
-.wi{{width:92px;height:92px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;flex:none}}
-.wi svg{{width:50px;height:50px}}
-.wt{{display:flex;flex-direction:column;color:#5A3E31;line-height:1.15}}
-.wt span{{font-size:25px;font-weight:600;color:#A67C64}}.wt b{{font-size:58px;font-weight:600;letter-spacing:.5px;margin:2px 0}}
-.wt span.en{{font-size:19px;font-weight:500}}
-.whatsapp-katalog .wa{{bottom:34px;padding:16px 32px 16px 20px;gap:18px}}
-.whatsapp-katalog .wi{{width:72px;height:72px}}.whatsapp-katalog .wi svg{{width:40px;height:40px}}
-.whatsapp-katalog .wt b{{font-size:46px}}.whatsapp-katalog .wt span{{font-size:21px}}.whatsapp-katalog .wt span.en{{font-size:16px}}
+.wa{{position:absolute;left:50%;transform:translateX(-50%);bottom:270px;z-index:4;display:flex;align-items:center;gap:12px;
+ background:rgba(20,14,10,.42);backdrop-filter:blur(6px);border:1px solid rgba(251,244,236,.25);border-radius:40px;
+ padding:9px 22px 9px 10px;white-space:nowrap;color:rgba(251,244,236,.92);font-size:21px;font-weight:500}}
+.wa b{{font-weight:600;font-size:24px;color:#FBF4EC;letter-spacing:.3px}}
+.wi{{width:34px;height:34px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;flex:none}}
+.wi svg{{width:19px;height:19px}}
+.whatsapp-katalog .wa{{bottom:24px;font-size:19px}}.whatsapp-katalog .wa b{{font-size:22px}}
 .whatsapp-katalog .no{{bottom:auto;top:24px}}
 </style></head><body>{"".join(cards)}
 <script>
