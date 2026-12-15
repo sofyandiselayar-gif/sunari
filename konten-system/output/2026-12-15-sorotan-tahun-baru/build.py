@@ -28,6 +28,7 @@ CSS = """@font-face{font-family:Playfair;src:url(../../brand/fonts/playfair-disp
 *{margin:0;padding:0;box-sizing:border-box} body{background:#ddd}
 .s{width:1080px;height:1920px;background:#FBF4EC;display:flex;align-items:center;justify-content:center;margin-bottom:20px;position:relative}
 .ring{width:860px;height:860px;border:7px solid #A67C64;border-radius:50%;display:flex;align-items:center;justify-content:center}"""
-html = sampul("a-2027", "2027") + sampul("b-tahun-baru", "TAHUN BARU", 26, 3)
+html = (sampul("a-2027", "2027") + sampul("b-tahun-baru", "TAHUN BARU", 26, 3) +
+        sampul("c-event", "EVENT", 34, 6) + sampul("d-event-2027", "EVENT 2027", 28, 4))
 (H / "sorotan.html").write_text(f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body>{html}</body></html>')
 print("->", H / "sorotan.html")
