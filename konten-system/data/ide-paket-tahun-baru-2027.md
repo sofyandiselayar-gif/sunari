@@ -13,7 +13,7 @@ Pegangan: senja terakhir 2026 sekitar **18.15 WITA** (data/fakta.md). Pantai men
 |---|---|
 | 17.30 | Tamu datang, minuman sambutan |
 | 18.15 | **Senja terakhir 2026** di bibir pantai |
-| 18.30 | Afterglow & waktu santai: foto bersama, jalan di pasir, minuman sambutan |
+| 18.30 | Afterglow & waktu santai: foto bersama, jalan di pasir |
 | 20.00 | **Makan malam** · **api unggun dinyalakan** |
 | 21.00 | **Ngobrol di Tepi Pantai** (lihat di bawah) |
 | 23.45 | Lampu diredupkan, semua tamu berkumpul di bibir pantai |
