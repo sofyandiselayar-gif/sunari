@@ -49,13 +49,15 @@ kanan = [foto(MS / "09des-1802-matahari-besar.jpg", 364, 442, .5, .5),
 kol = "".join(img(src, HW + 12, i * 454, 364, 442, "outline:1.5px solid rgba(233,184,114,.7);outline-offset:-1px") for i, src in enumerate(kanan))
 S.append(f'''<div class="s" id="s01">
 {img(foto(KS / "mentah/2026-12-unggahan-15des/tanpajam-gazebo-meja-senja.jpg", HW, 1350, .6, .5), 0, 0, HW, 1350)}
-<div class="veil" style="left:0;top:0;width:{HW}px;height:1350px;background:linear-gradient(180deg,rgba(20,12,7,.75) 0%,rgba(20,12,7,.2) 22%,rgba(20,12,7,0) 38%,rgba(20,12,7,.35) 55%,rgba(20,12,7,.88) 74%,rgba(20,12,7,.95) 100%)"></div>
+<div class="veil" style="left:0;top:0;width:{HW}px;height:1350px;background:linear-gradient(180deg,rgba(20,12,7,.75) 0%,rgba(20,12,7,.2) 22%,rgba(20,12,7,0) 36%,rgba(20,12,7,.6) 52%,rgba(20,12,7,.9) 70%,rgba(20,12,7,.95) 100%)"></div>
 <div class="garis" style="left:{HW + 5}px;top:0;width:1.5px;height:1350px"></div>
 {kol}
 <div class="sh" style="position:absolute;left:0;width:{HW}px;top:56px;text-align:center">
  <img src="../../../assets/logo-sunari-color-dark.png" style="width:270px;height:auto;filter:drop-shadow(0 2px 10px rgba(0,0,0,.55))" alt="SunaRi Beach Resort Selayar">
  <div style="margin-top:6px">{ORN}</div></div>
-<div class="sh" style="position:absolute;left:0;width:{HW}px;top:870px;text-align:center">
+<div class="sh" style="position:absolute;left:0;width:{HW}px;top:770px;text-align:center">
+ <div class="isi" style="font-size:31px;font-weight:600;color:#E6D5C2">Tahun baru di jalanan macet</div>
+ <div class="skrip" style="font-size:46px;line-height:1.1;margin:2px 0 6px">vs</div>
  <div class="cap" style="font-size:62px;line-height:1.1">Malam<br>Tahun Baru</div>
  <div class="skrip" style="font-size:92px;line-height:1;margin-top:-4px">di tepi pantai</div>
  <div style="margin:22px 0 18px">{ORN}</div>
