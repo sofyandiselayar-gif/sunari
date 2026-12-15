@@ -23,3 +23,6 @@ Lihat `README.md` untuk peta folder.
 - Booking.com: lanskap saja, min. 2048×1080 px (ideal 4000×3000), maks. 19 MB. **Tanpa label, panah, logo, atau watermark**
   (Booking.com menolak/menurunkan foto berilustrasi). Jangan membesarkan foto untuk mengejar resolusi.
 - Instagram feed 1080×1350 (4:5), Story 1080×1920 (9:16).
+- WhatsApp Business: Status 1080×1920 (9:16), foto Katalog 1080×1080 (1:1).
+- **Instagram Story dan WhatsApp Business wajib memuat nomor WhatsApp reservasi kamar**: 0821-8903-3044 (+62 821-8903-3044).
+  Di 9:16 letakkan ≥250 px dari bawah (zona aman kolom balasan). Platform lain (Google, Booking.com, feed) tanpa nomor di gambar.

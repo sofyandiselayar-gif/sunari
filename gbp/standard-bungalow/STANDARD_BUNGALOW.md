@@ -10,7 +10,11 @@ Enam foto Standard Bungalow. Versi berlabel memakai label cokelat Driftwood Deep
 | `google-foto/` | 1200×1200 (1:1) | Berlabel ID/EN | **Google Business Profile: tab Foto** (Kamar / Room) |
 | `booking/` | 2992×2244 (4:3, lanskap) | **Bersih**, tanpa label, panah, atau logo | **Booking.com Extranet** (foto tipe kamar Standard) |
 | `instagram/` | 1080×1350 (4:5) | Berlabel ID/EN | Carousel feed Instagram dan Facebook |
-| `story/` | 1080×1920 (9:16) | Berlabel ID/EN | Story, sampul Reels, Pinterest |
+| `story/` | 1080×1920 (9:16) | Berlabel ID/EN + **nomor WhatsApp reservasi** | Instagram Story |
+| `whatsapp-status/` | 1080×1920 (9:16) | Berlabel ID/EN + **nomor WhatsApp reservasi** | Status WhatsApp Business |
+| `whatsapp-katalog/` | 1080×1080 (1:1) | Berlabel ID/EN + **nomor WhatsApp reservasi** | Foto item Katalog WhatsApp Business |
+
+**Nomor WhatsApp reservasi** (Story dan WhatsApp saja): kotak krem di bawah foto berisi ikon telepon hijau, "Reservasi kamar via WhatsApp", **0821-8903-3044** (besar), dan "Room reservation via WhatsApp · +62 821-8903-3044". Pada ukuran 9:16, kotak ini diletakkan 270 px dari bawah agar tidak tertutup kolom balasan Instagram/WhatsApp. Nomor diatur di `WA_LOKAL` dan `WA_INTL` pada `gbp/desain/standard.py`.
 
 **Syarat Google Business Profile** (Bantuan Google): JPG/PNG, 10 KB–5 MB, rekomendasi minimal 720×720 px, minimum 250×250 px. Semua file di `google/` dan `google-foto/` sudah memenuhi syarat ini.
 
@@ -144,7 +148,7 @@ A cool wooden bungalow with a high ceiling and a spacious terrace facing the sea
 
 ## C. Instagram
 
-Feed: unggah `instagram/01` sampai `06` berurutan sebagai satu carousel. Story: unggah `story/01` sampai `06`, lalu simpan ke Highlight kamar.
+Feed: unggah `instagram/01` sampai `06` berurutan sebagai satu carousel. Story: unggah `story/01` sampai `06` (sudah memuat nomor WhatsApp), tambahkan stiker Tautan berisi link WhatsApp dari `social/STORY_BOOKING.md`, lalu simpan ke Highlight kamar.
 
 **Caption:**
 ```
@@ -185,3 +189,32 @@ Interior dan teras Standard Bungalow SunaRi Beach Resort: teras kayu menghadap l
 
 Interior and terrace of the Standard Bungalow at SunaRi Beach Resort: wooden terrace facing the sea, room with a queen bed and air conditioning, bamboo-walled bathroom, and sunset at Sunari Beach.
 ```
+
+---
+
+## D. WhatsApp Business
+
+### Status
+Unggah `whatsapp-status/01` sampai `06` berurutan. Keterangan (caption) per status:
+
+| No | Keterangan |
+|---|---|
+| 1 | Standard Bungalow: teras luas menghadap laut 🌅 / Wide terrace facing the sea |
+| 2 | Tempat tidur queen, bantal & selimut ekstra / Queen bed, extra pillows & blankets |
+| 3 | AC, Wi-Fi, set kopi & teh / Air conditioning, Wi-Fi, coffee & tea set |
+| 4 | Kamar mandi bernuansa bambu / Bamboo-walled bathroom |
+| 5 | Shower, perlengkapan mandi & handuk / Shower, toiletries & towels |
+| 6 | Senja di depan SunaRi. Balas status ini untuk cek tanggal 💬 / Sunset in front of SunaRi. Reply to check dates 💬 |
+
+### Katalog (item: Standard Bungalow)
+- **Foto:** `whatsapp-katalog/01` sebagai foto utama, lalu 02 sampai 05 (maksimal 10 foto per item).
+- **Nama:** Standard Bungalow
+- **Harga:** kosongkan (harga dikirim lewat chat)
+- **Kode item:** STD-BGL
+- **Deskripsi:**
+```
+Bungalow kayu dengan atap tinggi dan teras luas menghadap laut. Queen bed, AC, Wi-Fi, set kopi & teh, tirai blackout, bantal & selimut ekstra. Kamar mandi dalam bernuansa bambu dengan shower, toilet duduk, perlengkapan mandi & handuk. Untuk 2 dewasa (maks. 3 dengan extra bed berbayar). Sarapan termasuk. Reservasi: 0821-8903-3044.
+
+Wooden bungalow with a high ceiling and a wide terrace facing the sea. Queen bed, air conditioning, Wi-Fi, coffee & tea set, blackout curtains, extra pillows & blankets. Bamboo-walled en-suite bathroom with shower, western toilet, toiletries & towels. For 2 adults (max. 3 with a paid extra bed). Breakfast included. Booking: +62 821-8903-3044.
+```
+
