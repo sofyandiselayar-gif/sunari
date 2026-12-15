@@ -15,12 +15,12 @@ Pegangan: senja terakhir 2026 sekitar **18.15 WITA** (data/fakta.md). Pantai men
 | 18.15 | **Senja terakhir 2026** di bibir pantai |
 | 18.30 | Afterglow & waktu santai: foto bersama, jalan di pasir |
 | 20.00 | **Makan malam** · **api unggun dinyalakan** |
-| 21.00 | **Ngobrol Santai Bareng** (lihat di bawah) |
+| 21.00 | **Ngobrol Santai Bareng Keluarga, Teman, atau Orang Terkasih** (lihat di bawah) |
 | 23.45 | Semua tamu berkumpul di bibir pantai |
 | 00.00 | **Hitung mundur 2027** bersama · **kembang api di pinggir pantai** · bersulang minuman hangat |
 | 00.30 | Acara selesai |
 
-## Sesi "Ngobrol Santai Bareng" (21.00–23.45)
+## Sesi "Ngobrol Santai Bareng Keluarga, Teman, atau Orang Terkasih" (21.00–23.45)
 Sesi inti malam ini: waktu untuk benar-benar mengobrol dengan orang yang datang bersamamu.
 - **Tempat:** tikar dan bantal duduk di pasir, gazebo, dan kursi santai, dibuat berkelompok kecil dengan jarak antarkelompok
   agar obrolan tetap pribadi. Api unggun (menyala sejak 20.00, saat makan malam) sebagai titik tengah, lampu berwarna hangat tetap menyala sepanjang acara (tidak diredupkan).
@@ -37,7 +37,7 @@ Sesi inti malam ini: waktu untuk benar-benar mengobrol dengan orang yang datang 
 ### 1. Senja Terakhir Dinner ⭐ paket utama
 - **Untuk:** pasangan, keluarga kecil.
 - **Isi:** minuman sambutan · tempat duduk terbaik saat senja 18.15 · set menu makan malam Bajoy menghadap laut ·
-  tempat di sesi Ngobrol Santai Bareng · kartu obrolan & surat untuk 2027 · bersulang tengah malam.
+  tempat di sesi Ngobrol Santai Bareng Keluarga, Teman, atau Orang Terkasih · kartu obrolan & surat untuk 2027 · bersulang tengah malam.
 
 ### 2. Gazebo Privat
 - **Untuk:** rombongan 4–6 orang (keluarga besar, kerabat, sahabat).
