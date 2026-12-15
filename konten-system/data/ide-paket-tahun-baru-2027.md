@@ -61,8 +61,9 @@ Sesi inti malam ini: waktu untuk benar-benar mengobrol dengan orang yang datang 
 Usulan untuk disetujui pemilik. Bagian [ISI] diisi pemilik sebelum dipromosikan.
 
 **Pemesanan**
-1. Pemesanan hanya lewat WhatsApp 0821-8903-3044, paling lambat [ISI: tanggal, mis. 29 Des 2026] atau sampai kuota habis.
-2. Tempat dianggap terpesan setelah pembayaran [ISI: DP/lunas, jumlah, cara bayar] diterima dan dikonfirmasi admin.
+1. **Kuota terbatas.** Pemesanan hanya lewat WhatsApp 0821-8903-3044, **paling lambat 28 Desember 2026** atau sampai kuota habis.
+2. Tempat dianggap terpesan setelah pembayaran diterima dan dikonfirmasi admin. **Pelunasan paling lambat 28 Desember 2026**;
+   pesanan yang belum lunas setelah tanggal itu dapat dilepas untuk tamu lain. [ISI: DP berapa, cara bayar/rekening].
 3. Kirim nama pemesan, jumlah orang (dewasa/anak), dan pilihan paket saat memesan.
 4. Pembatalan oleh tamu: [ISI: mis. uang kembali penuh sampai H-3, setelah itu tidak dapat dikembalikan].
 5. **Pembatalan oleh panitia** (cuaca buruk, keadaan darurat, atau alasan lain dari pihak SunaRi): **uang dikembalikan penuh (refund)**
@@ -105,7 +106,7 @@ Usulan untuk disetujui pemilik. Bagian [ISI] diisi pemilik sebelum dipromosikan.
 
 ## Yang perlu diputuskan pemilik
 - Semua bagian [ISI] di Aturan & ketentuan (batas pesan, pembayaran, pembatalan oleh tamu, lama proses refund, anak, makanan luar, alkohol).
-- Paket yang dijalankan, kuota tiap paket, harga, batas pemesanan.
+- Paket yang dijalankan, jumlah kuota tiap paket (kuota terbatas), harga. Batas pemesanan & pelunasan: 28 Des 2026.
 - Menu set dinner, hidangan gazebo, menu bakar (ikan bakar?), camilan & minuman hangat.
 - Terbuka untuk tamu luar (bukan penginap) atau hanya tamu menginap.
 - Rencana hujan: makan malam dan sesi ngobrol dipindah ke Bajoy Beach Resto.
@@ -116,4 +117,4 @@ Usulan untuk disetujui pemilik. Bagian [ISI] diisi pemilik sebelum dipromosikan.
 
 ## Jadwal promosi (16 hari lagi)
 - 16–18 Des: carousel paket + story (WhatsApp di setiap frame) · 19–24 Des: Reels "Senja Terakhir 2026" (IDE-004) ·
-  25–29 Des: story pengingat sisa kuota (hanya jika memang terbatas) · 31 Des: story langsung dari pantai.
+  25–28 Des: story pengingat "kuota terbatas, pemesanan & pelunasan sampai 28 Des" · 31 Des: story langsung dari pantai.
