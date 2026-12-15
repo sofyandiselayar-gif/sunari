@@ -2,6 +2,8 @@
 
 Versi 2. Siap unggah: foto 4:3 (1200×900 px) di `gbp/posts/`, bernomor sama dengan posting. Urutan sudah mengikuti jadwal (2 posting per minggu, 15 minggu) dengan tema yang selang-seling.
 
+**Versi desain** (logo SunaRi di atas dan kapsul status di tengah foto, terinspirasi gaya widget iOS): `gbp/posts-desain/`, nama file sama dengan `gbp/posts/`. Ubah teks kapsul di `gbp/desain/build.py` dan posisinya di `gbp/desain/posisi.py`, lalu jalankan `python3 gbp/desain/build.py && node gbp/desain/render.js`.
+
 ## Aturan unggah
 
 - Jenis posting: **Update**. Gunakan *Offer* atau *Event* hanya untuk promo atau acara resmi.

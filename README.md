@@ -11,6 +11,7 @@ Aset brand untuk resort tepi pantai di Kepulauan Selayar dengan pemandangan mata
 | `ota/DESKRIPSI_OTA_GOOGLE.md` | Deskripsi properti & 5 tipe kamar (ID/EN) untuk OTA dan Google Business Profile |
 | `gbp/GOOGLE_BUSINESS_PROFILE.md` | Paket Google Business Profile: audit, kategori, layanan/produk, FAQ, SOP ulasan, booking langsung, kalender posting, kata kunci, target 90 hari |
 | `gbp/POSTING_GOOGLE_30.md` | 30 posting Google siap unggah + foto 4:3 per posting di `gbp/posts/` |
+| `gbp/posts-desain/` | 30 foto posting Google versi desain: logo di atas + kapsul status (sumber `gbp/desain/`) |
 | `resto/MENU_BAJOY.md` | Menu & jam buka Bajoy Beach Resto + desain menu A4 dan story |
 | `social/SLOW_LIVING.md` | Seri "Jeda" (storytelling & slow living): carousel 8 slide, 6 post "Catatan Jeda", 3 story interaktif, 2 skrip Reels & caption (`social/slow-living/`) |
 | `assets/maps/` | 7 peta rute Makassar → SunaRi (Indonesia, Sulawesi, 3 rute, rute 1–3, Pulau Selayar), format story 1080×1920 |
