@@ -41,6 +41,9 @@ Satu tiket untuk semua tamu (menggantikan 4 paket di bawah, yang disimpan sebaga
 2. Tempat duduk untuk ngobrol santai
 3. Makan malam prasmanan BBQ (20.00) · [ISI: menu pasti]
 4. Api unggun
+5. Akses Wi‑Fi dan toilet resort
+6. Parkir kendaraan
+7. Area aman untuk menyalakan kembang api sendiri, dijaga petugas
 
 Dihapus pemilik: minuman sambutan, teh/kopi, camilan, kartu obrolan & surat untuk 2027, tikar di pasir, kembang api dari resort (tamu boleh bawa sendiri), minuman untuk bersulang.
 
