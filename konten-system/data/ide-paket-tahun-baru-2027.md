@@ -33,7 +33,23 @@ Sesi inti malam ini: waktu untuk benar-benar mengobrol dengan orang yang datang 
   lewat WhatsApp pada 31 Des 2027.
 - **Aturan halus:** tanpa pengeras suara; staf hadir seperlunya. Opsional: kotak "istirahat HP" untuk yang ingin benar-benar hadir.
 
-## 4 paket
+## Tiket acara: Rp120.000 / orang (keputusan pemilik, 2026-12-15)
+Satu tiket untuk semua tamu (menggantikan 4 paket di bawah, yang disimpan sebagai arsip/opsi tambahan).
+
+**Rekomendasi isi yang termasuk (realistis untuk Rp120.000):**
+1. Minuman sambutan (17.30)
+2. Makan malam BBQ tepi pantai, prasmanan sederhana (20.00) · [ISI: menu pasti, mis. ikan/ayam bakar, nasi, sambal, sayur]
+3. Teh, kopi, jahe & camilan sepanjang sesi ngobrol
+4. Tempat duduk tikar & bantal di pasir, api unggun, lampu hangat
+5. Kartu obrolan & Surat untuk 2027 (dikirim ke WhatsApp pemesan tahun depan)
+6. Hitung mundur, kembang api pinggir pantai (dari resort) & bersulang (minuman tanpa alkohol)
+
+**Belum termasuk:** kamar menginap, kembang api bawaan sendiri, minuman/makanan tambahan di luar menu.
+**Pilihan tempat duduk saat memesan** (selama masih tersedia): meja tepi pantai · gazebo · sudut lilin. Gratis, dibagi sesuai urutan DP.
+**Hitungan biaya kasar (cek ulang dengan dapur):** makan malam ±Rp50–60rb, minuman & camilan ±Rp20rb, kembang api & api unggun
+dibagi ke semua tamu ±Rp15–20rb, kartu/surat & dekorasi ±Rp5rb → sisa margin ±Rp20–30rb/orang.
+
+## (Arsip) 4 paket — diganti tiket tunggal Rp120.000/orang
 ### 1. Senja Terakhir Dinner ⭐ paket utama
 - **Untuk:** pasangan, keluarga kecil.
 - **Isi:** minuman sambutan · tempat duduk terbaik saat senja 18.15 · set menu makan malam Bajoy menghadap laut ·
@@ -78,7 +94,7 @@ satu area nyala di pinggir pantai yang diawasi petugas, jauh dari atap rumbia & 
 
 ## Yang perlu diputuskan pemilik
 - Cara bayar/rekening (DP sudah ditetapkan 50%; refund paling lambat 1 minggu), usia/harga anak, makanan dari luar, kebijakan alkohol.
-- Paket yang dijalankan, jumlah kuota tiap paket (kuota terbatas), harga. Batas pemesanan & pelunasan: 28 Des 2026.
+- Harga sudah ditetapkan Rp120.000/orang. Masih perlu: jumlah kuota total, harga anak, menu BBQ pasti. Batas pemesanan & pelunasan: 28 Des 2026.
 - Menu set dinner, hidangan gazebo, menu bakar (ikan bakar?), camilan & minuman hangat.
 - Terbuka untuk tamu luar (bukan penginap) atau hanya tamu menginap.
 - Rencana hujan: makan malam dan sesi ngobrol dipindah ke Bajoy Beach Resto.

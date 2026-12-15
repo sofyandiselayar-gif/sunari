@@ -59,3 +59,10 @@ Tulis sumber & tanggal verifikasi. Tanda [ISI] = belum diketahui, tanyakan sebel
   Hindari: siput kerucut (sengatan bisa mematikan), gurita cincin biru, ikan batu & lepu (seret kaki pelan), bulu babi, karang tajam,
   ubur-ubur, memasukkan tangan ke lubang/celah batu, tepi tubir (apalagi saat air naik), menginjak karang hidup, mengambil kerang kecil,
   makan kerang mati/berbau.
+
+## Acara Malam Tahun Baru 31 Des 2026 (dari pemilik, 2026-12-15)
+- Tiket acara Rp120.000 per orang (bukan tarif kamar; belum termasuk menginap). Kuota terbatas.
+- Pemesanan lewat WhatsApp 0821-8903-3044; DP 50%; pemesanan & pelunasan paling lambat 28 Des 2026.
+- Pembatalan oleh tamu tidak ada refund; dibatalkan panitia (cuaca buruk, dll.) refund penuh paling lambat 1 minggu.
+- Hujan ringan: acara pindah ke Bajoy Beach Resto. Boleh bawa kembang api sendiri di area yang ditentukan petugas.
+- Acara 17.30–00.30 WITA. Isi tiket: rekomendasi di data/ide-paket-tahun-baru-2027.md (menu BBQ pasti = [ISI]).

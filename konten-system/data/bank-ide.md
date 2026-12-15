@@ -16,6 +16,7 @@ IDE-009 | SunaRi ramah anak: tas kecil di pendopo, outbound TK, pantai landai, b
 IDE-010 | Aktivitas di depan resort saat air surut: laut cermin, bintang laut, ikan badut, kima, tips aman | Pengalaman di resort | Carousel 20 slide (sampul kolase, 2 slide dua foto) + Story 20 frame | – | diproduksi | foto unggahan pemilik 2026-12-12 (tanpa wajah; d07624de dipotong di bawah wajah)
 
 IDE-015 | Mitos vs Fakta: "Selayar susah dijangkau?" (ide marketing 27+34) | Tips trip | Carousel 10 slide + Story 7 frame | 43* | diproduksi | peta assets/maps/03–07, foto senja, butuh foto mobil jemput; naskah lengkap v2; konsep: data/konsep/IDE-015-mitos-fakta-rute.md
+IDE-016 | Malam Tahun Baru di tepi pantai (tiket acara 31 Des 2026, Rp120.000/orang) | Momen musiman | Carousel 7 slide | – | diproduksi | gaya poster foto utama + kolom 3 foto (referensi pemilik); isi: data/ide-paket-tahun-baru-2027.md
   hook: (A) "Selayar susah dijangkau? Ini faktanya." [Mitos] · (B) "45 menit dari Makassar. Lalu senja." [Angka] · (C) "Katanya ke Selayar harus naik kapal semalaman?" [Pertanyaan]
 
 *skor perkiraan (rubrik sistem/skor-viral.md); belum dinilai agen kritikus, data performa masih kosong.

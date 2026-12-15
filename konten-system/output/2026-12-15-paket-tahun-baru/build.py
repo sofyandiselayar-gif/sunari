@@ -1,0 +1,176 @@
+"""Carousel feed 7 slide "Malam Tahun Baru di Tepi Pantai" (paket acara 31 Des 2026), 1080x1350.
+Tata letak terinspirasi poster foto-utama + kolom 3 foto (referensi pemilik), dengan gaya SunaRi:
+Playfair Display + Montserrat, krem, emas senja, coral. Isi dari data/ide-paket-tahun-baru-2027.md (keputusan pemilik).
+Jalankan dari konten-system/:
+  python3 output/2026-12-15-paket-tahun-baru/build.py
+  python3 scripts/render_hq.py output/2026-12-15-paket-tahun-baru/carousel.html output/2026-12-15-paket-tahun-baru/ig --ukuran 1080x1350
+"""
+import sys, pathlib
+H = pathlib.Path(__file__).resolve().parent
+KS = H.parents[1]
+ROOT = KS.parent
+sys.path.insert(0, str(KS / "scripts"))
+import warna
+
+ED = H / "edit"; ED.mkdir(exist_ok=True)
+REG = {}
+N = 7
+WA = "0821-8903-3044"
+MS = KS / "mentah/2026-12-senja-minggu-lalu"
+MP = ROOT / "assets/photos/malam"
+
+
+def foto(path, w, h, fx=.5, fy=.5, jernih=0.3):
+    """Potong foto ke ukuran panel x2 (dirender 2x lalu diperkecil oleh render_hq)."""
+    p = pathlib.Path(path)
+    out = ED / f"{p.stem}-{w}x{h}.jpg"
+    if not out.exists():
+        im = warna.jernihkan(warna.perkecil(warna.buka_srgb(p), (w * 2, h * 2), (fx, fy)), jernih)
+        warna.simpan(im, out, 92)
+    return f"edit/{out.name}"
+
+
+def img(src, x, y, w, h, extra=""):
+    return f'<img class="ph" src="{src}" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px;{extra}" alt="">'
+
+
+def foot(i):
+    return f'<div class="foot"><span style="text-transform:none;letter-spacing:.12em">SunaRi · Selayar</span><span>{i:02d} / {N}' + ('&nbsp;&nbsp;·&nbsp;&nbsp;Geser →' if i < N else '') + '</span></div>'
+
+
+ORN = '<div class="orn"><i></i><b></b><i></i></div>'
+S = []
+
+# 01 SAMPUL: foto utama kiri + kolom 3 foto kanan
+HW = 704
+kanan = [foto(MS / "09des-1802-matahari-besar.jpg", 364, 442, .5, .5),
+         foto(MP / "17-tepi-pantai-lampu-gantung.jpg", 364, 442, .55, .55),
+         foto(MP / "20-gazebo-berlampu-kelapa.jpg", 364, 442, .5, .6)]
+kol = "".join(img(src, HW + 12, i * 454, 364, 442, "outline:1.5px solid rgba(233,184,114,.7);outline-offset:-1px") for i, src in enumerate(kanan))
+S.append(f'''<div class="s" id="s01">
+{img(foto(KS / "mentah/2026-12-unggahan-15des/tanpajam-gazebo-meja-senja.jpg", HW, 1350, .6, .5), 0, 0, HW, 1350)}
+<div class="veil" style="left:0;top:0;width:{HW}px;height:1350px;background:linear-gradient(180deg,rgba(20,12,7,.75) 0%,rgba(20,12,7,.2) 22%,rgba(20,12,7,0) 38%,rgba(20,12,7,.35) 55%,rgba(20,12,7,.88) 74%,rgba(20,12,7,.95) 100%)"></div>
+<div class="garis" style="left:{HW + 5}px;top:0;width:1.5px;height:1350px"></div>
+{kol}
+<div class="sh" style="position:absolute;left:0;width:{HW}px;top:56px;text-align:center">
+ <img src="../../../assets/mark-sunari-cream.svg" style="width:74px;height:74px" alt="">
+ <div class="cap" style="font-size:30px;letter-spacing:.22em;margin-top:10px;text-transform:none">SunaRi</div>
+ <div class="kecil" style="font-size:17px;margin:6px 0 14px">Beach Resort · Selayar</div>{ORN}</div>
+<div class="sh" style="position:absolute;left:0;width:{HW}px;top:870px;text-align:center">
+ <div class="cap" style="font-size:62px;line-height:1.1">Malam<br>Tahun Baru</div>
+ <div class="skrip" style="font-size:92px;line-height:1;margin-top:-4px">di tepi pantai</div>
+ <div style="margin:22px 0 18px">{ORN}</div>
+ <div class="kecil" style="font-size:23px;color:#F4E6D2">31 Desember 2026</div>
+ <div class="kecil" style="font-size:23px;margin-top:12px"><span style="text-transform:none">Rp120.000 / orang</span> · Kuota terbatas</div></div>
+</div>''')
+
+# 02 RANGKAIAN ACARA
+acara = [("17.30", "Tamu datang", "Minuman sambutan"),
+         ("18.15", "Senja terakhir 2026", "Di bibir pantai"),
+         ("18.30", "Waktu santai", "Foto bersama, jalan di pasir"),
+         ("20.00", "Makan malam", "Api unggun dinyalakan"),
+         ("21.00", "Ngobrol santai bareng", "Keluarga, teman, atau orang terkasih"),
+         ("00.00", "Hitung mundur 2027", "Kembang api di pinggir pantai"),
+         ("00.30", "Acara selesai", "")]
+rows = "".join(f'<div class="li"><div class="j">{j}</div><div class="t">{t}' + (f'<small>{k}</small>' if k else '') + '</div></div>' for j, t, k in acara)
+S.append(f'''<div class="s" id="s02">
+{img(foto(MS / "07des-1807-afterglow-langit.jpg", 1080, 330, .5, .45), 0, 0, 1080, 330)}
+<div class="veil" style="left:0;top:0;width:1080px;height:330px;background:linear-gradient(180deg,rgba(20,12,7,.15),rgba(34,22,15,.95))"></div>
+<div class="sh" style="position:absolute;left:72px;right:72px;top:120px">
+ <div class="kecil">Rangkaian acara · 31 Desember</div>
+ <div class="cap" style="font-size:58px;margin-top:10px;line-height:1.05">Satu malam,</div><div class="skrip" style="font-size:64px;line-height:1.05">dari senja ke 2027</div></div>
+<div style="position:absolute;left:72px;right:72px;top:370px">{rows}</div>
+{foot(2)}</div>''')
+
+# 03 NGOBROL SANTAI BARENG
+poin = ["Api unggun &amp; lampu hangat", "Teh, kopi, jahe &amp; camilan diantar", "Kartu obrolan: menengok 2026, menyambut 2027",
+        "Surat untuk 2027, dikirim balik tahun depan"]
+lis = "".join(f'<div class="li" style="gap:18px;padding:16px 0"><div class="dot"></div><div class="t">{p}</div></div>' for p in poin)
+S.append(f'''<div class="s" id="s03">
+{img(foto(MP / "12-taman-kelapa-menuju-pantai.jpg", 500, 1266, .55, .5), 0, 0, 500, 1266)}
+<div class="garis" style="left:500px;top:0;width:1.5px;height:1266px"></div>
+<div style="position:absolute;left:556px;right:56px;top:110px">
+ <div class="kecil">Inti malam ini · 21.00</div>
+ <div class="cap" style="font-size:56px;margin-top:16px;line-height:1.1">Ngobrol<br>santai bareng</div>
+ <div class="skrip" style="font-size:44px;line-height:1.15;margin-top:8px">keluarga, teman, atau orang terkasih</div>
+ <div style="margin:30px 0 14px;justify-content:flex-start" class="orn"><i style="width:60px"></i><b></b><i style="width:60px"></i></div>
+ {lis}</div>
+{foot(3)}</div>''')
+
+
+# 04 SUDAH TERMASUK (harga dari pemilik: Rp120.000/orang)
+termasuk = ["Minuman sambutan", "Makan malam BBQ tepi pantai", "Teh, kopi, jahe &amp; camilan",
+            "Tikar, bantal &amp; api unggun", "Kartu obrolan &amp; Surat untuk 2027", "Kembang api pinggir pantai &amp; bersulang"]
+lt = "".join(f'<div class="li" style="gap:18px;padding:13px 0"><div class="dot"></div><div class="t">{p}</div></div>' for p in termasuk)
+S.append(f'''<div class="s" id="s04">
+{img(foto(MP / "18-kelapa-dan-bintang.jpg", 968, 430, .5, .45), 56, 56, 968, 430, "outline:1.5px solid rgba(233,184,114,.7);outline-offset:-1px")}
+<div style="position:absolute;left:72px;right:72px;top:530px">
+ <div class="kecil">Tiket malam tahun baru</div>
+ <div style="display:flex;align-items:baseline;gap:18px;margin-top:8px"><div class="cap" style="font-size:72px;text-transform:none">Rp120.000</div><div class="skrip" style="font-size:48px">/ orang</div></div>
+ <div class="kecil" style="margin-top:22px;color:#F4E6D2">Sudah termasuk</div>
+ <div style="margin-top:6px">{lt}</div></div>
+<div class="kecil" style="position:absolute;left:72px;bottom:110px;font-size:18px;color:#D9C6B0">Belum termasuk kamar menginap</div>
+{foot(4)}</div>''')
+
+# 05 PILIH TEMPAT NGOBROLMU
+tempat = [(foto(MP / "17-tepi-pantai-lampu-gantung.jpg", 300, 600, .5, .6), "Meja tepi pantai"),
+          (foto(MP / "20-gazebo-berlampu-kelapa.jpg", 300, 600, .5, .6), "Gazebo"),
+          (foto(MP / "09-lilin-di-meja.jpg", 300, 600, .5, .6), "Sudut lilin")]
+kol = "".join(img(src, 72 + k * 328, 400, 300, 560, "outline:1.5px solid rgba(233,184,114,.7);outline-offset:-1px") +
+              f'<div class="cap" style="position:absolute;left:{72 + k * 328}px;width:300px;top:985px;text-align:center;font-size:30px">{t}</div>'
+              for k, (src, t) in enumerate(tempat))
+S.append(f'''<div class="s" id="s05">
+<div style="position:absolute;left:72px;right:72px;top:110px">
+ <div class="kecil">Saat memesan</div>
+ <div class="cap" style="font-size:58px;margin-top:10px;line-height:1.05">Pilih tempat</div>
+ <div class="skrip" style="font-size:64px;line-height:1.05">ngobrolmu malam itu</div></div>
+{kol}
+<div class="isi" style="position:absolute;left:72px;right:72px;top:1065px;text-align:center;color:#D9C6B0">Selama tempat masih tersedia</div>
+{foot(5)}</div>''')
+
+# 06 KETENTUAN
+aturan = ["<b>Kuota terbatas.</b> Pesan via WA " + WA + ".",
+          "<b>DP 50%</b>, pelunasan paling lambat <b>28 Desember 2026</b>.",
+          "Pembatalan oleh tamu: <b>tidak ada refund</b>.",
+          "Dibatalkan panitia (cuaca buruk, dll.): <b>refund penuh</b>, paling lambat 1 minggu.",
+          "Hujan ringan: acara pindah ke Bajoy Beach Resto.",
+          "Boleh bawa kembang api sendiri, dinyalakan di area yang ditentukan petugas.",
+          "Acara 17.30–00.30 WITA, malam 31 Desember 2026."]
+la = "".join(f'<div class="li" style="padding:15px 0"><div class="j" style="width:60px;font-size:40px">{k + 1}</div><div class="t">{t}</div></div>' for k, t in enumerate(aturan))
+S.append(f'''<div class="s" id="s06" style="background:#FBF4EC;color:#5A3E31">
+<style>#s06 .li{{border-color:rgba(166,124,100,.35)}} #s06 .li .t b{{color:#C0592C;font-weight:700}} #s06 .li .j{{color:#C0592C}} #s06 .foot{{color:#A67C64;border-color:rgba(166,124,100,.45)}}</style>
+<div style="position:absolute;left:72px;right:72px;top:84px">
+ <div class="kecil" style="color:#A67C64">Sebelum memesan</div>
+ <div class="cap" style="font-size:62px;color:#5A3E31;margin-top:10px">Ketentuan</div>
+ <div style="margin-top:20px">{la}</div></div>
+{foot(6)}</div>''')
+
+# 07 CTA
+WA_SVG = '<svg viewBox="0 0 32 32" fill="#FBF4EC"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7a.6.6 0 0 0 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.1-.3-.2-.6-.3z"/></svg>'
+cta_src = foto(MS / "11des-1809-kelapa-merah-muda.jpg", 1080, 1350, .5, .5)
+REG[cta_src] = ("mentah/2026-12-senja-minggu-lalu/11des-1809-kelapa-merah-muda.jpg", .5, .5)
+S.append(f'''<div class="s" id="s07" style="background:transparent"><img class="bg" src="{cta_src}" style="position:absolute;inset:0;width:1080px;height:1350px;object-fit:cover" alt="">
+<div class="veil" style="inset:0;background:linear-gradient(180deg,rgba(20,12,7,.55) 0%,rgba(20,12,7,.15) 30%,rgba(20,12,7,0) 45%,rgba(20,12,7,.6) 66%,rgba(20,12,7,.92) 82%)"></div>
+<div class="sh" style="position:absolute;left:0;right:0;top:110px;text-align:center">
+ <div class="cap" style="font-size:60px">Senja terakhir 2026,</div>
+ <div class="skrip" style="font-size:86px;line-height:1.05">kita lewati bersama?</div></div>
+<div class="sh" style="position:absolute;left:0;right:0;top:905px;text-align:center">
+ {ORN}
+ <div class="isi" style="margin:22px 0 26px">Simpan untuk liburanmu · Tag orang yang mau kamu ajak</div>
+ <div class="wa">{WA_SVG}WhatsApp {WA}</div>
+ <div class="kecil" style="margin-top:26px;font-size:20px">Kuota terbatas · Pesan &amp; lunasi sampai 28 Des 2026</div></div>
+</div>''')
+
+assert len(S) == N
+
+
+def tandai(html):
+    for src, (mentah, fx, fy) in REG.items():
+        html = html.replace(f'class="bg" src="{src}"', f'class="bg" src="{src}" data-mentah="{mentah}" data-fx="{fx}" data-fy="{fy}"')
+    return html
+
+
+CSS = (H / "gaya.css").read_text()
+(H / "carousel.html").write_text('<!doctype html><html lang="id"><head><meta charset="utf-8"><style>' + CSS +
+                                 '</style></head><body>' + tandai("".join(S)) + '</body></html>')
+print(N, "slide ->", H / "carousel.html")
