@@ -41,10 +41,9 @@ Satu tiket untuk semua tamu (menggantikan 4 paket di bawah, yang disimpan sebaga
 2. Tempat duduk untuk ngobrol santai
 3. Makan malam prasmanan BBQ (20.00) · [ISI: menu pasti]
 4. Api unggun
-5. Kembang api tengah malam (dari resort)
-6. Minuman untuk bersulang tengah malam
+5. Minuman untuk bersulang tengah malam
 
-Dihapus pemilik: minuman sambutan, teh/kopi, camilan, kartu obrolan & surat untuk 2027, tikar di pasir.
+Dihapus pemilik: minuman sambutan, teh/kopi, camilan, kartu obrolan & surat untuk 2027, tikar di pasir, kembang api dari resort (tamu boleh bawa sendiri).
 
 **Belum termasuk:** kamar menginap, kembang api bawaan sendiri, minuman/makanan tambahan di luar menu.
 **Pilihan tempat duduk saat memesan** (selama masih tersedia): meja tepi pantai · gazebo · sudut lilin. Gratis, dibagi sesuai urutan DP.
