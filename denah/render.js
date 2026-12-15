@@ -6,10 +6,11 @@ const { chromium } = require('playwright'); const path = require('path'); const 
     const key = f.replace('.html', '');
     const p = await b.newPage({ viewport: { width: 900, height: 1200 }, deviceScaleFactor: 3 });
     await p.goto('file://' + path.join(__dirname, f)); await p.waitForLoadState('networkidle'); await p.evaluate(() => document.fonts.ready);
-    await (await p.$('.page')).screenshot({ path: path.join(__dirname, `SunaRi_${key}.png`) });
-    const over = await p.$eval('.page', pg => { const ft = pg.querySelector('.ft').getBoundingClientRect().top; let m = 0;
-      pg.querySelectorAll('.wrap, .wrap *').forEach(e => { const r = e.getBoundingClientRect(); if (r.height && r.bottom > m) m = r.bottom; }); return Math.round(m - ft); });
-    console.log(key, 'overlap px', over);
+    const pages = await p.$$('.page');
+    for (let i = 0; i < pages.length; i++) await pages[i].screenshot({ path: path.join(__dirname, `SunaRi_${key}_hal${i + 1}.png`) });
+    const over = await p.$$eval('.page', ps => ps.map(pg => { const ft = pg.querySelector('.ft').getBoundingClientRect().top; let m = 0;
+      pg.querySelectorAll('.wrap, .wrap *, table, .note').forEach(e => { const r = e.getBoundingClientRect(); if (r.height && r.bottom > m) m = r.bottom; }); return Math.round(m - ft); }));
+    console.log(key, 'pages', pages.length, 'overlap px', over.join(','));
     await p.pdf({ path: path.join(__dirname, `SunaRi_${key}.pdf`), width: '210mm', height: '297mm', printBackground: true });
   }
   await b.close();

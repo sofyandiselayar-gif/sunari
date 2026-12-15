@@ -25,6 +25,23 @@ OCC = {
     16: ("Tr 09", 2, False, ""),
     17: ("Tr 10", 2, False, ""),
 }
+# nama tamu per kamar (urutan mengikuti jumlah orang tiap kamar)
+GUESTS = {
+    1: ["Sahiron", "Cukup", "Usman U Goda"],
+    2: ["Wanto"],
+    6: ["Denny John", "Muhammad Alim", "Hendrik Laonda"],
+    7: ["Ahmad Gasali", "Sani Hamzah", "Fitransyah"],
+    8: ["Harisman", "Saparudin", "Riand Faiz"],
+    9: ["Guntur Prakoso", "Irwan Wahyu", "Nur Apriyanto"],
+    10: ["Hery Herman Tindas", "Abdul Malik Azis", "Armin"],
+    11: ["Asman L", "Elman Panjaitan", "Rudi"],
+    12: ["Matius K", "M. Elif Setiawan", "Abidin"],
+    13: ["Wisnu Pradana", "Achmad Lufi", "Akmal"],
+    14: ["Anwar", "Hadi Mansur", "Akbar Hadiraksa Usmaya"],
+    15: ["Isnaini Paino", "Nita Bonita Rombe", "Astina"],
+    16: ["Wendy Aden Saptutra", "Ramadona"],
+    17: ["Ainun Mayasari", "Christina Angella Dian Kartika"],
+}
 VIP = {2}  # kamar dengan bingkai ganda (pimpinan)
 
 TYPES = {1: "Standard", 2: "VIP Superior", 3: "Superior", 4: "Superior", 5: "Family Superior",
@@ -148,10 +165,45 @@ td.r,th.r{text-align:right} td.b{font-weight:700}
 .ft{position:absolute;left:50px;right:50px;bottom:34px;display:flex;justify-content:space-between;align-items:flex-end;padding-top:8px;border-top:1px solid #000}
 .ft .wa{font-family:'Playfair Display',serif;font-weight:500;font-size:17px} .ft .wa span{font-style:italic}
 .ft .r{text-align:right;font-size:8.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;line-height:1.7}
+.gl td{padding:2.2px 6px;font-size:11px;line-height:1.3;border-bottom:.5px solid #bbb;vertical-align:middle}
+.gl tr.first td{border-top:1.2px solid #000}
+.gl td.room{text-align:center;width:92px;border-right:.6px solid #000;vertical-align:middle}
+.gl td.room .v{font-family:'Playfair Display',serif;font-size:21px;line-height:1}
+.gl td.room .t{font-size:8px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin-top:2px}
+.gl td.grp{width:84px;font-weight:600;border-right:.6px solid #bbb}
+.gl td.i{width:26px;text-align:center;color:#555}
+.gl td.k{width:150px;font-size:10px;border-left:.6px solid #bbb}
+.gl tr:last-child td{border-bottom:1.2px solid #000}
+.hd.small img{width:95px} .hd.small h1{font-size:24px} .hd.small .rule{margin:2px 0 4px}
 @page{size:210mm 297mm;margin:0} @media print{body{background:none}.page{margin:0}}
 """
 
+def footer(n, total):
+    return f'''<div class="ft"><div><div class="caps" style="font-size:8.5px">Informasi &amp; reservasi</div><div class="wa"><span>WhatsApp</span> {WA}</div></div>
+<div class="r">SunaRi Beach Resort Selayar<br>Kepulauan Selayar, Sulawesi Selatan · {n}/{total}</div></div>'''
+
+def guest_page(pax, eb):
+    g = ""
+    for n, (grp, cnt, extra, note) in OCC.items():
+        names = GUESTS[n]
+        ket = "Pimpinan · free upgrade" if n in VIP else ("Kamar + extrabed" if extra else "")
+        for i, nm in enumerate(names):
+            lead = (f'<td class="room" rowspan="{cnt}"><div class="v">{n:02d}</div><div class="t">{TYPES[n]}</div></td>'
+                    f'<td class="grp" rowspan="{cnt}">{grp}<br><span class="sm" style="font-weight:500">{cnt} orang</span></td>') if i == 0 else ""
+            k = f'<td class="k" rowspan="{cnt}">{ket}</td>' if i == 0 else ""
+            g += (f'<tr class="{"first" if i == 0 else ""}">{lead}<td class="i">{i + 1}</td>'
+                  f'<td class="{"b" if n in VIP else ""}">{nm}</td>{k}</tr>')
+    return f'''<div class="page"><div class="frame"></div><div class="frame2"></div>
+<div class="hd small"><img src="../assets/logo-sunari-driftwood.png"><div class="rule"><i></i>{SUN}<i></i></div>
+<div class="caps" style="font-size:10px">SunaRi Beach Resort Selayar · Daftar Tamu</div>
+<h1>Daftar Tamu <span class="it">per Kamar</span></h1>
+<p><b>{EVENT} · {BATCH}</b> &nbsp;·&nbsp; Check-in {CHECKIN} (14.00) &nbsp;·&nbsp; Check-out {CHECKOUT} (12.00)</p></div>
+<table class="gl" style="margin-top:16px"><tr><th style="text-align:center">Kamar</th><th>Rombongan</th><th style="text-align:center">#</th><th>Nama tamu</th><th>Keterangan</th></tr>{g}</table>
+<div class="note" style="margin-top:8px"><b>Total:</b> {len(OCC)} kamar · {pax} tamu · {eb} extrabed</div>
+{footer(2, 2)}</div>'''
+
 def build():
+    assert all(len(GUESTS[n]) == OCC[n][1] for n in OCC), "jumlah nama tidak sesuai jumlah orang"
     rows = "".join(
         f'<tr><td class="no">{n:02d}</td><td>{TYPES[n]}{f"<br><span class=sm>{note}</span>" if note else ""}</td>'
         f'<td class="{"b" if n in VIP else ""}">{name}</td><td class="r">{pax}{" +EB" if eb else ""}</td></tr>'
@@ -176,11 +228,10 @@ def build():
 <div><span class="sw" style="background:#000"></span>Kamar terisi</div>
 <div><span class="sw" style="border:1.5px solid #000;background:linear-gradient(to top right,transparent calc(50% - .7px),#777 calc(50% - .7px),#777 calc(50% + .7px),transparent calc(50% + .7px)),linear-gradient(to bottom right,transparent calc(50% - .7px),#777 calc(50% - .7px),#777 calc(50% + .7px),transparent calc(50% + .7px))"></span>Tidak tersedia (not available)</div>
 <div><span class="sw" style="background:repeating-linear-gradient(45deg,#fff 0 3px,#999 3px 4.5px);border:1px solid #000"></span>Area parkir</div></div>
-<div class="note"><b>+EB</b> = dengan extrabed<br><b>Tidak tersedia:</b> kamar {empty}</div>
+<div class="note"><b>+EB</b> = dengan extrabed<br><b>Tidak tersedia:</b> kamar {empty}<br><b>Nama tamu lengkap:</b> lihat halaman 2</div>
 </div></div>
-<div class="ft"><div><div class="caps" style="font-size:8.5px">Informasi &amp; reservasi</div><div class="wa"><span>WhatsApp</span> {WA}</div></div>
-<div class="r">SunaRi Beach Resort Selayar<br>Kepulauan Selayar, Sulawesi Selatan</div></div>
-</div></body></html>'''
+{footer(1, 2)}
+</div>{guest_page(pax, eb)}</body></html>'''
     (H / "Denah_Kamar_Wonderful_Selayar_Batch1.html").write_text(html)
 
 build()
