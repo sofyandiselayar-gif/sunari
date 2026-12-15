@@ -9,7 +9,9 @@ import os, json
 HERE=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.dirname(os.path.dirname(HERE))
 PH=os.path.join(ROOT,"assets/photos/")
 FMT={"google":(1200,900),"google-foto":(1200,1200),"instagram":(1080,1350),"story":(1080,1920),
-     "whatsapp-status":(1080,1920),"whatsapp-katalog":(1080,1080)}
+     "whatsapp-status":(1080,1920),"whatsapp-katalog":(1080,1080),
+     # Booking.com berlabel: dirender 1496x1122 dengan skala 2x -> 2992x2244. Tanpa logo, nomor slide, dan nomor WhatsApp.
+     "booking-label":(1496,1122)}
 # Format yang memuat nomor WhatsApp untuk reservasi kamar
 CTA={"story","whatsapp-status","whatsapp-katalog"}
 WA_LOKAL="0821-8903-3044"; WA_INTL="+62 821-8903-3044"
@@ -38,7 +40,7 @@ logo="file://"+os.path.join(ROOT,"assets/logo-sunari-color-dark.png")
 cards=[]
 for fmt,(W,H) in FMT.items():
     for k,(slug,src,foc,ann) in enumerate(S,1):
-        if W>H: fx,fy=50,foc[fmt]
+        if W>H: fx,fy=50,foc.get(fmt,foc["booking"])
         elif W==H: fx,fy=50,50
         else: fx,fy=foc.get(fmt,foc["story"]),50
         data=json.dumps({"W":W,"H":H,"fx":fx/100,"fy":fy/100,"ann":ann})
@@ -71,6 +73,8 @@ body{{margin:0;background:#222}}
 .wi svg{{width:19px;height:19px}}
 .whatsapp-katalog .wa{{bottom:24px;font-size:19px}}.whatsapp-katalog .wa b{{font-size:22px}}
 .whatsapp-katalog .no{{bottom:auto;top:24px}}
+.booking-label .logo,.booking-label .no,.booking-label .shade{{display:none}}
+.booking-label .lb{{font-size:30px;padding:10px 20px}}
 </style></head><body>{"".join(cards)}
 <script>
 const NS='http://www.w3.org/2000/svg';
@@ -80,7 +84,7 @@ document.querySelectorAll('.tpl').forEach(t=>{{
  const P=(x,y)=>[x/100*S-x0, y/100*S-y0];
  const svg=t.querySelector('svg');
  svg.innerHTML='<defs><marker id="h'+t.id+'" markerWidth="10" markerHeight="10" refX="6" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 L3,5 Z" fill="#FBF4EC"/></marker><filter id="s'+t.id+'"><feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-opacity=".55"/></filter></defs>';
- const logoBox={{x1:W/2-170,x2:W/2+170,y1:0,y2:(t.classList.contains('tall')?200:130)}};
+ const logoBox=t.classList.contains('booking-label')?{{x1:0,x2:0,y1:0,y2:0}}:{{x1:W/2-170,x2:W/2+170,y1:0,y2:(t.classList.contains('tall')?200:130)}};
  const wa=t.querySelector('.wa'); const ctaTop=wa?wa.offsetTop-14:H;
  a.ann.forEach(([txt,en,tx,ty,lx,ly],i)=>{{
   let [X,Y]=P(tx,ty); if(X<W*.03||X>W*.97||Y<H*.03||Y>Math.min(H*.97,ctaTop-40)) return;

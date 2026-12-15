@@ -8,7 +8,8 @@ Enam foto Standard Bungalow. Versi berlabel memakai label cokelat Driftwood Deep
 |---|---|---|---|
 | `google/` | 1200×900 (4:3) | Berlabel ID/EN | **Google Business Profile: Posting** dan foto Produk |
 | `google-foto/` | 1200×1200 (1:1) | Berlabel ID/EN | **Google Business Profile: tab Foto** (Kamar / Room) |
-| `booking/` | 2992×2244 (4:3, lanskap) | **Bersih**, tanpa label, panah, atau logo | **Booking.com Extranet** (foto tipe kamar Standard) |
+| `booking/` | 2992×2244 (4:3, lanskap) | **Bersih**, tanpa label, panah, atau logo | **Booking.com Extranet** (foto tipe kamar Standard). Disarankan |
+| `booking-label/` | 2992×2244 (4:3, lanskap) | Berlabel ID/EN, **tanpa logo, nomor slide, dan nomor WhatsApp** | Booking.com, versi coba atas permintaan pemilik |
 | `instagram/` | 1080×1350 (4:5) | Berlabel ID/EN | Carousel feed Instagram dan Facebook |
 | `story/` | 1080×1920 (9:16) | Berlabel ID/EN + **nomor WhatsApp reservasi** | Instagram Story |
 | `whatsapp-status/` | 1080×1920 (9:16) | Berlabel ID/EN + **nomor WhatsApp reservasi** | Status WhatsApp Business |
@@ -23,6 +24,7 @@ Enam foto Standard Bungalow. Versi berlabel memakai label cokelat Driftwood Deep
 - Hindari watermark, ilustrasi, kolase, filter berat, dan foto fisheye ekstrem. Karena itu versi Booking.com **tidak diberi label, panah, maupun logo**. Fasilitas kamar diisi lewat kolom fasilitas di Extranet, bukan ditulis di foto.
 - Per tipe kamar: minimal 4 foto kamar dan 1 foto kamar mandi/toilet. Seri ini punya 3 foto kamar dan teras (01–03) serta 2 foto kamar mandi (04–05). Foto 06 (senja) diunggah sebagai foto properti/pemandangan, bukan foto kamar.
 - File `booking/` dipotong dari foto asli 2992×2992 tanpa pembesaran, jadi belum mencapai 4000×3000. Untuk mencapainya perlu foto baru beresolusi lebih tinggi.
+- **Versi `booking-label/`** dibuat atas permintaan pemilik. Panduan Booking.com menyebut watermark dan ilustrasi "sebaiknya dihindari" (*best avoided*), jadi foto ini bisa saja ditolak moderasi atau diturunkan urutannya. Booking.com juga memotong foto di thumbnail, jadi label di tepi (misalnya AC di atas, Lantai kayu di bawah) bisa terpotong. Saran: pakai `booking/` untuk foto utama, lalu coba 1–2 foto `booking-label/` dan cek tampilannya di halaman properti. Bila ditolak, ganti dengan versi bersih.
 - Foto sumber diambil dengan lensa sudut lebar (garis tampak melengkung). Bila Booking.com menolak karena efek fisheye, ambil ulang foto dari sudut ruangan dengan lensa biasa.
 
 Sumber desain: `gbp/desain/standard.py`. Teks label (ID, EN), titik yang ditunjuk, posisi label, dan posisi potong diatur di daftar `S` (koordinat dalam % foto sumber). Label yang titiknya terpotong di suatu ukuran otomatis tidak ditampilkan. Jalankan ulang:
