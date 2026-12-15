@@ -3,35 +3,28 @@
 Revisi 15 Des 2026 (permintaan pemilik; makan malam & api unggun pukul 20.00): khusus **acara malam 31 Desember**; **tanpa** hitung mundur anak, **tanpa** musik
 dan disco; ditambah sesi **ngobrol santai bersama keluarga, kerabat, atau orang terkasih**.
 Rancangan untuk diputuskan pemilik, BUKAN fakta. Harga, kuota, menu ditentukan pemilik lalu dicatat di data/fakta.md.
-Di media sosial: soft selling; harga lewat WhatsApp 0821-8903-3044.
+Di media sosial: soft selling; tiket Rp120.000/orang (harga acara, bukan tarif kamar). Pemesanan lewat WhatsApp 0821-8903-3044.
 
-Konsep malam: **pelan dan hangat**, diisi obrolan bersama orang terdekat, ditutup **kembang api di pinggir pantai** tepat tengah malam.
+Konsep malam: **pelan dan hangat**, diisi obrolan bersama orang terdekat, ditutup **hitung mundur 2027** tepat tengah malam (kembang api dari tamu sendiri).
 Pegangan: senja terakhir 2026 sekitar **18.15 WITA** (data/fakta.md). Pantai menghadap barat.
 
 ## Rundown acara (semua paket ikut alur ini)
 | Jam (WITA) | Acara |
 |---|---|
-| 17.30 | Tamu datang, minuman sambutan |
+| 17.30 | Tamu datang |
 | 18.15 | **Senja terakhir 2026** di bibir pantai |
 | 18.30 | Afterglow & waktu santai: foto bersama, jalan di pasir |
 | 20.00 | **Makan malam** · **api unggun dinyalakan** |
-| 21.00 | **Ngobrol Santai Bareng Keluarga, Teman, atau Orang Terkasih** (lihat di bawah) |
+| 21.00 | **Ngobrol santai bareng** keluarga, teman, atau orang terkasih |
 | 23.45 | Semua tamu berkumpul di bibir pantai |
-| 00.00 | **Hitung mundur 2027** bersama · **kembang api di pinggir pantai** · bersulang minuman hangat |
+| 00.00 | **Hitung mundur 2027** bersama · kembang api dari tamu sendiri (area aman, dijaga petugas) |
 | 00.30 | Acara selesai |
 
-## Sesi "Ngobrol Santai Bareng Keluarga, Teman, atau Orang Terkasih" (21.00–23.45)
-Sesi inti malam ini: waktu untuk benar-benar mengobrol dengan orang yang datang bersamamu.
-- **Tempat:** tikar dan bantal duduk di pasir, gazebo, dan kursi santai, dibuat berkelompok kecil dengan jarak antarkelompok
-  agar obrolan tetap pribadi. Api unggun (menyala sejak 20.00, saat makan malam) sebagai titik tengah, lampu berwarna hangat tetap menyala sepanjang acara (tidak diredupkan).
-- **Suguhan:** minuman hangat (teh, kopi, jahe) dan camilan yang diantar staf, jadi tamu tidak perlu beranjak.
-- **Kartu obrolan** di setiap kelompok (tren "deep talk cards"), tiga putaran:
-  1. *Menengok 2026:* "Momen paling lucu tahun ini?" · "Satu hal kecil yang ternyata berarti?"
-  2. *Terima kasih:* "Siapa di sini yang paling membantumu tahun ini, dan kenapa?"
-  3. *Menyambut 2027:* "Satu hal yang ingin kita lakukan bersama tahun depan?"
-- **Surat untuk 2027:** setiap kelompok menulis satu kartu harapan bersama. Kartu disimpan resort, difoto, dan dikirim balik
-  lewat WhatsApp pada 31 Des 2027.
-- **Aturan halus:** tanpa pengeras suara; staf hadir seperlunya. Opsional: kotak "istirahat HP" untuk yang ingin benar-benar hadir.
+## Sesi "Ngobrol santai bareng" (21.00–23.45)
+- **Tempat duduk** untuk ngobrol santai (kursi/meja, gazebo), dibuat berkelompok kecil; api unggun sebagai titik tengah;
+  lampu berwarna hangat tetap menyala (tidak diredupkan).
+- Tamu **boleh membawa snack dan minuman sendiri**.
+- Tanpa pengeras suara; staf hadir seperlunya.
 
 ## Tiket acara: Rp120.000 / orang (keputusan pemilik, 2026-12-15)
 Satu tiket untuk semua tamu (menggantikan 4 paket di bawah, yang disimpan sebagai arsip/opsi tambahan).
@@ -39,7 +32,7 @@ Satu tiket untuk semua tamu (menggantikan 4 paket di bawah, yang disimpan sebaga
 **Termasuk (keputusan pemilik, 2026-12-15):**
 1. Biaya masuk area acara
 2. Tempat duduk untuk ngobrol santai
-3. Makan malam prasmanan BBQ (20.00) · [ISI: menu pasti]
+3. Makan malam prasmanan BBQ (20.00): ikan bakar, ayam bakar, nasi, sambal, sayur
 4. Api unggun
 5. Akses Wi‑Fi dan toilet resort
 6. Parkir kendaraan
@@ -86,20 +79,18 @@ dibagi ke semua tamu ±Rp15–20rb, kartu/surat & dekorasi ±Rp5rb → sisa marg
 7. Acara pukul 17.30–00.30 WITA, khusus malam 31 Desember 2026.
 
 **Catatan internal (tidak perlu ditulis di promosi):** foto wajah tamu untuk medsos hanya dengan izin (data/izin.md);
-tanpa pengeras suara pribadi; surat untuk 2027 hanya dikirim ke WhatsApp pemesan; kembang api: izin kepolisian,
+tanpa pengeras suara pribadi; kembang api: izin kepolisian,
 titik nyala diarahkan ke laut, tali pembatas, petugas & pemadam, bersihkan sisa 1 Jan pagi. Kembang api bawaan tamu:
 satu area nyala di pinggir pantai yang diawasi petugas, jauh dari atap rumbia & pohon kelapa; lampion terbang tetap tidak disarankan.
 
-## Saran
-- Jual **paket 1** sebagai paket utama, **paket 2** untuk rombongan, **paket 3** sebagai pilihan paling ringan,
-  **paket 4** untuk pasangan yang ingin lebih privat.
-- Kartu obrolan dan surat untuk 2027 adalah pembeda SunaRi: cetak dengan gaya brand (krem, coral, Playfair).
+
+## Sudah diputuskan pemilik (2026-12-15)
+- Tiket Rp120.000/orang; menu BBQ: ikan bakar, ayam bakar, nasi, sambal, sayur.
+- Terbuka untuk umum (tidak hanya tamu menginap).
+- Snack dan minuman bawaan peserta diperbolehkan.
 
 ## Yang perlu diputuskan pemilik
-- Cara bayar/rekening (DP sudah ditetapkan 50%; refund paling lambat 1 minggu), usia/harga anak, makanan dari luar, kebijakan alkohol.
-- Harga sudah ditetapkan Rp120.000/orang. Masih perlu: jumlah kuota total, harga anak, menu BBQ pasti. Batas pemesanan & pelunasan: 28 Des 2026.
-- Menu set dinner, hidangan gazebo, menu bakar (ikan bakar?), camilan & minuman hangat.
-- Terbuka untuk tamu luar (bukan penginap) atau hanya tamu menginap.
+- Harga/usia anak, jumlah kuota, cara bayar DP (rekening/tunai), kebijakan alkohol.
 - Rencana hujan: makan malam dan sesi ngobrol dipindah ke Bajoy Beach Resto.
 - **Kembang api di pinggir pantai (00.00):** izin keramaian/kembang api dari kepolisian setempat; titik nyala di pinggir pantai,
   diarahkan ke laut dan jauh dari pohon kelapa, gazebo, dan atap rumbia; tamu dibatasi tali minimal ±20–30 m dari titik nyala
