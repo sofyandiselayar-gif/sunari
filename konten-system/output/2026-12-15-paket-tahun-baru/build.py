@@ -53,7 +53,7 @@ S.append(f'''<div class="s" id="s01">
 <div class="garis" style="left:{HW + 5}px;top:0;width:1.5px;height:1350px"></div>
 {kol}
 <div class="sh" style="position:absolute;left:0;width:{HW}px;top:56px;text-align:center">
- <img src="../../../assets/logo-sunari-color-dark.png" style="width:400px;height:auto;filter:drop-shadow(0 2px 10px rgba(0,0,0,.55))" alt="SunaRi Beach Resort Selayar">
+ <img src="../../../assets/logo-sunari-color-dark.png" style="width:270px;height:auto;filter:drop-shadow(0 2px 10px rgba(0,0,0,.55))" alt="SunaRi Beach Resort Selayar">
  <div style="margin-top:6px">{ORN}</div></div>
 <div class="sh" style="position:absolute;left:0;width:{HW}px;top:870px;text-align:center">
  <div class="cap" style="font-size:62px;line-height:1.1">Malam<br>Tahun Baru</div>
@@ -155,7 +155,7 @@ S.append(f'''<div class="s" id="s07" style="background:transparent"><img class="
  <div class="cap" style="font-size:60px">Senja terakhir 2026,</div>
  <div class="skrip" style="font-size:86px;line-height:1.05">kita lewati bersama?</div></div>
 <div class="sh" style="position:absolute;left:0;right:0;top:770px;text-align:center">
- <img src="../../../assets/logo-sunari-color-dark.png" style="width:330px;height:auto;filter:drop-shadow(0 2px 10px rgba(0,0,0,.55))" alt="SunaRi Beach Resort Selayar">
+ <img src="../../../assets/logo-sunari-color-dark.png" style="width:240px;height:auto;filter:drop-shadow(0 2px 10px rgba(0,0,0,.55))" alt="SunaRi Beach Resort Selayar">
  <div style="margin-top:14px">{ORN}</div>
  <div class="isi" style="margin:22px 0 26px">Simpan untuk liburanmu · Tag orang yang mau kamu ajak</div>
  <div class="wa">{WA_SVG}WhatsApp {WA}</div>

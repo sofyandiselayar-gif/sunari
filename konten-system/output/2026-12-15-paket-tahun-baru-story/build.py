@@ -53,7 +53,7 @@ F.append(f'''<div class="s" id="f1">
 {img(foto(MU / "tanpajam-gazebo-meja-senja.jpg", 1080, 1060, .6, .5), 0, 0, 1080, 1060)}
 <div class="veil" style="left:0;top:0;width:1080px;height:1060px;background:linear-gradient(180deg,rgba(20,12,7,.6) 0%,rgba(20,12,7,.55) 30%,rgba(20,12,7,.2) 42%,rgba(20,12,7,.55) 62%,rgba(20,12,7,.95) 92%,#22160F 100%)"></div>
 <div class="sh" style="position:absolute;left:0;right:0;top:270px;text-align:center">
- <img src="../../../assets/logo-sunari-color-dark.png" style="width:480px;height:auto;filter:drop-shadow(0 2px 10px rgba(0,0,0,.55))" alt="SunaRi Beach Resort Selayar"></div>
+ <img src="../../../assets/logo-sunari-color-dark.png" style="width:300px;height:auto;filter:drop-shadow(0 2px 10px rgba(0,0,0,.55))" alt="SunaRi Beach Resort Selayar"></div>
 <div class="sh" style="position:absolute;left:0;right:0;top:690px;text-align:center">
  <div class="cap" style="font-size:74px;line-height:1.08">Malam Tahun Baru</div>
  <div class="skrip" style="font-size:110px;line-height:1.05">di tepi pantai</div></div>
@@ -140,7 +140,7 @@ F.append(f'''<div class="s" id="f6" style="background:transparent"><img class="b
  <div class="cap" style="font-size:68px">Senja terakhir 2026,</div>
  <div class="skrip" style="font-size:96px;line-height:1.05">kita lewati bersama?</div></div>
 <div class="sh" style="position:absolute;left:60px;right:60px;top:1080px;text-align:center">
- <img src="../../../assets/logo-sunari-color-dark.png" style="width:360px;height:auto;filter:drop-shadow(0 2px 10px rgba(0,0,0,.55))" alt="SunaRi Beach Resort Selayar">
+ <img src="../../../assets/logo-sunari-color-dark.png" style="width:260px;height:auto;filter:drop-shadow(0 2px 10px rgba(0,0,0,.55))" alt="SunaRi Beach Resort Selayar">
  <div style="margin-top:14px">{ORN}</div>
  <div class="isi" style="margin-top:24px;font-size:34px">Simpan untuk liburanmu</div>
  <div class="isi" style="font-size:34px">Tag orang yang mau kamu ajak</div></div>
