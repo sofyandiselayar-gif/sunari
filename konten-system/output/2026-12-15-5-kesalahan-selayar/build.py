@@ -12,6 +12,12 @@ KS = H.parents[1]
 ROOT = KS.parent
 sys.path.insert(0, str(KS / "scripts"))
 import warna
+sys.path.insert(0, str(H))
+import ilustrasi
+
+KERTAS = ('<svg style="position:absolute;inset:0" width="1080" height="1350"><filter id="kt"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="3" seed="2"/>'
+          '<feColorMatrix values="0 0 0 0 .35  0 0 0 0 .25  0 0 0 0 .18  0 0 0 .22 0"/></filter><rect width="1080" height="1350" filter="url(#kt)"/></svg>')
+PEACH = "background:#F3CDAA"
 
 ED = H / "edit"; ED.mkdir(exist_ok=True)
 A = ROOT / "assets/photos"
@@ -57,15 +63,16 @@ S.append(f"""<div class="s" style="background:transparent">{latar("../assets/pho
  <div class="judul" style="color:#FDB15D;font-size:104px;font-style:italic;margin-top:4px">5 hal ini</div></div>
 {foot(1, True)}</div>""")
 
-# 02 PROBLEM
+# 02 PROBLEM (kertas peach + ilustrasi sketsa)
 masalah = ["Lama menunggu di bandara", "Senja terlewat beberapa menit", "Kaki tergores saat air surut"]
-lm = "".join(f'<div class="li" style="padding:44px 0"><div class="dot"></div><div class="isi" style="font-size:38px">{m}</div></div>' for m in masalah)
-S.append(f"""<div class="s">
-<div style="position:absolute;left:64px;right:64px;top:150px">
+lm = "".join(f'<div class="li" style="padding:22px 0;border-color:rgba(90,62,49,.22)"><div class="dot"></div><div class="isi" style="font-size:36px">{m}</div></div>' for m in masalah)
+S.append(f"""<div class="s" style="{PEACH}">{KERTAS}
+<div style="position:absolute;left:64px;right:64px;top:110px">
  <div class="kicker">Sering terjadi</div>
- <div class="judul" style="margin-top:18px;font-size:76px">Liburan pertama<br><i>terganjal hal kecil</i></div>
- <div style="margin-top:50px">{lm}</div>
- <div class="judul" style="font-size:54px;margin-top:90px;color:var(--drift)"><i style="color:var(--drift)">Semuanya bisa dihindari.</i></div></div>
+ <div class="judul" style="margin-top:18px;font-size:74px">Liburan pertama<br><i>terganjal hal kecil</i></div>
+ <div style="margin-top:30px">{lm}</div></div>
+<div style="position:absolute;left:64px;top:735px">{ilustrasi.senja_terlewat()}</div>
+<div class="judul" style="position:absolute;left:64px;right:64px;top:1180px;font-size:46px;text-align:center"><i style="color:var(--deep)">Semuanya bisa dihindari.</i></div>
 {foot(2)}</div>""")
 
 
@@ -104,19 +111,20 @@ S.append(salah(5, 3, "Pulang begitu<br><i>matahari hilang</i>",
 S.append(salah(6, 4, "Turun ke air surut<br><i>tanpa persiapan</i>",
                "pakai sepatu karang, jangan injak bulu babi, kembali sebelum air naik.",
                "edit/" + surut.name))
-S.append(salah(7, 5, "Mengira kapal<br><i>berangkat tiap hari</i>",
-               "kapal malam Makassar–Benteng tidak setiap hari. Cek jadwal dulu.",
+S.append(salah(7, 5, "Mengira kapal langsung<br><i>berangkat tiap hari</i>",
+               "feri penyeberangan ada tiap hari, tapi kapal langsung Makassar–Benteng tidak.",
                peta("peta-kapal.png", "06_rute3_kapal_laut.png")))
 
 # 08 ENDING ringkasan
 ok = ["Pesan jemputan H-1", "Di pantai 30 menit sebelum senja", "Tunggu langit memerah lagi",
-      "Sepatu karang saat air surut", "Cek jadwal kapal dulu"]
-lo = "".join(f'<div class="li" style="padding:26px 0"><div style="flex:none;width:52px;height:52px;border-radius:50%;background:var(--coral);color:#fff;font-size:30px;font-weight:700;display:flex;align-items:center;justify-content:center">✓</div><div class="isi" style="font-size:36px">{t}</div></div>' for t in ok)
-S.append(f"""<div class="s">
-<div style="position:absolute;left:64px;right:64px;top:140px">
+      "Sepatu karang saat air surut", "Cek jadwal kapal langsung"]
+lo = "".join(f'<div class="li" style="padding:15px 0;border-color:rgba(90,62,49,.22)"><div style="flex:none;width:48px;height:48px;border-radius:50%;background:var(--coral);color:#fff;font-size:28px;font-weight:700;display:flex;align-items:center;justify-content:center">✓</div><div class="isi" style="font-size:34px">{t}</div></div>' for t in ok)
+S.append(f"""<div class="s" style="{PEACH}">{KERTAS}
+<div style="position:absolute;left:64px;right:64px;top:100px">
  <div class="kicker">Ringkasnya</div>
- <div class="judul" style="margin-top:18px;font-size:72px">Lima hal kecil,<br><i>liburan lebih tenang</i></div>
- <div style="margin-top:50px">{lo}</div></div>
+ <div class="judul" style="margin-top:16px;font-size:68px">Lima hal kecil,<br><i>liburan lebih tenang</i></div>
+ <div style="margin-top:26px">{lo}</div></div>
+<div style="position:absolute;left:64px;top:780px">{ilustrasi.tenang_di_pantai()}</div>
 {foot(8)}</div>""")
 
 # 09 CTA
