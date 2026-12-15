@@ -63,13 +63,13 @@ Sesi inti malam ini: waktu untuk benar-benar mengobrol dengan orang yang datang 
 3. **Pembatalan oleh tamu: tidak ada refund.**
 4. **Acara dibatalkan panitia** (cuaca buruk, dll.): **refund penuh.**
 5. Hujan ringan: acara dipindah ke Bajoy Beach Resto.
-6. Kembang api hanya dinyalakan petugas. Dilarang membawa kembang api, petasan, atau lampion sendiri.
-7. Tidak berenang atau naik kayak setelah gelap. Anak wajib didampingi orang tua.
-8. Acara pukul 17.30–00.30 WITA, khusus malam 31 Desember 2026.
+6. Boleh membawa kembang api sendiri, dinyalakan di area yang ditentukan petugas (pinggir pantai, jauh dari gazebo).
+7. Acara pukul 17.30–00.30 WITA, khusus malam 31 Desember 2026.
 
 **Catatan internal (tidak perlu ditulis di promosi):** foto wajah tamu untuk medsos hanya dengan izin (data/izin.md);
 tanpa pengeras suara pribadi; surat untuk 2027 hanya dikirim ke WhatsApp pemesan; kembang api: izin kepolisian,
-titik nyala diarahkan ke laut, tali pembatas, petugas & pemadam, bersihkan sisa 1 Jan pagi.
+titik nyala diarahkan ke laut, tali pembatas, petugas & pemadam, bersihkan sisa 1 Jan pagi. Kembang api bawaan tamu:
+satu area nyala di pinggir pantai yang diawasi petugas, jauh dari atap rumbia & pohon kelapa; lampion terbang tetap tidak disarankan.
 
 ## Saran
 - Jual **paket 1** sebagai paket utama, **paket 2** untuk rombongan, **paket 3** sebagai pilihan paling ringan,
