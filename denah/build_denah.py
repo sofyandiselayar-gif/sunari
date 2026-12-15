@@ -51,7 +51,7 @@ TYPES = {1: "Standard", 2: "VIP Superior", 3: "Superior", 4: "Superior", 5: "Fam
 POS = {1: (330, 80), 2: (500, 165), 3: (500, 265), 4: (500, 365), 5: (500, 490),
        6: (270, 800), 7: (265, 960), 8: (330, 1100), 9: (410, 1225), 10: (520, 1395),
        11: (390, 1580), 12: (340, 1820), 13: (650, 1800), 14: (650, 1655), 15: (790, 1655),
-       16: (925, 1655), 17: (1055, 1655), 24: (770, 1385),
+       16: (928, 1655), 17: (1058, 1655), 24: (770, 1385),
        20: (935, 1350), 21: (1015, 1350), 19: (935, 1425), 22: (1015, 1425), 18: (935, 1500), 23: (1015, 1500)}
 
 # ------------------------------------------------------------------ MAP (SVG)
@@ -87,11 +87,11 @@ def svg_map():
           f'<path d="M985,{y + 2} l14,-8 v16 z" fill="#000"/>')
     # fasilitas
     def fac(x, y, label, w=None):
-        w = w or (len(label) * 15 + 30)
-        a(f'<rect x="{x - w / 2}" y="{y - 20}" width="{w}" height="40" rx="20" fill="#fff" stroke="#000" stroke-width="2"/>'
-          f'<text x="{x}" y="{y + 7}" class="fac" text-anchor="middle">{label}</text>')
-    fac(255, 300, "STAGE"); fac(225, 610, "BAR · REACH CLUB", 230); fac(400, 660, "MEETING ROOM", 200)
-    fac(860, 585, "KITCHEN"); fac(860, 650, "POS JAGA"); fac(610, 795, "MUSALA")
+        w = len(label) * 17 + 34
+        a(f'<rect x="{x - w / 2}" y="{y - 22}" width="{w}" height="44" rx="22" fill="#fff" stroke="#000" stroke-width="2.5"/>'
+          f'<text x="{x}" y="{y + 8}" class="fac" text-anchor="middle">{label}</text>')
+    fac(260, 300, "STAGE"); fac(315, 598, "BAR · REACH CLUB"); fac(440, 660, "MEETING ROOM")
+    fac(815, 580, "KITCHEN"); fac(815, 645, "POS JAGA"); fac(600, 795, "MUSALA")
     fac(770, 1500, "BARUGA")
     # kompas
     a('<g transform="translate(1040,90)"><circle r="40" fill="#fff" stroke="#000" stroke-width="2"/>'
@@ -104,16 +104,15 @@ def svg_map():
         a(f'<rect x="{l}" y="{t}" width="{w}" height="{h}" rx="3" fill="#fff" stroke="#000" stroke-width="2"/>'
           f'<path d="M{l},{t} L{l + w},{t + h} M{l + w},{t} L{l},{t + h}" stroke="#000" stroke-width="1.3" opacity=".55"/>'
           f'<rect x="{x - 21}" y="{y - 15}" width="42" height="30" fill="#fff"/>'
-          f'<text x="{x}" y="{y + 8}" class="en" text-anchor="middle">{n:02d}</text>')
+          f'<text x="{x}" y="{y + 10}" class="en" text-anchor="middle">{n:02d}</text>')
     # kamar terisi
     for n, (name, pax, eb, note) in OCC.items():
-        x, y = POS[n]; w, h = 128, 96
+        x, y = POS[n]; w, h = (150 if len(name) > 5 else 124), 100
         a(f'<rect x="{x - w / 2}" y="{y - h / 2}" width="{w}" height="{h}" rx="5" fill="#000"/>')
         if n in VIP:
             a(f'<rect x="{x - w / 2 + 6}" y="{y - h / 2 + 6}" width="{w - 12}" height="{h - 12}" rx="3" fill="none" stroke="#fff" stroke-width="2"/>')
-        a(f'<text x="{x}" y="{y - 13}" class="rn" text-anchor="middle">{n:02d}</text>'
-          f'<text x="{x}" y="{y + 15}" class="rp" text-anchor="middle">{name}</text>'
-          f'<text x="{x}" y="{y + 36}" class="rx" text-anchor="middle">{pax} ORG{" · +EB" if eb else ""}</text>')
+        a(f'<text x="{x}" y="{y + 4}" class="rn" text-anchor="middle">{n:02d}</text>'
+          f'<text x="{x}" y="{y + 36}" class="rp" text-anchor="middle">{name}</text>')
     a('</svg>')
     return "".join(s)
 
@@ -137,11 +136,11 @@ body{background:#ddd;font-family:Montserrat,sans-serif;color:#000;font-variant-n
 .wrap{display:flex;gap:22px;margin-top:16px}
 .map{width:420px;height:746px;display:block}
 .map .sea{font-family:Montserrat;font-weight:600;font-size:22px;letter-spacing:4px;fill:#000;text-anchor:middle}
-.map .fac{font-family:Montserrat;font-weight:600;font-size:19px;letter-spacing:1.5px;fill:#000}
+.map .fac{font-family:Montserrat;font-weight:700;font-size:23px;letter-spacing:1px;fill:#000}
 .map .fac.b{font-weight:700}
-.map .en{font-family:Montserrat;font-weight:600;font-size:22px;fill:#000}
-.map .rn{font-family:'Playfair Display',serif;font-weight:500;font-size:34px;fill:#fff}
-.map .rp{font-family:Montserrat;font-weight:700;font-size:21px;fill:#fff}
+.map .en{font-family:Montserrat;font-weight:700;font-size:27px;fill:#000}
+.map .rn{font-family:Montserrat;font-weight:700;font-size:44px;fill:#fff}
+.map .rp{font-family:Montserrat;font-weight:700;font-size:25px;fill:#fff}
 .map .rx{font-family:Montserrat;font-weight:500;font-size:15px;letter-spacing:1px;fill:#fff}
 .side{flex:1;min-width:0}
 h2{font-family:'Playfair Display',serif;font-weight:500;font-size:20px;display:flex;align-items:center;gap:10px;margin:0 0 6px}
@@ -166,21 +165,21 @@ td.r,th.r{text-align:right} td.b{font-weight:700}
 .ft .wa{font-family:'Playfair Display',serif;font-weight:500;font-size:17px} .ft .wa span{font-style:italic}
 .ft .r{text-align:right;font-size:8.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;line-height:1.7}
 .hd.small img{width:92px} .hd.small h1{font-size:26px} .hd.small .rule{margin:2px 0 3px}
-.one .wrap{margin-top:12px;gap:16px} .one .map{width:440px;height:782px}
+.one .wrap{margin-top:12px;gap:16px;align-items:flex-start} .one .map{width:440px;height:782px}
 .gl{width:100%;border-collapse:collapse}
-.gl td{border-bottom:.6px solid #999;padding:4px 3px;vertical-align:middle}
+.gl td{border-bottom:.8px solid #000;padding:3.5px 3px;vertical-align:middle}
 .gl tr:first-child td{border-top:1.2px solid #000} .gl tr:last-child td{border-bottom:1.2px solid #000}
-.gl td.rm{width:62px;text-align:center;border-right:.6px solid #000;padding:4px 2px}
-.gl td.rm .v{font-family:'Playfair Display',serif;font-size:21px;line-height:1}
-.gl td.rm .g{font-size:7.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-top:2px}
-.gl td.rm .x{font-size:7px;letter-spacing:.06em;text-transform:uppercase;margin-top:1px}
-.gl td.nm{font-size:10.5px;line-height:1.38;padding-left:8px}
+.gl td.rm{width:66px;text-align:center;border-right:.6px solid #000;padding:4px 2px}
+.gl td.rm .v{font-family:Montserrat;font-weight:700;font-size:21px;line-height:1}
+.gl td.rm .g{font-size:9.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin-top:2px}
+.gl td.rm .x{font-size:8.5px;font-weight:500;letter-spacing:.02em;text-transform:uppercase;margin-top:1px}
+.gl td.nm{font-size:12.5px;font-weight:500;line-height:1.25;padding-left:8px}
 .gl td.nm b{font-weight:700}
 .gl tr.vip td.rm{background:#000;color:#fff;box-shadow:inset 0 0 0 3px #000,inset 0 0 0 4.5px #fff}
-.lg2{display:grid;grid-template-columns:1fr 1fr;gap:5px 8px;font-size:9.5px;line-height:1.25;margin-top:10px}
+.lg2{display:grid;grid-template-columns:1fr 1fr;gap:5px 8px;font-size:11px;font-weight:500;line-height:1.25;margin-top:10px}
 .lg2 div{display:flex;align-items:center;gap:6px}
 .lg2 .sw{width:20px;height:14px}
-.one .note{font-size:9.5px;margin-top:8px;line-height:1.45}
+.one .note{font-size:10.5px;margin-top:8px;line-height:1.45}
 .one .ft{bottom:30px} .one .ft .wa{font-size:15px}
 @page{size:210mm 297mm;margin:0} @media print{body{background:none}.page{margin:0}}
 """
@@ -194,7 +193,7 @@ def build():
     rows = ""
     for n, (grp, cnt, eb, note) in OCC.items():
         names = "<br>".join(f"<b>{x}</b>" if n in VIP else x for x in GUESTS[n])
-        if n in VIP: names += '<br><span class="sm">VIP Superior · free upgrade</span>'
+        if n in VIP: names += '<br><span class="sm">Free upgrade VIP</span>'
         extra = "1 org" if n in VIP else (f"{cnt} org · +EB" if eb else f"{cnt} org")
         rows += (f'<tr class="{"vip" if n in VIP else ""}"><td class="rm"><div class="v">{n:02d}</div><div class="g">{grp}</div>'
                  f'<div class="x">{extra}</div></td><td class="nm">{names}</td></tr>')
@@ -210,7 +209,7 @@ def build():
 <h1>Pembagian Kamar <span class="it">{EVENT}</span></h1>
 <p><b>{BATCH}</b> &nbsp;·&nbsp; Check-in {CHECKIN} (14.00) &nbsp;·&nbsp; Check-out {CHECKOUT} (12.00) &nbsp;·&nbsp; <b>{len(OCC)} kamar · {pax} tamu</b></p></div>
 <div class="wrap">{svg_map()}
-<div class="side"><h2><span class="n">01</span>Kamar &amp; <span class="it">nama tamu</span></h2>
+<div class="side">
 <table class="gl">{rows}</table>
 <div class="lg2"><div><span class="sw" style="background:#000;box-shadow:inset 0 0 0 2px #000,inset 0 0 0 3.5px #fff"></span>Pimpinan</div>
 <div><span class="sw" style="background:#000"></span>Kamar terisi</div>
