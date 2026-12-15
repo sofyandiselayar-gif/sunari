@@ -103,7 +103,7 @@ Pada slide 2–8, bagian **Atas** adalah MITOS (dicoret tipis) dan bagian **Besa
   Tidak mau repot memilih? Biar kami atur dari Makassar.
 
 ### SLIDE 10 · Ajakan
-- **Gambar:** kursi santai menghadap senja (4 Des)
+- **Gambar:** matahari menyentuh laut, dibingkai daun kelapa (9 Des)
 - **Besar:** Perjalanannya kami bantu. Senjanya menunggumu.
 - **Bawah:**
   - Simpan untuk liburanmu

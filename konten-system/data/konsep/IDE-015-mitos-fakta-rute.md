@@ -141,11 +141,11 @@ karena bukan tarif kamar, tapi sengaja tidak dipakai agar tetap soft selling; ar
 - **Alt:** Ringkasan memilih rute ke SunaRi: pesawat untuk cepat, darat dan feri untuk pemandangan, kapal malam untuk tidur di perjalanan.
 
 ### Slide 10 · CTA
-- **Visual:** foto `mentah/2026-12-senja-minggu-lalu/04des-1802-kursi-santai.jpg` (kursi santai menghadap senja).
+- **Visual:** foto `mentah/2026-12-senja-minggu-lalu/09des-1803-daun-kelapa-matahari.jpg` (matahari menyentuh laut, daun kelapa di depan; 9 Des 18.03).
 - **Teks besar:** Perjalanannya kami bantu. *Senjanya menunggumu.*
 - **Tiga baris CTA:** Simpan untuk liburanmu · Tag orang yang mau kamu ajak · WhatsApp 0821-8903-3044
 - **Teks kecil:** SunaRi Beach Resort Selayar · Jl. Poros Benteng – Appatana KM 14
-- **Alt:** Kursi santai di Pantai Sunari menghadap matahari terbenam, dengan ajakan menyimpan post dan nomor WhatsApp.
+- **Alt:** Matahari menyentuh laut di Pantai Sunari, dibingkai daun kelapa, dengan ajakan menyimpan post dan nomor WhatsApp.
 
 ---
 
