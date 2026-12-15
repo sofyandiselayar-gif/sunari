@@ -99,3 +99,6 @@ induk (brand, assets, social, dll.) hanya dibaca.
     ekspor akhir lewat scripts/render_hq.py (bukan screenshot biasa). Teks isi ≥ 30 px, label ≥ 17 px,
     kicker ≥ 23 px, bayangan teks cukup tebal agar terbaca di atas foto. Periksa potongan 100% sebelum lapor selesai.
     PR diarahkan ke cabang Konten-Sunari dan tidak di-merge kecuali diminta.
+18. **Setiap frame story selalu memuat nomor WhatsApp 0821-8903-3044** (permintaan tetap pemilik akun, 2026-12-15),
+    bukan hanya frame terakhir. Taruh di kartu info (baris "WhatsApp 0821-8903-3044" dengan ikon) atau pil kecil
+    di zona aman (di atas ±200–380 px bawah), terbaca (≥ 30 px), dan tidak menutupi objek foto atau label peta.

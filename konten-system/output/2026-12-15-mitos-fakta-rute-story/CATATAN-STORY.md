@@ -22,8 +22,11 @@ di hari yang sama dengan feed, beberapa jam setelahnya (malam hari kerja).
 - **07:** stiker **Link** ke WhatsApp booking (`../social/booking_link.txt`) dengan teks "Tanya rute terbaikmu".
   Taruh di area langit di atas kartu. Tambahkan juga stiker "Bagikan" atau ajakan kirim ke teman.
 
+## Nomor WhatsApp
+Setiap frame memuat "WhatsApp 0821-8903-3044" (aturan tetap no. 18 di CLAUDE.md). Stiker Link di frame 07 tetap ditambahkan.
+
 ## Zona aman
-Teks mulai ±270 px dari atas (nama akun). Kartu ±250–380 px dari bawah (kolom balas).
+Teks mulai ±270 px dari atas (nama akun). Kartu ±210–380 px dari bawah (kolom balas).
 
 ## Kualitas
 Kirim file lewat Drive atau WhatsApp sebagai *dokumen* agar tidak dikompres. Di Instagram aktifkan

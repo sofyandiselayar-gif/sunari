@@ -44,3 +44,8 @@ h2{font-family:Playfair;font-style:italic;font-weight:400;font-size:62px;line-he
 .leg{display:flex;justify-content:space-between}
 .leg>div{display:flex;align-items:center;gap:14px;font-size:28px;line-height:1.2}
 .leg small{display:block;font-size:22px;color:#8A5F48}
+/* nomor WhatsApp di setiap frame */
+.wa{display:flex;align-items:center;gap:14px;margin-top:14px;padding-top:14px;border-top:1px solid rgba(166,124,100,.4);font-size:30px;font-weight:500;color:#5A3E31}
+.wa b{font-weight:700;letter-spacing:.02em}
+.wa svg{width:38px;height:38px;flex:none}
+.wa.solo{margin:0;padding:0;border:none;justify-content:center;font-size:34px}
