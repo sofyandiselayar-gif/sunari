@@ -47,19 +47,23 @@ kanan = [foto(MS / "09des-1802-matahari-besar.jpg", 364, 442, .5, .5),
          foto(MP / "17-tepi-pantai-lampu-gantung.jpg", 364, 442, .55, .55),
          foto(MP / "20-gazebo-berlampu-kelapa.jpg", 364, 442, .5, .6)]
 kol = "".join(img(src, HW + 12, i * 454, 364, 442, "outline:1.5px solid rgba(233,184,114,.7);outline-offset:-1px") for i, src in enumerate(kanan))
+MH = 500   # tinggi panel macet (hook: "Tahun baru di jalanan macet vs di tepi pantai")
 S.append(f'''<div class="s" id="s01">
-{img(foto(KS / "mentah/2026-12-unggahan-15des/tanpajam-gazebo-meja-senja.jpg", HW, 1350, .6, .5), 0, 0, HW, 1350)}
-<div class="veil" style="left:0;top:0;width:{HW}px;height:1350px;background:linear-gradient(180deg,rgba(20,12,7,.75) 0%,rgba(20,12,7,.2) 22%,rgba(20,12,7,0) 36%,rgba(20,12,7,.6) 52%,rgba(20,12,7,.9) 70%,rgba(20,12,7,.95) 100%)"></div>
+{img(foto(KS / "mentah/2026-12-unggahan-15des/tanpajam-macet-jalan-malam.jpg", HW, MH, .5, .55), 0, 0, HW, MH, "filter:saturate(.8)")}
+<div class="veil" style="left:0;top:0;width:{HW}px;height:{MH}px;background:linear-gradient(180deg,rgba(20,12,7,.35) 0%,rgba(20,12,7,.15) 45%,rgba(20,12,7,.8) 100%)"></div>
+<div class="sh" style="position:absolute;left:0;width:{HW}px;top:{MH - 82}px;text-align:center">
+ <div class="isi" style="font-size:34px;font-weight:600;color:#F4E6D2">Tahun baru di jalanan macet</div></div>
+{img(foto(KS / "mentah/2026-12-unggahan-15des/tanpajam-gazebo-meja-senja.jpg", HW, 1350 - MH, .6, .45), 0, MH, HW, 1350 - MH)}
+<div class="veil" style="left:0;top:{MH}px;width:{HW}px;height:{1350 - MH}px;background:linear-gradient(180deg,rgba(20,12,7,.55) 0%,rgba(20,12,7,.15) 20%,rgba(20,12,7,.25) 35%,rgba(20,12,7,.75) 55%,rgba(20,12,7,.95) 80%)"></div>
+<div class="garis" style="left:0;top:{MH}px;width:{HW}px;height:1.5px"></div>
+<div style="position:absolute;left:{HW // 2 - 40}px;top:{MH - 40}px;width:80px;height:80px;border-radius:50%;background:#22160F;border:1.5px solid var(--emas);display:flex;align-items:center;justify-content:center"><span class="skrip" style="font-size:44px;line-height:1;margin-top:-6px">vs</span></div>
 <div class="garis" style="left:{HW + 5}px;top:0;width:1.5px;height:1350px"></div>
 {kol}
-<div class="sh" style="position:absolute;left:0;width:{HW}px;top:56px;text-align:center">
- <img src="../../../assets/logo-sunari-color-dark.png" style="width:270px;height:auto;filter:drop-shadow(0 2px 10px rgba(0,0,0,.55))" alt="SunaRi Beach Resort Selayar">
- <div style="margin-top:6px">{ORN}</div></div>
-<div class="sh" style="position:absolute;left:0;width:{HW}px;top:770px;text-align:center">
- <div class="isi" style="font-size:31px;font-weight:600;color:#E6D5C2">Tahun baru di jalanan macet</div>
- <div class="skrip" style="font-size:46px;line-height:1.1;margin:2px 0 6px">vs</div>
- <div class="cap" style="font-size:62px;line-height:1.1">Malam<br>Tahun Baru</div>
- <div class="skrip" style="font-size:92px;line-height:1;margin-top:-4px">di tepi pantai</div>
+<div class="sh" style="position:absolute;left:0;width:{HW}px;top:{MH + 70}px;text-align:center">
+ <img src="../../../assets/logo-sunari-color-dark.png" style="width:230px;height:auto;filter:drop-shadow(0 2px 10px rgba(0,0,0,.55))" alt="SunaRi Beach Resort Selayar"></div>
+<div class="sh" style="position:absolute;left:0;width:{HW}px;top:880px;text-align:center">
+ <div class="cap" style="font-size:58px;line-height:1.1">Malam Tahun Baru</div>
+ <div class="skrip" style="font-size:92px;line-height:1;margin-top:-2px">di tepi pantai</div>
  <div style="margin:22px 0 18px">{ORN}</div>
  <div class="kecil" style="font-size:23px;color:#F4E6D2">31 Desember 2026</div>
  <div class="kecil" style="font-size:23px;margin-top:12px"><span style="text-transform:none">Rp120.000 / orang</span> · Kuota terbatas</div></div>
