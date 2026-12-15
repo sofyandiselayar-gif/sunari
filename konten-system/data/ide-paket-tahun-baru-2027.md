@@ -36,13 +36,13 @@ Sesi inti malam ini: waktu untuk benar-benar mengobrol dengan orang yang datang 
 ## Tiket acara: Rp120.000 / orang (keputusan pemilik, 2026-12-15)
 Satu tiket untuk semua tamu (menggantikan 4 paket di bawah, yang disimpan sebagai arsip/opsi tambahan).
 
-**Rekomendasi isi yang termasuk (realistis untuk Rp120.000):**
-1. Minuman sambutan (17.30)
-2. Makan malam BBQ tepi pantai, prasmanan sederhana (20.00) · [ISI: menu pasti, mis. ikan/ayam bakar, nasi, sambal, sayur]
-3. Teh, kopi, jahe & camilan sepanjang sesi ngobrol
-4. Tempat duduk tikar & bantal di pasir, api unggun, lampu hangat
-5. Kartu obrolan & Surat untuk 2027 (dikirim ke WhatsApp pemesan tahun depan)
-6. Hitung mundur, kembang api pinggir pantai (dari resort) & bersulang (minuman tanpa alkohol)
+**Termasuk (keputusan pemilik, 2026-12-15):**
+1. Makan malam prasmanan BBQ (20.00) · [ISI: menu pasti]
+2. Api unggun & tikar di pasir
+3. Kembang api tengah malam (dari resort)
+4. Minuman untuk bersulang tengah malam
+
+Dihapus pemilik: minuman sambutan, teh/kopi, camilan, kartu obrolan & surat untuk 2027.
 
 **Belum termasuk:** kamar menginap, kembang api bawaan sendiri, minuman/makanan tambahan di luar menu.
 **Pilihan tempat duduk saat memesan** (selama masih tersedia): meja tepi pantai · gazebo · sudut lilin. Gratis, dibagi sesuai urutan DP.
