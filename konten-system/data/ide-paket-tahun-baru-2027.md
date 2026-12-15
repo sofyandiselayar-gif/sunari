@@ -1,6 +1,6 @@
 # Ide Paket Acara Malam Tahun Baru 2027 · SunaRi Beach Resort Selayar
 
-Revisi 15 Des 2026 (permintaan pemilik): khusus **acara malam 31 Desember**; **tanpa** hitung mundur anak, **tanpa** musik
+Revisi 15 Des 2026 (permintaan pemilik; makan malam & api unggun pukul 20.00): khusus **acara malam 31 Desember**; **tanpa** hitung mundur anak, **tanpa** musik
 dan disco; ditambah sesi **ngobrol santai bersama keluarga, kerabat, atau orang terkasih**.
 Rancangan untuk diputuskan pemilik, BUKAN fakta. Harga, kuota, menu ditentukan pemilik lalu dicatat di data/fakta.md.
 Di media sosial: soft selling; harga lewat WhatsApp 0821-8903-3044.
@@ -13,16 +13,17 @@ Pegangan: senja terakhir 2026 sekitar **18.15 WITA** (data/fakta.md). Pantai men
 |---|---|
 | 17.30 | Tamu datang, minuman sambutan |
 | 18.15 | **Senja terakhir 2026** di bibir pantai |
-| 19.00 | Makan malam |
-| 20.30 | **Ngobrol di Tepi Pantai** (lihat di bawah) |
+| 18.30 | Afterglow & waktu santai: foto bersama, jalan di pasir, minuman sambutan |
+| 20.00 | **Makan malam** · **api unggun dinyalakan** |
+| 21.00 | **Ngobrol di Tepi Pantai** (lihat di bawah) |
 | 23.45 | Lampu diredupkan, semua tamu berkumpul di bibir pantai |
 | 00.00 | **Hitung mundur 2027** bersama, bersulang minuman hangat |
 | 00.30 | Acara selesai |
 
-## Sesi "Ngobrol di Tepi Pantai" (20.30–23.45)
+## Sesi "Ngobrol di Tepi Pantai" (21.00–23.45)
 Sesi inti malam ini: waktu untuk benar-benar mengobrol dengan orang yang datang bersamamu.
 - **Tempat:** tikar dan bantal duduk di pasir, gazebo, dan kursi santai, dibuat berkelompok kecil dengan jarak antarkelompok
-  agar obrolan tetap pribadi. Api unggun kecil sebagai titik tengah, lampu temaram berwarna hangat.
+  agar obrolan tetap pribadi. Api unggun (menyala sejak 20.00, saat makan malam) sebagai titik tengah, lampu temaram berwarna hangat.
 - **Suguhan:** minuman hangat (teh, kopi, jahe) dan camilan yang diantar staf, jadi tamu tidak perlu beranjak.
 - **Kartu obrolan** di setiap kelompok (tren "deep talk cards"), tiga putaran:
   1. *Menengok 2026:* "Momen paling lucu tahun ini?" · "Satu hal kecil yang ternyata berarti?"
