@@ -1,71 +1,69 @@
-# Ide Paket Malam Tahun Baru 2027 · SunaRi Beach Resort Selayar
+# Ide Paket Acara Malam Tahun Baru 2027 · SunaRi Beach Resort Selayar
 
-Dibuat 15 Des 2026 (16 hari sebelum 31 Des). Ini rancangan paket untuk diputuskan pemilik, BUKAN fakta.
-Harga, kuota, dan isi akhir ditentukan pemilik. Setelah diputuskan, catat di data/fakta.md sebelum dipromosikan.
-Di media sosial: soft selling, tanpa tarif kamar (detail harga lewat WhatsApp).
+Revisi 15 Des 2026: khusus **acara malam 31 Desember** (bukan paket menginap).
+Rancangan untuk diputuskan pemilik, BUKAN fakta. Harga, kuota, menu ditentukan pemilik lalu dicatat di data/fakta.md.
+Di media sosial: soft selling; harga lewat WhatsApp 0821-8903-3044.
 
-Pegangan: senja terakhir 2026 sekitar **18.15 WITA** (data/fakta.md). Pantai SunaRi menghadap barat:
-matahari terbenam di laut; matahari terbit di sisi darat (jangan menjanjikan "sunrise di laut").
+Pegangan: senja terakhir 2026 sekitar **18.15 WITA** (data/fakta.md). Pantai menghadap barat.
 
----
+## Rundown acara (satu malam, semua paket ikut alur ini)
+| Jam (WITA) | Acara |
+|---|---|
+| 17.30 | Tamu datang, minuman sambutan |
+| 18.15 | **Senja terakhir 2026** di bibir pantai |
+| 19.00 | Makan malam |
+| 21.00 | **Countdown keluarga** (hitung mundur versi anak) |
+| 21.30 | Api unggun & musik akustik · silent disco dimulai |
+| 23.45 | Semua tamu berkumpul di bibir pantai |
+| 00.00 | **Hitung mundur 2027**, bersulang |
+| 00.30 | Acara selesai |
 
-## 1. Senja Terakhir 2026 · Dinner di tepi pantai ⭐ paling direkomendasikan
+## 5 paket
+### 1. Senja Terakhir Dinner ⭐ paket utama
 - **Untuk:** pasangan, keluarga kecil.
-- **Isi:** datang 17.30 · minuman sambutan sambil menunggu senja terakhir 2026 (±18.15) · makan malam set menu Bajoy
-  di meja panjang/gazebo menghadap laut · kartu "satu harapan untuk 2027" ditulis lalu disimpan resort (dikirim balik via WhatsApp tahun depan).
-- **Kenapa kekinian:** "last sunset of the year" adalah momen yang dicari orang untuk diabadikan; kartu harapan = kenangan
-  yang dibagikan ulang setahun kemudian.
-- **Siapkan:** set menu dan kuota meja · rencana hujan (pindah ke Bajoy Beach Resto) · foto/video senja 31 Des untuk konten 1 Jan.
-- **Konten promosi:** IDE-004 "Senja Terakhir 2026" (Reels 10 detik) + story hitung mundur ke 18.15 WITA.
+- **Isi:** minuman sambutan · tempat duduk terbaik saat senja 18.15 · set menu makan malam Bajoy di meja menghadap laut ·
+  kartu "satu harapan untuk 2027" (disimpan resort, dikirim balik via WhatsApp tahun depan) · ikut api unggun & hitung mundur.
+- **Kenapa kekinian:** "last sunset of the year" momen yang paling dicari untuk diabadikan; kartu harapan jadi kenangan yang dibagikan ulang.
 
-## 2. Silent Disco Countdown di Pantai
-- **Untuk:** rombongan teman, anak muda.
-- **Isi:** 21.00–00.30 · headphone nirkabel dengan 2–3 kanal musik (DJ/playlist) · lampu hangat di pasir · camilan & mocktail ·
-  hitung mundur bersama di bibir pantai.
-- **Kenapa kekinian:** silent disco sedang ramai di acara pantai; tetap meriah tapi pantai tetap tenang, cocok dengan
-  positioning "senja yang masih sunyi" dan tidak mengganggu tamu lain atau warga.
-- **Siapkan:** sewa headphone (cek penyedia di Makassar/Selayar) · DJ/pemutar · listrik & lampu · aturan alkohol sesuai kebijakan resort.
-- **Konten promosi:** Reels POV "pakai headphone, pantai tetap sunyi" · story polling "Tim joget atau tim rebahan?".
+### 2. Gazebo Privat Countdown
+- **Untuk:** rombongan 4–6 orang (teman, keluarga besar).
+- **Isi:** satu gazebo untuk rombongan sepanjang malam · platter makan malam berbagi (seafood/bakar) · minuman ·
+  dekorasi lampu hangat · ikut semua acara di pantai.
+- **Kenapa kekinian:** "private cabana" sedang diminati: ruang sendiri untuk foto dan ngobrol, tetap dekat keramaian.
+- **Siapkan:** jumlah gazebo = kuota paket ini.
 
-## 3. Api Unggun & Bakar-Bakar · Tahun Baru tanpa kembang api
-- **Untuk:** semua tamu, keluarga besar.
-- **Isi:** api unggun di pasir · bakar ikan/jagung bersama staf · musik akustik · lampu dimatikan sebentar untuk melihat bintang
-  (jika langit cerah) · tengah malam: bersulang minuman hangat, bukan kembang api.
-- **Kenapa kekinian:** "quiet new year" / perayaan pelan yang ramah lingkungan dan ramah hewan makin dicari; suasananya hangat untuk difoto.
-- **Siapkan:** tempat api unggun aman dan jauh dari pohon · alat padam api · pemain akustik · menu bakar ([ISI: ikan bakar belum ada di menu Bajoy]).
-- **Hindari:** lampion terbang (risiko kebakaran & sampah laut). Kalau tetap ingin kembang api, cek izin & lokasi aman.
+### 3. Beach BBQ & Api Unggun
+- **Untuk:** semua tamu, harga paling terjangkau.
+- **Isi:** bakar-bakar di pasir (ikan, ayam, jagung) · api unggun · musik akustik · minuman hangat saat tengah malam.
+- **Kenapa kekinian:** perayaan pelan tanpa kembang api, ramah lingkungan; suasana hangat untuk difoto.
+- **Siapkan:** menu bakar ([ISI: ikan bakar belum ada di menu Bajoy]) · tempat api unggun aman + alat pemadam.
 
-## 4. Countdown Keluarga Jam 9 Malam
+### 4. Silent Disco Pass
+- **Untuk:** anak muda, rombongan teman.
+- **Isi:** headphone nirkabel 21.30–00.30 dengan 2–3 kanal musik · lampu glow · mocktail · hitung mundur di bibir pantai.
+- **Kenapa kekinian:** silent disco ramai di acara pantai; meriah tapi pantai tetap tenang untuk tamu lain dan warga,
+  sesuai positioning "senja yang masih sunyi".
+- **Bisa jadi tambahan** untuk paket 1–3 (add-on), tidak harus paket terpisah.
+- **Siapkan:** sewa headphone & DJ/pemutar (cek penyedia di Makassar/Selayar), listrik, aturan alkohol.
+
+### 5. Countdown Keluarga
 - **Untuk:** keluarga dengan anak.
-- **Isi:** sore main kayak/pelampung dan ayunan · makan malam awal · **hitung mundur versi anak pukul 21.00** (waktu tahun baru di
-  zona lain, jadi anak tidak perlu begadang) · gelembung sabun & lampu glow di pasir · cerita sebelum tidur.
-- **Kenapa kekinian:** "kids' countdown" / "noon year's eve" populer di kalangan orang tua; konten keluarga SunaRi sudah ada (IDE-009 ramah anak).
-- **Siapkan:** pendamping kegiatan anak · lampu glow aman (bukan api) · jadwal yang jelas untuk orang tua.
-- **Konten promosi:** carousel "Tahun baru tanpa anak begadang" · izin wajah anak wajib (data/izin.md), atau foto siluet.
+- **Isi:** makan malam awal (18.30) · **hitung mundur versi anak pukul 21.00** · gelembung sabun & lampu glow aman ·
+  hadiah kecil untuk anak · orang tua tetap bisa lanjut ke hitung mundur 00.00.
+- **Kenapa kekinian:** "kids' countdown" populer di kalangan orang tua; anak tidak perlu begadang.
+- **Siapkan:** pendamping kegiatan anak; foto wajah anak untuk konten hanya dengan izin (data/izin.md), atau siluet.
 
-## 5. Paket 3 Hari "Dua Tahun, Satu Pantai" (30 Des – 1 Jan)
-- **Untuk:** tamu dari luar Selayar (pasangan, teman).
-- **Isi:** jemput dari bandara/pelabuhan atau dari Makassar (sudah bisa diatur resort) · 30 Des: senja + kayak ·
-  31 Des: paket 1 atau 2 di malam hari · **1 Jan: island hopping hari pertama 2027** (Gusung / Bahuluang / Polassi–Tambolongan,
-  sesuai tur yang sudah ada) + "berenang pertama tahun ini".
-- **Kenapa kekinian:** orang ingin "memulai tahun di tempat baru"; satu paket lengkap dari transport sampai tur memudahkan
-  yang ragu soal jarak (nyambung dengan konten Mitos vs Fakta rute).
-- **Siapkan:** jadwal kapal tur & cuaca 1 Jan ([ISI: musim ombak Desember]) · cadangan kegiatan darat bila laut tidak aman.
-- **Konten promosi:** carousel itinerary 3 hari (sangat sering disimpan) · story "Tanya rute & paketnya di WhatsApp".
-
----
-
-## Rekomendasi urutan
-1. **Paket 1 (Senja Terakhir)** sebagai paket utama: paling sesuai brand, paling mudah disiapkan.
-2. **Paket 5 (3 hari)** untuk tamu luar kota: nilai tertinggi, butuh promosi segera.
-3. Malam 31 Des pilih **satu** suasana: Paket 2 (silent disco, untuk yang muda) **atau** Paket 3 (api unggun, untuk semua).
-   Paket 4 bisa digabung di jam 21.00 sebelum suasana malam dimulai.
+## Saran
+- Jual **paket 1** sebagai paket utama, **paket 2** untuk rombongan, **paket 3** sebagai pilihan paling ringan.
+- **Paket 4** lebih mudah sebagai tambahan (add-on). **Paket 5** cukup dimasukkan ke rundown jam 21.00.
 
 ## Yang perlu diputuskan pemilik
-- Paket mana yang dijalankan, kuota, harga (tidak ditampilkan di medsos), batas pemesanan.
-- Menu set dinner & bakar-bakar; apakah ikan bakar tersedia.
-- Rencana hujan (Desember musim hujan) dan aturan kembang api/alkohol.
+- Paket yang dijalankan, kuota tiap paket, harga, batas pemesanan.
+- Menu set dinner, platter gazebo, menu bakar (ikan bakar?).
+- Terbuka untuk tamu luar (bukan penginap) atau hanya tamu menginap.
+- Rencana hujan: acara dipindah ke Bajoy Beach Resto.
+- Kembang api: sebaiknya tidak; kalau tetap ada, cek izin. **Jangan lampion terbang** (risiko kebakaran & sampah laut).
 
-## Jadwal promosi (mulai sekarang, 16 hari lagi)
-- 16–18 Des: pengumuman lembut (carousel paket + story) · 19–24 Des: Reels "Senja Terakhir 2026" (IDE-004) ·
-  25–29 Des: story pengingat sisa kuota (jujur, hanya jika memang terbatas) · 31 Des: story langsung senja terakhir.
+## Jadwal promosi (16 hari lagi)
+- 16–18 Des: carousel paket + story (WhatsApp di setiap frame) · 19–24 Des: Reels "Senja Terakhir 2026" (IDE-004) ·
+  25–29 Des: story pengingat sisa kuota (hanya jika memang terbatas) · 31 Des: story langsung dari pantai.
