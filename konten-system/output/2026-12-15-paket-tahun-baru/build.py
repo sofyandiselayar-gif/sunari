@@ -65,26 +65,27 @@ S.append(f'''<div class="s" id="s01">
 </div>''')
 
 # 02 RANGKAIAN ACARA
-acara = [("17.30", "Tamu datang", "Minuman sambutan"),
+acara = [("17.30", "Tamu datang", "Masuk area acara"),
          ("18.15", "Senja terakhir 2026", "Di bibir pantai"),
          ("18.30", "Waktu santai", "Foto bersama, jalan di pasir"),
-         ("20.00", "Makan malam", "Api unggun dinyalakan"),
+         ("20.00", "Makan malam", "Prasmanan BBQ · api unggun dinyalakan"),
          ("21.00", "Ngobrol santai bareng", "Keluarga, teman, atau orang terkasih"),
-         ("00.00", "Hitung mundur 2027", "Kembang api di pinggir pantai"),
+         ("23.45", "Semua berkumpul", "Di bibir pantai"),
+         ("00.00", "Hitung mundur 2027", "Kembang api dari tamu sendiri"),
          ("00.30", "Acara selesai", "")]
 rows = "".join(f'<div class="li"><div class="j">{j}</div><div class="t">{t}' + (f'<small>{k}</small>' if k else '') + '</div></div>' for j, t, k in acara)
 S.append(f'''<div class="s" id="s02">
 {img(foto(MS / "07des-1807-afterglow-langit.jpg", 1080, 330, .5, .45), 0, 0, 1080, 330)}
 <div class="veil" style="left:0;top:0;width:1080px;height:330px;background:linear-gradient(180deg,rgba(20,12,7,.15),rgba(34,22,15,.95))"></div>
-<div class="sh" style="position:absolute;left:72px;right:72px;top:120px">
+<div class="sh" style="position:absolute;left:72px;right:72px;top:95px">
  <div class="kecil">Rangkaian acara · 31 Desember</div>
  <div class="cap" style="font-size:58px;margin-top:10px;line-height:1.05">Satu malam,</div><div class="skrip" style="font-size:64px;line-height:1.05">dari senja ke 2027</div></div>
-<div style="position:absolute;left:72px;right:72px;top:370px">{rows}</div>
+<div style="position:absolute;left:72px;right:72px;top:335px">{rows}</div>
 {foot(2)}</div>''')
 
 # 03 NGOBROL SANTAI BARENG
-poin = ["Api unggun &amp; lampu hangat", "Teh, kopi, jahe &amp; camilan diantar", "Kartu obrolan: menengok 2026, menyambut 2027",
-        "Surat untuk 2027, dikirim balik tahun depan"]
+poin = ["Tempat duduk berkelompok kecil", "Api unggun &amp; lampu hangat", "Boleh bawa snack &amp; minuman sendiri",
+        "Tanpa pengeras suara, obrolan tetap hangat"]
 lis = "".join(f'<div class="li" style="gap:18px;padding:16px 0"><div class="dot"></div><div class="t">{p}</div></div>' for p in poin)
 S.append(f'''<div class="s" id="s03">
 {img(foto(MP / "12-taman-kelapa-menuju-pantai.jpg", 500, 1266, .55, .5), 0, 0, 500, 1266)}
@@ -99,17 +100,17 @@ S.append(f'''<div class="s" id="s03">
 
 
 # 04 SUDAH TERMASUK (harga dari pemilik: Rp120.000/orang)
-termasuk = ["Minuman sambutan", "Makan malam BBQ tepi pantai", "Teh, kopi, jahe &amp; camilan",
-            "Tikar, bantal &amp; api unggun", "Kartu obrolan &amp; Surat untuk 2027", "Kembang api pinggir pantai &amp; bersulang"]
-lt = "".join(f'<div class="li" style="gap:18px;padding:13px 0"><div class="dot"></div><div class="t">{p}</div></div>' for p in termasuk)
+termasuk = ["Masuk area acara", "Tempat duduk untuk ngobrol santai", "Makan malam prasmanan BBQ", "Api unggun",
+            "Wi‑Fi &amp; toilet resort", "Parkir kendaraan", "Area aman kembang api sendiri, dijaga petugas"]
+lt = "".join(f'<div class="li" style="gap:18px;padding:11px 0"><div class="dot"></div><div class="t">{p}</div></div>' for p in termasuk)
 S.append(f'''<div class="s" id="s04">
-{img(foto(MP / "18-kelapa-dan-bintang.jpg", 968, 430, .5, .45), 56, 56, 968, 430, "outline:1.5px solid rgba(233,184,114,.7);outline-offset:-1px")}
-<div style="position:absolute;left:72px;right:72px;top:530px">
+{img(foto(MP / "18-kelapa-dan-bintang.jpg", 968, 380, .5, .45), 56, 56, 968, 380, "outline:1.5px solid rgba(233,184,114,.7);outline-offset:-1px")}
+<div style="position:absolute;left:72px;right:72px;top:476px">
  <div class="kecil">Tiket malam tahun baru</div>
  <div style="display:flex;align-items:baseline;gap:18px;margin-top:8px"><div class="cap" style="font-size:72px;text-transform:none">Rp120.000</div><div class="skrip" style="font-size:48px">/ orang</div></div>
  <div class="kecil" style="margin-top:22px;color:#F4E6D2">Sudah termasuk</div>
  <div style="margin-top:6px">{lt}</div></div>
-<div class="kecil" style="position:absolute;left:72px;bottom:110px;font-size:18px;color:#D9C6B0">Belum termasuk kamar menginap</div>
+<div class="kecil" style="position:absolute;left:72px;bottom:110px;font-size:18px;color:#D9C6B0">Boleh bawa snack &amp; minuman · Belum termasuk kamar</div>
 {foot(4)}</div>''')
 
 # 05 PILIH TEMPAT NGOBROLMU
