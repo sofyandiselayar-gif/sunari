@@ -148,7 +148,7 @@ Aturan: unggah 3 sampai 5 foto baru **tiap minggu**. Nama file deskriptif sebelu
 
 ## 8. Kalender posting (4 minggu, ulang tiap bulan)
 
-Posting jenis *Update* tampil menonjol sekitar 7 hari, jadi jadwalkan 1 sampai 2 kali seminggu. Tambahkan tombol **Hubungi** atau **Pelajari lebih lanjut**. Gunakan 1 foto asli per posting.
+Teks posting jangan memuat nomor telepon atau tautan (pakai tombol). Posting jenis *Update* tampil menonjol sekitar 7 hari, jadi jadwalkan 1 sampai 2 kali seminggu. Tambahkan tombol **Hubungi** atau **Pelajari lebih lanjut**. Gunakan 1 foto asli per posting.
 
 | Minggu | Tema | Isi posting |
 |---|---|---|
@@ -162,9 +162,10 @@ Posting jenis *Update* tampil menonjol sekitar 7 hari, jadi jadwalkan 1 sampai 2
 | 4 | Pengumuman | Musim liburan, acara, atau info operasional |
 
 ### Contoh teks siap tayang
+30 posting lengkap dengan foto ada di `gbp/POSTING_GOOGLE_30.md`.
 **Senja**
 ```
-Senja di Pantai Sunari, selalu menghadap laut yang tenang. Datang lebih awal, duduk di tepi pantai, dan biarkan hari berakhir dengan indah. Reservasi via WhatsApp 0821-8903-3044.
+Senja di Pantai Sunari, selalu menghadap laut yang tenang. Datang lebih awal, duduk di tepi pantai, dan biarkan hari berakhir dengan indah. Reservasi lewat tombol di bawah.
 ```
 **Kamar (VIP Superior)**
 ```
@@ -176,7 +177,7 @@ Sore ini lautnya tenang. Sewa kayak di SunaRi dan dayung menuju matahari terbena
 ```
 **Rute**
 ```
-Dari Makassar ke SunaRi, Selayar. Kami bantu antar-jemput dari Bandara H. Aroeppala dan pelabuhan. Pesan via WhatsApp 0821-8903-3044.
+Dari Makassar ke SunaRi, Selayar. Kami bantu antar-jemput dari Bandara H. Aroeppala dan pelabuhan. Pesan lewat tombol di bawah.
 ```
 
 ---
