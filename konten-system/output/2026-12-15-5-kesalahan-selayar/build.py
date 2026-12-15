@@ -54,14 +54,14 @@ def foot(i, gelap=False):
 S = []
 SH = 'class="sh"'
 
-# 01 HOOK
-S.append(f"""<div class="s" style="background:transparent">{latar("../assets/photos/senja/74-matahari-menyentuh-laut-kapal.jpg", .5, .5)}
-<div class="veil" style="inset:0;background:linear-gradient(180deg,rgba(40,25,15,0) 30%,rgba(40,25,15,.55) 55%,rgba(40,25,15,.9) 85%)"></div>
-<div class="sh" style="position:absolute;left:64px;right:64px;top:860px;color:#FBF4EC">
- <div class="kicker" style="color:#FDB15D">Pertama kali ke Selayar?</div>
- <div class="judul" style="color:#FBF4EC;font-size:76px;margin-top:16px">Jangan berangkat<br>sebelum tahu</div>
- <div class="judul" style="color:#FDB15D;font-size:104px;font-style:italic;margin-top:4px">5 hal ini</div></div>
-{foot(1, True)}</div>""")
+# 01 HOOK (kertas peach + ilustrasi sketsa: baru tiba, duduk di atas koper menatap senja)
+S.append(f"""<div class="s" style="{PEACH}">{KERTAS}
+<div style="position:absolute;left:64px;right:64px;top:120px">
+ <div class="kicker">Pertama kali ke Selayar?</div>
+ <div class="judul" style="font-size:80px;margin-top:18px">Jangan berangkat<br>sebelum tahu</div>
+ <div class="judul" style="color:var(--hl);font-size:118px;font-style:italic;margin-top:2px">5 hal ini</div></div>
+<div style="position:absolute;left:64px;top:610px">{ilustrasi.di_atas_koper()}</div>
+{foot(1)}</div>""")
 
 # 02 PROBLEM (kertas peach + ilustrasi sketsa)
 masalah = ["Lama menunggu di bandara", "Senja terlewat beberapa menit", "Kaki tergores saat air surut"]

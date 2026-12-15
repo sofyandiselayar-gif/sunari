@@ -78,10 +78,8 @@ def senja_terlewat(w=952, h=430):
             f'<g filter="url(#pensil)">{isi}{jendela}{lantai}{koper}</g></svg>')
 
 
-def tenang_di_pantai(w=952, h=400):
-    """Slide ringkasan: seseorang duduk di pasir dari belakang, menikmati senja; tanpa jendela."""
-    hz = 200
-    px, base = 640, 352
+def _orang(px, base):
+    """Seseorang duduk dilihat dari belakang; base = alas duduk."""
     tepi = (f"M{px - 88} {base} C{px - 98} {base - 50} {px - 98} {base - 98} {px - 76} {base - 114} "
             f"C{px - 56} {base - 128} {px - 30} {base - 134} {px} {base - 134} "
             f"C{px + 30} {base - 134} {px + 56} {base - 128} {px + 76} {base - 114} "
@@ -98,9 +96,39 @@ def tenang_di_pantai(w=952, h=400):
               + _garis(f"M{px - 40} {hy + 4} C{px - 44} {hy - 34} {px - 22} {hy - 46} {px} {hy - 45} "
                        f"C{px + 24} {hy - 46} {px + 46} {hy - 32} {px + 41} {hy + 6} C{px + 38} {hy + 26} {px + 34} {hy + 36} {px + 24} {hy + 40}", 2.2)
               + _garis(f"M{px - 40} {hy + 4} C{px - 38} {hy + 24} {px - 34} {hy + 34} {px - 24} {hy + 40}", 2.2))
+    return badan + garis_badan + leher + kepala
+
+
+def _svg(w, h, isi, tampil_w=None):
+    tw = tampil_w or w
+    th = round(h * tw / w)
+    return (f'<svg viewBox="0 0 {w} {h}" width="{tw}" height="{th}" style="display:block;overflow:visible">{DEFS}'
+            f'<g filter="url(#pensil)">{isi}</g></svg>')
+
+
+def di_atas_koper(tampil_w=952):
+    """Hook: baru tiba, duduk di atas koper di tepi pantai menatap senja (sebelum tahu 5 hal)."""
+    w, h, hz = 760, 450, 220
+    kx, ky, kw, kh = 420, 300, 230, 104  # koper rebah
+    koper = (f'<rect x="{kx}" y="{ky}" width="{kw}" height="{kh}" rx="16" fill="#F3CDAA"/>'
+             + _garis(f"M{kx + 16} {ky} h{kw - 32} q16 0 16 16 v{kh - 32} q0 16 -16 16 h-{kw - 32} q-16 0 -16 -16 v-{kh - 32} q0 -16 16 -16 Z", 2.6)
+             + _garis(f"M{kx + kw} {ky + 30} h22 v44 h-22", 2.4)  # pegangan di sisi
+             + _garis(f"M{kx + 14} {ky + 34} h{kw - 28} M{kx + 14} {ky + 70} h{kw - 28}", 1.6, .6, False)
+             + f'<circle cx="{kx + 26}" cy="{ky + kh + 10}" r="7" fill="{TINTA}"/><circle cx="{kx + kw - 26}" cy="{ky + kh + 10}" r="7" fill="{TINTA}"/>'
+             + _garis(f"M{kx + 40} {ky + 8} l-10 34 l22 6 l6 -22", 1.8, .8, False))  # label bagasi
+    pasir = (_garis(f"M20 {ky + kh + 18} L{w - 20} {ky + kh + 14}", 2.4) + _garis(f"M90 {ky + kh + 36} L{w - 140} {ky + kh + 34}", 1.4, .5, False))
+    sandal = _garis(f"M150 {ky + kh} q18 -8 40 -2 q-18 10 -40 2 M196 {ky + kh + 4} q18 -8 40 -2 q-18 10 -40 2", 1.8, .8, False)
+    isi = (_matahari(210, hz - 46, 44) + _laut(20, w - 20, hz, ky + 40) + pasir + sandal + koper + _orang(kx + kw / 2 - 6, ky + 4))
+    return _svg(w, h, isi, tampil_w)
+
+
+def tenang_di_pantai(w=952, h=400):
+    """Slide ringkasan: seseorang duduk di pasir dari belakang, menikmati senja; tanpa jendela."""
+    hz = 200
+    px, base = 640, 352
     cangkir = (_garis(f"M{px + 120} {base - 22} h34 l-5 28 h-24 Z", 2.2) + _garis(f"M{px + 154} {base - 16} q14 2 10 14 q-4 6 -12 4", 1.8)
                + _garis(f"M{px + 130} {base - 34} q-6 -8 2 -16 M{px + 142} {base - 36} q-6 -8 2 -16", 1.4, .55, False))
     pasir = (_garis(f"M30 {base + 2} L{w - 30} {base - 2}", 2.4) + _garis(f"M120 {base + 22} L{w - 160} {base + 20}", 1.4, .5, False)
              + _garis(f"M60 {base - 40} q60 -14 150 -6", 1.4, .45, False))
     return (f'<svg viewBox="0 0 {w} {h}" width="{w}" height="{h}" style="display:block;overflow:visible">{DEFS}'
-            f'<g filter="url(#pensil)">{_matahari(300, hz - 40, 40)}{_laut(20, w - 20, hz, base - 50)}{pasir}{badan}{garis_badan}{leher}{kepala}{cangkir}</g></svg>')
+            f'<g filter="url(#pensil)">{_matahari(300, hz - 40, 40)}{_laut(20, w - 20, hz, base - 50)}{pasir}{_orang(px, base)}{cangkir}</g></svg>')
