@@ -13,6 +13,7 @@ induk (brand, assets, social, dll.) hanya dibaca.
 - brand/brand-guide.md     → ringkasan brand untuk sistem ini + audiens & pilar
 - ../social/ATURAN_CAROUSEL.md → aturan carousel resmi akun (WAJIB)
 - sistem/hook-formula.md   → pustaka formula hook
+- sistem/formula-carousel.md → 12 elemen carousel + susunan 7–10 slide + checklist (WAJIB untuk setiap carousel)
 - sistem/skor-viral.md     → cara menilai ide (wajib dipakai sebelum produksi)
 - data/fakta.md            → SATU-SATUNYA sumber fakta (jarak, jam, tarif, fasilitas)
 - data/izin.md             → izin wajah/anak/testimoni
