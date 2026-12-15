@@ -159,3 +159,56 @@ def menunggu_checkin(tampil_w=952):
            + _garis(f"M330 {ky + 40} q25 -36 50 0", 2))
     lantai = _garis(f"M20 {ky + kh + 18} L{w - 20} {ky + kh + 14}", 2.4) + _garis(f"M90 {ky + kh + 36} L{w - 140} {ky + kh + 34}", 1.4, .5, False)
     return _svg(w, h, kaca + jendela + jam + lantai + tas + koper + _orang(kx + kw / 2 - 6, ky + 4), tampil_w)
+
+
+def memotret_senja(tampil_w=952):
+    """Masalah foto senja: seseorang dari belakang mengangkat HP; di layar senjanya pucat, aslinya oranye."""
+    w, h, hz = 760, 470, 250
+    px, base = 470, 440
+    # lengan kanan terangkat memegang HP
+    lengan = (f'<path d="M{px + 52} {base - 118} C{px + 70} {base - 170} {px + 76} {base - 220} {px + 70} {base - 262} '
+              f'L{px + 40} {base - 262} C{px + 44} {base - 222} {px + 34} {base - 176} {px + 18} {base - 128} Z" fill="#F3CDAA"/>'
+              + _garis(f"M{px + 52} {base - 118} C{px + 70} {base - 170} {px + 76} {base - 220} {px + 70} {base - 262}", 2.4)
+              + _garis(f"M{px + 18} {base - 128} C{px + 34} {base - 176} {px + 44} {base - 222} {px + 40} {base - 262}", 2.4))
+    hx, hy, hw, hh = px + 6, base - 372, 104, 150  # HP, layar menghadap kita
+    hp = (f'<rect x="{hx}" y="{hy}" width="{hw}" height="{hh}" rx="14" fill="{TINTA}"/>'
+          f'<rect x="{hx + 7}" y="{hy + 10}" width="{hw - 14}" height="{hh - 20}" rx="6" fill="#ECE6DF"/>'
+          f'<rect x="{hx + 7}" y="{hy + 92}" width="{hw - 14}" height="{hh - 102}" rx="4" fill="#CFC8C0"/>'
+          f'<circle cx="{hx + hw / 2}" cy="{hy + 84}" r="14" fill="#FFFFFF"/>'
+          + _garis(f"M{hx + 30} {hy + 74} l-10 -8 M{hx + hw - 30} {hy + 74} l10 -8 M{hx + hw / 2} {hy + 62} v-12", 1.4, .5, False)
+          + f'<rect x="{hx + 30}" y="{hy + hh - 40}" width="{hw - 60}" height="26" rx="13" fill="none" stroke="{TINTA}" stroke-width="1.6" opacity=".6"/>')
+    jari = _garis(f"M{px + 40} {base - 262} q-6 10 4 14 M{px + 70} {base - 262} q8 8 0 16", 2)
+    tanya = _garis(f"M{hx + hw + 30} {hy + 30} q0 -22 20 -22 q20 0 20 20 q0 14 -20 20 v14", 2.4) + f'<circle cx="{hx + hw + 50}" cy="{hy + 86}" r="3.5" fill="{TINTA}"/>'
+    pasir = _garis(f"M20 {base + 2} L{w - 20} {base - 2}", 2.4)
+    isi = (_matahari(200, hz - 40, 42) + _laut(20, w - 20, hz, base - 70) + pasir
+           + _orang(px, base) + lengan + jari + hp + tanya)
+    return _svg(w, h, isi, tampil_w)
+
+
+def layar_hp_eksposur(tampil_w=600):
+    """Trik eksposur: layar HP, kotak fokus di dekat matahari, ikon matahari digeser ke bawah."""
+    w, h = 600, 700
+    x, y, pw, ph = 150, 30, 300, 600
+    hz = y + 360
+    layar = (f'<clipPath id="lyr"><rect x="{x + 16}" y="{y + 40}" width="{pw - 32}" height="{ph - 110}" rx="10"/></clipPath>'
+             f'<g clip-path="url(#lyr)"><rect x="{x}" y="{y}" width="{pw}" height="{ph}" fill="#F39A6A" opacity=".6" filter="url(#butir)"/>'
+             f'{_matahari(x + 120, hz - 40, 34)}{_laut(x, x + pw, hz, y + ph)}</g>')
+    badan = (_garis(f"M{x + 34} {y} h{pw - 68} q34 0 34 34 v{ph - 68} q0 34 -34 34 h-{pw - 68} q-34 0 -34 -34 v-{ph - 68} q0 -34 34 -34 Z", 3)
+             + _garis(f"M{x + pw / 2 - 30} {y + 18} h60", 3, .8, False)
+             + f'<circle cx="{x + pw / 2}" cy="{y + ph - 36}" r="20" fill="none" stroke="{TINTA}" stroke-width="2.6"/>')
+    fx, fy = x + 120, hz - 40
+    fokus = "".join(_garis(d, 2.6, 1, False) for d in [
+        f"M{fx - 44} {fy - 30} v-14 h14", f"M{fx + 30} {fy - 44} h14 v14", f"M{fx + 44} {fy + 30} v14 h-14", f"M{fx - 30} {fy + 44} h-14 v-14"])
+    sx = fx + 70
+    geser = (_garis(f"M{sx} {fy - 60} v120", 2, .9, False)
+             + f'<circle cx="{sx}" cy="{fy + 22}" r="11" fill="#FFF3D6" stroke="{TINTA}" stroke-width="2"/>'
+             + _garis(f"M{sx - 18} {fy + 22} h-5 M{sx + 18} {fy + 22} h5 M{sx} {fy + 4} v-5 M{sx} {fy + 40} v5", 1.6, .9, False))
+    panah = (_garis(f"M{x + pw + 40} {fy - 50} C{x + pw + 70} {fy - 10} {x + pw + 70} {fy + 40} {x + pw + 40} {fy + 80}", 2.6)
+             + _garis(f"M{x + pw + 30} {fy + 58} l10 24 l20 -16", 2.6))
+    kiri = f"M{sx - 6} {fy + 44} C{sx + 30} {fy + 110} {sx + 80} {fy + 200} {sx + 120} {fy + 300}"
+    kanan = f"M{sx + 30} {fy + 26} C{sx + 70} {fy + 90} {sx + 130} {fy + 180} {sx + 176} {fy + 270}"
+    jari = (f'<path d="{kiri} L{sx + 176} {fy + 270} C{sx + 130} {fy + 180} {sx + 70} {fy + 90} {sx + 30} {fy + 26} '
+            f'Q{sx + 6} {fy + 14} {sx - 6} {fy + 44} Z" fill="#F3CDAA"/>'
+            + _garis(kiri, 2.4) + _garis(kanan, 2.4) + _garis(f"M{sx - 6} {fy + 44} Q{sx + 6} {fy + 14} {sx + 30} {fy + 26}", 2.4)
+            + _garis(f"M{sx + 4} {fy + 40} q8 -14 22 -8", 1.5, .55, False))
+    return _svg(w, h, layar + badan + fokus + geser + panah + jari, tampil_w)
