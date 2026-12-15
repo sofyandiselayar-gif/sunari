@@ -80,12 +80,14 @@ def svg_map():
     a('<g transform="translate(1040,90)"><circle r="40" fill="#fff" stroke="#000" stroke-width="2"/>'
       '<path d="M0,-34 L11,6 L0,0 L-11,6 Z" fill="#000"/><path d="M0,34 L11,-6 L0,0 L-11,-6 Z" fill="none" stroke="#000" stroke-width="2"/>'
       '<text y="-50" class="fac b" text-anchor="middle">U</text></g>')
-    # kamar kosong
+    # kamar tidak tersedia (di luar rombongan)
     for n, (x, y) in POS.items():
         if n in OCC: continue
-        w, h = 62, 50
-        a(f'<rect x="{x - w / 2}" y="{y - h / 2}" width="{w}" height="{h}" rx="4" fill="#fff" stroke="#000" stroke-width="2" stroke-dasharray="6 4"/>'
-          f'<text x="{x}" y="{y + 9}" class="en" text-anchor="middle">{n:02d}</text>')
+        w, h = 66, 54; l, t = x - w / 2, y - h / 2
+        a(f'<rect x="{l}" y="{t}" width="{w}" height="{h}" rx="3" fill="#fff" stroke="#000" stroke-width="2"/>'
+          f'<path d="M{l},{t} L{l + w},{t + h} M{l + w},{t} L{l},{t + h}" stroke="#000" stroke-width="1.3" opacity=".55"/>'
+          f'<rect x="{x - 21}" y="{y - 15}" width="42" height="30" fill="#fff"/>'
+          f'<text x="{x}" y="{y + 8}" class="en" text-anchor="middle">{n:02d}</text>')
     # kamar terisi
     for n, (name, pax, eb, note) in OCC.items():
         x, y = POS[n]; w, h = 128, 96
@@ -172,9 +174,9 @@ def build():
 <h2><span class="n">02</span>Keterangan</h2>
 <div class="lg"><div><span class="sw" style="background:#000;box-shadow:inset 0 0 0 3px #000,inset 0 0 0 5px #fff"></span>Pimpinan · VIP Superior (free upgrade)</div>
 <div><span class="sw" style="background:#000"></span>Kamar terisi</div>
-<div><span class="sw" style="border:1.5px dashed #000"></span>Kamar kosong</div>
+<div><span class="sw" style="border:1.5px solid #000;background:linear-gradient(to top right,transparent calc(50% - .7px),#777 calc(50% - .7px),#777 calc(50% + .7px),transparent calc(50% + .7px)),linear-gradient(to bottom right,transparent calc(50% - .7px),#777 calc(50% - .7px),#777 calc(50% + .7px),transparent calc(50% + .7px))"></span>Tidak tersedia (not available)</div>
 <div><span class="sw" style="background:repeating-linear-gradient(45deg,#fff 0 3px,#999 3px 4.5px);border:1px solid #000"></span>Area parkir</div></div>
-<div class="note"><b>+EB</b> = dengan extrabed<br><b>Kamar kosong:</b> {empty}</div>
+<div class="note"><b>+EB</b> = dengan extrabed<br><b>Tidak tersedia:</b> kamar {empty}</div>
 </div></div>
 <div class="ft"><div><div class="caps" style="font-size:8.5px">Informasi &amp; reservasi</div><div class="wa"><span>WhatsApp</span> {WA}</div></div>
 <div class="r">SunaRi Beach Resort Selayar<br>Kepulauan Selayar, Sulawesi Selatan</div></div>
