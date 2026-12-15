@@ -34,6 +34,8 @@ Tulis sumber & tanggal verifikasi. Tanda [ISI] = belum diketahui, tanyakan sebel
 - Tamu yang tiba sebelum check-in boleh menitip barang di resort bila kamar belum siap, lalu lanjut land tour (pemilik, 2026-12-14).
 - SunaRi bisa mengatur transportasi tamu dari Makassar sampai Selayar (pemilik, 2026-12-14).
 - Sleeper bus dari Makassar sampai Selayar, tiket sudah termasuk penyeberangan feri (pemilik, 2026-12-15).
+- Check-in 14.00 WITA, check-out 12.00 WITA (../services/01_Tarif_Transfer_Shuttle.html).
+- Jemputan Bandara H. Aroeppala / Pelabuhan Benteng / Pamatata ↔ resort bisa dipesan; kirim jadwal pesawat/kapal, reservasi paling lambat H-1 (../services/01; tarif di sana, verifikasi sebelum dikutip).
 
 ## Fasilitas & tipe kamar
 - 5 tipe kamar: Superior, VIP Superior, Family Superior, Standard, VIP Standard (bungalow)
