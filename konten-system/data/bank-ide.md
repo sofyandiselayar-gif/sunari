@@ -29,5 +29,16 @@ IDE-020 | Itinerary 3 Hari: Gusung, Bahuluang, dan senja di SunaRi | Tips trip |
 IDE-021 | Pilih Tur Pulau yang Mana? Gusung vs Bahuluang vs Polassi–Tambolongan | Tips trip | Carousel 7 slide + kuis story | 40* | perbaiki | foto Polassi–Tambolongan [ISI]; cocok untuk siapa (keluarga/pasangan/snorkeling) dicek pemilik
   hook: (A) "Gusung, Bahuluang, atau Polassi? Tebak cocoknya kamu yang mana" [Tebakan] · (B) "Satu hari, satu pulau. Pilih yang mana?" [Tantangan] · (C) "Tag teman yang pasti pilih pulau no. 2" [Ajakan tag]
 
+IDE-022 | Cara Memotret Senja Pakai HP: 5 trik sederhana | Tips & senja | Carousel 8 slide + Story | 43* | siap | foto senja ber-jam (katalog: siluet, afterglow 37, blue hour 38, kayak 40–41); fakta: 30 menit sebelum, afterglow ±20 menit; ilustrasi sketsa untuk slide trik
+  hook: (A) "Senjanya indah, fotonya kok gelap?" [Masalah] · (B) "5 trik foto senja, cukup pakai HP" [Daftar] · (C) "Foto ini diambil pakai HP. Begini caranya" [Bukti]
+IDE-023 | Sehari di SunaRi Tanpa ke Mana-mana: pagi air surut, siang santai, sore senja | Pengalaman di resort | Carousel 8 slide + Story 6 frame | 42* | siap | foto air surut, taman/gazebo, Bajoy, senja; kayak hanya tampil sebagai suasana (sewa kano = [ISI], jangan dijanjikan)
+  hook: (A) "Liburan tidak harus ke mana-mana" [Kontras] · (B) "06.00 sampai 18.30 di SunaRi, begini rasanya" [Waktu] · (C) "Hari malas paling sibuk di Selayar" [Paradoks]
+IDE-024 | Pilih Bungalow Sesuai Gaya Liburanmu (5 tipe, tanpa harga) | Kamar | Carousel 7 slide | 41* | perbaiki | foto 5 folder bungalow ada; butuh dari pemilik: kapasitas & beda tiap tipe, cocok untuk siapa
+  hook: (A) "Berdua, keluarga, atau rombongan? Ini bungalowmu" [Tebakan] · (B) "Tag teman yang pasti pilih nomor 3" [Ajakan tag] · (C) "5 bungalow, 5 gaya liburan" [Daftar]
+IDE-025 | Naik Sleeper Bus Makassar–Selayar: jam demi jam | Tips trip | Carousel 8 slide + Story | 40* | perbaiki | fakta ada: tiket termasuk feri, feri tiap hari; butuh [ISI] jam berangkat/tiba, titik naik, foto bus (unggahan 15 Des) & feri
+  hook: (A) "Tidur di Makassar, bangun dekat Selayar" [Kontras] · (B) "Ke Selayar tanpa pesawat? Begini perjalanannya" [Pertanyaan] · (C) "Malam naik bus, pagi menyeberang, sore senja" [Waktu]
+IDE-026 | Seri "Catatan Senja": satu kalimat + ilustrasi sketsa pensil, diposting berkala | Senja & suasana | Feed 1 gambar / Story (seri) | 41* | siap | ilustrasi scripts/ilustrasi.py (gaya kertas peach); kalimat hangat tanpa klaim; cocok dibagikan ke story orang lain
+  hook: (A) "Kadang yang kita butuhkan cuma satu senja" [Perasaan] · (B) "Kirim ke orang yang perlu libur" [Ajakan share] · (C) "Senja tidak pernah buru-buru" [Kalimat]
+
 *skor perkiraan (rubrik sistem/skor-viral.md); belum dinilai agen kritikus, data performa masih kosong.
 
