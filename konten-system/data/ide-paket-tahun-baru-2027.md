@@ -61,7 +61,7 @@ Sesi inti malam ini: waktu untuk benar-benar mengobrol dengan orang yang datang 
 1. **Kuota terbatas.** Pemesanan hanya lewat WhatsApp 0821-8903-3044, paling lambat 28 Desember 2026.
 2. **DP 50%** saat memesan; tempat terkunci setelah DP dikonfirmasi admin. **Pelunasan paling lambat 28 Desember 2026.**
 3. **Pembatalan oleh tamu: tidak ada refund.**
-4. **Acara dibatalkan panitia** (cuaca buruk, dll.): **refund penuh.**
+4. **Acara dibatalkan panitia** (cuaca buruk, dll.): **refund penuh**, diproses paling lambat 1 minggu.
 5. Hujan ringan: acara dipindah ke Bajoy Beach Resto.
 6. Boleh membawa kembang api sendiri, dinyalakan di area yang ditentukan petugas (pinggir pantai, jauh dari gazebo).
 7. Acara pukul 17.30–00.30 WITA, khusus malam 31 Desember 2026.
@@ -77,7 +77,7 @@ satu area nyala di pinggir pantai yang diawasi petugas, jauh dari atap rumbia & 
 - Kartu obrolan dan surat untuk 2027 adalah pembeda SunaRi: cetak dengan gaya brand (krem, coral, Playfair).
 
 ## Yang perlu diputuskan pemilik
-- Cara bayar/rekening (DP sudah ditetapkan 50%), lama proses refund, usia/harga anak, makanan dari luar, kebijakan alkohol.
+- Cara bayar/rekening (DP sudah ditetapkan 50%; refund paling lambat 1 minggu), usia/harga anak, makanan dari luar, kebijakan alkohol.
 - Paket yang dijalankan, jumlah kuota tiap paket (kuota terbatas), harga. Batas pemesanan & pelunasan: 28 Des 2026.
 - Menu set dinner, hidangan gazebo, menu bakar (ikan bakar?), camilan & minuman hangat.
 - Terbuka untuk tamu luar (bukan penginap) atau hanya tamu menginap.
