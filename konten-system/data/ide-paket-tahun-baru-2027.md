@@ -37,12 +37,14 @@ Sesi inti malam ini: waktu untuk benar-benar mengobrol dengan orang yang datang 
 Satu tiket untuk semua tamu (menggantikan 4 paket di bawah, yang disimpan sebagai arsip/opsi tambahan).
 
 **Termasuk (keputusan pemilik, 2026-12-15):**
-1. Makan malam prasmanan BBQ (20.00) · [ISI: menu pasti]
-2. Api unggun & tikar di pasir
-3. Kembang api tengah malam (dari resort)
-4. Minuman untuk bersulang tengah malam
+1. Biaya masuk area acara
+2. Tempat duduk untuk ngobrol santai
+3. Makan malam prasmanan BBQ (20.00) · [ISI: menu pasti]
+4. Api unggun
+5. Kembang api tengah malam (dari resort)
+6. Minuman untuk bersulang tengah malam
 
-Dihapus pemilik: minuman sambutan, teh/kopi, camilan, kartu obrolan & surat untuk 2027.
+Dihapus pemilik: minuman sambutan, teh/kopi, camilan, kartu obrolan & surat untuk 2027, tikar di pasir.
 
 **Belum termasuk:** kamar menginap, kembang api bawaan sendiri, minuman/makanan tambahan di luar menu.
 **Pilihan tempat duduk saat memesan** (selama masih tersedia): meja tepi pantai · gazebo · sudut lilin. Gratis, dibagi sesuai urutan DP.
