@@ -53,9 +53,8 @@ S.append(f'''<div class="s" id="s01">
 <div class="garis" style="left:{HW + 5}px;top:0;width:1.5px;height:1350px"></div>
 {kol}
 <div class="sh" style="position:absolute;left:0;width:{HW}px;top:56px;text-align:center">
- <img src="../../../assets/mark-sunari-cream.svg" style="width:74px;height:74px" alt="">
- <div class="cap" style="font-size:30px;letter-spacing:.22em;margin-top:10px;text-transform:none">SunaRi</div>
- <div class="kecil" style="font-size:17px;margin:6px 0 14px">Beach Resort · Selayar</div>{ORN}</div>
+ <img src="../../../assets/logo-sunari-color-dark.png" style="width:400px;height:auto;filter:drop-shadow(0 2px 10px rgba(0,0,0,.55))" alt="SunaRi Beach Resort Selayar">
+ <div style="margin-top:6px">{ORN}</div></div>
 <div class="sh" style="position:absolute;left:0;width:{HW}px;top:870px;text-align:center">
  <div class="cap" style="font-size:62px;line-height:1.1">Malam<br>Tahun Baru</div>
  <div class="skrip" style="font-size:92px;line-height:1;margin-top:-4px">di tepi pantai</div>
@@ -155,8 +154,9 @@ S.append(f'''<div class="s" id="s07" style="background:transparent"><img class="
 <div class="sh" style="position:absolute;left:0;right:0;top:110px;text-align:center">
  <div class="cap" style="font-size:60px">Senja terakhir 2026,</div>
  <div class="skrip" style="font-size:86px;line-height:1.05">kita lewati bersama?</div></div>
-<div class="sh" style="position:absolute;left:0;right:0;top:905px;text-align:center">
- {ORN}
+<div class="sh" style="position:absolute;left:0;right:0;top:770px;text-align:center">
+ <img src="../../../assets/logo-sunari-color-dark.png" style="width:330px;height:auto;filter:drop-shadow(0 2px 10px rgba(0,0,0,.55))" alt="SunaRi Beach Resort Selayar">
+ <div style="margin-top:14px">{ORN}</div>
  <div class="isi" style="margin:22px 0 26px">Simpan untuk liburanmu · Tag orang yang mau kamu ajak</div>
  <div class="wa">{WA_SVG}WhatsApp {WA}</div>
  <div class="kecil" style="margin-top:26px;font-size:20px">Kuota terbatas · Pesan &amp; lunasi sampai 28 Des 2026</div></div>
