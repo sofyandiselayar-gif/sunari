@@ -1,25 +1,26 @@
 # Seri Khusus: Standard Bungalow
 
-Enam desain gaya kapsul (logo SunaRi di atas, kapsul status di tengah foto) dalam dua ukuran:
+Enam foto berlabel: label cokelat Driftwood Deep dengan teks Shell Cream dan panah putih melengkung yang menunjuk fasilitas kamar, logo SunaRi di atas. Tersedia tiga ukuran:
 
 | Folder | Ukuran | Untuk |
 |---|---|---|
 | `google/` | 1200×900 (4:3) | Posting dan Produk di Google Business Profile |
 | `instagram/` | 1080×1350 (4:5) | Carousel feed Instagram dan Facebook |
+| `story/` | 1080×1920 (9:16) | Story, Reels cover, Pinterest |
 
-Sumber desain: `gbp/desain/standard.py`. Ubah teks atau posisi kapsul di sana, lalu jalankan
-`python3 gbp/desain/standard.py && node gbp/desain/render_standard.js`.
+Sumber desain: `gbp/desain/standard.py`. Teks label, titik yang ditunjuk, dan posisi label diatur di daftar `S` (koordinat dalam % foto sumber). Label yang titiknya terpotong di suatu ukuran otomatis tidak ditampilkan. Jalankan ulang:
+`python3 gbp/desain/standard.py && node gbp/desain/render_standard.js`
 
-Isi hanya memuat fasilitas yang sudah dikonfirmasi di `ota/DESKRIPSI_OTA_GOOGLE.md`. Harga tidak dicantumkan.
+Isi hanya memuat fasilitas yang sudah dikonfirmasi di `ota/DESKRIPSI_OTA_GOOGLE.md` atau terlihat jelas di foto. Harga tidak dicantumkan.
 
-| No | File | Kapsul | Foto sumber |
+| No | File | Label | Foto sumber |
 |---|---|---|---|
-| 1 | `01-teras-menghadap-laut.jpg` | Standard Bungalow · Teras menghadap laut | `standard-bungalow/01-teras-view-laut.jpg` |
-| 2 | `02-queen-bed.jpg` | Queen bed · Bantal & selimut ekstra | `standard-bungalow/02-kamar-sudut.jpg` |
-| 3 | `03-ac-wifi.jpg` | AC & Wi-Fi · On | `standard-bungalow/03-kamar-depan.jpg` |
-| 4 | `04-kamar-mandi-bambu.jpg` | Kamar mandi · Bambu & batu alam | `standard-bungalow/04-kamar-mandi-bambu.jpg` |
-| 5 | `05-shower-perlengkapan.jpg` | Perlengkapan mandi · Lengkap | `standard-bungalow/05-kamar-mandi-toilet.jpg` |
-| 6 | `06-senja-dari-sini.jpg` | Senja · Beberapa langkah dari teras | `senja/74-matahari-menyentuh-laut-kapal.jpg` |
+| 1 | `01-teras-menghadap-laut.jpg` | Atap kayu tinggi · Pemandangan laut · Taman tropis · Pintu teras · Meja & bangku kayu · Lantai kayu | `standard-bungalow/01-teras-view-laut.jpg` |
+| 2 | `02-queen-bed.jpg` | AC · Atap tinggi · Bantal ekstra · Tirai blackout · Queen bed · Meja samping | `standard-bungalow/02-kamar-sudut.jpg` |
+| 3 | `03-ac-wifi.jpg` | AC · Atap kayu tinggi · Meja kerja/rias · Tirai · Bantal · Queen bed | `standard-bungalow/03-kamar-depan.jpg` |
+| 4 | `04-kamar-mandi-bambu.jpg` | Cermin besar · Meja kayu · Dinding bambu · Shower · Toilet duduk · Lantai batu alam | `standard-bungalow/04-kamar-mandi-bambu.jpg` |
+| 5 | `05-shower-perlengkapan.jpg` | Wastafel · Shower · Jendela · Semprotan · Toilet duduk · Meja wastafel kayu · Lantai batu alam | `standard-bungalow/05-kamar-mandi-toilet.jpg` |
+| 6 | `06-senja-dari-sini.jpg` | Matahari terbenam · Kapal · Laut tenang | `senja/74-matahari-menyentuh-laut-kapal.jpg` |
 
 ---
 
@@ -83,9 +84,9 @@ Setiap sore, matahari turun di atas laut tepat di depan SunaRi. Menginap di Stan
 
 ---
 
-## B. Instagram (carousel 6 slide, folder `instagram/`)
+## B. Instagram
 
-Unggah 01 sampai 06 berurutan sebagai satu carousel.
+Feed: unggah `instagram/01` sampai `06` berurutan sebagai satu carousel. Story: unggah `story/01` sampai `06`, lalu simpan ke Highlight kamar.
 
 **Caption:**
 ```

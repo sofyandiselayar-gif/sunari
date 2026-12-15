@@ -1,40 +1,84 @@
-"""Seri khusus Standard Bungalow, gaya kapsul. Dua ukuran: Google 1200x900 & Instagram 1080x1350.
-Jalankan: python3 gbp/desain/standard.py && node gbp/desain/render_standard.js"""
-import os
+"""Seri Standard Bungalow, gaya foto berlabel (label + panah melengkung menunjuk fasilitas).
+Tiga ukuran: Google 1200x900, Instagram 1080x1350, Story 1080x1920.
+Jalankan: python3 gbp/desain/standard.py && node gbp/desain/render_standard.js
+Koordinat label dan target dalam % foto sumber (persegi)."""
+import os, json
 HERE=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.dirname(os.path.dirname(HERE))
 PH=os.path.join(ROOT,"assets/photos/")
-# slug, foto, judul kapsul, status, posisi kapsul % (google, instagram), posisi foto y% (google, instagram)
+FMT={"google":(1200,900),"instagram":(1080,1350),"story":(1080,1920)}
+# slug, foto, fokus potong {google: y%, instagram: x%, story: x%}, [(label, target x,y, label x,y)]
 S=[
-("01-teras-menghadap-laut","standard-bungalow/01-teras-view-laut.jpg","Standard Bungalow","Teras menghadap laut",(36,40),(55,50)),
-("02-queen-bed","standard-bungalow/02-kamar-sudut.jpg","Queen bed","Bantal & selimut ekstra",(36,36),(70,50)),
-("03-ac-wifi","standard-bungalow/03-kamar-depan.jpg","AC & Wi-Fi","On",(60,50),(35,50)),
-("04-kamar-mandi-bambu","standard-bungalow/04-kamar-mandi-bambu.jpg","Kamar mandi","Bambu & batu alam",(36,40),(60,50)),
-("05-shower-perlengkapan","standard-bungalow/05-kamar-mandi-toilet.jpg","Perlengkapan mandi","Lengkap",(36,40),(60,50)),
-("06-senja-dari-sini","senja/74-matahari-menyentuh-laut-kapal.jpg","Senja","Beberapa langkah dari teras",(30,30),(50,50)),
+("01-teras-menghadap-laut","standard-bungalow/01-teras-view-laut.jpg",{"google":55,"instagram":20,"story":30},[
+ ("Atap kayu tinggi",62,18,76,9),("Pemandangan laut",7,53,15,44),("Taman tropis",62,52,72,44),
+ ("Pintu teras",53,62,66,66),("Meja & bangku kayu",20,66,30,82),("Lantai kayu",62,86,76,92)]),
+("02-queen-bed","standard-bungalow/02-kamar-sudut.jpg",{"google":70,"instagram":55,"story":50},[
+ ("AC",34,28,20,18),("Atap tinggi",70,14,80,7),("Bantal ekstra",60,60,54,49),("Tirai blackout",88,52,86,42),
+ ("Queen bed",42,76,26,88),("Meja samping",82,73,84,88)]),
+("03-ac-wifi","standard-bungalow/03-kamar-depan.jpg",{"google":70,"instagram":40,"story":50},[
+ ("AC",50,33,50,22),("Atap kayu tinggi",24,14,22,6),("Meja kerja/rias",8,68,12,56),("Tirai",84,48,84,37),
+ ("Bantal",81,65,66,55),("Queen bed",48,76,40,90)]),
+("04-kamar-mandi-bambu","standard-bungalow/04-kamar-mandi-bambu.jpg",{"google":50,"instagram":50,"story":62},[
+ ("Cermin besar",25,30,24,9),("Meja kayu",30,53,30,64),("Dinding bambu",57,32,57,17),("Shower",73,32,84,38),
+ ("Toilet duduk",96,62,86,52),("Lantai batu alam",42,86,58,93)]),
+("05-shower-perlengkapan","standard-bungalow/05-kamar-mandi-toilet.jpg",{"google":50,"instagram":50,"story":62},[
+ ("Wastafel",18,60,14,46),("Shower",43,25,28,32),("Jendela",73,22,74,9),("Semprotan",66,52,58,57),
+ ("Toilet duduk",79,74,88,59),("Meja wastafel kayu",20,70,15,83),("Lantai batu alam",55,86,40,94)]),
+("06-senja-dari-sini","senja/74-matahari-menyentuh-laut-kapal.jpg",{"google":60,"instagram":50,"story":48},[
+ ("Matahari terbenam",54,57,66,46),("Kapal",30,62,22,73),("Laut tenang",52,82,70,84)]),
 ]
-mark=open(os.path.join(ROOT,"assets/mark-sunari-driftwood.svg")).read()
 logo="file://"+os.path.join(ROOT,"assets/logo-sunari-color-dark.png")
-def card(fmt,w,h,k,s):
-    slug,src,t,st,pp,fp=s; i=0 if fmt=="google" else 1
-    return f'''<div class="tpl {fmt}" id="{fmt}--{slug}" style="width:{w}px;height:{h}px;background-image:url('file://{PH+src}');background-position:50% {fp[i]}%">
-<div class="shade"></div><img class="logo" src="{logo}">
-<div class="pill" style="top:{pp[i]}%"><div class="ic">{mark}</div><div class="tx"><b>{t}</b><span>{st}</span></div><div class="dots"><i></i><i></i><i></i></div></div>
-<div class="no">{k}/6</div></div>'''
-body="".join(card("google",1200,900,k,s) for k,s in enumerate(S,1))+"".join(card("instagram",1080,1350,k,s) for k,s in enumerate(S,1))
+cards=[]
+for fmt,(W,H) in FMT.items():
+    for k,(slug,src,foc,ann) in enumerate(S,1):
+        if W>H: fx,fy=50,foc[fmt]
+        else: fx,fy=foc[fmt],50
+        data=json.dumps({"W":W,"H":H,"fx":fx/100,"fy":fy/100,"ann":ann})
+        cards.append(f'''<div class="tpl {fmt}" id="{fmt}--{slug}" data-a='{data}' style="width:{W}px;height:{H}px;background-image:url('file://{PH+src}');background-position:{fx}% {fy}%">
+<div class="shade"></div><img class="logo" src="{logo}"><svg class="ar" width="{W}" height="{H}"></svg><div class="no">{k}/6</div></div>''')
 html=f'''<!doctype html><html><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600&display=swap" rel="stylesheet">
 <style>
 body{{margin:0;background:#222}}
 .tpl{{position:relative;background-size:cover;overflow:hidden;margin-bottom:10px;font-family:Montserrat,sans-serif}}
-.shade{{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,14,10,.45) 0%,rgba(20,14,10,0) 34%)}}
-.logo{{position:absolute;top:34px;left:50%;transform:translateX(-50%);width:300px;filter:drop-shadow(0 2px 8px rgba(0,0,0,.55))}}
-.instagram .logo{{top:60px;width:320px}}
-.pill{{position:absolute;left:50%;transform:translate(-50%,-50%);min-width:430px;height:104px;padding:0 34px;box-sizing:border-box;
- display:flex;align-items:center;gap:26px;border-radius:52px;background:rgba(251,244,236,.9);backdrop-filter:blur(14px);box-shadow:0 8px 30px rgba(0,0,0,.18)}}
-.ic svg{{width:50px;height:50px;display:block}}
-.tx{{flex:1;display:flex;flex-direction:column;align-items:center;line-height:1.15;white-space:nowrap}}
-.tx b{{font-weight:500;font-size:29px;color:#5A3E31}}.tx span{{font-size:21px;color:#A67C64;margin-top:3px}}
-.dots{{display:flex;gap:6px}}.dots i{{width:7px;height:7px;border-radius:50%;background:#C9B29E;display:block}}
-.no{{position:absolute;right:34px;bottom:28px;font-size:18px;letter-spacing:2px;color:rgba(251,244,236,.9);text-shadow:0 1px 4px rgba(0,0,0,.5)}}
-</style></head><body>{body}</body></html>'''
-open(os.path.join(HERE,"standard.html"),"w").write(html); print("ok")
+.shade{{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,14,10,.42) 0%,rgba(20,14,10,0) 22%)}}
+.logo{{position:absolute;top:26px;left:50%;transform:translateX(-50%);width:240px;filter:drop-shadow(0 2px 8px rgba(0,0,0,.55));z-index:3}}
+.story .logo{{top:70px;width:280px}}
+.ar{{position:absolute;inset:0;z-index:1;overflow:visible}}
+.lb{{position:absolute;z-index:2;transform:translate(-50%,-50%);background:rgba(90,62,49,.94);color:#FBF4EC;font-weight:600;
+ font-size:33px;line-height:1.12;padding:11px 22px;border-radius:14px;border:1.5px solid rgba(251,244,236,.4);
+ box-shadow:0 4px 14px rgba(0,0,0,.3);white-space:nowrap;text-align:center}}
+.google .lb{{font-size:27px;padding:9px 18px}}
+.no{{position:absolute;right:30px;bottom:24px;font-size:18px;letter-spacing:2px;color:rgba(251,244,236,.92);text-shadow:0 1px 4px rgba(0,0,0,.6);z-index:3}}
+.story .no{{bottom:60px}}
+</style></head><body>{"".join(cards)}
+<script>
+const NS='http://www.w3.org/2000/svg';
+document.querySelectorAll('.tpl').forEach(t=>{{
+ const a=JSON.parse(t.dataset.a), W=a.W, H=a.H, S=Math.max(W,H); // gambar persegi ditarik "cover"
+ const x0=(S-W)*a.fx, y0=(S-H)*a.fy;
+ const P=(x,y)=>[x/100*S-x0, y/100*S-y0];
+ const svg=t.querySelector('svg');
+ svg.innerHTML='<defs><marker id="h'+t.id+'" markerWidth="10" markerHeight="10" refX="6" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 L3,5 Z" fill="#FBF4EC"/></marker><filter id="s'+t.id+'"><feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-opacity=".55"/></filter></defs>';
+ const logoBox={{x1:W/2-170,x2:W/2+170,y1:0,y2:(t.classList.contains('story')?200:130)}};
+ a.ann.forEach(([txt,tx,ty,lx,ly],i)=>{{
+  let [X,Y]=P(tx,ty); if(X<W*.03||X>W*.97||Y<H*.03||Y>H*.97) return;
+  let [LX,LY]=P(lx,ly);
+  const el=document.createElement('div'); el.className='lb'; el.textContent=txt; t.appendChild(el);
+  const bw=el.offsetWidth, bh=el.offsetHeight, m=22;
+  LX=Math.min(Math.max(LX,bw/2+m),W-bw/2-m); LY=Math.min(Math.max(LY,bh/2+m),H-bh/2-m-40);
+  if(LX+bw/2>logoBox.x1&&LX-bw/2<logoBox.x2&&LY-bh/2<logoBox.y2) LY=logoBox.y2+bh/2+8;
+  el.style.left=LX+'px'; el.style.top=LY+'px';
+  // titik awal: tepi kotak label ke arah target
+  let dx=X-LX, dy=Y-LY; const d=Math.hypot(dx,dy); if(d<bh) return;
+  const sx=Math.abs(dx)>0?(bw/2+8)/Math.abs(dx):1e9, sy=Math.abs(dy)>0?(bh/2+8)/Math.abs(dy):1e9, s=Math.min(sx,sy);
+  const ax=LX+dx*s, ay=LY+dy*s; const L=Math.hypot(X-ax,Y-ay); if(L<25) return;
+  const ex=X-(X-ax)/L*12, ey=Y-(Y-ay)/L*12;
+  const side=(i%2?1:-1), cx=(ax+ex)/2+(-(ey-ay))/L*L*0.22*side, cy=(ay+ey)/2+((ex-ax))/L*L*0.22*side;
+  const p=document.createElementNS(NS,'path');
+  p.setAttribute('d',`M${{ax}},${{ay}} Q${{cx}},${{cy}} ${{ex}},${{ey}}`); p.setAttribute('fill','none'); p.setAttribute('stroke','#FBF4EC');
+  p.setAttribute('stroke-width','5'); p.setAttribute('stroke-linecap','round'); p.setAttribute('marker-end','url(#h'+t.id+')'); p.setAttribute('filter','url(#s'+t.id+')');
+  svg.appendChild(p);
+ }});
+}});
+</script></body></html>'''
+open(os.path.join(HERE,"standard.html"),"w").write(html); print("ok",len(cards))
