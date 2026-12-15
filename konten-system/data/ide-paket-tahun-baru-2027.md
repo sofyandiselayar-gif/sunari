@@ -58,8 +58,8 @@ Sesi inti malam ini: waktu untuk benar-benar mengobrol dengan orang yang datang 
 - **Kenapa kekinian:** "picnic set-up" privat di pantai banyak dicari untuk foto dan momen berdua.
 
 ## Aturan paket (singkat, untuk ditampilkan ke tamu)
-1. **Kuota terbatas.** Pemesanan hanya lewat WhatsApp 0821-8903-3044.
-2. **Pemesanan & pelunasan paling lambat 28 Desember 2026.** Tempat terkunci setelah pembayaran dikonfirmasi admin.
+1. **Kuota terbatas.** Pemesanan hanya lewat WhatsApp 0821-8903-3044, paling lambat 28 Desember 2026.
+2. **DP 50%** saat memesan; tempat terkunci setelah DP dikonfirmasi admin. **Pelunasan paling lambat 28 Desember 2026.**
 3. **Pembatalan oleh tamu: tidak ada refund.**
 4. **Acara dibatalkan panitia** (cuaca buruk, dll.): **refund penuh.**
 5. Hujan ringan: acara dipindah ke Bajoy Beach Resto.
@@ -77,7 +77,7 @@ satu area nyala di pinggir pantai yang diawasi petugas, jauh dari atap rumbia & 
 - Kartu obrolan dan surat untuk 2027 adalah pembeda SunaRi: cetak dengan gaya brand (krem, coral, Playfair).
 
 ## Yang perlu diputuskan pemilik
-- DP & cara bayar, lama proses refund, usia/harga anak, makanan dari luar, kebijakan alkohol.
+- Cara bayar/rekening (DP sudah ditetapkan 50%), lama proses refund, usia/harga anak, makanan dari luar, kebijakan alkohol.
 - Paket yang dijalankan, jumlah kuota tiap paket (kuota terbatas), harga. Batas pemesanan & pelunasan: 28 Des 2026.
 - Menu set dinner, hidangan gazebo, menu bakar (ikan bakar?), camilan & minuman hangat.
 - Terbuka untuk tamu luar (bukan penginap) atau hanya tamu menginap.
