@@ -5,7 +5,7 @@ dan disco; ditambah sesi **ngobrol santai bersama keluarga, kerabat, atau orang 
 Rancangan untuk diputuskan pemilik, BUKAN fakta. Harga, kuota, menu ditentukan pemilik lalu dicatat di data/fakta.md.
 Di media sosial: soft selling; harga lewat WhatsApp 0821-8903-3044.
 
-Konsep malam: **pelan, hangat, tanpa bising.** Suara yang terdengar hanya ombak dan obrolan.
+Konsep malam: **pelan dan hangat**, diisi obrolan bersama orang terdekat, ditutup **kembang api di pinggir pantai** tepat tengah malam.
 Pegangan: senja terakhir 2026 sekitar **18.15 WITA** (data/fakta.md). Pantai menghadap barat.
 
 ## Rundown acara (semua paket ikut alur ini)
@@ -15,15 +15,15 @@ Pegangan: senja terakhir 2026 sekitar **18.15 WITA** (data/fakta.md). Pantai men
 | 18.15 | **Senja terakhir 2026** di bibir pantai |
 | 18.30 | Afterglow & waktu santai: foto bersama, jalan di pasir |
 | 20.00 | **Makan malam** · **api unggun dinyalakan** |
-| 21.00 | **Ngobrol di Tepi Pantai** (lihat di bawah) |
-| 23.45 | Lampu diredupkan, semua tamu berkumpul di bibir pantai |
-| 00.00 | **Hitung mundur 2027** bersama, bersulang minuman hangat |
+| 21.00 | **Ngobrol Santai Bareng** (lihat di bawah) |
+| 23.45 | Semua tamu berkumpul di bibir pantai |
+| 00.00 | **Hitung mundur 2027** bersama · **kembang api di pinggir pantai** · bersulang minuman hangat |
 | 00.30 | Acara selesai |
 
-## Sesi "Ngobrol di Tepi Pantai" (21.00–23.45)
+## Sesi "Ngobrol Santai Bareng" (21.00–23.45)
 Sesi inti malam ini: waktu untuk benar-benar mengobrol dengan orang yang datang bersamamu.
 - **Tempat:** tikar dan bantal duduk di pasir, gazebo, dan kursi santai, dibuat berkelompok kecil dengan jarak antarkelompok
-  agar obrolan tetap pribadi. Api unggun (menyala sejak 20.00, saat makan malam) sebagai titik tengah, lampu temaram berwarna hangat.
+  agar obrolan tetap pribadi. Api unggun (menyala sejak 20.00, saat makan malam) sebagai titik tengah, lampu berwarna hangat tetap menyala sepanjang acara (tidak diredupkan).
 - **Suguhan:** minuman hangat (teh, kopi, jahe) dan camilan yang diantar staf, jadi tamu tidak perlu beranjak.
 - **Kartu obrolan** di setiap kelompok (tren "deep talk cards"), tiga putaran:
   1. *Menengok 2026:* "Momen paling lucu tahun ini?" · "Satu hal kecil yang ternyata berarti?"
@@ -31,14 +31,13 @@ Sesi inti malam ini: waktu untuk benar-benar mengobrol dengan orang yang datang 
   3. *Menyambut 2027:* "Satu hal yang ingin kita lakukan bersama tahun depan?"
 - **Surat untuk 2027:** setiap kelompok menulis satu kartu harapan bersama. Kartu disimpan resort, difoto, dan dikirim balik
   lewat WhatsApp pada 31 Des 2027.
-- **Langit malam:** sekitar 22.30 lampu diredupkan 10 menit untuk melihat bintang (jika langit cerah).
 - **Aturan halus:** tanpa pengeras suara; staf hadir seperlunya. Opsional: kotak "istirahat HP" untuk yang ingin benar-benar hadir.
 
 ## 4 paket
 ### 1. Senja Terakhir Dinner ⭐ paket utama
 - **Untuk:** pasangan, keluarga kecil.
 - **Isi:** minuman sambutan · tempat duduk terbaik saat senja 18.15 · set menu makan malam Bajoy menghadap laut ·
-  tempat di sesi Ngobrol di Tepi Pantai · kartu obrolan & surat untuk 2027 · bersulang tengah malam.
+  tempat di sesi Ngobrol Santai Bareng · kartu obrolan & surat untuk 2027 · bersulang tengah malam.
 
 ### 2. Gazebo Privat
 - **Untuk:** rombongan 4–6 orang (keluarga besar, kerabat, sahabat).
@@ -68,7 +67,10 @@ Sesi inti malam ini: waktu untuk benar-benar mengobrol dengan orang yang datang 
 - Menu set dinner, hidangan gazebo, menu bakar (ikan bakar?), camilan & minuman hangat.
 - Terbuka untuk tamu luar (bukan penginap) atau hanya tamu menginap.
 - Rencana hujan: makan malam dan sesi ngobrol dipindah ke Bajoy Beach Resto.
-- Kembang api: sebaiknya tidak (sesuai konsep tanpa bising); **jangan lampion terbang**.
+- **Kembang api di pinggir pantai (00.00):** izin keramaian/kembang api dari kepolisian setempat; titik nyala di pinggir pantai,
+  diarahkan ke laut dan jauh dari pohon kelapa, gazebo, dan atap rumbia; tamu dibatasi tali minimal ±20–30 m dari titik nyala
+  (ikuti petunjuk penjual); petugas khusus + ember air/pasir & APAR; tidak dinyalakan saat angin kencang ke arah darat;
+  bersihkan sisa kembang api di pasir dan air pagi 1 Jan. **Jangan lampion terbang.**
 
 ## Jadwal promosi (16 hari lagi)
 - 16–18 Des: carousel paket + story (WhatsApp di setiap frame) · 19–24 Des: Reels "Senja Terakhir 2026" (IDE-004) ·
