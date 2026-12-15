@@ -66,14 +66,15 @@ Versi 7 slide: 1 Hook · 2 Problem · 3 Story · 4 Value · 5 Value · 6 Example
 
 ---
 
-## Bagian D · Contoh penerapan: IDE-016 Malam Tahun Baru (7 slide)
+## Bagian D · Contoh penerapan: IDE-016 Malam Tahun Baru (8 slide)
 
 | Slide | Elemen | Isi saat ini | Saran untuk versi berikutnya |
 |---|---|---|---|
 | 1 | Hook | "Tahun baru di jalanan macet vs Malam Tahun Baru di tepi pantai" + foto macet vs senja | Sudah sesuai |
-| 2 | Value/Flow | Rangkaian acara 17.30–00.30 | Bisa didahului slide Problem: "Malam tahun baru biasanya habis di jalan & keramaian" |
-| 3 | Story | Ngobrol santai bareng | Sudah sesuai |
-| 4 | Value | Tiket Rp120.000 + isi | Sudah sesuai |
-| 5 | Example | Pilih tempat ngobrol (foto asli) | Sudah sesuai |
-| 6 | Value | Ketentuan | Sudah sesuai |
-| 7 | Ending + CTA | "Senja terakhir 2026, kita lewati bersama?" + Simpan/Tag/WA | Sudah sesuai |
+| 2 | Problem | "Pernah begini? Niatnya merayakan, malah habis di jalan" + 3 keresahan | Ditambahkan 2026-12-15 |
+| 3 | Value/Flow | Rangkaian acara 17.30–00.30 | Sudah sesuai |
+| 4 | Story | Ngobrol santai bareng | Sudah sesuai |
+| 5 | Value | Tiket Rp120.000 + isi | Sudah sesuai |
+| 6 | Example | Pilih tempat ngobrol (foto asli) | Sudah sesuai |
+| 7 | Value | Ketentuan | Sudah sesuai |
+| 8 | Ending + CTA | "Senja terakhir 2026, kita lewati bersama?" + Simpan/Tag/WA | Sudah sesuai |
