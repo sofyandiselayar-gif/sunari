@@ -64,8 +64,9 @@ Usulan untuk disetujui pemilik. Bagian [ISI] diisi pemilik sebelum dipromosikan.
 1. Pemesanan hanya lewat WhatsApp 0821-8903-3044, paling lambat [ISI: tanggal, mis. 29 Des 2026] atau sampai kuota habis.
 2. Tempat dianggap terpesan setelah pembayaran [ISI: DP/lunas, jumlah, cara bayar] diterima dan dikonfirmasi admin.
 3. Kirim nama pemesan, jumlah orang (dewasa/anak), dan pilihan paket saat memesan.
-4. Pembatalan: [ISI: mis. uang kembali penuh sampai H-3, setelah itu tidak dapat dikembalikan / dapat dipindahkan ke tanggal lain].
-5. Satu paket berlaku sesuai kapasitasnya (Gazebo Privat maks. 6 orang, Tikar Cerita Berdua 2 orang). Tambahan orang: [ISI].
+4. Pembatalan oleh tamu: [ISI: mis. uang kembali penuh sampai H-3, setelah itu tidak dapat dikembalikan].
+5. **Pembatalan oleh panitia** (cuaca buruk, keadaan darurat, atau alasan lain dari pihak SunaRi): **uang dikembalikan penuh (refund)**
+   ke rekening pemesan, paling lambat [ISI: mis. 7 hari kerja].
 6. Anak usia [ISI] tahun ke bawah: [ISI: gratis/harga anak], wajib didampingi orang tua sepanjang acara.
 
 **Saat acara**
@@ -85,16 +86,17 @@ Usulan untuk disetujui pemilik. Bagian [ISI] diisi pemilik sebelum dipromosikan.
 17. Barang berharga menjadi tanggung jawab masing-masing tamu.
 
 **Cuaca**
-18. Jika hujan, makan malam dan sesi ngobrol dipindah ke Bajoy Beach Resto; kembang api dapat ditunda atau dibatalkan
-    demi keamanan, tanpa pengurangan paket [ISI: atau kebijakan lain].
+18. Jika hujan ringan, makan malam dan sesi ngobrol dipindah ke Bajoy Beach Resto; kembang api dapat ditunda atau
+    dibatalkan demi keamanan.
+19. Jika cuaca buruk membuat acara tidak bisa dijalankan dan panitia membatalkan acara, berlaku refund penuh (poin 5).
 
 **Foto & privasi**
-19. Staf dapat mendokumentasikan suasana acara. Foto yang memperlihatkan wajah tamu hanya dipakai untuk media sosial
+20. Staf dapat mendokumentasikan suasana acara. Foto yang memperlihatkan wajah tamu hanya dipakai untuk media sosial
     SunaRi dengan izin tamu (dicatat di data/izin.md). Tamu yang tidak ingin difoto cukup memberi tahu staf.
-20. Surat untuk 2027 disimpan resort dan hanya dikirim ke nomor WhatsApp pemesan pada 31 Des 2027.
+21. Surat untuk 2027 disimpan resort dan hanya dikirim ke nomor WhatsApp pemesan pada 31 Des 2027.
 
 **Pakaian**
-21. Kasual dan nyaman; alas kaki yang mudah dipakai di pasir. Bawa jaket tipis, angin pantai malam bisa dingin.
+22. Kasual dan nyaman; alas kaki yang mudah dipakai di pasir. Bawa jaket tipis, angin pantai malam bisa dingin.
 
 ## Saran
 - Jual **paket 1** sebagai paket utama, **paket 2** untuk rombongan, **paket 3** sebagai pilihan paling ringan,
@@ -102,7 +104,7 @@ Usulan untuk disetujui pemilik. Bagian [ISI] diisi pemilik sebelum dipromosikan.
 - Kartu obrolan dan surat untuk 2027 adalah pembeda SunaRi: cetak dengan gaya brand (krem, coral, Playfair).
 
 ## Yang perlu diputuskan pemilik
-- Semua bagian [ISI] di Aturan & ketentuan (batas pesan, pembayaran, pembatalan, anak, makanan luar, alkohol).
+- Semua bagian [ISI] di Aturan & ketentuan (batas pesan, pembayaran, pembatalan oleh tamu, lama proses refund, anak, makanan luar, alkohol).
 - Paket yang dijalankan, kuota tiap paket, harga, batas pemesanan.
 - Menu set dinner, hidangan gazebo, menu bakar (ikan bakar?), camilan & minuman hangat.
 - Terbuka untuk tamu luar (bukan penginap) atau hanya tamu menginap.
