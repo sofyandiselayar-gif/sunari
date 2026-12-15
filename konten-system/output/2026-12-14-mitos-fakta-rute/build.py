@@ -97,9 +97,9 @@ S.append(slide_mitos(5, "Jalur darat bikin capek.", "Anggap saja <em>road trip</
      row("Pamatata → <b>SunaRi</b>", "±1–1,5 jam", "3", R2)]))
 
 # 06 SLEEPER BUS (foto unggahan pemilik 14 Des 2026)
-g = foto(KS / "mentah/2026-12-transportasi/15des-0706-sleeper-bus.jpg", .4, .6, size=(1872, 1400), mentah=False)
-S.append(slide_mitos(6, "Lewat darat harus nyetir sendiri.", "Ada <em>sleeper bus</em> sampai Pamatata.", g, 700,
-    [row("Sleeper bus Makassar → <b>Pamatata</b>, tiket sudah termasuk feri", "", "✓", R2)], "Tinggal rebahan, nikmati jalannya."))
+g = foto(KS / "mentah/2026-12-transportasi/15des-0706-sleeper-bus.jpg", .4, .6, size=(1872, 1520), mentah=False)
+S.append(slide_mitos(6, "Lewat darat harus nyetir sendiri.", "Ada <em>sleeper bus</em> sampai Selayar.", g, 760,
+    [row("Sleeper bus Makassar → <b>Selayar</b>, tiket sudah termasuk feri", "", "✓", R2)], "Tinggal rebahan, nikmati jalannya.", top_frame=300))
 
 # 07 KAPAL (slide jujur)
 g, h = peta("06_rute3_kapal_laut", 590, 1316)

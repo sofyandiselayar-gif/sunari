@@ -71,8 +71,8 @@ Pada slide 2–8, bagian **Atas** adalah MITOS (dicoret tipis) dan bagian **Besa
 ### SLIDE 6 · Naik sleeper bus
 - **Gambar:** foto sleeper bus (unggahan pemilik)
 - **Atas (mitos):** "Lewat darat harus nyetir sendiri."
-- **Besar (fakta):** Ada sleeper bus sampai Pamatata.
-- **Bawah:** Sleeper bus Makassar → Pamatata, tiket sudah termasuk feri. Tinggal rebahan, nikmati jalannya.
+- **Besar (fakta):** Ada sleeper bus sampai Selayar.
+- **Bawah:** Sleeper bus Makassar → Selayar, tiket sudah termasuk feri. Tinggal rebahan, nikmati jalannya.
 
 ### SLIDE 7 · Kapal langsung (slide jujur)
 - **Gambar:** peta rute kapal

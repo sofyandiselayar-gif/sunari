@@ -21,7 +21,7 @@ lalu bertanya rute lewat WhatsApp.
 | Terminal Malengkeri → Pelabuhan Bira | ±4–5 jam | location-carousel |
 | Feri Bira → Pamatata (ASDP) | ±2 jam, jadwal pagi & siang | location-carousel |
 | Pamatata → SunaRi | ±1–1,5 jam | location-carousel |
-| Sleeper bus Makassar–Pamatata | tiket bus sudah termasuk penyeberangan feri | services/01_Tarif_Transfer_Shuttle.html |
+| Sleeper bus Makassar–Selayar | tiket bus sudah termasuk penyeberangan feri | services/01 + pemilik, 2026-12-15 |
 | KM Dharma Kartika III Makassar → Benteng | ±10–11 jam, berangkat malam tiba pagi, tidak setiap hari (cek PT DLU) | location-carousel |
 | Pelabuhan Benteng → SunaRi | ±20–30 menit | location-carousel |
 | Shuttle lokal SunaRi | jemput/antar Aroeppala · Benteng · Pamatata; kendaraan privat, sopir, BBM & parkir termasuk | services/01 |
@@ -106,8 +106,8 @@ karena bukan tarif kamar, tapi sengaja tidak dipakai agar tetap soft selling; ar
 ### Slide 6 · Sleeper bus (pilihan santai)
 - **Visual:** foto sleeper bus unggahan pemilik, `mentah/2026-12-transportasi/15des-0706-sleeper-bus.jpg`.
 - **Label:** MITOS: "Lewat darat harus nyetir sendiri."
-- **Teks besar:** FAKTA: ada *sleeper bus* sampai Pamatata.
-- **Teks kecil:** Sleeper bus Makassar → Pamatata, tiket sudah termasuk feri. Tinggal rebahan, nikmati jalannya.
+- **Teks besar:** FAKTA: ada *sleeper bus* sampai Selayar.
+- **Teks kecil:** Sleeper bus Makassar → Selayar, tiket sudah termasuk feri. Tinggal rebahan, nikmati jalannya.
 - **Alt:** Deretan sleeper bus terparkir di bawah atap pool bus.
 
 ### Slide 7 · Kapal langsung (slide jujur)
