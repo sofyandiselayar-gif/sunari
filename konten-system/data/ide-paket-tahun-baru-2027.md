@@ -57,12 +57,52 @@ Sesi inti malam ini: waktu untuk benar-benar mengobrol dengan orang yang datang 
   kartu obrolan versi berdua · surat untuk 2027 · bisa dipesan tanpa makan malam atau ditambah set dinner.
 - **Kenapa kekinian:** "picnic set-up" privat di pantai banyak dicari untuk foto dan momen berdua.
 
+## Aturan & ketentuan paket (berlaku untuk semua paket)
+Usulan untuk disetujui pemilik. Bagian [ISI] diisi pemilik sebelum dipromosikan.
+
+**Pemesanan**
+1. Pemesanan hanya lewat WhatsApp 0821-8903-3044, paling lambat [ISI: tanggal, mis. 29 Des 2026] atau sampai kuota habis.
+2. Tempat dianggap terpesan setelah pembayaran [ISI: DP/lunas, jumlah, cara bayar] diterima dan dikonfirmasi admin.
+3. Kirim nama pemesan, jumlah orang (dewasa/anak), dan pilihan paket saat memesan.
+4. Pembatalan: [ISI: mis. uang kembali penuh sampai H-3, setelah itu tidak dapat dikembalikan / dapat dipindahkan ke tanggal lain].
+5. Satu paket berlaku sesuai kapasitasnya (Gazebo Privat maks. 6 orang, Tikar Cerita Berdua 2 orang). Tambahan orang: [ISI].
+6. Anak usia [ISI] tahun ke bawah: [ISI: gratis/harga anak], wajib didampingi orang tua sepanjang acara.
+
+**Saat acara**
+7. Datang mulai 17.30 WITA; tempat duduk/gazebo/tikar sudah ditentukan sesuai pesanan. Acara selesai 00.30 WITA.
+8. Paket berlaku di malam 31 Desember saja; bagian yang tidak dipakai tidak dapat diuangkan.
+9. Makanan dan minuman dari luar: [ISI: tidak diperkenankan / diperkenankan dengan biaya].
+10. Minuman beralkohol: [ISI: kebijakan resort].
+11. Tanpa pengeras suara atau musik pribadi, supaya sesi ngobrol tetap nyaman untuk semua tamu.
+12. Jaga kebersihan pantai: buang sampah di tempat yang disediakan.
+
+**Keamanan**
+13. Kembang api hanya dinyalakan oleh petugas resort pukul 00.00. **Tamu tidak diperkenankan membawa atau menyalakan
+    kembang api, petasan, atau lampion terbang sendiri.**
+14. Saat kembang api, tamu tetap di belakang tali pembatas dan mengikuti arahan petugas.
+15. Tidak berenang atau naik kayak setelah gelap. Laut hanya dinikmati dari pantai.
+16. Jaga jarak dari api unggun; anak-anak selalu dalam pengawasan orang tua.
+17. Barang berharga menjadi tanggung jawab masing-masing tamu.
+
+**Cuaca**
+18. Jika hujan, makan malam dan sesi ngobrol dipindah ke Bajoy Beach Resto; kembang api dapat ditunda atau dibatalkan
+    demi keamanan, tanpa pengurangan paket [ISI: atau kebijakan lain].
+
+**Foto & privasi**
+19. Staf dapat mendokumentasikan suasana acara. Foto yang memperlihatkan wajah tamu hanya dipakai untuk media sosial
+    SunaRi dengan izin tamu (dicatat di data/izin.md). Tamu yang tidak ingin difoto cukup memberi tahu staf.
+20. Surat untuk 2027 disimpan resort dan hanya dikirim ke nomor WhatsApp pemesan pada 31 Des 2027.
+
+**Pakaian**
+21. Kasual dan nyaman; alas kaki yang mudah dipakai di pasir. Bawa jaket tipis, angin pantai malam bisa dingin.
+
 ## Saran
 - Jual **paket 1** sebagai paket utama, **paket 2** untuk rombongan, **paket 3** sebagai pilihan paling ringan,
   **paket 4** untuk pasangan yang ingin lebih privat.
 - Kartu obrolan dan surat untuk 2027 adalah pembeda SunaRi: cetak dengan gaya brand (krem, coral, Playfair).
 
 ## Yang perlu diputuskan pemilik
+- Semua bagian [ISI] di Aturan & ketentuan (batas pesan, pembayaran, pembatalan, anak, makanan luar, alkohol).
 - Paket yang dijalankan, kuota tiap paket, harga, batas pemesanan.
 - Menu set dinner, hidangan gazebo, menu bakar (ikan bakar?), camilan & minuman hangat.
 - Terbuka untuk tamu luar (bukan penginap) atau hanya tamu menginap.
