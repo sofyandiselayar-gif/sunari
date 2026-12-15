@@ -65,7 +65,7 @@ Usulan untuk disetujui pemilik. Bagian [ISI] diisi pemilik sebelum dipromosikan.
 2. Tempat dianggap terpesan setelah pembayaran diterima dan dikonfirmasi admin. **Pelunasan paling lambat 28 Desember 2026**;
    pesanan yang belum lunas setelah tanggal itu dapat dilepas untuk tamu lain. [ISI: DP berapa, cara bayar/rekening].
 3. Kirim nama pemesan, jumlah orang (dewasa/anak), dan pilihan paket saat memesan.
-4. Pembatalan oleh tamu: [ISI: mis. uang kembali penuh sampai H-3, setelah itu tidak dapat dikembalikan].
+4. **Pembatalan oleh tamu: tidak ada refund** (pembayaran tidak dapat dikembalikan).
 5. **Pembatalan oleh panitia** (cuaca buruk, keadaan darurat, atau alasan lain dari pihak SunaRi): **uang dikembalikan penuh (refund)**
    ke rekening pemesan, paling lambat [ISI: mis. 7 hari kerja].
 6. Anak usia [ISI] tahun ke bawah: [ISI: gratis/harga anak], wajib didampingi orang tua sepanjang acara.
@@ -105,7 +105,7 @@ Usulan untuk disetujui pemilik. Bagian [ISI] diisi pemilik sebelum dipromosikan.
 - Kartu obrolan dan surat untuk 2027 adalah pembeda SunaRi: cetak dengan gaya brand (krem, coral, Playfair).
 
 ## Yang perlu diputuskan pemilik
-- Semua bagian [ISI] di Aturan & ketentuan (batas pesan, pembayaran, pembatalan oleh tamu, lama proses refund, anak, makanan luar, alkohol).
+- Semua bagian [ISI] di Aturan & ketentuan (DP & cara bayar, lama proses refund, anak, makanan luar, alkohol).
 - Paket yang dijalankan, jumlah kuota tiap paket (kuota terbatas), harga. Batas pemesanan & pelunasan: 28 Des 2026.
 - Menu set dinner, hidangan gazebo, menu bakar (ikan bakar?), camilan & minuman hangat.
 - Terbuka untuk tamu luar (bukan penginap) atau hanya tamu menginap.
