@@ -57,47 +57,19 @@ Sesi inti malam ini: waktu untuk benar-benar mengobrol dengan orang yang datang 
   kartu obrolan versi berdua · surat untuk 2027 · bisa dipesan tanpa makan malam atau ditambah set dinner.
 - **Kenapa kekinian:** "picnic set-up" privat di pantai banyak dicari untuk foto dan momen berdua.
 
-## Aturan & ketentuan paket (berlaku untuk semua paket)
-Usulan untuk disetujui pemilik. Bagian [ISI] diisi pemilik sebelum dipromosikan.
+## Aturan paket (singkat, untuk ditampilkan ke tamu)
+1. **Kuota terbatas.** Pemesanan hanya lewat WhatsApp 0821-8903-3044.
+2. **Pemesanan & pelunasan paling lambat 28 Desember 2026.** Tempat terkunci setelah pembayaran dikonfirmasi admin.
+3. **Pembatalan oleh tamu: tidak ada refund.**
+4. **Acara dibatalkan panitia** (cuaca buruk, dll.): **refund penuh.**
+5. Hujan ringan: acara dipindah ke Bajoy Beach Resto.
+6. Kembang api hanya dinyalakan petugas. Dilarang membawa kembang api, petasan, atau lampion sendiri.
+7. Tidak berenang atau naik kayak setelah gelap. Anak wajib didampingi orang tua.
+8. Acara pukul 17.30–00.30 WITA, khusus malam 31 Desember 2026.
 
-**Pemesanan**
-1. **Kuota terbatas.** Pemesanan hanya lewat WhatsApp 0821-8903-3044, **paling lambat 28 Desember 2026** atau sampai kuota habis.
-2. Tempat dianggap terpesan setelah pembayaran diterima dan dikonfirmasi admin. **Pelunasan paling lambat 28 Desember 2026**;
-   pesanan yang belum lunas setelah tanggal itu dapat dilepas untuk tamu lain. [ISI: DP berapa, cara bayar/rekening].
-3. Kirim nama pemesan, jumlah orang (dewasa/anak), dan pilihan paket saat memesan.
-4. **Pembatalan oleh tamu: tidak ada refund** (pembayaran tidak dapat dikembalikan).
-5. **Pembatalan oleh panitia** (cuaca buruk, keadaan darurat, atau alasan lain dari pihak SunaRi): **uang dikembalikan penuh (refund)**
-   ke rekening pemesan, paling lambat [ISI: mis. 7 hari kerja].
-6. Anak usia [ISI] tahun ke bawah: [ISI: gratis/harga anak], wajib didampingi orang tua sepanjang acara.
-
-**Saat acara**
-7. Datang mulai 17.30 WITA; tempat duduk/gazebo/tikar sudah ditentukan sesuai pesanan. Acara selesai 00.30 WITA.
-8. Paket berlaku di malam 31 Desember saja; bagian yang tidak dipakai tidak dapat diuangkan.
-9. Makanan dan minuman dari luar: [ISI: tidak diperkenankan / diperkenankan dengan biaya].
-10. Minuman beralkohol: [ISI: kebijakan resort].
-11. Tanpa pengeras suara atau musik pribadi, supaya sesi ngobrol tetap nyaman untuk semua tamu.
-12. Jaga kebersihan pantai: buang sampah di tempat yang disediakan.
-
-**Keamanan**
-13. Kembang api hanya dinyalakan oleh petugas resort pukul 00.00. **Tamu tidak diperkenankan membawa atau menyalakan
-    kembang api, petasan, atau lampion terbang sendiri.**
-14. Saat kembang api, tamu tetap di belakang tali pembatas dan mengikuti arahan petugas.
-15. Tidak berenang atau naik kayak setelah gelap. Laut hanya dinikmati dari pantai.
-16. Jaga jarak dari api unggun; anak-anak selalu dalam pengawasan orang tua.
-17. Barang berharga menjadi tanggung jawab masing-masing tamu.
-
-**Cuaca**
-18. Jika hujan ringan, makan malam dan sesi ngobrol dipindah ke Bajoy Beach Resto; kembang api dapat ditunda atau
-    dibatalkan demi keamanan.
-19. Jika cuaca buruk membuat acara tidak bisa dijalankan dan panitia membatalkan acara, berlaku refund penuh (poin 5).
-
-**Foto & privasi**
-20. Staf dapat mendokumentasikan suasana acara. Foto yang memperlihatkan wajah tamu hanya dipakai untuk media sosial
-    SunaRi dengan izin tamu (dicatat di data/izin.md). Tamu yang tidak ingin difoto cukup memberi tahu staf.
-21. Surat untuk 2027 disimpan resort dan hanya dikirim ke nomor WhatsApp pemesan pada 31 Des 2027.
-
-**Pakaian**
-22. Kasual dan nyaman; alas kaki yang mudah dipakai di pasir. Bawa jaket tipis, angin pantai malam bisa dingin.
+**Catatan internal (tidak perlu ditulis di promosi):** foto wajah tamu untuk medsos hanya dengan izin (data/izin.md);
+tanpa pengeras suara pribadi; surat untuk 2027 hanya dikirim ke WhatsApp pemesan; kembang api: izin kepolisian,
+titik nyala diarahkan ke laut, tali pembatas, petugas & pemadam, bersihkan sisa 1 Jan pagi.
 
 ## Saran
 - Jual **paket 1** sebagai paket utama, **paket 2** untuk rombongan, **paket 3** sebagai pilihan paling ringan,
@@ -105,7 +77,7 @@ Usulan untuk disetujui pemilik. Bagian [ISI] diisi pemilik sebelum dipromosikan.
 - Kartu obrolan dan surat untuk 2027 adalah pembeda SunaRi: cetak dengan gaya brand (krem, coral, Playfair).
 
 ## Yang perlu diputuskan pemilik
-- Semua bagian [ISI] di Aturan & ketentuan (DP & cara bayar, lama proses refund, anak, makanan luar, alkohol).
+- DP & cara bayar, lama proses refund, usia/harga anak, makanan dari luar, kebijakan alkohol.
 - Paket yang dijalankan, jumlah kuota tiap paket (kuota terbatas), harga. Batas pemesanan & pelunasan: 28 Des 2026.
 - Menu set dinner, hidangan gazebo, menu bakar (ikan bakar?), camilan & minuman hangat.
 - Terbuka untuk tamu luar (bukan penginap) atau hanya tamu menginap.
