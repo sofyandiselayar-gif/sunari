@@ -133,8 +133,8 @@ S.append(f'''<div class="s cream pilih" id="s09"><div class="top" style="top:96p
 WA_SVG = '<svg viewBox="0 0 32 32" fill="#FBF4EC"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7a.6.6 0 0 0 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.1-.3-.2-.6-.3z"/></svg>'
 SIMPAN = '<svg viewBox="0 0 40 40" fill="none" stroke="#C0592C" stroke-width="2.4" stroke-linejoin="round"><path d="M10 5 H30 V35 L20 27 L10 35 Z"/></svg>'
 TAG = '<svg viewBox="0 0 40 40" fill="none" stroke="#C0592C" stroke-width="2.4" stroke-linecap="round"><circle cx="20" cy="14" r="7"/><path d="M7 35 q13 -16 26 0"/></svg>'
-S.append(f'''<div class="s" id="s10"><img class="bg" src="{foto(KS / 'mentah/2026-12-senja-minggu-lalu/09des-1803-daun-kelapa-matahari.jpg', .5, .5)}" alt="">
-<div class="veil" style="background:linear-gradient(180deg,rgba(25,13,6,.6) 0%,rgba(25,13,6,.28) 32%,rgba(25,13,6,0) 48%)"></div>
+S.append(f'''<div class="s" id="s10"><img class="bg" src="{foto(H / 'edit/seimbang-09des-1803-daun-kelapa-matahari.jpg', .5, .5)}" alt="">
+<div class="veil" style="background:linear-gradient(180deg,rgba(25,13,6,.5) 0%,rgba(25,13,6,.22) 32%,rgba(25,13,6,0) 48%)"></div>
 <div class="txt sh" style="top:96px"><h1 style="font-size:84px">Perjalanannya<br>kami bantu.</h1><h2>Senjanya menunggumu.</h2></div>
 <div class="bar"><div class="ajak"><div>{SIMPAN}Simpan untuk<br>liburanmu</div><div>{TAG}Tag orang yang<br>mau kamu ajak</div></div>
 <div class="cfoot"><div class="btn">{WA_SVG}WhatsApp {WA}</div>
