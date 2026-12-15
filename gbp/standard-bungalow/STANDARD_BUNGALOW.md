@@ -18,8 +18,8 @@ Isi hanya memuat fasilitas yang sudah dikonfirmasi di `ota/DESKRIPSI_OTA_GOOGLE.
 | 1 | `01-teras-menghadap-laut.jpg` | Atap kayu tinggi · Pemandangan laut · Taman tropis · Pintu teras · Meja & bangku kayu · Lantai kayu | `standard-bungalow/01-teras-view-laut.jpg` |
 | 2 | `02-queen-bed.jpg` | AC · Atap tinggi · Bantal ekstra · Tirai blackout · Queen bed · Meja samping | `standard-bungalow/02-kamar-sudut.jpg` |
 | 3 | `03-ac-wifi.jpg` | AC · Atap kayu tinggi · Meja kerja/rias · Tirai · Bantal · Queen bed | `standard-bungalow/03-kamar-depan.jpg` |
-| 4 | `04-kamar-mandi-bambu.jpg` | Cermin besar · Meja kayu · Dinding bambu · Shower · Toilet duduk · Lantai batu alam | `standard-bungalow/04-kamar-mandi-bambu.jpg` |
-| 5 | `05-shower-perlengkapan.jpg` | Wastafel · Shower · Jendela · Semprotan · Toilet duduk · Meja wastafel kayu · Lantai batu alam | `standard-bungalow/05-kamar-mandi-toilet.jpg` |
+| 4 | `04-kamar-mandi-bambu.jpg` | Cermin besar · Meja kayu · Dinding bambu · Shower · Toilet duduk | `standard-bungalow/04-kamar-mandi-bambu.jpg` |
+| 5 | `05-shower-perlengkapan.jpg` | Wastafel · Shower · Jendela · Semprotan · Toilet duduk · Meja wastafel kayu | `standard-bungalow/05-kamar-mandi-toilet.jpg` |
 | 6 | `06-senja-dari-sini.jpg` | Matahari terbenam · Kapal · Laut tenang | `senja/74-matahari-menyentuh-laut-kapal.jpg` |
 
 ---
@@ -34,7 +34,7 @@ Isi hanya memuat fasilitas yang sudah dikonfirmasi di `ota/DESKRIPSI_OTA_GOOGLE.
 - **Tombol:** Pesan (tautan WhatsApp di `gbp/POSTING_GOOGLE_30.md`)
 - **Deskripsi:**
 ```
-Bungalow kayu yang sejuk dengan atap tinggi dan teras luas menghadap laut. Queen bed, AC, Wi-Fi, set kopi dan teh dengan pemanas air, meja kerja/rias, tirai blackout, serta bantal dan selimut tambahan. Kamar mandi dalam bernuansa bambu dengan lantai batu alam, shower, toilet duduk, perlengkapan mandi, dan handuk. Untuk 2 dewasa (maks. 3 dengan extra bed berbayar). Sarapan termasuk.
+Bungalow kayu yang sejuk dengan atap tinggi dan teras luas menghadap laut. Queen bed, AC, Wi-Fi, set kopi dan teh dengan pemanas air, meja kerja/rias, tirai blackout, serta bantal dan selimut tambahan. Kamar mandi dalam bernuansa bambu dengan shower, toilet duduk, perlengkapan mandi, dan handuk. Untuk 2 dewasa (maks. 3 dengan extra bed berbayar). Sarapan termasuk.
 ```
 
 ### Posting (jenis Update, satu per minggu atau sisipkan di jadwal 30 posting)
@@ -63,7 +63,7 @@ Standard Bungalow sudah dilengkapi AC, Wi-Fi, set kopi dan teh dengan pemanas ai
 
 **4. Kamar mandi bambu** · foto `google/04` · tombol Pelajari lebih lanjut
 ```
-Dinding bambu, lantai batu alam.
+Dinding bambu, cermin besar.
 
 Kamar mandi dalam Standard Bungalow dibuat bernuansa alami, dengan cermin besar dan meja kayu. Sederhana, bersih, dan menyatu dengan suasana pantai.
 ```
@@ -96,7 +96,7 @@ Geser untuk melihat isinya:
 1. Teras luas menghadap laut
 2. Queen bed, bantal & selimut ekstra
 3. AC, Wi-Fi, set kopi & teh
-4. Kamar mandi bambu dengan lantai batu alam
+4. Kamar mandi bernuansa bambu dengan cermin besar
 5. Shower, perlengkapan mandi & handuk
 6. Senja, beberapa langkah dari teras
 
@@ -106,4 +106,4 @@ Reservasi: chat WhatsApp di bio.
 #SunaRiSelayar #PantaiSunari #Selayar #KepulauanSelayar #PenginapanSelayar #HotelSelayar #ResortSelayar #WisataSelayar #SulawesiSelatan #BungalowTepiPantai
 ```
 
-**Teks alternatif (aksesibilitas):** Interior dan teras Standard Bungalow SunaRi Beach Resort: teras kayu menghadap laut, kamar dengan queen bed dan AC, kamar mandi bambu berlantai batu alam, dan senja di Pantai Sunari.
+**Teks alternatif (aksesibilitas):** Interior dan teras Standard Bungalow SunaRi Beach Resort: teras kayu menghadap laut, kamar dengan queen bed dan AC, kamar mandi bernuansa bambu, dan senja di Pantai Sunari.

@@ -36,6 +36,11 @@ Tulis sumber & tanggal verifikasi. Tanda [ISI] = belum diketahui, tanyakan sebel
 - Restoran: Bajoy Beach Resto (lihat ../resto/MENU_BAJOY.md)
 - Fasilitas bertanda ❓ di KATALOG_FOTO.md: BELUM dipromosikan
 
+### Koreksi dari pemilik (JANGAN ditulis lagi)
+- 2026-12-15: **Tidak ada "lantai batu alam" di SunaRi.** Jangan tulis "lantai batu alam",
+  "berlantai batu alam", "natural stone floor", atau label sejenis di kamar mandi tipe mana pun,
+  walaupun foto kamar mandi tampak berbatu. Cukup sebut "kamar mandi bernuansa bambu".
+
 ## Biaya trip yang boleh ditampilkan (bukan tarif kamar)
 - [ISI: transport, makan, tur, sewa kano; dengan tanggal verifikasi]
 

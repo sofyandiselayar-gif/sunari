@@ -34,6 +34,9 @@ Aset brand untuk resort tepi pantai di Kepulauan Selayar dengan pemandangan mata
 | `social/` | Template Instagram (feed, story, carousel room tour Superior / VIP Superior / Family Superior / Standard / VIP Standard) beserta sumber HTML-nya |
 | `assets/photos/` | Foto asli kamar, senja, resto, aktivitas, taman, acara, desa. Lihat `KATALOG_FOTO.md` |
 
+## Aturan & koreksi fakta
+Lihat `CLAUDE.md` (aturan kerja & koreksi dari pemilik) dan `konten-system/data/fakta.md` (sumber fakta resmi). Contoh: tidak ada lantai batu alam di SunaRi.
+
 ## Palet
 *Sunset Beach*: `#F7A7A1` Sunset Pink · `#FF8A5C` Coral Glow · `#FDB15D` Golden Hour · `#7BA7B6` Ocean Breeze · `#E6C89B` Sandy Shore · `#A67C64` Driftwood
 Pendukung: `#FBF4EC` Shell Cream · `#5A3E31` Driftwood Deep. Pita & bar memakai Sandy Shore, teks Driftwood Deep. Logo satu warna: Driftwood.

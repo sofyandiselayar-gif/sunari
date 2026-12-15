@@ -19,10 +19,10 @@ S=[
  ("Bantal",81,65,66,55),("Queen bed",48,76,40,90)]),
 ("04-kamar-mandi-bambu","standard-bungalow/04-kamar-mandi-bambu.jpg",{"google":50,"instagram":50,"story":62},[
  ("Cermin besar",25,30,24,9),("Meja kayu",30,53,30,64),("Dinding bambu",57,32,57,17),("Shower",73,32,84,38),
- ("Toilet duduk",96,62,86,52),("Lantai batu alam",42,86,58,93)]),
+ ("Toilet duduk",96,62,86,52)]),
 ("05-shower-perlengkapan","standard-bungalow/05-kamar-mandi-toilet.jpg",{"google":50,"instagram":50,"story":62},[
  ("Wastafel",18,60,14,46),("Shower",43,25,28,32),("Jendela",73,22,74,9),("Semprotan",66,52,58,57),
- ("Toilet duduk",79,74,88,59),("Meja wastafel kayu",20,70,15,83),("Lantai batu alam",55,86,40,94)]),
+ ("Toilet duduk",79,74,88,59),("Meja wastafel kayu",20,70,15,83)]),
 ("06-senja-dari-sini","senja/74-matahari-menyentuh-laut-kapal.jpg",{"google":60,"instagram":50,"story":48},[
  ("Matahari terbenam",54,57,66,46),("Kapal",30,62,22,73),("Laut tenang",52,82,70,84)]),
 ]
