@@ -1,6 +1,6 @@
 # Story "5 Kesalahan Pertama Kali ke Selayar" (6 frame, 1080x1920)
 Pendamping carousel output/2026-12-15-5-kesalahan-selayar (IDE-018, tanpa poin kima). WhatsApp 0821-8903-3044 di setiap frame (aturan 18).
-Frame 1, 2, 6 memakai ilustrasi sketsa pensil (latar kertas peach), sama dengan carousel.
+Frame 2 dan 6 memakai ilustrasi sketsa pensil (latar kertas peach), sama dengan carousel.
 
 | Frame | Isi | Stiker IG (tambahkan di aplikasi) |
 |---|---|---|

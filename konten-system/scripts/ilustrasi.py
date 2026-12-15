@@ -47,14 +47,14 @@ def _laut(x0, x1, y0, y1):
             + _garis(f"M{x0} {y0} L{x1} {y0}", 1.6, .55, False) + ombak)
 
 
-def _matahari(cx, cy, r, tenggelam=False):
+def _matahari(cx, cy, r, tenggelam=False, pantul_ada=True):
     if tenggelam:  # setengah, terpotong cakrawala
         badan = f'<path d="M{cx - r} {cy} A{r} {r} 0 0 1 {cx + r} {cy} Z" fill="{OREN}" filter="url(#butir)"/>'
     else:
         badan = f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{OREN}" filter="url(#butir)"/>'
     pantul = (f'<path d="M{cx - 22} {cy + (14 if tenggelam else r + 12)} h30 M{cx + 4} {cy + (26 if tenggelam else r + 24)} h22" '
               f'stroke="{OREN}" stroke-width="6" stroke-linecap="round" opacity=".8"/>')
-    return badan + pantul
+    return badan + (pantul if pantul_ada else "")
 
 
 def senja_terlewat(w=952, h=430):
@@ -132,3 +132,30 @@ def tenang_di_pantai(w=952, h=400):
              + _garis(f"M60 {base - 40} q60 -14 150 -6", 1.4, .45, False))
     return (f'<svg viewBox="0 0 {w} {h}" width="{w}" height="{h}" style="display:block;overflow:visible">{DEFS}'
             f'<g filter="url(#pensil)">{_matahari(300, hz - 40, 40)}{_laut(20, w - 20, hz, base - 50)}{pasir}{_orang(px, base)}{cangkir}</g></svg>')
+
+
+def menunggu_checkin(tampil_w=952):
+    """Hari pertama: duduk di atas koper menunggu check-in; jam dinding, jendela ke laut, matahari masih tinggi."""
+    w, h = 760, 470
+    hz = 190
+    jendela = (_garis("M50 26 L452 22", 2.4) + _garis("M56 26 L58 286", 2.2) + _garis("M446 24 L448 286", 2.2)
+               + _garis("M250 26 L251 286", 1.6, .7, False) + _garis("M40 288 L462 290", 2.4))
+    kaca = (f'<clipPath id="kaca2"><rect x="58" y="26" width="388" height="260"/></clipPath>'
+            f'<g clip-path="url(#kaca2)">{_matahari(150, 92, 30, pantul_ada=False)}{_laut(58, 446, hz, 286)}</g>')
+    jx, jy, jr = 690, 64, 42  # jam dinding: jarum menunjuk ±11.00 (check-in 14.00)
+    jam = (f'<circle cx="{jx}" cy="{jy}" r="{jr}" fill="#F3CDAA"/>'
+           + _garis(f"M{jx - jr} {jy} a{jr} {jr} 0 1 0 {2 * jr} 0 a{jr} {jr} 0 1 0 -{2 * jr} 0", 2.6)
+           + "".join(_garis(f"M{jx} {jy - jr + 6} v7", 2, .8, False).replace(f'd="M{jx}', f'transform="rotate({a} {jx} {jy})" d="M{jx}') for a in range(0, 360, 30))
+           + _garis(f"M{jx} {jy} L{jx - 14} {jy - 22}", 3.2, .95, False) + _garis(f"M{jx} {jy} L{jx} {jy - 36}", 2.2, .95, False)
+           + f'<circle cx="{jx}" cy="{jy}" r="4" fill="{TINTA}"/>')
+    kx, ky, kw, kh = 440, 318, 230, 104
+    koper = (f'<rect x="{kx}" y="{ky}" width="{kw}" height="{kh}" rx="16" fill="#F3CDAA"/>'
+             + _garis(f"M{kx + 16} {ky} h{kw - 32} q16 0 16 16 v{kh - 32} q0 16 -16 16 h-{kw - 32} q-16 0 -16 -16 v-{kh - 32} q0 -16 16 -16 Z", 2.6)
+             + _garis(f"M{kx + kw} {ky + 30} h22 v44 h-22", 2.4)
+             + _garis(f"M{kx + 14} {ky + 34} h{kw - 28} M{kx + 14} {ky + 70} h{kw - 28}", 1.6, .6, False)
+             + f'<circle cx="{kx + 26}" cy="{ky + kh + 10}" r="7" fill="{TINTA}"/><circle cx="{kx + kw - 26}" cy="{ky + kh + 10}" r="7" fill="{TINTA}"/>')
+    tas = (f'<rect x="300" y="{ky + 40}" width="110" height="74" rx="12" fill="#F3CDAA"/>'
+           + _garis(f"M312 {ky + 40} h86 q12 0 12 12 v50 q0 12 -12 12 h-86 q-12 0 -12 -12 v-50 q0 -12 12 -12 Z", 2.2)
+           + _garis(f"M330 {ky + 40} q25 -36 50 0", 2))
+    lantai = _garis(f"M20 {ky + kh + 18} L{w - 20} {ky + kh + 14}", 2.4) + _garis(f"M90 {ky + kh + 36} L{w - 140} {ky + kh + 34}", 1.4, .5, False)
+    return _svg(w, h, kaca + jendela + jam + lantai + tas + koper + _orang(kx + kw / 2 - 6, ky + 4), tampil_w)

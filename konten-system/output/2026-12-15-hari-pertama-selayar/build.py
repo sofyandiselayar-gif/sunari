@@ -11,7 +11,10 @@ H = pathlib.Path(__file__).resolve().parent
 KS = H.parents[1]
 ROOT = KS.parent
 sys.path.insert(0, str(KS / "scripts"))
-import warna
+import warna, ilustrasi  # ilustrasi sketsa pensil (scripts/ilustrasi.py)
+KERTAS = ('<svg style="position:absolute;inset:0" width="1080" height="1350"><filter id="kt"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="3" seed="2"/>'
+          '<feColorMatrix values="0 0 0 0 .35  0 0 0 0 .25  0 0 0 0 .18  0 0 0 .22 0"/></filter><rect width="1080" height="1350" filter="url(#kt)"/></svg>')
+PEACH = "background:#F3CDAA"
 
 ED = H / "edit"; ED.mkdir(exist_ok=True)
 A = ROOT / "assets/photos"
@@ -55,16 +58,17 @@ S.append(f'''<div class="s" style="background:transparent">{latar("../assets/pho
  <div class="judul" style="color:#FDB15D;font-size:110px;font-style:italic;margin-top:6px">Lalu?</div></div>
 {foot(1, True)}</div>''')
 
-# 02 PROBLEM
+# 02 PROBLEM (kertas peach + ilustrasi sketsa: menunggu check-in di atas koper)
 masalah = ["Menunggu check-in sambil menjaga koper", "Lelah, tapi belum bisa istirahat", "Kesorean, senja pertama terlewat"]
-lm = "".join(f'<div class="li" style="padding:34px 0"><div class="dot"></div><div class="isi" style="font-size:38px">{m}</div></div>' for m in masalah)
-S.append(f'''<div class="s">
-<div style="position:absolute;left:64px;right:64px;top:150px">
+lm = "".join(f'<div class="li" style="padding:20px 0;border-color:rgba(90,62,49,.22)"><div class="dot"></div><div class="isi" style="font-size:35px">{m}</div></div>' for m in masalah)
+S.append(f"""<div class="s" style="{PEACH}">{KERTAS}
+<div style="position:absolute;left:64px;right:64px;top:100px">
  <div class="kicker">Pernah begini?</div>
- <div class="judul" style="margin-top:18px;font-size:76px">Hari pertama habis<br><i>untuk menunggu</i></div>
- <div style="margin-top:50px">{lm}</div>
- <div class="judul" style="font-size:54px;margin-top:90px;color:var(--drift)"><i style="color:var(--drift)">Padahal bisa jauh lebih seru.</i></div></div>
-{foot(2)}</div>''')
+ <div class="judul" style="margin-top:16px;font-size:72px">Hari pertama habis<br><i>untuk menunggu</i></div>
+ <div style="margin-top:26px">{lm}</div></div>
+<div style="position:absolute;left:130px;top:650px">{ilustrasi.menunggu_checkin(820)}</div>
+<div class="judul" style="position:absolute;left:64px;right:64px;top:1186px;font-size:44px;text-align:center"><i style="color:var(--deep)">Padahal bisa jauh lebih seru.</i></div>
+{foot(2)}</div>""")
 
 # 03 GAMBARAN HARI
 alur = [("Pagi", "Mendarat di Selayar"), ("", "Titip koper di resort"), ("", "Land tour, jelajah darat"),
