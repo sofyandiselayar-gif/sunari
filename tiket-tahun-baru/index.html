@@ -51,11 +51,8 @@
   }
   .kicker i { width: 22px; height: 1px; background: currentColor; }
   .kicker i:first-child::before, .kicker i:last-child::after { content: ''; }
-  .year {
-    text-align: center; font-family: 'Poiret One', serif; font-size: 58px; line-height: 1; margin-top: 6px; letter-spacing: 4px;
-    background: linear-gradient(180deg, #f2b33d 0%, #e5733a 55%, #a8325a 100%);
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-  }
+  .year { margin-top: 6px; }
+  .year svg { width: 100%; height: 62px; display: block; overflow: visible; }
   .venue { text-align: center; font-size: 10.5px; letter-spacing: 3px; text-transform: uppercase; margin-top: 10px; color: #6b6255; }
   .venue span { display: block; font-size: 9px; letter-spacing: 4px; margin-top: 4px; opacity: .8; }
 
@@ -189,7 +186,7 @@ BOOKINGS.forEach((b, i) => {
       <div class="date-row"><span>${EVENT.day}</span><span class="line"></span><span class="right">${EVENT.month}<small>${EVENT.year}</small></span></div>
       <div class="kicker"><i></i>${EVENT.kicker}<i></i></div>
       <h1>${EVENT.title.join('<br>')}</h1>
-      <div class="year">${EVENT.newYear}</div>
+      <div class="year"><svg viewBox="0 0 300 64" aria-label="${EVENT.newYear}"><defs><linearGradient id="yg${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2b33d"/><stop offset=".55" stop-color="#e5733a"/><stop offset="1" stop-color="#a8325a"/></linearGradient></defs><text x="150" y="56" text-anchor="middle" font-family="Poiret One, serif" font-size="64" letter-spacing="4" fill="url(#yg${i})">${EVENT.newYear}</text></svg></div>
       <div class="venue">— ${EVENT.venue} —<span>${EVENT.city}</span></div>
     </div>
     <div class="perf"></div>
