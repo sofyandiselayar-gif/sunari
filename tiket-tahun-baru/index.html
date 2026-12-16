@@ -46,6 +46,7 @@
     font-size: 33px; line-height: 1.12; letter-spacing: 1px; text-transform: uppercase; margin-top: 18px;
   }
   .venue { text-align: center; font-size: 10.5px; letter-spacing: 3px; text-transform: uppercase; margin-top: 10px; color: #6b6255; }
+  .venue span { display: block; font-size: 9px; letter-spacing: 4px; margin-top: 4px; opacity: .8; }
 
   /* ---------- perforasi ---------- */
   .perf { height: 0; position: relative; z-index: 2; }
@@ -113,7 +114,8 @@
 /* ================== DATA BOOKING (ganti di sini) ================== */
 const EVENT = {
   title: ['Malam', 'Tahun Baru', '2027'],
-  venue: 'Sunari',
+  venue: 'Sunari Beach Resort',
+  city: 'Selayar',
   day: '31', month: '12', year: '2026',
   time: '19.00 WIB – Selesai',
 };
@@ -155,17 +157,32 @@ function artSvg(theme, seed) {
     }
     return s + `</g><circle cx="${cx}" cy="${cy}" r="${rad*1.1}" fill="url(#glow-${theme})" opacity=".35"/>`;
   };
-  // siluet kota
-  let city = 'M0 300 L0 250 ', x = 0;
-  while (x < 316) { const w = 10 + r()*22, h = 228 + r()*40; city += `L${x.toFixed(0)} ${h.toFixed(0)} L${(x+w).toFixed(0)} ${h.toFixed(0)} `; x += w; }
-  city += 'L316 300 Z';
-  let windows = '';
-  for (let i = 0; i < 45; i++) windows += `<rect x="${(r()*310).toFixed(0)}" y="${(272+r()*24).toFixed(0)}" width="2" height="3" fill="${fw[0]}" opacity="${(r()*.6+.3).toFixed(2)}"/>`;
+  // pantai: laut, pantulan kembang api, pohon kelapa
+  let waves = '';
+  for (let i = 0; i < 26; i++) {
+    const y = 246 + r()*44, x = r()*300, w = 6 + r()*18;
+    waves += `<rect x="${x.toFixed(0)}" y="${y.toFixed(0)}" width="${w.toFixed(0)}" height="1" fill="#fff" opacity="${(r()*.18+.05).toFixed(2)}"/>`;
+  }
+  const reflect = (cx, col) => {
+    let s = '';
+    for (let i = 0; i < 9; i++) { const w = 26 - i*2.4 + r()*6; s += `<rect x="${(cx - w/2 + (r()-.5)*6).toFixed(1)}" y="${244 + i*5}" width="${w.toFixed(1)}" height="1.4" fill="${col}" opacity="${(.55 - i*.05).toFixed(2)}"/>`; }
+    return s;
+  };
+  const palm = (bx, tx, ty, flip) => {
+    const d = flip ? -1 : 1;
+    let s = `<path d="M${bx} 300 Q${bx + d*4} ${ty + 45} ${tx} ${ty}" stroke="#04040a" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+    [[-46,6],[-30,-14],[-6,-22],[22,-16],[42,2],[34,18],[-34,20]].forEach(([dx, dy]) => {
+      s += `<path d="M${tx} ${ty} Q${tx + dx*.5} ${ty + dy - 14} ${tx + dx} ${ty + dy + 12}" stroke="#04040a" stroke-width="4.5" fill="none" stroke-linecap="round"/>`;
+    });
+    return s;
+  };
+  const beach = `M0 300 L0 284 Q80 270 170 282 Q250 292 316 278 L316 300 Z`;
   return `<svg viewBox="0 0 316 300" xmlns="http://www.w3.org/2000/svg">
     <defs>
       <linearGradient id="sky-${theme}" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0" stop-color="${sky[0]}"/><stop offset=".65" stop-color="${sky[1]}"/><stop offset="1" stop-color="${sky[2]}"/>
       </linearGradient>
+      <linearGradient id="sea-${theme}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[1]}"/><stop offset="1" stop-color="#03030a"/></linearGradient>
       <radialGradient id="glow-${theme}"><stop offset="0" stop-color="${fw[2]}"/><stop offset="1" stop-color="${fw[2]}" stop-opacity="0"/></radialGradient>
     </defs>
     <rect width="316" height="300" fill="url(#sky-${theme})"/>
@@ -174,11 +191,16 @@ function artSvg(theme, seed) {
     ${burst(232, 62, 40, fw[1], 18)}
     ${burst(180, 150, 30, fw[2], 16)}
     ${burst(40, 175, 20, fw[1], 12)}
-    <path d="M78 245 Q74 170 78 120" stroke="${fw[0]}" stroke-width="1" fill="none" opacity=".4" stroke-dasharray="2 4"/>
-    <path d="M232 245 Q236 160 232 102" stroke="${fw[1]}" stroke-width="1" fill="none" opacity=".4" stroke-dasharray="2 4"/>
+    <path d="M78 240 Q74 170 78 120" stroke="${fw[0]}" stroke-width="1" fill="none" opacity=".4" stroke-dasharray="2 4"/>
+    <path d="M232 240 Q236 160 232 102" stroke="${fw[1]}" stroke-width="1" fill="none" opacity=".4" stroke-dasharray="2 4"/>
     <text x="158" y="212" text-anchor="middle" font-family="Poiret One, serif" font-size="54" fill="${fw[2]}" opacity=".95" letter-spacing="4">2027</text>
-    <path d="${city}" fill="#05050c"/>
-    ${windows}
+    <rect x="0" y="240" width="316" height="60" fill="url(#sea-${theme})"/>
+    <rect x="0" y="240" width="316" height="1" fill="${fw[2]}" opacity=".25"/>
+    ${reflect(78, fw[0])}${reflect(232, fw[1])}${reflect(180, fw[2])}
+    ${waves}
+    <path d="${beach}" fill="#06060d"/>
+    ${palm(22, 34, 196, false)}
+    ${palm(298, 282, 206, true)}
   </svg>`;
 }
 
@@ -194,7 +216,7 @@ BOOKINGS.forEach((b, i) => {
       <div class="art">${artSvg(b.theme, 7 + i * 31)}</div>
       <div class="date-row"><span>${EVENT.day}</span><span class="line"></span><span class="right">${EVENT.month}<small>${EVENT.year}</small></span></div>
       <h1>${EVENT.title.join('<br>')}</h1>
-      <div class="venue">— ${EVENT.venue} —</div>
+      <div class="venue">— ${EVENT.venue} —<span>${EVENT.city}</span></div>
     </div>
     <div class="perf"></div>
     <div class="stub">
