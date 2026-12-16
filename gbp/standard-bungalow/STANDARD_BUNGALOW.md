@@ -27,7 +27,7 @@ Enam foto Standard Bungalow. Versi berlabel memakai label cokelat Driftwood Deep
 - **Versi `booking-label/`** dibuat atas permintaan pemilik. Panduan Booking.com menyebut watermark dan ilustrasi "sebaiknya dihindari" (*best avoided*), jadi foto ini bisa saja ditolak moderasi atau diturunkan urutannya. Booking.com juga memotong foto di thumbnail, jadi label di tepi (misalnya AC di atas, Lantai kayu di bawah) bisa terpotong. Saran: pakai `booking/` untuk foto utama, lalu coba 1–2 foto `booking-label/` dan cek tampilannya di halaman properti. Bila ditolak, ganti dengan versi bersih.
 - Foto sumber diambil dengan lensa sudut lebar (garis tampak melengkung). Bila Booking.com menolak karena efek fisheye, ambil ulang foto dari sudut ruangan dengan lensa biasa.
 
-Sumber desain: `gbp/desain/standard.py`. Teks label (ID, EN), titik yang ditunjuk, posisi label, dan posisi potong diatur di daftar `S` (koordinat dalam % foto sumber). Label yang titiknya terpotong di suatu ukuran otomatis tidak ditampilkan. Jalankan ulang:
+Sumber desain: `gbp/desain/standard.py` (daftar `STANDARD_S`). Teks label (ID, EN), titik yang ditunjuk, posisi label, dan posisi potong diatur di daftar `S` (koordinat dalam % foto sumber). Label yang titiknya terpotong di suatu ukuran otomatis tidak ditampilkan. Jalankan ulang:
 `python3 gbp/desain/standard.py && node gbp/desain/render_standard.js`
 
 Isi hanya memuat fasilitas yang sudah dikonfirmasi di `ota/DESKRIPSI_OTA_GOOGLE.md` atau terlihat jelas di foto. Harga tidak dicantumkan. Tidak ada "lantai batu alam" (koreksi pemilik, lihat `CLAUDE.md`).
