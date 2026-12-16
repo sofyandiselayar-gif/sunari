@@ -2,7 +2,8 @@
 Run: python3 social/build_terimakasih_tiket.py && node social/render_terimakasih_tiket.js"""
 import pathlib
 H = pathlib.Path(__file__).parent
-html = '''<!doctype html><html><head><meta charset="utf-8">
+def page(eye, th, sub, ft):
+  return '''<!doctype html><html><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@200;300&family=Montserrat:wght@500;600&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -23,10 +24,12 @@ body{background:#000}
 .ft{position:absolute;left:0;right:0;top:1820px;text-align:center;font-weight:500;font-size:24px;letter-spacing:.28em;text-transform:uppercase;color:rgba(251,244,236,.85)}
 </style></head><body><div id="s">
 <div class="hd"><img src="../assets/logo-sunari-color-dark.png" alt="">
- <div class="eye"><i></i>Reservasi diterima<i></i></div>
- <div class="th">Terima kasih</div>
- <div class="sub">atas reservasinya, Jek &amp; Ikal</div></div>
+ <div class="eye"><i></i>'''+eye+'''<i></i></div>
+ <div class="th">'''+th+'''</div>
+ <div class="sub">'''+sub+'''</div></div>
 <div class="tk"><img src="story-terima-kasih/src/tiket-jek.png" alt=""><img src="story-terima-kasih/src/tiket-ikal.png" alt=""></div>
-<div class="ft">Sampai jumpa 31.12 · Pantai Sunari</div>
+<div class="ft">'''+ft+'''</div>
 </div></body></html>'''
-(H / "terimakasih_tiket.html").write_text(html); print("ok")
+(H / "terimakasih_tiket.html").write_text(page("Reservasi diterima","Terima kasih","atas reservasinya, Jek &amp; Ikal","Sampai jumpa 31.12 · Pantai Sunari"))
+(H / "terimakasih_tiket_en.html").write_text(page("Reservation confirmed","Thank you","for your reservation, Jek &amp; Ikal","See you on 31.12 · Sunari Beach"))
+print("ok")
