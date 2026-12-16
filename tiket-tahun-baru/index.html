@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>E-Ticket Malam Tahun Baru – Sunari</title>
+<title>E-Ticket Countdown by the Sea – Malam Tahun Baru 2027 – Sunari</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poiret+One&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -43,7 +43,18 @@
   .date-row .right small { position: absolute; right: 0; top: 30px; font-size: 11px; font-family: 'Montserrat'; letter-spacing: .5px; }
   h1 {
     font-family: 'Poiret One', serif; font-weight: 400; text-align: center;
-    font-size: 33px; line-height: 1.12; letter-spacing: 1px; text-transform: uppercase; margin-top: 18px;
+    font-size: 34px; line-height: 1.08; letter-spacing: 1.5px; text-transform: uppercase; margin-top: 8px;
+  }
+  .kicker {
+    display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 18px;
+    font-size: 10px; font-weight: 600; letter-spacing: 4px; text-transform: uppercase; color: #b0662a;
+  }
+  .kicker i { width: 22px; height: 1px; background: currentColor; }
+  .kicker i:first-child::before, .kicker i:last-child::after { content: ''; }
+  .year {
+    text-align: center; font-family: 'Poiret One', serif; font-size: 58px; line-height: 1; margin-top: 6px; letter-spacing: 4px;
+    background: linear-gradient(180deg, #f2b33d 0%, #e5733a 55%, #a8325a 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
   }
   .venue { text-align: center; font-size: 10.5px; letter-spacing: 3px; text-transform: uppercase; margin-top: 10px; color: #6b6255; }
   .venue span { display: block; font-size: 9px; letter-spacing: 4px; margin-top: 4px; opacity: .8; }
@@ -115,11 +126,13 @@
 <script>
 /* ================== DATA BOOKING (ganti di sini) ================== */
 const EVENT = {
-  title: ['Malam', 'Tahun Baru', '2027'],
+  kicker: 'Malam Tahun Baru',
+  title: ['Countdown', 'by the Sea'],
+  newYear: '2027',
   venue: 'Sunari Beach Resort',
   city: 'Selayar',
   day: '31', month: '12', year: '2026',
-  time: '19.00 WITA – Selesai',
+  time: '20.00 WITA – Selesai',
   whatsapp: '6282189033044', // 0821-8903-3044
 };
 const BOOKINGS = [
@@ -131,7 +144,7 @@ const SAMPLE = false; // ubah ke false untuk tiket asli
 /* ---------- QR code -> WhatsApp ---------- */
 function waLink(b) {
   const msg = [
-    'Halo Sunari Beach Resort, berikut detail tiket Malam Tahun Baru saya:',
+    'Halo Sunari Beach Resort, berikut detail tiket ' + EVENT.title.join(' ') + ' (' + EVENT.kicker + ' ' + EVENT.newYear + ') saya:',
     '',
     'Kode Booking: ' + b.code,
     'Nama: ' + b.name,
@@ -174,7 +187,9 @@ BOOKINGS.forEach((b, i) => {
     <div class="top">
       <div class="art"><img src="${PHOTOS[i % PHOTOS.length][0]}" style="object-position:${PHOTOS[i % PHOTOS.length][1]}" alt="Sunset di Sunari Beach Resort"></div>
       <div class="date-row"><span>${EVENT.day}</span><span class="line"></span><span class="right">${EVENT.month}<small>${EVENT.year}</small></span></div>
+      <div class="kicker"><i></i>${EVENT.kicker}<i></i></div>
       <h1>${EVENT.title.join('<br>')}</h1>
+      <div class="year">${EVENT.newYear}</div>
       <div class="venue">— ${EVENT.venue} —<span>${EVENT.city}</span></div>
     </div>
     <div class="perf"></div>
