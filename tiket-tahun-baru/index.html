@@ -71,7 +71,6 @@
   }
   .stub-head { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; letter-spacing: 2px; }
   .stub-head .dot { width: 11px; height: 11px; border-radius: 50%; background: var(--accent-ink); }
-  .stub-head .type { margin-left: auto; font-size: 10px; border: 1.5px solid var(--accent-ink); border-radius: 20px; padding: 3px 9px; }
   .stub-body { display: flex; gap: 14px; margin-top: 14px; align-items: stretch; }
   .details { flex: 1; font-size: 10px; line-height: 1.35; }
   .details dl { display: grid; grid-template-columns: auto 1fr; column-gap: 8px; row-gap: 4px; }
@@ -120,8 +119,8 @@ const EVENT = {
   time: '19.00 WIB – Selesai',
 };
 const BOOKINGS = [
-  { code: 'SNR-NYE-0001', name: 'Nama Pemesan', type: 'VIP', pax: 4, table: 'Meja A-07', payment: 'Lunas', theme: 'gold' },
-  { code: 'SNR-NYE-0002', name: 'Nama Pemesan', type: 'Regular', pax: 2, table: 'Area Umum', payment: 'Lunas', theme: 'blue' },
+  { code: 'SNR-NYE-0001', name: 'Nama Pemesan', pax: 4, table: 'Meja A-07', payment: 'Lunas', theme: 'gold' },
+  { code: 'SNR-NYE-0002', name: 'Nama Pemesan', pax: 2, table: 'Area Umum', payment: 'Lunas', theme: 'blue' },
 ];
 const SAMPLE = true; // ubah ke false untuk tiket asli
 /* ================================================================== */
@@ -220,7 +219,7 @@ BOOKINGS.forEach((b, i) => {
     </div>
     <div class="perf"></div>
     <div class="stub">
-      <div class="stub-head"><span class="dot"></span>TICKET<span class="type">${b.type.toUpperCase()}</span></div>
+      <div class="stub-head"><span class="dot"></span>TICKET</div>
       <div class="stub-body">
         <div class="details">
           <dl>
