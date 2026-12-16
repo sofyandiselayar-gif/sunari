@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E-Ticket Malam Tahun Baru – Sunari</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poiret+One&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#16130f; --paper:#fbf8f2; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh; background: #121212; color: var(--ink);
+    font-family: 'Montserrat', system-ui, sans-serif;
+    display: flex; flex-wrap: wrap; gap: 40px; justify-content: center; align-items: flex-start;
+    padding: 48px 20px;
+  }
+  .ticket {
+    --accent: #e3b862; --accent-ink: #2a2110;
+    width: 340px; position: relative; filter: drop-shadow(0 18px 40px rgba(0,0,0,.45));
+  }
+  .ticket.blue { --accent: #7e9ccb; --accent-ink: #101a2a; }
+
+  /* ---------- bagian atas ---------- */
+  .top {
+    background: var(--paper); border-radius: 22px 22px 0 0; padding: 12px 12px 22px;
+    -webkit-mask: radial-gradient(circle 15px at 0 100%, transparent 14.5px, #000 15px) left,
+                  radial-gradient(circle 15px at 100% 100%, transparent 14.5px, #000 15px) right;
+    -webkit-mask-size: 51% 100%; -webkit-mask-repeat: no-repeat;
+            mask: radial-gradient(circle 15px at 0 100%, transparent 14.5px, #000 15px) left,
+                  radial-gradient(circle 15px at 100% 100%, transparent 14.5px, #000 15px) right;
+            mask-size: 51% 100%; mask-repeat: no-repeat;
+  }
+  .art { border-radius: 18px; overflow: hidden; aspect-ratio: 316 / 300; display: block; }
+  .art svg { width: 100%; height: 100%; display: block; }
+  .date-row {
+    display: flex; align-items: center; gap: 12px; margin: 18px 4px 6px;
+    font-family: 'Poiret One', serif; font-size: 30px; line-height: 1;
+  }
+  .date-row .line { flex: 1; height: 2px; background: var(--ink); }
+  .date-row .right { text-align: right; position: relative; }
+  .date-row .right small { position: absolute; right: 0; top: 30px; font-size: 11px; font-family: 'Montserrat'; letter-spacing: .5px; }
+  h1 {
+    font-family: 'Poiret One', serif; font-weight: 400; text-align: center;
+    font-size: 33px; line-height: 1.12; letter-spacing: 1px; text-transform: uppercase; margin-top: 18px;
+  }
+  .venue { text-align: center; font-size: 10.5px; letter-spacing: 3px; text-transform: uppercase; margin-top: 10px; color: #6b6255; }
+
+  /* ---------- perforasi ---------- */
+  .perf { height: 0; position: relative; z-index: 2; }
+  .perf::before {
+    content: ''; position: absolute; left: 18px; right: 18px; top: -1px; height: 2px;
+    background-image: radial-gradient(circle, #16130f 1px, transparent 1.3px); background-size: 6px 2px;
+  }
+
+  /* ---------- stub bawah ---------- */
+  .stub {
+    background: var(--accent); color: var(--accent-ink); padding: 18px 18px 30px; position: relative;
+    -webkit-mask: radial-gradient(circle 15px at 0 0, transparent 14.5px, #000 15px) left,
+                  radial-gradient(circle 15px at 100% 0, transparent 14.5px, #000 15px) right;
+    -webkit-mask-size: 51% 100%; -webkit-mask-repeat: no-repeat;
+            mask: radial-gradient(circle 15px at 0 0, transparent 14.5px, #000 15px) left,
+                  radial-gradient(circle 15px at 100% 0, transparent 14.5px, #000 15px) right;
+            mask-size: 51% 100%; mask-repeat: no-repeat;
+  }
+  .scallop {
+    height: 14px; margin-top: -1px;
+    background: radial-gradient(circle at 50% 100%, transparent 7px, var(--accent) 7.5px) 0 0 / 22px 14px repeat-x;
+  }
+  .stub-head { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; letter-spacing: 2px; }
+  .stub-head .dot { width: 11px; height: 11px; border-radius: 50%; background: var(--accent-ink); }
+  .stub-head .type { margin-left: auto; font-size: 10px; border: 1.5px solid var(--accent-ink); border-radius: 20px; padding: 3px 9px; }
+  .stub-body { display: flex; gap: 14px; margin-top: 14px; align-items: stretch; }
+  .details { flex: 1; font-size: 10px; line-height: 1.35; }
+  .details dl { display: grid; grid-template-columns: auto 1fr; column-gap: 8px; row-gap: 4px; }
+  .details dt { text-transform: uppercase; letter-spacing: .6px; opacity: .75; }
+  .details dd { font-weight: 600; }
+  .pax {
+    margin-top: 10px; display: inline-flex; align-items: baseline; gap: 6px;
+    background: var(--accent-ink); color: var(--accent); border-radius: 8px; padding: 5px 10px;
+  }
+  .pax b { font-size: 20px; font-family: 'Poiret One', serif; }
+  .pax span { font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase; font-weight: 600; }
+  .details-side { display: flex; flex-direction: column; justify-content: flex-end; }
+  .barcode { margin-top: 14px; display: flex; flex-direction: column; align-items: center; }
+  .barcode .bc-wrap { width: 100%; }
+  .barcode svg { width: 100%; height: 62px; display: block; }
+  .barcode .code { font-size: 9px; letter-spacing: 1.5px; margin-top: 5px; font-weight: 600; }
+  .note { font-size: 8.5px; margin-top: 12px; opacity: .8; line-height: 1.4; }
+  .sample-tag {
+    position: absolute; top: 22px; right: 22px; z-index: 3; background: rgba(0,0,0,.55); color: #fff;
+    font-size: 9px; letter-spacing: 2px; padding: 4px 8px; border-radius: 4px; font-weight: 600;
+  }
+  .toolbar { width: 100%; display: flex; justify-content: center; }
+  .toolbar button {
+    background: #e3b862; border: 0; color: #2a2110; font: 600 13px Montserrat, sans-serif;
+    padding: 10px 22px; border-radius: 30px; cursor: pointer;
+  }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .toolbar, .sample-tag { display: none; }
+    .ticket { filter: none; break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<div id="tickets" style="display:contents"></div>
+<div class="toolbar"><button onclick="window.print()">Simpan / Cetak sebagai PDF</button></div>
+
+<script>
+/* ================== DATA BOOKING (ganti di sini) ================== */
+const EVENT = {
+  title: ['Malam', 'Tahun Baru', '2027'],
+  venue: 'Sunari',
+  day: '31', month: '12', year: '2026',
+  time: '19.00 WIB – Selesai',
+};
+const BOOKINGS = [
+  { code: 'SNR-NYE-0001', name: 'Nama Pemesan', type: 'VIP', pax: 4, table: 'Meja A-07', payment: 'Lunas', theme: 'gold' },
+  { code: 'SNR-NYE-0002', name: 'Nama Pemesan', type: 'Regular', pax: 2, table: 'Area Umum', payment: 'Lunas', theme: 'blue' },
+];
+const SAMPLE = true; // ubah ke false untuk tiket asli
+/* ================================================================== */
+
+/* ---------- Code 128 (set B) ---------- */
+const C128 = ['212222','222122','222221','121223','121322','131222','122213','122312','132212','221213','221312','231212','112232','122132','122231','113222','123122','123221','223211','221132','221231','213212','223112','312131','311222','321122','321221','312212','322112','322211','212123','212321','232121','111323','131123','131321','112313','132113','132311','211313','231113','231311','112133','112331','132131','113123','113321','133121','313121','211331','231131','213113','213311','213131','311123','311321','331121','312113','312311','332111','314111','221411','431111','111224','111422','121124','121421','141122','141221','112214','112412','122114','122411','142112','142211','241211','221114','413111','241112','134111','111242','121142','121241','114212','124112','124211','411212','421112','421211','212141','214121','412121','111143','111341','131141','114113','114311','411113','411311','113141','114131','311141','411131','211412','211214','211232','2331112'];
+function code128svg(text, color) {
+  const vals = [104, ...[...text].map(c => c.charCodeAt(0) - 32)];
+  let sum = 104; vals.slice(1).forEach((v, i) => sum += v * (i + 1));
+  vals.push(sum % 103, 106);
+  const widths = vals.map(v => C128[v]).join('');
+  const total = [...widths].reduce((a, b) => a + +b, 0) + 20; // + quiet zone 10 tiap sisi
+  let x = 10, rects = '';
+  [...widths].forEach((w, i) => { if (i % 2 === 0) rects += `<rect x="${x}" y="0" width="${w}" height="60"/>`; x += +w; });
+  return `<svg viewBox="0 0 ${total} 60" preserveAspectRatio="none" role="img" aria-label="Barcode ${text}"><g fill="${color}">${rects}</g></svg>`;
+}
+
+/* ---------- ilustrasi malam tahun baru ---------- */
+function rand(seed) { return () => (seed = (seed * 9301 + 49297) % 233280) / 233280; }
+function artSvg(theme, seed) {
+  const r = rand(seed);
+  const gold = theme === 'gold';
+  const sky = gold ? ['#0b0a1f', '#2b1a3d', '#6b3b4a'] : ['#050b1f', '#12275a', '#3a5c9a'];
+  const fw = gold ? ['#ffd57a', '#ff8fa3', '#fff1c9'] : ['#9fd3ff', '#ffe08a', '#d7c4ff'];
+  let stars = '';
+  for (let i = 0; i < 70; i++) stars += `<circle cx="${(r()*316).toFixed(1)}" cy="${(r()*190).toFixed(1)}" r="${(r()*1.2+.3).toFixed(2)}" fill="#fff" opacity="${(r()*.7+.3).toFixed(2)}"/>`;
+  const burst = (cx, cy, rad, col, n) => {
+    let s = `<g stroke="${col}" stroke-linecap="round">`;
+    for (let i = 0; i < n; i++) {
+      const a = i / n * Math.PI * 2, r1 = rad * .25, r2 = rad * (.8 + r() * .25);
+      s += `<line x1="${(cx+Math.cos(a)*r1).toFixed(1)}" y1="${(cy+Math.sin(a)*r1).toFixed(1)}" x2="${(cx+Math.cos(a)*r2).toFixed(1)}" y2="${(cy+Math.sin(a)*r2).toFixed(1)}" stroke-width="1.6" opacity=".9"/>`;
+      s += `<circle cx="${(cx+Math.cos(a)*(r2+5)).toFixed(1)}" cy="${(cy+Math.sin(a)*(r2+5)).toFixed(1)}" r="1.6" fill="${col}" stroke="none"/>`;
+    }
+    return s + `</g><circle cx="${cx}" cy="${cy}" r="${rad*1.1}" fill="url(#glow-${theme})" opacity=".35"/>`;
+  };
+  // siluet kota
+  let city = 'M0 300 L0 250 ', x = 0;
+  while (x < 316) { const w = 10 + r()*22, h = 228 + r()*40; city += `L${x.toFixed(0)} ${h.toFixed(0)} L${(x+w).toFixed(0)} ${h.toFixed(0)} `; x += w; }
+  city += 'L316 300 Z';
+  let windows = '';
+  for (let i = 0; i < 45; i++) windows += `<rect x="${(r()*310).toFixed(0)}" y="${(272+r()*24).toFixed(0)}" width="2" height="3" fill="${fw[0]}" opacity="${(r()*.6+.3).toFixed(2)}"/>`;
+  return `<svg viewBox="0 0 316 300" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="sky-${theme}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="${sky[0]}"/><stop offset=".65" stop-color="${sky[1]}"/><stop offset="1" stop-color="${sky[2]}"/>
+      </linearGradient>
+      <radialGradient id="glow-${theme}"><stop offset="0" stop-color="${fw[2]}"/><stop offset="1" stop-color="${fw[2]}" stop-opacity="0"/></radialGradient>
+    </defs>
+    <rect width="316" height="300" fill="url(#sky-${theme})"/>
+    ${stars}
+    ${burst(78, 78, 48, fw[0], 22)}
+    ${burst(232, 62, 40, fw[1], 18)}
+    ${burst(180, 150, 30, fw[2], 16)}
+    ${burst(40, 175, 20, fw[1], 12)}
+    <path d="M78 245 Q74 170 78 120" stroke="${fw[0]}" stroke-width="1" fill="none" opacity=".4" stroke-dasharray="2 4"/>
+    <path d="M232 245 Q236 160 232 102" stroke="${fw[1]}" stroke-width="1" fill="none" opacity=".4" stroke-dasharray="2 4"/>
+    <text x="158" y="212" text-anchor="middle" font-family="Poiret One, serif" font-size="54" fill="${fw[2]}" opacity=".95" letter-spacing="4">2027</text>
+    <path d="${city}" fill="#05050c"/>
+    ${windows}
+  </svg>`;
+}
+
+/* ---------- render ---------- */
+const wrap = document.getElementById('tickets');
+BOOKINGS.forEach((b, i) => {
+  const t = document.createElement('article');
+  t.className = 'ticket' + (b.theme === 'blue' ? ' blue' : '');
+  const ink = b.theme === 'blue' ? '#101a2a' : '#2a2110';
+  t.innerHTML = `
+    ${SAMPLE ? '<div class="sample-tag">CONTOH</div>' : ''}
+    <div class="top">
+      <div class="art">${artSvg(b.theme, 7 + i * 31)}</div>
+      <div class="date-row"><span>${EVENT.day}</span><span class="line"></span><span class="right">${EVENT.month}<small>${EVENT.year}</small></span></div>
+      <h1>${EVENT.title.join('<br>')}</h1>
+      <div class="venue">— ${EVENT.venue} —</div>
+    </div>
+    <div class="perf"></div>
+    <div class="stub">
+      <div class="stub-head"><span class="dot"></span>TICKET<span class="type">${b.type.toUpperCase()}</span></div>
+      <div class="stub-body">
+        <div class="details">
+          <dl>
+            <dt>Nama</dt><dd>${b.name}</dd>
+            <dt>Waktu</dt><dd>${EVENT.time}</dd>
+            <dt>Tempat</dt><dd>${b.table}</dd>
+            <dt>Status</dt><dd>${b.payment}</dd>
+          </dl>
+        </div>
+        <div class="details-side"><div class="pax"><b>${b.pax}</b><span>Peserta</span></div></div>
+      </div>
+      <div class="barcode">
+        <div class="bc-wrap">${code128svg(b.code, ink)}</div>
+        <div class="code">${b.code}</div>
+      </div>
+      <p class="note">Tunjukkan barcode ini di pintu masuk. Satu tiket berlaku untuk ${b.pax} orang sesuai bookingan.</p>
+    </div>
+    <div class="scallop"></div>`;
+  wrap.appendChild(t);
+});
+</script>
+</body>
+</html>
