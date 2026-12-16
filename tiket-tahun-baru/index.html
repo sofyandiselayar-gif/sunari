@@ -132,9 +132,17 @@ const EVENT = {
   time: '20.00 WITA – Selesai',
   whatsapp: '6282189033044', // 0821-8903-3044
 };
+// Tambahkan reservasi baru di BAWAH, sesuai urutan masuk.
+// Kode booking (SNR-NYE-0001, 0002, ...), warna, dan foto dibuat otomatis berurutan.
+// Kosongkan payment ('') bila status pembayaran belum diketahui.
 const BOOKINGS = [
-  { code: 'SNR-NYE-0001', name: 'Jek', pax: 2, payment: 'DP 50%', theme: 'gold' },
-];
+  { name: 'Jek',  pax: 2, payment: 'DP 50%' },
+  { name: 'Ikal', pax: 4, payment: '' },
+].map((b, i) => ({
+  ...b,
+  code: 'SNR-NYE-' + String(i + 1).padStart(4, '0'),
+  theme: i % 2 === 0 ? 'gold' : 'blue',
+}));
 const SAMPLE = false; // ubah ke false untuk tiket asli
 /* ================================================================== */
 
@@ -148,8 +156,8 @@ function waLink(b) {
     'Jumlah Peserta: ' + b.pax + ' orang',
     'Tanggal: ' + EVENT.day + '/' + EVENT.month + '/' + EVENT.year + ', ' + EVENT.time,
     'Tempat: ' + EVENT.venue + ', ' + EVENT.city,
-    'Status: ' + b.payment,
-  ].join('\n');
+    b.payment ? 'Status: ' + b.payment : null,
+  ].filter(x => x !== null).join('\n');
   return 'https://wa.me/' + EVENT.whatsapp + '?text=' + encodeURIComponent(msg);
 }
 function qrSvg(text, color) {
@@ -198,7 +206,7 @@ BOOKINGS.forEach((b, i) => {
             <dt>Nama</dt><dd>${b.name}</dd>
             <dt>Waktu</dt><dd>${EVENT.time}</dd>
             <dt>Tempat</dt><dd>${EVENT.venue},<br>${EVENT.city}</dd>
-            <dt>Status</dt><dd>${b.payment}</dd>
+            ${b.payment ? `<dt>Status</dt><dd>${b.payment}</dd>` : ''}
           </dl>
         </div>
         <div class="details-side"><div class="pax"><b>${b.pax}</b><span>Peserta</span></div></div>
