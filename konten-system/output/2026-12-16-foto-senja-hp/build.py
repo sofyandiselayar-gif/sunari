@@ -1,7 +1,7 @@
 """Carousel feed 8 slide "Cara Memotret Senja Pakai HP" (IDE-022, Tips & senja), 1080x1350.
 Susunan sistem/formula-carousel.md: Hook → Problem → 5 trik (Value/Example) → CTA.
 Fakta: data/fakta.md (30 menit sebelum terbenam, jam Desember, afterglow ±20 menit); jam foto dari KATALOG_FOTO.md.
-Trik memotret = pengetahuan umum fotografi HP, tanpa klaim fasilitas. Ilustrasi sketsa: scripts/ilustrasi.py.
+Trik memotret = pengetahuan umum fotografi HP, tanpa klaim fasilitas. Ilustrasi tinta kuas: scripts/ilustrasi.py.
 Jalankan dari konten-system/:
   python3 output/2026-12-16-foto-senja-hp/build.py
   python3 scripts/render_hq.py output/2026-12-16-foto-senja-hp/carousel.html output/2026-12-16-foto-senja-hp/ig --ukuran 1080x1350
@@ -12,10 +12,9 @@ H = pathlib.Path(__file__).resolve().parent
 KS = H.parents[1]
 ROOT = KS.parent
 sys.path.insert(0, str(KS / "scripts"))
-import warna, ilustrasi  # ilustrasi sketsa pensil (scripts/ilustrasi.py)
-KERTAS = ('<svg style="position:absolute;inset:0" width="1080" height="1350"><filter id="kt"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="3" seed="2"/>'
-          '<feColorMatrix values="0 0 0 0 .35  0 0 0 0 .25  0 0 0 0 .18  0 0 0 .22 0"/></filter><rect width="1080" height="1350" filter="url(#kt)"/></svg>')
-PEACH = "background:#F3CDAA"
+import warna, ilustrasi  # ilustrasi tinta kuas (scripts/ilustrasi.py, claude-drawing-skill)
+KERTAS = ilustrasi.kertas(1080, 1350)  # kertas putih bertekstur (gaya tinta kuas)
+PEACH = ilustrasi.LATAR
 
 ED = H / "edit"; ED.mkdir(exist_ok=True)
 A = ROOT / "assets/photos"
@@ -72,8 +71,9 @@ S.append(f"""<div class="s" style="{PEACH}">{KERTAS}
 {foot(2)}</div>""")
 
 
-def trik(i, no, judul, isi, panel):
-    return f"""<div class="s">
+def trik(i, no, judul, isi, panel, kertas=False):
+    latar = f' style="{PEACH}">{KERTAS}' if kertas else ">"
+    return f"""<div class="s"{latar}
 {panel}
 <div style="position:absolute;left:64px;top:740px"><span class="badge">{no}</span></div>
 <div style="position:absolute;left:64px;right:64px;top:850px">
@@ -92,8 +92,7 @@ S.append(trik(3, 1, "Datang <i>lebih awal</i>",
               img(foto(A / "senja/39-kayak-single-samping-1753.jpg", 1080, 780, .5, .55), 0, 0, 1080, 780) + label("Pukul 17.53")))
 S.append(trik(4, 2, "Ketuk langit, <i>turunkan terang</i>",
               "Ketuk dekat matahari, lalu geser ikon matahari ke bawah. Warna lebih pekat.",
-              f'<div style="position:absolute;left:0;top:0;width:1080px;height:780px;overflow:hidden;{PEACH}">{KERTAS}'
-              f'<div style="position:absolute;left:270px;top:40px">{ilustrasi.layar_hp_eksposur(540)}</div></div>'))
+              f'<div style="position:absolute;left:270px;top:40px">{ilustrasi.layar_hp_eksposur(540)}</div>', kertas=True))
 S.append(trik(5, 3, "Biarkan <i>jadi siluet</i>",
               "Taruh orang, kayak, atau pohon di depan matahari. Biarkan gelap.",
               img(foto(A / "senja/40-kayak-single-belakang-a-1753.jpg", 1080, 780, .5, .62), 0, 0, 1080, 780)))

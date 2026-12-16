@@ -1,5 +1,5 @@
 """Story 6 frame "Cara Memotret Senja Pakai HP" (IDE-022), 1080x1920, pendamping carousel output/2026-12-16-foto-senja-hp.
-Ilustrasi sketsa pensil (scripts/ilustrasi.py). WhatsApp di setiap frame (aturan 18). Teks di zona aman (y ≥ 270; ±250 px bawah kosong).
+Ilustrasi tinta kuas (scripts/ilustrasi.py, claude-drawing-skill). WhatsApp di setiap frame (aturan 18). Teks di zona aman (y ≥ 270; ±250 px bawah kosong).
 Jalankan dari konten-system/:
   python3 output/2026-12-16-foto-senja-hp-story/build.py
   python3 scripts/render_hq.py output/2026-12-16-foto-senja-hp-story/story.html output/2026-12-16-foto-senja-hp-story/ig --ukuran 1080x1920
@@ -24,9 +24,8 @@ def latar(rel, fx=.5, fy=.5):
 
 WA = "0821-8903-3044"
 WA_SVG = '<svg viewBox="0 0 32 32" fill="#fff"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7a.6.6 0 0 0 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.1-.3-.2-.6-.3z"/></svg>'
-KERTAS = ('<svg style="position:absolute;inset:0" width="1080" height="1920"><filter id="kt"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="3" seed="2"/>'
-          '<feColorMatrix values="0 0 0 0 .35  0 0 0 0 .25  0 0 0 0 .18  0 0 0 .22 0"/></filter><rect width="1080" height="1920" filter="url(#kt)"/></svg>')
-PEACH = "background:#F3CDAA"
+KERTAS = ilustrasi.kertas(1080, 1920)  # kertas putih bertekstur (gaya tinta kuas)
+PEACH = ilustrasi.LATAR
 
 
 def wa(top):
@@ -78,9 +77,8 @@ F.append(f"""<div class="s" style="{PEACH}">{KERTAS}
 {wa(1560)}</div>""")
 
 # 3 TRIK 1–2
-F.append(f"""<div class="s">
-<div style="position:absolute;left:0;top:0;width:1080px;height:780px;overflow:hidden;{PEACH}">{KERTAS}
- <div style="position:absolute;left:285px;top:50px">{ilustrasi.layar_hp_eksposur(510)}</div></div>
+F.append(f"""<div class="s" style="{PEACH}">{KERTAS}
+<div style="position:absolute;left:320px;top:270px">{ilustrasi.layar_hp_eksposur(440)}</div>
 <div style="position:absolute;left:72px;right:72px;top:830px">
  <div class="kicker" style="margin-bottom:30px">Trik 1 &amp; 2</div>
  {poin(1, "Datang <i>lebih awal</i>", "30 menit sebelum terbenam. Desember: ±18.00–18.15.")}

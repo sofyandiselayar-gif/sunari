@@ -1,6 +1,6 @@
 # Story "Cara Memotret Senja Pakai HP" (6 frame, 1080x1920)
 Pendamping carousel output/2026-12-16-foto-senja-hp (IDE-022). WhatsApp 0821-8903-3044 di setiap frame (aturan 18).
-Frame 2 dan 3 memakai ilustrasi sketsa pensil (scripts/ilustrasi.py).
+Frame 2 dan 3 memakai lukisan tinta kuas (scripts/ilustrasi.py).
 
 | Frame | Isi | Stiker IG (tambahkan di aplikasi) |
 |---|---|---|

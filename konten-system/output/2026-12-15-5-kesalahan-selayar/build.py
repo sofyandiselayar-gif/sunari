@@ -14,9 +14,8 @@ sys.path.insert(0, str(KS / "scripts"))
 import warna
 import ilustrasi
 
-KERTAS = ('<svg style="position:absolute;inset:0" width="1080" height="1350"><filter id="kt"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="3" seed="2"/>'
-          '<feColorMatrix values="0 0 0 0 .35  0 0 0 0 .25  0 0 0 0 .18  0 0 0 .22 0"/></filter><rect width="1080" height="1350" filter="url(#kt)"/></svg>')
-PEACH = "background:#F3CDAA"
+KERTAS = ilustrasi.kertas(1080, 1350)  # kertas putih bertekstur (gaya tinta kuas)
+PEACH = ilustrasi.LATAR
 
 ED = H / "edit"; ED.mkdir(exist_ok=True)
 A = ROOT / "assets/photos"
@@ -62,7 +61,7 @@ S.append(f"""<div class="s" style="background:transparent">{latar("../assets/pho
  <div class="judul" style="color:#FDB15D;font-size:104px;font-style:italic;margin-top:4px">5 hal ini</div></div>
 {foot(1, True)}</div>""")
 
-# 02 PROBLEM (kertas peach + ilustrasi sketsa)
+# 02 PROBLEM (kertas bertekstur + ilustrasi tinta kuas)
 masalah = ["Lama menunggu di bandara", "Senja terlewat beberapa menit", "Kaki tergores saat air surut"]
 lm = "".join(f'<div class="li" style="padding:22px 0;border-color:rgba(90,62,49,.22)"><div class="dot"></div><div class="isi" style="font-size:36px">{m}</div></div>' for m in masalah)
 S.append(f"""<div class="s" style="{PEACH}">{KERTAS}

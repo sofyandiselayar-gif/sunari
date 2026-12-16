@@ -1,5 +1,5 @@
 # Story "Hari Pertama di Selayar" (6 frame, 1080x1920)
-Pendamping carousel output/2026-12-15-hari-pertama-selayar (IDE-017). Frame 02 memakai ilustrasi sketsa pensil (scripts/ilustrasi.py). WhatsApp 0821-8903-3044 ada di setiap frame (aturan 18).
+Pendamping carousel output/2026-12-15-hari-pertama-selayar (IDE-017). Frame 02 memakai lukisan tinta kuas (scripts/ilustrasi.py). WhatsApp 0821-8903-3044 ada di setiap frame (aturan 18).
 
 | Frame | Isi | Stiker IG (tambahkan di aplikasi) |
 |---|---|---|

@@ -10,10 +10,9 @@ H = pathlib.Path(__file__).resolve().parent
 KS = H.parents[1]
 ROOT = KS.parent
 sys.path.insert(0, str(KS / "scripts"))
-import warna, ilustrasi  # ilustrasi sketsa pensil (scripts/ilustrasi.py)
-KERTAS = ('<svg style="position:absolute;inset:0" width="1080" height="1920"><filter id="kt"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="3" seed="2"/>'
-          '<feColorMatrix values="0 0 0 0 .35  0 0 0 0 .25  0 0 0 0 .18  0 0 0 .22 0"/></filter><rect width="1080" height="1920" filter="url(#kt)"/></svg>')
-PEACH = "background:#F3CDAA"
+import warna, ilustrasi  # ilustrasi tinta kuas (scripts/ilustrasi.py, claude-drawing-skill)
+KERTAS = ilustrasi.kertas(1080, 1920)  # kertas putih bertekstur (gaya tinta kuas)
+PEACH = ilustrasi.LATAR
 
 ED = H / "edit"; ED.mkdir(exist_ok=True)
 A = ROOT / "assets/photos"
@@ -59,7 +58,7 @@ F.append(f'''<div class="s" style="background:transparent">{latar("../assets/pho
 {wa(1590)}
 </div>''')
 
-# 2 PROBLEM + POLLING (kertas peach + ilustrasi; polling di ruang y ±720–960)
+# 2 PROBLEM + POLLING (kertas bertekstur + ilustrasi tinta kuas; polling di ruang y ±720–960)
 F.append(f'''<div class="s" style="{PEACH}">{KERTAS}
 <div style="position:absolute;left:72px;right:72px;top:290px">
  <div class="kicker">Jujur saja</div>

@@ -1,0 +1,2 @@
+Disalin dari https://github.com/cloveric/claude-drawing-skill (lib/core.py, lib/inkpaint.py, LICENSE MIT). Commit:
+6af36dc717b63d6ddafb54d2eaa120cacd99ab4d Sun Nov 8 19:53:38 2026 +0800

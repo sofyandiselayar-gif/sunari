@@ -1,214 +1,343 @@
-"""Ilustrasi sketsa pensil (garis tangan hitam di kertas peach, satu aksen matahari oranye) untuk slide tanpa foto.
-Digambar sendiri sebagai SVG; gaya mengikuti contoh dari pemilik akun (bukan salinan gambar itu)."""
-import random
+"""Ilustrasi lukisan tinta kuas (gaya tinta dari claude-drawing-skill) untuk slide tanpa foto.
 
-TINTA = "#2E2622"
-OREN = "#EE6A3C"
-LAUT = "#B9AEA3"
+Digambar dengan kode, goresan demi goresan, memakai scripts/claude_drawing/inkpaint.py
+(kuas berbulu dengan goresan kering, matahari merah bertekstur, kertas berserat).
+Acuan gaya dari pemilik akun (2026-12-16): tinta hitam minimalis, satu matahari merah,
+burung goresan V, garis pantai mengalir, banyak ruang kosong. Gambar acuan TIDAK disalin.
+Motif Selayar: pulau di seberang, nyiur, perahu bercadik.
 
-DEFS = f'''<defs>
-<filter id="pensil" x="-5%" y="-5%" width="110%" height="110%">
- <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="n"/>
- <feDisplacementMap in="SourceGraphic" in2="n" scale="3.2"/></filter>
-<filter id="butir" x="0" y="0" width="100%" height="100%">
- <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="8" result="t"/>
- <feColorMatrix in="t" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.1 1.05" result="a"/>
- <feComposite in="SourceGraphic" in2="a" operator="in"/></filter>
-</defs>'''
+Setiap fungsi adegan menggambar PNG transparan 2x (tinta saja) ke output/_ilustrasi/
+dan mengembalikan tag <img> selebar `tampil_w` px. Latar slide: LATAR + kertas(w, h)
+(JPEG kertas 2x buatan Painting.paper()). PNG di-cache; hapus file di output/_ilustrasi untuk menggambar ulang.
+"""
+import math
+import pathlib
+import sys
 
+import numpy as np
+from PIL import Image
 
-def _garis(d, w=2.4, op=.9, ganda=True):
-    """Satu goresan + goresan kedua sedikit bergeser (kesan pensil)."""
-    s = f'<path d="{d}" fill="none" stroke="{TINTA}" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round" opacity="{op}"/>'
-    if ganda:
-        s += f'<path d="{d}" transform="translate(1.6 1.1)" fill="none" stroke="{TINTA}" stroke-width="{w * .55}" stroke-linecap="round" opacity="{op * .45}"/>'
-    return s
+KS = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(KS / "scripts" / "claude_drawing"))
+from inkpaint import Painting, INK, VERMILION  # noqa: E402
+from core import spline, polygon_mask, blur, noise2d  # noqa: E402
 
-
-def _rambut(cx, cy, rx, ry, n=80, seed=3):
-    """Helai rambut dari ubun-ubun mengalir ke bawah (kepala dilihat dari belakang)."""
-    r = random.Random(seed)
-    out = []
-    for _ in range(n):
-        t = r.uniform(-1, 1)
-        x0, y0 = cx + t * rx * .35 + r.uniform(-4, 4), cy - ry * .8 + r.uniform(0, 10)
-        x1 = cx + t * rx * (1.0 + r.uniform(0, .18))
-        y1 = cy + ry * r.uniform(.35, .85)
-        kx, ky = cx + t * rx * 1.15, cy - ry * .2
-        out.append(f"M{x0:.1f} {y0:.1f} Q{kx:.1f} {ky:.1f} {x1:.1f} {y1:.1f}")
-    return f'<path d="{" ".join(out)}" fill="none" stroke="{TINTA}" stroke-width="1.5" stroke-linecap="round" opacity=".8"/>'
+CACHE = KS / "output" / "_ilustrasi"
+SUPER = 2                                  # digambar 2x, ditampilkan 1x
+KERTAS_RGB = (236, 233, 226)
+KERTAS_WARNA = "#ECE9E2"
+LATAR = f"background:{KERTAS_WARNA}"
+VERSI = "v1"                               # ganti untuk memaksa gambar ulang semua
 
 
-def _laut(x0, x1, y0, y1):
-    ombak = "".join(_garis(f"M{a} {b} q{(c - a) / 2} -6 {c - a} 0", 2.6 if k == 0 else 2, .8, False)
-                    for k, (a, b, c) in enumerate([(x0 + 40, y0 + 52, x0 + 300), (x0 + 30, y0 + 84, x0 + 230),
-                                                   (x1 - 260, y0 + 70, x1 - 60)]))
-    return (f'<rect x="{x0}" y="{y0}" width="{x1 - x0}" height="{y1 - y0}" fill="{LAUT}" opacity=".55" filter="url(#butir)"/>'
-            + _garis(f"M{x0} {y0} L{x1} {y0}", 1.6, .55, False) + ombak)
+def _rel(p):
+    """Jalur relatif dari output/<folder>/carousel.html ke file di output/_ilustrasi."""
+    return "../_ilustrasi/" + p.name
 
 
-def _matahari(cx, cy, r, tenggelam=False, pantul_ada=True):
-    if tenggelam:  # setengah, terpotong cakrawala
-        badan = f'<path d="M{cx - r} {cy} A{r} {r} 0 0 1 {cx + r} {cy} Z" fill="{OREN}" filter="url(#butir)"/>'
-    else:
-        badan = f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{OREN}" filter="url(#butir)"/>'
-    pantul = (f'<path d="M{cx - 22} {cy + (14 if tenggelam else r + 12)} h30 M{cx + 4} {cy + (26 if tenggelam else r + 24)} h22" '
-              f'stroke="{OREN}" stroke-width="6" stroke-linecap="round" opacity=".8"/>')
-    return badan + (pantul if pantul_ada else "")
+# ------------------------------------------------------------------ kertas
+def kertas(w=1080, h=1350, seed=5):
+    """Latar kertas berserat + tekstur timbul halus, ukuran penuh slide (PNG 2x)."""
+    CACHE.mkdir(parents=True, exist_ok=True)
+    out = CACHE / f"kertas-{w}x{h}-{VERSI}.jpg"
+    if not out.exists():
+        W, H = w * SUPER, h * SUPER
+        p = Painting(W, H, seed=seed)
+        p.paper(fibers=int(2600 * W * H / (1920 * 1080)), tone=np.array(KERTAS_RGB, np.float32) / 255)
+        n = noise2d(H, W, 7, 3, seed + 1)                       # tekstur timbul (cahaya kiri atas)
+        relief = n - np.roll(np.roll(n, 2, 0), 2, 1)
+        p.paper_rgb *= (1 + 0.32 * relief)[..., None]
+        Image.fromarray((np.clip(p.paper_rgb, 0, 1) * 255).astype(np.uint8)).save(out, quality=90, subsampling=0)
+    return f'<img src="{_rel(out)}" style="position:absolute;left:0;top:0;width:{w}px;height:{h}px" alt="">'
 
 
-def senja_terlewat(w=952, h=430):
-    """Slide masalah: jendela ke laut, matahari sudah setengah tenggelam, koper masih berdiri menunggu."""
-    hz = 205
-    jendela = (_garis("M118 22 L836 18", 2.6) + _garis("M126 22 L130 330", 2.4) + _garis("M828 20 L832 330", 2.4)
-               + _garis("M812 26 L815 326", 1.6, .6, False) + _garis("M104 330 L850 334", 2.6) + _garis("M110 346 L846 348", 1.8, .7))
-    isi = (f'<clipPath id="kaca"><rect x="130" y="22" width="698" height="306"/></clipPath>'
-           f'<g clip-path="url(#kaca)">{_matahari(400, hz, 46, True)}{_laut(130, 830, hz, 328)}</g>')
-    # koper berdiri di depan jendela
-    kx, ky, kw, kh = 560, 220, 150, 182
-    koper = (f'<rect x="{kx}" y="{ky}" width="{kw}" height="{kh}" rx="18" fill="#F3CDAA"/>'
-             + _garis(f"M{kx + 18} {ky} h{kw - 36} q18 0 18 18 v{kh - 36} q0 18 -18 18 h-{kw - 36} q-18 0 -18 -18 v-{kh - 36} q0 -18 18 -18 Z", 2.6)
-             + _garis(f"M{kx + 50} {ky} v-44 h50 v44", 2.4)
-             + _garis(f"M{kx + 45} {ky + 22} v{kh - 44} M{kx + kw - 45} {ky + 22} v{kh - 44}", 1.8, .7, False)
-             + _garis(f"M{kx + 22} {ky + kh + 4} v10 M{kx + kw - 22} {ky + kh + 4} v10", 3, .9, False)
-             + f'<circle cx="{kx + 22}" cy="{ky + kh + 16}" r="6" fill="{TINTA}"/><circle cx="{kx + kw - 22}" cy="{ky + kh + 16}" r="6" fill="{TINTA}"/>'
-             + _garis(f"M{kx + kw - 30} {ky + 30} l26 18 v32 l-20 -6 Z", 1.8, .8, False))
-    lantai = _garis(f"M40 {ky + kh + 24} L{w - 40} {ky + kh + 20}", 2.2) + _garis(f"M90 {ky + kh + 40} L{w - 120} {ky + kh + 38}", 1.4, .5, False)
-    return (f'<svg viewBox="0 0 {w} {h}" width="{w}" height="{h}" style="display:block;overflow:visible">{DEFS}'
-            f'<g filter="url(#pensil)">{isi}{jendela}{lantai}{koper}</g></svg>')
+# ------------------------------------------------------------------ kanvas adegan
+class Kanvas:
+    """Painting dengan koordinat lokal adegan (vw x vh) yang dipetakan ke kanvas 2x."""
+
+    def __init__(self, vw, vh, tampil_w, seed=1):
+        self.k = SUPER * tampil_w / vw
+        self.p = Painting(int(round(vw * self.k)), int(round(vh * self.k)), seed=seed)
+        self.rng = np.random.default_rng(seed)
+
+    def P(self, pts):
+        return [(x * self.k, y * self.k) for x, y in pts]
+
+    def gores(self, pts, w, ink=.9, dry=.3, taper=(.15, .3), merah=False, halus=True):
+        pts = self.P(pts)
+        if halus and len(pts) > 2:
+            pts = spline(pts, 16)
+        self.p.stroke(pts, w * self.k, ink, dry=dry, taper=taper, jitter=.45, red=merah)
+
+    def isi(self, pts, ink=.92, merah=False, lembut=.6):
+        m = polygon_mask(self.p.H, self.p.W, self.P(pts), ss=2)
+        if lembut:
+            m = blur(m, lembut * self.k)
+        tekstur = .9 + .1 * self.p.noise2d(9, 3, int(self.rng.integers(1 << 20)))
+        self.p.over(self.p.R if merah else self.p.D, m * ink * tekstur)
+
+    def lingkaran(self, cx, cy, r, ink=.92):
+        self.isi([(cx + r * math.cos(a), cy + r * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 48)], ink)
+
+    def ibu_jari(self, x0, y0, x1, y1, lebar):
+        """Ibu jari siluet: kapsul dari ujung (x0,y0) ke pangkal (x1,y1), ujung membulat, ada garis kuku."""
+        dx, dy = x1 - x0, y1 - y0
+        L = math.hypot(dx, dy); ux, uy = dx / L, dy / L; nx, ny = -uy, ux
+        r = lebar / 2
+        pts = [(x0 - nx * r * math.cos(a) - ux * r * math.sin(a), y0 - ny * r * math.cos(a) - uy * r * math.sin(a)) for a in np.linspace(0, math.pi, 20)]
+        pts += [(x1 + nx * r * 1.15, y1 + ny * r * 1.15), (x1 - nx * r * 1.15, y1 - ny * r * 1.15)]
+        self.isi(pts, .95)
+        kx, ky = x0 + ux * r * 1.1, y0 + uy * r * 1.1
+        m = polygon_mask(self.p.H, self.p.W, self.P([(kx + nx * r * .55 + ux * t, ky + ny * r * .55 + uy * t) for t in (0, 3)] +
+                                                     [(kx - nx * r * .55 + ux * t, ky - ny * r * .55 + uy * t) for t in (3, 0)]), ss=2)
+        self.p.D *= 1 - blur(m, .5 * self.k) * .85
+
+    # ---- motif
+    def matahari(self, cx, cy, r, tenggelam_di=None, pantul=True):
+        p = self.p
+        k = self.k
+        before = p.R.copy()
+        p.sun(cx * k, cy * k, r * k)
+        if tenggelam_di is not None:                          # potong di cakrawala
+            cut = np.clip((tenggelam_di * k - p.YY) / 2.0, 0, 1)
+            p.R[:] = before + (p.R - before) * cut
+        if pantul:
+            y0 = (tenggelam_di if tenggelam_di is not None else cy + r) + 12
+            for j, lw in enumerate([1.45, 1.0, .5]):
+                hw = r * lw / 2
+                self.gores([(cx - hw, y0 + j * 12), (cx + hw, y0 + j * 12)], 4.2, .85, .15, (.1, .1), merah=True, halus=False)
+
+    def burung(self, x, y, s=1.0):
+        self.gores([(x - 16 * s, y - 5 * s), (x - 8 * s, y - 3 * s), (x, y + 3 * s)], 4.2 * s, .9, .15, (.05, .1))
+        self.gores([(x, y + 3 * s), (x + 7 * s, y - 4 * s), (x + 17 * s, y - 8 * s)], 4.2 * s, .9, .15, (.1, .05))
+
+    def cakrawala(self, x0, x1, y, w=5.5):
+        self.gores([(x0, y), ((x0 + x1) / 2, y + 2), (x1, y)], w, .9, .35, (.04, .12))
+
+    def pulau(self, x0, x1, y, puncak, seed=2):
+        """Pulau di seberang: garis kontur tegas + sapuan tinta tipis di bawahnya."""
+        r = np.random.default_rng(seed)
+        pts = [(x0, y)]
+        for px, ph in puncak:
+            pts += [(px - r.uniform(22, 36), y - ph * .45), (px, y - ph), (px + r.uniform(24, 40), y - ph * .5)]
+        pts.append((x1, y))
+        line = spline(pts, 16)
+        self.isi([tuple(q) for q in line] + [(x1, y + 2), (x0, y + 2)], ink=.1, lembut=1.2)
+        self.gores(pts, 7, .92, .3, (.05, .12))
+
+    def air(self, x, y, lebar, w=5):
+        self.gores([(x, y), (x + lebar / 2, y + 1), (x + lebar, y)], w, .85, .35, (.2, .3))
+
+    def pantai(self, x0, x1, y, ujung="kanan"):
+        if ujung == "kanan":
+            pts = [(x0, y), ((x0 + x1) * .55, y + 2), (x1 - 40, y), (x1, y - 24), (x1 + 30, y - 30)]
+        else:
+            pts = [(x1, y), ((x0 + x1) * .45, y + 2), (x0 + 40, y), (x0, y - 24), (x0 - 30, y - 30)]
+        self.gores(pts, 7.5, .92, .4, (.05, .25))
+
+    def nyiur(self, x, y, tinggi=180, condong=40, s=1.0):
+        tx, ty = x + condong, y - tinggi
+        self.isi([(x - 48 * s, y + 2), (x - 20 * s, y - 9 * s), (x + 20 * s, y - 10 * s), (x + 54 * s, y + 2)], .9)
+        self.gores([(x, y), (x + condong * .25, y - tinggi * .45), (x + condong * .7, y - tinggi * .85), (tx, ty)],
+                   12 * s, .95, .2, (.02, .15))
+        for ang, pj in [(-172, 92), (-142, 104), (-106, 74), (-62, 98), (-26, 108), (8, 94), (148, 72), (36, 74)]:
+            a = math.radians(ang)
+            ex, ey = tx + math.cos(a) * pj * s, ty + math.sin(a) * pj * s + 30 * s
+            mx, my = tx + math.cos(a) * pj * .5 * s, ty + math.sin(a) * pj * .5 * s - 18 * s
+            self.gores([(tx, ty), (mx, my), (ex, ey)], 7.5 * s, .95, .25, (.05, .6))
+            for i in range(1, 8):
+                t = i / 8
+                px = (1 - t) ** 2 * tx + 2 * (1 - t) * t * mx + t * t * ex
+                py = (1 - t) ** 2 * ty + 2 * (1 - t) * t * my + t * t * ey
+                dl = (24 - i * 2) * s
+                sd = 1 if math.cos(a) >= 0 else -1
+                self.gores([(px, py), (px + sd * dl * .35, py + dl * .6), (px + sd * dl * .5, py + dl)], 3.4 * s, .9, .3, (.05, .6))
+
+    def perahu(self, x, y, s=1.0):
+        self.gores([(x - 56 * s, y - 12 * s), (x - 24 * s, y + 4 * s), (x + 30 * s, y + 4 * s), (x + 58 * s, y - 16 * s)], 9 * s, .95, .2, (.1, .2))
+        self.gores([(x - 64 * s, y + 10 * s), (x, y + 12 * s), (x + 64 * s, y + 8 * s)], 3.2 * s, .85, .3, (.05, .05))
+        for a in (-28, 26):
+            self.gores([(x + a * s, y - 2 * s), (x + (a - 5) * s, y + 10 * s)], 2.8 * s, .85, .2, (.1, .1), halus=False)
+        fx, fy = x - 18 * s, y - 6 * s                       # nelayan bercaping
+        self.gores([(fx - 4 * s, fy), (fx - 1 * s, fy - 14 * s), (fx + 2 * s, fy - 24 * s)], 8 * s, .95, .15, (.1, .3))
+        self.gores([(fx - 13 * s, fy - 26 * s), (fx + 2 * s, fy - 37 * s), (fx + 16 * s, fy - 25 * s)], 4.2 * s, .95, .1, (.1, .1))
+        self.gores([(fx + 4 * s, fy - 16 * s), (fx + 30 * s, fy + 2 * s), (fx + 50 * s, fy + 26 * s)], 2.4 * s, .9, .2, (.05, .3))
+        for j, lw in enumerate([70, 36]):
+            self.gores([(x - lw * s / 2, y + (24 + j * 10) * s), (x + lw * s / 2, y + (24 + j * 10) * s)], 3.2 * s, .8, .4, (.2, .2), halus=False)
+
+    # ---- orang & barang (tampak samping, menghadap kanan; satuan lokal, skala s)
+    def _o(self, ox, oy, s):
+        return lambda pts: [(ox + x * s, oy + y * s) for x, y in pts]
+
+    def orang_duduk_pasir(self, x, y, s=1.0, cangkir=True):
+        T = self._o(x - 30 * s, y - 64 * s, s)
+        self.lingkaran(*T([(28, 7)])[0], 8.6 * s)
+        self.gores(T([(27, 17), (19, 30), (16, 46), (19, 62)]), 19 * s, .97, .1, (.15, .05))     # punggung
+        self.gores(T([(20, 60), (36, 47), (50, 36)]), 13 * s, .97, .1, (.05, .2))                 # paha
+        self.gores(T([(50, 36), (55, 48), (59, 61)]), 10 * s, .97, .1, (.1, .1))                  # betis
+        self.gores(T([(56, 62), (66, 63)]), 6 * s, .95, .1, (.1, .2), halus=False)                # kaki
+        self.gores(T([(30, 23), (40, 32), (50, 27)]), 6.5 * s, .97, .1, (.05, .1))                # lengan
+        if cangkir:
+            self.isi(T([(47, 18), (58, 18), (56, 30), (49, 30)]), .95)
+            self.gores(T([(51, 14), (49, 8), (52, 2)]), 2 * s, .7, .3, (.2, .3))
+            self.gores(T([(56, 14), (54, 8), (57, 2)]), 2 * s, .7, .3, (.2, .3))
+
+    def orang_di_koper(self, x, y, s=1.0):
+        T = self._o(x - 37 * s, y - 101 * s, s)
+        self.isi(T([(2, 62), (72, 62), (74, 64), (74, 94), (72, 96), (2, 96), (0, 94), (0, 64)]), .95)
+        self.p.D *= 1 - blur(polygon_mask(self.p.H, self.p.W, self.P(T([(6, 70), (68, 70), (68, 72.4), (6, 72.4)])), ss=2), .4 * self.k) * .8
+        self.gores(T([(76, 70), (82, 70), (82, 86), (76, 86)]), 3 * s, .95, .1, (.05, .05), halus=False)
+        for wx in (10, 64):
+            self.lingkaran(*T([(wx, 99)])[0], 3.6 * s)
+        self.lingkaran(*T([(33, 10)])[0], 8.6 * s)
+        self.gores(T([(29, 19), (23, 32), (20, 46), (22, 62)]), 19 * s, .97, .1, (.15, .05))     # punggung
+        self.gores(T([(22, 60), (40, 59), (55, 58)]), 13 * s, .97, .1, (.05, .1))                 # paha
+        self.gores(T([(55, 58), (57, 76), (58, 93)]), 10 * s, .97, .1, (.05, .05))                # betis
+        self.gores(T([(56, 95), (68, 96)]), 6 * s, .95, .1, (.1, .2), halus=False)
+        self.gores(T([(30, 25), (43, 38), (54, 50)]), 6.5 * s, .97, .1, (.05, .05))               # lengan atas
+        self.gores(T([(54, 50), (48, 32), (40, 17)]), 6 * s, .97, .1, (.05, .2))                  # lengan ke dagu
+
+    def orang_memotret(self, x, y, s=1.0):
+        T = self._o(x - 26 * s, y - 103 * s, s)
+        self.lingkaran(*T([(27, 8)])[0], 8.4 * s)
+        self.gores(T([(26, 18), (24, 34), (25, 58)]), 19 * s, .97, .1, (.12, .05))              # badan
+        self.gores(T([(21, 56), (21, 80), (20, 102)]), 9 * s, .97, .1, (.05, .05))
+        self.gores(T([(31, 56), (33, 80), (35, 102)]), 9 * s, .97, .1, (.05, .05))
+        self.gores(T([(29, 25), (44, 18), (59, 8)]), 6.5 * s, .97, .1, (.05, .1))               # lengan terangkat
+        c, sn = math.cos(math.radians(-18)), math.sin(math.radians(-18))
+
+        def R(pts):
+            return T([(64 + (px - 64) * c - (py - 4) * sn, 4 + (px - 64) * sn + (py - 4) * c) for px, py in pts])
+        self.isi(R([(58, -9), (70, -9), (70, 12), (58, 12)]), .96)
+        p = self.p
+        m = blur(polygon_mask(p.H, p.W, self.P(R([(59.6, -7.2), (68.4, -7.2), (68.4, 10.2), (59.6, 10.2)])), ss=2), .4 * self.k)
+        p.D *= 1 - m * .88                                                                      # layar pucat
+        (cx, cy), = R([(64, 1.5)])
+        m2 = blur(polygon_mask(p.H, p.W, self.P([(cx + 2.6 * s * math.cos(a), cy + 2.6 * s * math.sin(a))
+                                                     for a in np.linspace(0, 6.28, 24)]), ss=2), .6 * self.k)
+        p.D *= 1 - m2
+
+    def koper_berdiri(self, x, y, s=1.0):
+        T = self._o(x - 23 * s, y - 110 * s, s)
+        self.isi(T([(3, 34), (43, 34), (46, 38), (46, 100), (43, 104), (3, 104), (0, 100), (0, 38)]), .95)
+        for gx in (14, 32):
+            self.gores(T([(gx, 34), (gx, 6)]), 3.2 * s, .95, .1, (.02, .02), halus=False)
+        self.gores(T([(10, 5), (36, 5)]), 5.5 * s, .97, .1, (.1, .1), halus=False)
+        for wx in (8, 38):
+            self.lingkaran(*T([(wx, 107)])[0], 3.6 * s)
+        self.gores(T([(46, 44), (54, 52), (52, 62)]), 2.2 * s, .9, .2, (.1, .1))
+        self.isi(T([(48, 62), (58, 60), (61, 74), (51, 76)]), .95)
+
+    def png(self, nama):
+        CACHE.mkdir(parents=True, exist_ok=True)
+        p = self.p
+        D, R = np.clip(p.D, 0, 1), np.clip(p.R, 0, 1)
+        a = 1 - (1 - D) * (1 - R)
+        rgb = (D[..., None] * INK + (R * (1 - D))[..., None] * VERMILION) / np.maximum(a, 1e-4)[..., None]
+        rgba = np.dstack([np.clip(rgb, 0, 1), a])
+        out = CACHE / nama
+        Image.fromarray((rgba * 255).astype(np.uint8), "RGBA").save(out, optimize=True)
+        return out
 
 
-def _orang(px, base):
-    """Seseorang duduk dilihat dari belakang; base = alas duduk."""
-    tepi = (f"M{px - 88} {base} C{px - 98} {base - 50} {px - 98} {base - 98} {px - 76} {base - 114} "
-            f"C{px - 56} {base - 128} {px - 30} {base - 134} {px} {base - 134} "
-            f"C{px + 30} {base - 134} {px + 56} {base - 128} {px + 76} {base - 114} "
-            f"C{px + 98} {base - 98} {px + 98} {base - 50} {px + 88} {base}")
-    badan = f'<path d="{tepi} Z" fill="#F3CDAA"/>'
-    garis_badan = (_garis(tepi, 2.6)
-                   + _garis(f"M{px - 24} {base - 133} q24 12 48 0", 2)  # kerah
-                   + _garis(f"M{px - 70} {base - 104} q-6 50 4 98 M{px + 70} {base - 104} q6 50 -4 98", 1.8, .75, False)  # lengan
-                   + _garis(f"M{px - 30} {base - 90} q-6 40 0 80 M{px + 24} {base - 96} q10 44 4 88", 1.3, .5, False))  # lipatan baju
-    leher = _garis(f"M{px - 12} {base - 134} v-14 M{px + 12} {base - 134} v-14", 2)
-    hy = base - 184
-    kepala = (f'<ellipse cx="{px}" cy="{hy}" rx="40" ry="44" fill="#3A302B" opacity=".28"/>'
-              + _rambut(px, hy, 40, 44, 110, 5)
-              + _garis(f"M{px - 40} {hy + 4} C{px - 44} {hy - 34} {px - 22} {hy - 46} {px} {hy - 45} "
-                       f"C{px + 24} {hy - 46} {px + 46} {hy - 32} {px + 41} {hy + 6} C{px + 38} {hy + 26} {px + 34} {hy + 36} {px + 24} {hy + 40}", 2.2)
-              + _garis(f"M{px - 40} {hy + 4} C{px - 38} {hy + 24} {px - 34} {hy + 34} {px - 24} {hy + 40}", 2.2))
-    return badan + garis_badan + leher + kepala
+def _gambar(nama, vw, vh, tampil_w, lukis, seed):
+    out = CACHE / f"{nama}-{tampil_w}-{VERSI}.png"
+    if not out.exists():
+        kv = Kanvas(vw, vh, tampil_w, seed)
+        lukis(kv)
+        kv.png(out.name)
+    th = round(vh * tampil_w / vw)
+    return f'<img src="{_rel(out)}" style="display:block;width:{tampil_w}px;height:{th}px" alt="">'
 
 
-def _svg(w, h, isi, tampil_w=None):
-    tw = tampil_w or w
-    th = round(h * tw / w)
-    return (f'<svg viewBox="0 0 {w} {h}" width="{tw}" height="{th}" style="display:block;overflow:visible">{DEFS}'
-            f'<g filter="url(#pensil)">{isi}</g></svg>')
-
-
-def di_atas_koper(tampil_w=952):
-    """Hook: baru tiba, duduk di atas koper di tepi pantai menatap senja (sebelum tahu 5 hal)."""
-    w, h, hz = 760, 450, 220
-    kx, ky, kw, kh = 420, 300, 230, 104  # koper rebah
-    koper = (f'<rect x="{kx}" y="{ky}" width="{kw}" height="{kh}" rx="16" fill="#F3CDAA"/>'
-             + _garis(f"M{kx + 16} {ky} h{kw - 32} q16 0 16 16 v{kh - 32} q0 16 -16 16 h-{kw - 32} q-16 0 -16 -16 v-{kh - 32} q0 -16 16 -16 Z", 2.6)
-             + _garis(f"M{kx + kw} {ky + 30} h22 v44 h-22", 2.4)  # pegangan di sisi
-             + _garis(f"M{kx + 14} {ky + 34} h{kw - 28} M{kx + 14} {ky + 70} h{kw - 28}", 1.6, .6, False)
-             + f'<circle cx="{kx + 26}" cy="{ky + kh + 10}" r="7" fill="{TINTA}"/><circle cx="{kx + kw - 26}" cy="{ky + kh + 10}" r="7" fill="{TINTA}"/>'
-             + _garis(f"M{kx + 40} {ky + 8} l-10 34 l22 6 l6 -22", 1.8, .8, False))  # label bagasi
-    pasir = (_garis(f"M20 {ky + kh + 18} L{w - 20} {ky + kh + 14}", 2.4) + _garis(f"M90 {ky + kh + 36} L{w - 140} {ky + kh + 34}", 1.4, .5, False))
-    sandal = _garis(f"M150 {ky + kh} q18 -8 40 -2 q-18 10 -40 2 M196 {ky + kh + 4} q18 -8 40 -2 q-18 10 -40 2", 1.8, .8, False)
-    isi = (_matahari(210, hz - 46, 44) + _laut(20, w - 20, hz, ky + 40) + pasir + sandal + koper + _orang(kx + kw / 2 - 6, ky + 4))
-    return _svg(w, h, isi, tampil_w)
-
-
-def tenang_di_pantai(w=952, h=400):
-    """Slide ringkasan: seseorang duduk di pasir dari belakang, menikmati senja; tanpa jendela."""
-    hz = 200
-    px, base = 640, 352
-    cangkir = (_garis(f"M{px + 120} {base - 22} h34 l-5 28 h-24 Z", 2.2) + _garis(f"M{px + 154} {base - 16} q14 2 10 14 q-4 6 -12 4", 1.8)
-               + _garis(f"M{px + 130} {base - 34} q-6 -8 2 -16 M{px + 142} {base - 36} q-6 -8 2 -16", 1.4, .55, False))
-    pasir = (_garis(f"M30 {base + 2} L{w - 30} {base - 2}", 2.4) + _garis(f"M120 {base + 22} L{w - 160} {base + 20}", 1.4, .5, False)
-             + _garis(f"M60 {base - 40} q60 -14 150 -6", 1.4, .45, False))
-    return (f'<svg viewBox="0 0 {w} {h}" width="{w}" height="{h}" style="display:block;overflow:visible">{DEFS}'
-            f'<g filter="url(#pensil)">{_matahari(300, hz - 40, 40)}{_laut(20, w - 20, hz, base - 50)}{pasir}{_orang(px, base)}{cangkir}</g></svg>')
-
-
+# ------------------------------------------------------------------ adegan
 def menunggu_checkin(tampil_w=952):
-    """Hari pertama: duduk di atas koper menunggu check-in; jam dinding, jendela ke laut, matahari masih tinggi."""
-    w, h = 760, 470
-    hz = 190
-    jendela = (_garis("M50 26 L452 22", 2.4) + _garis("M56 26 L58 286", 2.2) + _garis("M446 24 L448 286", 2.2)
-               + _garis("M250 26 L251 286", 1.6, .7, False) + _garis("M40 288 L462 290", 2.4))
-    kaca = (f'<clipPath id="kaca2"><rect x="58" y="26" width="388" height="260"/></clipPath>'
-            f'<g clip-path="url(#kaca2)">{_matahari(150, 92, 30, pantul_ada=False)}{_laut(58, 446, hz, 286)}</g>')
-    jx, jy, jr = 690, 64, 42  # jam dinding: jarum menunjuk ±11.00 (check-in 14.00)
-    jam = (f'<circle cx="{jx}" cy="{jy}" r="{jr}" fill="#F3CDAA"/>'
-           + _garis(f"M{jx - jr} {jy} a{jr} {jr} 0 1 0 {2 * jr} 0 a{jr} {jr} 0 1 0 -{2 * jr} 0", 2.6)
-           + "".join(_garis(f"M{jx} {jy - jr + 6} v7", 2, .8, False).replace(f'd="M{jx}', f'transform="rotate({a} {jx} {jy})" d="M{jx}') for a in range(0, 360, 30))
-           + _garis(f"M{jx} {jy} L{jx - 14} {jy - 22}", 3.2, .95, False) + _garis(f"M{jx} {jy} L{jx} {jy - 36}", 2.2, .95, False)
-           + f'<circle cx="{jx}" cy="{jy}" r="4" fill="{TINTA}"/>')
-    kx, ky, kw, kh = 440, 318, 230, 104
-    koper = (f'<rect x="{kx}" y="{ky}" width="{kw}" height="{kh}" rx="16" fill="#F3CDAA"/>'
-             + _garis(f"M{kx + 16} {ky} h{kw - 32} q16 0 16 16 v{kh - 32} q0 16 -16 16 h-{kw - 32} q-16 0 -16 -16 v-{kh - 32} q0 -16 16 -16 Z", 2.6)
-             + _garis(f"M{kx + kw} {ky + 30} h22 v44 h-22", 2.4)
-             + _garis(f"M{kx + 14} {ky + 34} h{kw - 28} M{kx + 14} {ky + 70} h{kw - 28}", 1.6, .6, False)
-             + f'<circle cx="{kx + 26}" cy="{ky + kh + 10}" r="7" fill="{TINTA}"/><circle cx="{kx + kw - 26}" cy="{ky + kh + 10}" r="7" fill="{TINTA}"/>')
-    tas = (f'<rect x="300" y="{ky + 40}" width="110" height="74" rx="12" fill="#F3CDAA"/>'
-           + _garis(f"M312 {ky + 40} h86 q12 0 12 12 v50 q0 12 -12 12 h-86 q-12 0 -12 -12 v-50 q0 -12 12 -12 Z", 2.2)
-           + _garis(f"M330 {ky + 40} q25 -36 50 0", 2))
-    lantai = _garis(f"M20 {ky + kh + 18} L{w - 20} {ky + kh + 14}", 2.4) + _garis(f"M90 {ky + kh + 36} L{w - 140} {ky + kh + 34}", 1.4, .5, False)
-    return _svg(w, h, kaca + jendela + jam + lantai + tas + koper + _orang(kx + kw / 2 - 6, ky + 4), tampil_w)
+    """Hari pertama: duduk di atas koper menunggu check-in; matahari masih tinggi, nyiur, pulau di seberang."""
+    def lukis(k):
+        hz = 250
+        k.matahari(250, 92, 40, pantul=False)
+        k.burung(395, 82, 1.0); k.burung(440, 60, .8); k.burung(470, 94, .7)
+        k.pulau(120, 440, hz, [(200, 34), (300, 52), (380, 26)], 2)
+        k.cakrawala(40, 700, hz + 2)
+        k.air(120, hz + 50, 120); k.air(280, hz + 90, 90)
+        k.nyiur(640, 430, 220, -48, 1.0)
+        k.pantai(60, 700, 432, "kiri")
+        k.orang_di_koper(490, 430, 1.55)
+    return _gambar("menunggu-checkin", 760, 470, tampil_w, lukis, 11)
+
+
+def senja_terlewat(w=952, h=430, tampil_w=None):
+    """5 Kesalahan: matahari sudah setengah tenggelam, koper masih berdiri sendirian di pantai."""
+    def lukis(k):
+        hz = 220
+        k.matahari(420, hz - 6, 56, tenggelam_di=hz)
+        k.burung(540, 104, 1.1); k.burung(585, 80, .85); k.burung(618, 116, .7); k.burung(300, 96, .7)
+        k.pulau(520, 800, hz, [(610, 46), (700, 70), (760, 30)], 3)
+        k.cakrawala(130, 820, hz)
+        k.air(200, hz + 58, 150); k.air(420, hz + 82, 100)
+        k.nyiur(120, 392, 200, 34, 1.0)
+        k.gores([(70, 394), (300, 397), (620, 392), (860, 394), (900, 368), (930, 360)], 7.5, .92, .4, (.05, .25))
+        k.koper_berdiri(640, 386, 1.3)
+    return _gambar("senja-terlewat", w, h, tampil_w or w, lukis, 12)
+
+
+def tenang_di_pantai(w=952, h=400, tampil_w=None):
+    """5 Kesalahan ringkasan: duduk di pasir memegang cangkir, perahu bercadik, matahari di atas laut."""
+    def lukis(k):
+        hz = 200
+        k.matahari(380, hz - 60, 46)
+        k.burung(520, 70, 1.0); k.burung(565, 50, .8); k.burung(600, 82, .65)
+        k.pulau(80, 300, hz, [(150, 40), (230, 58)], 5)
+        k.cakrawala(60, 900, hz)
+        k.perahu(220, hz + 76, .95)
+        k.air(460, hz + 70, 90); k.air(320, hz + 120, 70)
+        k.gores([(40, 352), (380, 356), (640, 352), (700, 334), (726, 326)], 7.5, .92, .4, (.05, .25))
+        k.orang_duduk_pasir(680, 352, 2.0)
+        k.nyiur(860, 356, 230, -44, .95)
+    return _gambar("tenang-di-pantai", w, h, tampil_w or w, lukis, 13)
 
 
 def memotret_senja(tampil_w=952):
-    """Masalah foto senja: seseorang dari belakang mengangkat HP; di layar senjanya pucat, aslinya oranye."""
-    w, h, hz = 760, 470, 250
-    px, base = 470, 440
-    # lengan kanan terangkat memegang HP
-    lengan = (f'<path d="M{px + 52} {base - 118} C{px + 70} {base - 170} {px + 76} {base - 220} {px + 70} {base - 262} '
-              f'L{px + 40} {base - 262} C{px + 44} {base - 222} {px + 34} {base - 176} {px + 18} {base - 128} Z" fill="#F3CDAA"/>'
-              + _garis(f"M{px + 52} {base - 118} C{px + 70} {base - 170} {px + 76} {base - 220} {px + 70} {base - 262}", 2.4)
-              + _garis(f"M{px + 18} {base - 128} C{px + 34} {base - 176} {px + 44} {base - 222} {px + 40} {base - 262}", 2.4))
-    hx, hy, hw, hh = px + 6, base - 372, 104, 150  # HP, layar menghadap kita
-    hp = (f'<rect x="{hx}" y="{hy}" width="{hw}" height="{hh}" rx="14" fill="{TINTA}"/>'
-          f'<rect x="{hx + 7}" y="{hy + 10}" width="{hw - 14}" height="{hh - 20}" rx="6" fill="#ECE6DF"/>'
-          f'<rect x="{hx + 7}" y="{hy + 92}" width="{hw - 14}" height="{hh - 102}" rx="4" fill="#CFC8C0"/>'
-          f'<circle cx="{hx + hw / 2}" cy="{hy + 84}" r="14" fill="#FFFFFF"/>'
-          + _garis(f"M{hx + 30} {hy + 74} l-10 -8 M{hx + hw - 30} {hy + 74} l10 -8 M{hx + hw / 2} {hy + 62} v-12", 1.4, .5, False)
-          + f'<rect x="{hx + 30}" y="{hy + hh - 40}" width="{hw - 60}" height="26" rx="13" fill="none" stroke="{TINTA}" stroke-width="1.6" opacity=".6"/>')
-    jari = _garis(f"M{px + 40} {base - 262} q-6 10 4 14 M{px + 70} {base - 262} q8 8 0 16", 2)
-    tanya = _garis(f"M{hx + hw + 30} {hy + 30} q0 -22 20 -22 q20 0 20 20 q0 14 -20 20 v14", 2.4) + f'<circle cx="{hx + hw + 50}" cy="{hy + 86}" r="3.5" fill="{TINTA}"/>'
-    pasir = _garis(f"M20 {base + 2} L{w - 20} {base - 2}", 2.4)
-    isi = (_matahari(200, hz - 40, 42) + _laut(20, w - 20, hz, base - 70) + pasir
-           + _orang(px, base) + lengan + jari + hp + tanya)
-    return _svg(w, h, isi, tampil_w)
+    """Foto HP: berdiri mengangkat HP ke arah matahari; di layar HP senjanya pucat."""
+    def lukis(k):
+        hz = 230
+        k.matahari(230, hz - 54, 48)
+        k.burung(330, 120, 1.0); k.burung(372, 96, .8); k.burung(150, 136, .7)
+        k.pulau(60, 300, hz, [(120, 36), (200, 22)], 7)
+        k.cakrawala(40, 720, hz)
+        k.air(150, hz + 80, 110); k.air(300, hz + 130, 70)
+        k.gores([(40, 438), (380, 442), (610, 438), (660, 414), (690, 408)], 7.5, .92, .4, (.05, .25))
+        k.orang_memotret(520, 438, 1.75)
+        k.gores([(600, 150), (618, 132), (634, 140), (628, 158), (616, 168), (617, 180)], 4, .9, .2, (.1, .2))
+        k.lingkaran(617, 194, 4.2)
+    return _gambar("memotret-senja", 760, 470, tampil_w, lukis, 14)
 
 
 def layar_hp_eksposur(tampil_w=600):
-    """Trik eksposur: layar HP, kotak fokus di dekat matahari, ikon matahari digeser ke bawah."""
-    w, h = 600, 700
-    x, y, pw, ph = 150, 30, 300, 600
-    hz = y + 360
-    layar = (f'<clipPath id="lyr"><rect x="{x + 16}" y="{y + 40}" width="{pw - 32}" height="{ph - 110}" rx="10"/></clipPath>'
-             f'<g clip-path="url(#lyr)"><rect x="{x}" y="{y}" width="{pw}" height="{ph}" fill="#F39A6A" opacity=".6" filter="url(#butir)"/>'
-             f'{_matahari(x + 120, hz - 40, 34)}{_laut(x, x + pw, hz, y + ph)}</g>')
-    badan = (_garis(f"M{x + 34} {y} h{pw - 68} q34 0 34 34 v{ph - 68} q0 34 -34 34 h-{pw - 68} q-34 0 -34 -34 v-{ph - 68} q0 -34 34 -34 Z", 3)
-             + _garis(f"M{x + pw / 2 - 30} {y + 18} h60", 3, .8, False)
-             + f'<circle cx="{x + pw / 2}" cy="{y + ph - 36}" r="20" fill="none" stroke="{TINTA}" stroke-width="2.6"/>')
-    fx, fy = x + 120, hz - 40
-    fokus = "".join(_garis(d, 2.6, 1, False) for d in [
-        f"M{fx - 44} {fy - 30} v-14 h14", f"M{fx + 30} {fy - 44} h14 v14", f"M{fx + 44} {fy + 30} v14 h-14", f"M{fx - 30} {fy + 44} h-14 v-14"])
-    sx = fx + 70
-    geser = (_garis(f"M{sx} {fy - 60} v120", 2, .9, False)
-             + f'<circle cx="{sx}" cy="{fy + 22}" r="11" fill="#FFF3D6" stroke="{TINTA}" stroke-width="2"/>'
-             + _garis(f"M{sx - 18} {fy + 22} h-5 M{sx + 18} {fy + 22} h5 M{sx} {fy + 4} v-5 M{sx} {fy + 40} v5", 1.6, .9, False))
-    panah = (_garis(f"M{x + pw + 40} {fy - 50} C{x + pw + 70} {fy - 10} {x + pw + 70} {fy + 40} {x + pw + 40} {fy + 80}", 2.6)
-             + _garis(f"M{x + pw + 30} {fy + 58} l10 24 l20 -16", 2.6))
-    kiri = f"M{sx - 6} {fy + 44} C{sx + 30} {fy + 110} {sx + 80} {fy + 200} {sx + 120} {fy + 300}"
-    kanan = f"M{sx + 30} {fy + 26} C{sx + 70} {fy + 90} {sx + 130} {fy + 180} {sx + 176} {fy + 270}"
-    jari = (f'<path d="{kiri} L{sx + 176} {fy + 270} C{sx + 130} {fy + 180} {sx + 70} {fy + 90} {sx + 30} {fy + 26} '
-            f'Q{sx + 6} {fy + 14} {sx - 6} {fy + 44} Z" fill="#F3CDAA"/>'
-            + _garis(kiri, 2.4) + _garis(kanan, 2.4) + _garis(f"M{sx - 6} {fy + 44} Q{sx + 6} {fy + 14} {sx + 30} {fy + 26}", 2.4)
-            + _garis(f"M{sx + 4} {fy + 40} q8 -14 22 -8", 1.5, .55, False))
-    return _svg(w, h, layar + badan + fokus + geser + panah + jari, tampil_w)
+    """Trik eksposur: HP digambar dengan kuas; kotak fokus di matahari, ikon matahari (eksposur) digeser ke bawah."""
+    def lukis(k):
+        x, y, pw, ph, sd = 150, 30, 300, 600, 36
+        bingkai = []
+        for (ccx, ccy, a0) in [(x + pw - sd, y + sd, -90), (x + pw - sd, y + ph - sd, 0), (x + sd, y + ph - sd, 90), (x + sd, y + sd, 180)]:
+            bingkai += [(ccx + sd * math.cos(math.radians(a)), ccy + sd * math.sin(math.radians(a))) for a in np.linspace(a0, a0 + 90, 7)]
+        bingkai.append(bingkai[0])
+        k.gores(bingkai, 9, .95, .3, (.02, .02), halus=False)
+        k.gores([(x + pw / 2 - 28, y + 22), (x + pw / 2 + 28, y + 22)], 4.5, .9, .2, (.2, .2), halus=False)
+        hz = y + 330
+        fx, fy = x + 120, hz - 60
+        k.matahari(fx, fy, 42)
+        k.cakrawala(x + 22, x + pw - 22, hz, 5)
+        k.air(x + 50, hz + 70, 90); k.air(x + 160, hz + 100, 60)
+        k.burung(x + 196, y + 150, 1.1); k.burung(x + 236, y + 124, .85); k.burung(x + 120, y + 118, .7)
+        for p in [[(fx - 50, fy - 26), (fx - 50, fy - 50), (fx - 26, fy - 50)], [(fx + 26, fy - 50), (fx + 50, fy - 50), (fx + 50, fy - 26)],
+                  [(fx + 50, fy + 26), (fx + 50, fy + 50), (fx + 26, fy + 50)], [(fx - 26, fy + 50), (fx - 50, fy + 50), (fx - 50, fy + 26)]]:
+            k.gores(p, 6, .95, .1, (.05, .05), halus=False)
+        sx = fx + 78
+        k.gores([(sx, fy - 66), (sx, fy + 70)], 3.6, .85, .3, (.1, .1), halus=False)
+        cy = fy + 26
+        k.gores([(sx + 12 * math.cos(a), cy + 12 * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 26)], 4.5, .95, .05, (.01, .01))
+        for a in [i * math.pi / 4 for i in range(8)]:
+            k.gores([(sx + 18 * math.cos(a), cy + 18 * math.sin(a)), (sx + 25 * math.cos(a), cy + 25 * math.sin(a))], 3.6, .95, .05, (.1, .1), halus=False)
+        k.gores([(x + pw + 36, fy - 70), (x + pw + 66, fy - 10), (x + pw + 60, fy + 50), (x + pw + 38, fy + 92)], 8, .95, .3, (.1, .05))
+        k.gores([(x + pw + 22, fy + 66), (x + pw + 37, fy + 96), (x + pw + 62, fy + 80)], 7, .95, .2, (.1, .2))
+    return _gambar("layar-hp-eksposur", 600, 700, tampil_w, lukis, 15)
