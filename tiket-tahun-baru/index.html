@@ -119,10 +119,10 @@ const EVENT = {
   time: '19.00 WIB – Selesai',
 };
 const BOOKINGS = [
-  { code: 'SNR-NYE-0001', name: 'Nama Pemesan', pax: 4, table: 'Meja A-07', payment: 'Lunas', theme: 'gold' },
-  { code: 'SNR-NYE-0002', name: 'Nama Pemesan', pax: 2, table: 'Area Umum', payment: 'Lunas', theme: 'blue' },
-  { code: 'SNR-NYE-0003', name: 'Nama Pemesan', pax: 6, table: 'Meja B-02', payment: 'Lunas', theme: 'gold' },
-  { code: 'SNR-NYE-0004', name: 'Nama Pemesan', pax: 3, table: 'Meja C-05', payment: 'Lunas', theme: 'blue' },
+  { code: 'SNR-NYE-0001', name: 'Nama Pemesan', pax: 4, payment: 'Lunas', theme: 'gold' },
+  { code: 'SNR-NYE-0002', name: 'Nama Pemesan', pax: 2, payment: 'Lunas', theme: 'blue' },
+  { code: 'SNR-NYE-0003', name: 'Nama Pemesan', pax: 6, payment: 'Lunas', theme: 'gold' },
+  { code: 'SNR-NYE-0004', name: 'Nama Pemesan', pax: 3, payment: 'Lunas', theme: 'blue' },
 ];
 const SAMPLE = true; // ubah ke false untuk tiket asli
 /* ================================================================== */
@@ -176,7 +176,7 @@ BOOKINGS.forEach((b, i) => {
           <dl>
             <dt>Nama</dt><dd>${b.name}</dd>
             <dt>Waktu</dt><dd>${EVENT.time}</dd>
-            <dt>Tempat</dt><dd>${b.table}</dd>
+            <dt>Tempat</dt><dd>${EVENT.venue},<br>${EVENT.city}</dd>
             <dt>Status</dt><dd>${b.payment}</dd>
           </dl>
         </div>
