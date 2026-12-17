@@ -1,0 +1,9 @@
+const { chromium } = require('playwright');
+(async () => {
+  const b = await chromium.launch();
+  const p = await b.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: +(process.argv[2] || 1) });
+  await p.goto('file://' + __dirname + '/tutorial_bus.html', { waitUntil: 'networkidle' });
+  await p.evaluate(() => document.fonts.ready);
+  await p.locator('#tutorial').screenshot({ path: __dirname + '/' + (process.argv[3] || 'tutorial_bus_malengkeri_benteng.png') });
+  await b.close();
+})();
