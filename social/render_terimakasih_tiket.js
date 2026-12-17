@@ -2,7 +2,7 @@
 const { chromium } = require('playwright'); const path = require('path'); const { execFileSync } = require('child_process');
 (async () => {
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 2 });
-  for (const [src, name] of [['terimakasih_tiket.html', 'terimakasih-tiket'], ['terimakasih_tiket_en.html', 'thankyou-ticket-en']]) {
+  for (const [src, name] of [['terimakasih_tiket.html', 'terimakasih-tiket'], ['terimakasih_tiket_en.html', 'thankyou-ticket-en'], ['terimakasih_yuli.html', 'terimakasih-yuli'], ['terimakasih_yuli_en.html', 'thankyou-yuli-en']]) {
   await p.goto('file://' + path.join(__dirname, src)); await p.waitForLoadState('networkidle'); await p.evaluate(() => document.fonts.ready);
   const big = path.join(__dirname, 'story-terima-kasih', name + '-2x.png');
   await p.locator('#s').screenshot({ path: big });

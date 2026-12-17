@@ -2,7 +2,7 @@
 Run: python3 social/build_terimakasih_tiket.py && node social/render_terimakasih_tiket.js"""
 import pathlib
 H = pathlib.Path(__file__).parent
-def page(eye, th, sub, ft):
+def page(eye, th, sub, ft, tickets=('tiket-jek.png','tiket-ikal.png'), extra=''):
   return '''<!doctype html><html><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@200;300&family=Montserrat:wght@500;600&display=swap" rel="stylesheet">
 <style>
@@ -22,14 +22,17 @@ body{background:#000}
 .tk img{width:420px;border-radius:26px 26px 0 0;box-shadow:0 30px 60px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.04)}
 .tk img:first-child{margin-top:0}.tk img:last-child{margin-top:14px}
 .ft{position:absolute;left:0;right:0;top:1820px;text-align:center;font-weight:500;font-size:24px;letter-spacing:.28em;text-transform:uppercase;color:rgba(251,244,236,.85)}
-</style></head><body><div id="s">
+'''+extra+'''</style></head><body><div id="s">
 <div class="hd"><img src="../assets/logo-sunari-color-dark.png" alt="">
  <div class="eye"><i></i>'''+eye+'''<i></i></div>
  <div class="th">'''+th+'''</div>
  <div class="sub">'''+sub+'''</div></div>
-<div class="tk"><img src="story-terima-kasih/src/tiket-jek.png" alt=""><img src="story-terima-kasih/src/tiket-ikal.png" alt=""></div>
+<div class="tk">'''+"".join(f'<img src="story-terima-kasih/src/{t}" alt="">' for t in tickets)+'''</div>
 <div class="ft">'''+ft+'''</div>
 </div></body></html>'''
 (H / "terimakasih_tiket.html").write_text(page("Reservasi diterima","Terima kasih","atas reservasinya, Jek &amp; Ikal","Sampai jumpa 31.12 · Pantai Sunari"))
 (H / "terimakasih_tiket_en.html").write_text(page("Reservation confirmed","Thank you","for your reservation, Jek &amp; Ikal","See you on 31.12 · Sunari Beach"))
+ONE = ".hd{top:130px}.hd img{width:190px}.tk{top:470px}.tk img{width:450px}.tk img:last-child{margin-top:0}.ft{top:1845px}"
+(H / "terimakasih_yuli.html").write_text(page("Reservasi diterima","Terima kasih","atas reservasinya, Yuli","Sampai jumpa 31.12 · Pantai Sunari",("tiket-yuli.jpg",),ONE))
+(H / "terimakasih_yuli_en.html").write_text(page("Reservation confirmed","Thank you","for your reservation, Yuli","See you on 31.12 · Sunari Beach",("tiket-yuli.jpg",),ONE))
 print("ok")
