@@ -97,23 +97,38 @@ STORIES.push({ file: 'Story-00-Pengumuman', photo: 'foto/53-afterglow-lampu-gant
     <p><b>Reservasi Sekarang</b>Scan QR atau WhatsApp<br>${EV.waDisplay}<br>Slot terbatas · DP 50%</p>
   </div>` });
 
-/* ---- 2. Countdown 7 hari ---- */
+/* ---- 2. Countdown harian: dari 17 Des (14 hari lagi) sampai 31 Des (malam ini) ---- */
+const EVENT_DAY = new Date(2026, 11, 31);
+const START_DAY = new Date(2026, 11, 17);
 const CD_PHOTOS = [
-  'foto/57-matahari-cakrawala-emas-1753.jpg', 'foto/47-payung-di-antara-kelapa-1755.jpg',
-  'foto/35-matahari-cakrawala-1751.jpg', 'foto/51-kayak-double-jalur-cahaya-1751.jpg',
-  'foto/52-pohon-kelapa-bungalow-1747.jpg', 'foto/29-dua-kursi-menghadap-senja.jpg',
-  'foto/28-matahari-di-bawah-daun.jpg',
+  'foto/57-matahari-cakrawala-emas-1753.jpg', 'foto/54-payung-lampu-matahari-1751.jpg',
+  'foto/45-dua-kayak-matahari-1751.jpg', 'foto/52-pohon-kelapa-bungalow-1747.jpg',
+  'foto/49-tamu-angkat-tangan-1756.jpg', 'foto/35-matahari-cakrawala-1751.jpg',
+  'foto/60-berdua-bawah-payung-kelapa-1753.jpg', 'foto/63-kayak-single-jalur-cahaya-1748.jpg',
+  'foto/24-pohon-tepi-pantai-senja.jpg', 'foto/47-payung-di-antara-kelapa-1755.jpg',
+  'foto/65-kayak-single-matahari-terbenam-1753.jpg', 'foto/29-dua-kursi-menghadap-senja.jpg',
+  'foto/51-kayak-double-jalur-cahaya-1751.jpg', 'foto/28-matahari-di-bawah-daun.jpg',
+  'foto/66-matahari-setengah-kayak-1754.jpg',
 ];
-for (let n = 7; n >= 1; n--) {
-  const besok = n === 1;
-  const big = besok
-    ? `<svg viewBox="0 0 300 120" style="height:120px">${grad('g' + n)}<text x="150" y="100" text-anchor="middle" font-family="Poiret One, serif" font-size="84" letter-spacing="2" fill="url(#g${n})">BESOK!</text></svg>`
+const BULAN = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+const total = Math.round((EVENT_DAY - START_DAY) / 864e5);
+for (let k = 0; k <= total; k++) {
+  const day = new Date(START_DAY); day.setDate(day.getDate() + k);
+  const n = total - k;
+  const word = n === 1 ? 'BESOK!' : n === 0 ? 'MALAM INI!' : null;
+  const big = word
+    ? `<svg viewBox="0 0 300 120" style="height:120px">${grad('g' + n)}<text x="150" y="100" text-anchor="middle" font-family="Poiret One, serif" font-size="${n === 0 ? 46 : 84}" letter-spacing="2" fill="url(#g${n})">${word}</text></svg>`
     : `<svg viewBox="0 0 300 190">${grad('g' + n)}<text x="150" y="178" text-anchor="middle" font-family="Poiret One, serif" font-size="230" fill="url(#g${n})">${n}</text></svg>`;
-  STORIES.push({ file: `Story-0${8 - n}-Countdown-${besok ? 'Besok' : n + '-hari-lagi'}`, photo: CD_PHOTOS[7 - n], html: `
+  const unit = n === 1 ? 'Sampai jumpa di pantai' : n === 0 ? 'Mulai pukul ' + EV.time : 'Hari lagi';
+  const unitStyle = word ? ' style="font-size:11px;letter-spacing:4px;padding-left:4px"' : '';
+  const dd = String(day.getDate()).padStart(2, '0');
+  STORIES.push({
+    file: `Story-${String(k + 1).padStart(2, '0')}-${dd}-${BULAN[day.getMonth()]}-${word ? word.replace(/\W+/g, '-').replace(/-$/, '') : n + '-hari-lagi'}`,
+    photo: CD_PHOTOS[k % CD_PHOTOS.length], html: `
     ${head}
     <div class="spacer"></div>
     <div class="big">${big}</div>
-    <div class="unit"${besok ? ' style="font-size:11px;letter-spacing:4px;padding-left:4px"' : ''}>${besok ? 'Sampai jumpa di pantai' : 'Hari lagi'}</div>
+    <div class="unit"${unitStyle}>${unit}</div>
     <div class="divider"></div>
     <div class="event">${EV.title.join(' ')} <em>${EV.newYear}</em></div>
     <div class="when">${EV.kicker}<br>${EV.date} · ${EV.time}</div>
