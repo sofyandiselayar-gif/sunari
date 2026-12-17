@@ -33,6 +33,6 @@ body{background:#000}
 (H / "terimakasih_tiket.html").write_text(page("Reservasi diterima","Terima kasih","atas reservasinya, Jek &amp; Ikal","Sampai jumpa 31.12 · Pantai Sunari"))
 (H / "terimakasih_tiket_en.html").write_text(page("Reservation confirmed","Thank you","for your reservation, Jek &amp; Ikal","See you on 31.12 · Sunari Beach"))
 ONE = ".hd{top:130px}.hd img{width:190px}.tk{top:470px}.tk img{width:450px}.tk img:last-child{margin-top:0}.ft{top:1845px}"
-(H / "terimakasih_yuli.html").write_text(page("Reservasi diterima","Terima kasih","atas reservasinya, Yuli","Sampai jumpa 31.12 · Pantai Sunari",("tiket-yuli.jpg",),ONE))
-(H / "terimakasih_yuli_en.html").write_text(page("Reservation confirmed","Thank you","for your reservation, Yuli","See you on 31.12 · Sunari Beach",("tiket-yuli.jpg",),ONE))
+(H / "terimakasih_yuli.html").write_text(page("Reservasi diterima","Terima kasih","atas reservasinya","Sampai jumpa 31.12 · Pantai Sunari",("tiket-yuli-blur.jpg",),ONE))
+(H / "terimakasih_yuli_en.html").write_text(page("Reservation confirmed","Thank you","for your reservation","See you on 31.12 · Sunari Beach",("tiket-yuli-blur.jpg",),ONE))
 print("ok")
