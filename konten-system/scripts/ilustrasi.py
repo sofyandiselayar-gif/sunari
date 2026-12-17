@@ -341,3 +341,76 @@ def layar_hp_eksposur(tampil_w=600):
         k.gores([(x + pw + 36, fy - 70), (x + pw + 66, fy - 10), (x + pw + 60, fy + 50), (x + pw + 38, fy + 92)], 8, .95, .3, (.1, .05))
         k.gores([(x + pw + 22, fy + 66), (x + pw + 37, fy + 96), (x + pw + 62, fy + 80)], 7, .95, .2, (.1, .2))
     return _gambar("layar-hp-eksposur", 600, 700, tampil_w, lukis, 15)
+
+
+# ------------------------------------------------------------------ peta spot foto senja (IDE-027)
+def _tajuk(k, cx, cy, rx, ry, ink=.92, seed=0):
+    """Tajuk pohon gaya tinta: baris-baris sapuan kuas mendatar (goresan kering), rapat di tengah."""
+    r = np.random.default_rng(seed)
+    baris = max(3, int(ry * 2 / 13))
+    for i in range(baris):
+        t = (i + .5) / baris * 2 - 1                       # -1..1 dari atas ke bawah
+        half = rx * math.sqrt(max(0, 1 - t * t)) * r.uniform(.85, 1.05)
+        y = cy + t * ry
+        if half < 8:
+            continue
+        x0, x1 = cx - half + r.uniform(-6, 6), cx + half + r.uniform(-6, 6)
+        k.gores([(x0, y + r.uniform(-2, 2)), ((x0 + x1) / 2, y + r.uniform(-3, 3)), (x1, y + r.uniform(-2, 2))],
+                r.uniform(13, 17), ink, .42, (.12, .3))
+
+
+# titik penanda (koordinat viewBox 960x560) untuk angka 1–6 di atas tiap objek
+PETA_TITIK = [(95, 196), (265, 212), (430, 196), (600, 256), (775, 176), (880, 252)]
+PETA_VB = (960, 560)
+
+
+def peta_spot(tampil_w=1000):
+    """Denah skematis (BUKAN skala) tepi pantai SunaRi dengan 6 titik foto senja, urut jam:
+    1 pohon & kayak di pasir · 2 ayunan raksasa · 3 bawah ketapang · 4 meja bertirai · 5 nyiur · 6 gazebo berlampu."""
+    def lukis(k):
+        hz, dasar = 190, 450
+        k.matahari(520, hz - 4, 38, tenggelam_di=hz)
+        k.burung(640, 92, 1.0); k.burung(680, 70, .8); k.burung(705, 102, .65)
+        k.cakrawala(20, 940, hz)
+        k.air(140, hz + 34, 100); k.air(560, hz + 40, 70)
+        k.gores([(20, dasar + 2), (480, dasar + 6), (940, dasar + 2)], 7.5, .92, .4, (.04, .1))    # pasir
+        # 1 pohon & kayak di pasir
+        k.gores([(95, dasar), (98, 390), (92, 330), (96, 285)], 11, .95, .2, (.02, .15))
+        _tajuk(k, 94, 258, 70, 54, seed=1)
+        for dx, dy in ((0, 0), (40, -2)):
+            k.gores([(126 + dx, dasar - 6 + dy), (150 + dx, dasar - 12 + dy), (186 + dx, dasar - 13 + dy), (206 + dx, dasar - 7 + dy)], 9, .95, .2, (.25, .25))
+        # 2 ayunan raksasa
+        k.gores([(222, dasar), (224, 252)], 8, .95, .15, (.02, .02), halus=False)
+        k.gores([(308, dasar), (306, 252)], 8, .95, .15, (.02, .02), halus=False)
+        k.gores([(210, 252), (320, 250)], 9, .97, .1, (.03, .03), halus=False)
+        k.gores([(248, 254), (243, 372)], 2.8, .9, .1, (.05, .05), halus=False)
+        k.gores([(284, 254), (281, 372)], 2.8, .9, .1, (.05, .05), halus=False)
+        k.gores([(234, 374), (292, 374)], 6, .97, .1, (.05, .05), halus=False)
+        k.lingkaran(262, 330, 8.5)
+        k.gores([(262, 340), (261, 356), (264, 370)], 13, .97, .1, (.1, .05))
+        k.gores([(266, 368), (282, 382), (288, 398)], 6, .97, .1, (.05, .2))
+        # 3 bawah ketapang (tajuk bertingkat)
+        k.gores([(430, dasar), (428, 380), (436, 320), (432, 276)], 12, .95, .2, (.02, .15))
+        k.gores([(432, 330), (470, 300)], 5, .95, .2, (.05, .3)); k.gores([(430, 318), (392, 292)], 5, .95, .2, (.05, .3))
+        _tajuk(k, 430, 294, 94, 16, seed=3); _tajuk(k, 434, 262, 70, 14, seed=4); _tajuk(k, 430, 234, 44, 12, seed=5)
+        # 4 meja bertirai
+        for px in (548, 652):
+            k.gores([(px, dasar), (px, 292)], 6.5, .95, .15, (.02, .02), halus=False)
+        k.gores([(536, 292), (664, 290)], 8, .97, .1, (.03, .03), halus=False)
+        k.isi([(548, 294), (580, 294), (566, 340), (556, 392), (548, 400)], .85)                  # tirai kiri
+        k.isi([(652, 294), (620, 294), (634, 340), (644, 392), (652, 400)], .85)                  # tirai kanan
+        k.gores([(572, 404), (628, 404)], 6, .97, .1, (.03, .03), halus=False)
+        k.gores([(600, 406), (600, dasar)], 4, .95, .1, (.03, .03), halus=False)
+        for cx, sd in ((566, -1), (634, 1)):
+            k.gores([(cx, dasar), (cx, 416), (cx + 14 * sd, 416)], 4, .95, .1, (.03, .03), halus=False)
+            k.gores([(cx, 416), (cx - 4 * sd, 386)], 4, .95, .1, (.03, .03), halus=False)
+        # 5 nyiur
+        k.nyiur(770, dasar, 236, -24, .85)
+        # 6 gazebo berlampu
+        k.gores([(838, dasar), (838, 334)], 6.5, .95, .15, (.02, .02), halus=False)
+        k.gores([(924, dasar), (924, 334)], 6.5, .95, .15, (.02, .02), halus=False)
+        k.isi([(818, 338), (881, 290), (944, 338), (940, 344), (822, 344)], .95)
+        k.gores([(838, 352), (860, 366), (881, 370), (902, 366), (924, 352)], 2.2, .85, .1, (.05, .05))
+        for lx, ly in ((849, 360), (866, 368), (881, 371), (896, 368), (913, 360)):
+            k.isi([(lx + 4.2 * math.cos(a), ly + 4 + 4.2 * math.sin(a)) for a in np.linspace(0, 6.28, 16)], .95, merah=True)
+    return _gambar("peta-spot", *PETA_VB, tampil_w, lukis, 27)
