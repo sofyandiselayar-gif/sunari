@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Story Countdown by the Sea – Sunari</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poiret+One&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #111; display: flex; flex-wrap: wrap; gap: 24px; padding: 24px; font-family: 'Montserrat', sans-serif; }
+  /* 360 x 640 = 1080 x 1920 pada skala 3x */
+  .story { width: 360px; height: 640px; position: relative; overflow: hidden; color: #fbf3e6; background: #1a1010 center / cover no-repeat; }
+  .story::before { content: ''; position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(10,6,12,.6) 0%, rgba(10,6,12,.05) 20%, rgba(10,6,12,.3) 38%, rgba(10,6,12,.75) 58%, rgba(10,6,12,.93) 100%); }
+  .brand, .kicker, h1, .unit, .event, .when, .rows, .small, .qr-row p { text-shadow: 0 1px 10px rgba(0,0,0,.55); }
+  .year svg, .big svg { filter: drop-shadow(0 3px 14px rgba(0,0,0,.45)); }
+  .inner { position: absolute; inset: 0; padding: 82px 28px 88px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .brand { font-size: 9px; letter-spacing: 4px; text-transform: uppercase; font-weight: 600; opacity: .92; }
+  .brand span { display: block; font-size: 8px; letter-spacing: 5px; opacity: .8; margin-top: 4px; font-weight: 500; }
+  .spacer { flex: 1; }
+  .kicker { display: flex; align-items: center; gap: 10px; font-size: 9.5px; font-weight: 600; letter-spacing: 4px; text-transform: uppercase; color: #f4b860; }
+  .kicker i { width: 20px; height: 1px; background: currentColor; }
+  h1 { font-family: 'Poiret One', serif; font-weight: 400; text-transform: uppercase; font-size: 34px; line-height: 1.05; letter-spacing: 1.5px; margin-top: 8px; }
+  .year svg, .big svg { display: block; overflow: visible; }
+  .year svg { width: 260px; height: 58px; margin-top: 4px; }
+  .rows { margin-top: 14px; width: 100%; border-top: 1px solid rgba(251,243,230,.3); border-bottom: 1px solid rgba(251,243,230,.3); padding: 10px 0; display: grid; grid-template-columns: 1fr 1fr 1fr; }
+  .rows div { font-size: 8px; letter-spacing: 2px; text-transform: uppercase; opacity: .75; }
+  .rows b { display: block; font-size: 11px; letter-spacing: .5px; text-transform: none; opacity: 1; margin-top: 4px; font-weight: 600; color: #fff; }
+  .rows div + div { border-left: 1px solid rgba(251,243,230,.25); }
+  .cta { margin-top: 16px; display: inline-flex; align-items: center; gap: 8px; background: #f2b33d; color: #2a1608; border-radius: 30px; padding: 10px 18px; font-size: 11px; font-weight: 700; letter-spacing: .5px; }
+  .cta svg { width: 15px; height: 15px; }
+  .small { font-size: 9px; margin-top: 8px; opacity: .85; letter-spacing: .5px; }
+  .tag { position: absolute; top: 120px; left: 50%; transform: translateX(-50%); }
+
+  /* countdown */
+  .big { margin-top: 4px; }
+  .big svg { width: 300px; height: 190px; }
+  .unit { font-size: 15px; letter-spacing: 9px; text-transform: uppercase; font-weight: 600; margin-top: -2px; padding-left: 9px; }
+  .divider { width: 46px; height: 1px; background: rgba(251,243,230,.5); margin: 16px 0 12px; }
+  .event { font-family: 'Poiret One', serif; font-size: 21px; text-transform: uppercase; letter-spacing: 1.5px; line-height: 1.1; }
+  .event em { font-style: normal; color: #f4b860; }
+  .when { font-size: 10px; letter-spacing: 2px; line-height: 1.6; margin-top: 8px; opacity: .9; text-transform: uppercase; }
+
+  /* pengumuman: QR */
+  .qr-row { margin-top: 14px; display: flex; align-items: center; gap: 12px; text-align: left; }
+  .qr-box { background: #fff; border-radius: 10px; padding: 6px; }
+  .qr-box svg { width: 74px; height: 74px; display: block; }
+  .qr-row p { font-size: 9.5px; line-height: 1.45; max-width: 150px; }
+  .qr-row p b { display: block; font-size: 13px; color: #f4b860; letter-spacing: .5px; }
+</style>
+</head>
+<body>
+<div id="stories" style="display:contents"></div>
+
+<script src="../qrcode.js"></script>
+<script>
+const EV = {
+  kicker: 'New Year’s Eve', title: ['Countdown', 'by the Sea'], newYear: '2027',
+  date: '31.12.2026', time: '20.00 WITA', venue: 'Sunari Beach Resort', city: 'Selayar',
+  waNumber: '6282189033044', waDisplay: '0821-8903-3044',
+};
+const WA_ICON = '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.1.1.3 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.2.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>';
+
+function grad(id) {
+  return `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset=".5" stop-color="#f08a3e"/><stop offset="1" stop-color="#d04a63"/></linearGradient></defs>`;
+}
+function qrSvg(text) {
+  const qr = qrcode(0, 'M'); qr.addData(text, 'Byte'); qr.make();
+  const n = qr.getModuleCount(); let d = '';
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (qr.isDark(r, c)) d += `M${c} ${r}h1v1h-1z`;
+  return `<svg viewBox="-2 -2 ${n + 4} ${n + 4}" shape-rendering="crispEdges"><path d="${d}" fill="#1a1010"/></svg>`;
+}
+const waReserve = 'https://wa.me/' + EV.waNumber + '?text=' + encodeURIComponent(
+  'Halo Sunari Beach Resort, saya mau reservasi ' + EV.title.join(' ') + ' (' + EV.kicker + ' ' + EV.newYear + ').\n\nNama: \nJumlah orang: ');
+
+const head = `<div class="brand">${EV.venue}<span>${EV.city}</span></div>`;
+const cta = `<div class="cta">${WA_ICON}Reservasi via WhatsApp</div><div class="small">${EV.waDisplay} · Slot terbatas</div>`;
+
+const STORIES = [];
+
+/* ---- 1. Pengumuman ---- */
+STORIES.push({ file: 'Story-00-Pengumuman', photo: 'foto/53-afterglow-lampu-gantung-1807.jpg', html: `
+  ${head}
+  <div class="spacer"></div>
+  <div class="kicker"><i></i>${EV.kicker}<i></i></div>
+  <h1>${EV.title.join('<br>')}</h1>
+  <div class="year"><svg viewBox="0 0 260 58">${grad('ga')}<text x="130" y="52" text-anchor="middle" font-family="Poiret One, serif" font-size="60" letter-spacing="5" fill="url(#ga)">${EV.newYear}</text></svg></div>
+  <div class="rows">
+    <div>Tanggal<b>${EV.date}</b></div>
+    <div>Mulai<b>${EV.time}</b></div>
+    <div>Tempat<b>Pantai Sunari</b></div>
+  </div>
+  <div class="qr-row">
+    <div class="qr-box">${qrSvg(waReserve)}</div>
+    <p><b>Reservasi Sekarang</b>Scan QR atau WhatsApp<br>${EV.waDisplay}<br>Slot terbatas · DP 50%</p>
+  </div>` });
+
+/* ---- 2. Countdown 7 hari ---- */
+const CD_PHOTOS = [
+  'foto/57-matahari-cakrawala-emas-1753.jpg', 'foto/47-payung-di-antara-kelapa-1755.jpg',
+  'foto/35-matahari-cakrawala-1751.jpg', 'foto/51-kayak-double-jalur-cahaya-1751.jpg',
+  'foto/52-pohon-kelapa-bungalow-1747.jpg', 'foto/29-dua-kursi-menghadap-senja.jpg',
+  'foto/28-matahari-di-bawah-daun.jpg',
+];
+for (let n = 7; n >= 1; n--) {
+  const besok = n === 1;
+  const big = besok
+    ? `<svg viewBox="0 0 300 120" style="height:120px">${grad('g' + n)}<text x="150" y="100" text-anchor="middle" font-family="Poiret One, serif" font-size="84" letter-spacing="2" fill="url(#g${n})">BESOK!</text></svg>`
+    : `<svg viewBox="0 0 300 190">${grad('g' + n)}<text x="150" y="178" text-anchor="middle" font-family="Poiret One, serif" font-size="230" fill="url(#g${n})">${n}</text></svg>`;
+  STORIES.push({ file: `Story-0${8 - n}-Countdown-${besok ? 'Besok' : n + '-hari-lagi'}`, photo: CD_PHOTOS[7 - n], html: `
+    ${head}
+    <div class="spacer"></div>
+    <div class="big">${big}</div>
+    <div class="unit"${besok ? ' style="font-size:11px;letter-spacing:4px;padding-left:4px"' : ''}>${besok ? 'Sampai jumpa di pantai' : 'Hari lagi'}</div>
+    <div class="divider"></div>
+    <div class="event">${EV.title.join(' ')} <em>${EV.newYear}</em></div>
+    <div class="when">${EV.kicker}<br>${EV.date} · ${EV.time}</div>
+    ${cta}` });
+}
+
+const wrap = document.getElementById('stories');
+STORIES.forEach(s => {
+  const el = document.createElement('section');
+  el.className = 'story'; el.dataset.file = s.file;
+  el.style.backgroundImage = `url('${s.photo}')`;
+  el.innerHTML = `<div class="inner">${s.html}</div>`;
+  wrap.appendChild(el);
+});
+</script>
+</body>
+</html>
