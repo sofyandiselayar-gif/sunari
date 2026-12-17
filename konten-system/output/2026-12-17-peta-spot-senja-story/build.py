@@ -112,7 +112,7 @@ F.append(f"""<div class="s" style="background:transparent">{latar("../assets/pho
 
 # 7 CTA
 F.append(f"""<div class="s" style="background:transparent">{latar(M + "09des-1815-kayak-emas.jpg", .5, .5)}
-<div class="veil" style="inset:0;background:linear-gradient(180deg,rgba(30,18,10,.66) 0%,rgba(30,18,10,.4) 30%,rgba(30,18,10,0) 46%,rgba(30,18,10,0) 64%,rgba(30,18,10,.7) 78%,rgba(30,18,10,.85) 100%)"></div>
+<div class="veil" style="inset:0;background:linear-gradient(180deg,rgba(30,18,10,.66) 0%,rgba(30,18,10,.48) 30%,rgba(30,18,10,.42) 50%,rgba(30,18,10,0) 62%)"></div>
 <div class="sh" style="position:absolute;left:72px;right:72px;top:300px;text-align:center;color:#FBF4EC">
  <div class="judul" style="color:#FBF4EC;font-size:72px">Satu sore, enam titik.</div>
  <div class="judul" style="color:#FDB15D;font-size:76px;font-style:italic;margin-top:6px">Senjanya menunggumu.</div>
