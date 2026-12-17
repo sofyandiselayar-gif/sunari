@@ -1,0 +1,57 @@
+@font-face{font-family:Playfair;src:url(../../brand/fonts/playfair-display-latin-400-normal.woff2)}
+@font-face{font-family:Playfair;font-style:italic;src:url(../../brand/fonts/playfair-display-latin-400-italic.woff2)}
+@font-face{font-family:Montserrat;font-weight:400;src:url(../../brand/fonts/montserrat-latin-400-normal.woff2)}
+@font-face{font-family:Montserrat;font-weight:500;src:url(../../brand/fonts/montserrat-latin-500-normal.woff2)}
+@font-face{font-family:Montserrat;font-weight:600;src:url(../../brand/fonts/montserrat-latin-600-normal.woff2)}
+@font-face{font-family:Montserrat;font-weight:700;src:url(../../brand/fonts/montserrat-latin-700-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#222}
+.s{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:Montserrat;color:#FBF4EC;margin-bottom:20px}
+.bg{position:absolute;inset:0;width:1080px;height:1350px;object-fit:cover}
+.veil{position:absolute;inset:0}
+.sh{text-shadow:0 2px 16px rgba(0,0,0,.55),0 1px 3px rgba(0,0,0,.5)}
+.txt{position:absolute;left:64px;right:64px}
+.kick{font-weight:600;font-size:24px;letter-spacing:.24em;text-transform:uppercase;color:#FDB15D}
+h1{font-family:Playfair;font-weight:400;font-size:92px;line-height:1.04;margin-top:16px}
+h2{font-family:Playfair;font-style:italic;font-weight:400;font-size:62px;line-height:1.1;color:#FDB15D}
+.txt p{margin-top:22px;font-size:32px;line-height:1.4;font-weight:500}
+.foot{position:absolute;left:0;right:0;bottom:0;height:88px;background:rgba(251,244,236,.94);display:flex;align-items:center;justify-content:space-between;padding:0 56px;font-weight:600;font-size:20px;letter-spacing:.24em;text-transform:uppercase;color:#5A3E31;text-shadow:none}
+
+/* slide krem: mitos / fakta */
+.cream{background:#FBF4EC;color:#5A3E31}
+.cream .foot{background:#F3E4D3}
+.top{position:absolute;left:72px;right:72px;top:64px}
+.mitos{display:flex;align-items:center;gap:18px}
+.pill{flex:none;font-weight:700;font-size:20px;letter-spacing:.2em;text-transform:uppercase;padding:9px 18px 8px;border-radius:999px}
+.pill.m{border:2px solid #A67C64;color:#A67C64}
+.pill.f{background:#FF8A5C;color:#FBF4EC}
+.mitos s{font-family:Playfair;font-style:italic;font-size:36px;color:#A67C64;text-decoration-thickness:2px;text-decoration-color:rgba(166,124,100,.8)}
+.fakta{margin-top:26px}
+.cream h1{font-size:68px;line-height:1.1;margin-top:14px;color:#5A3E31}
+.cream h1 em{font-style:italic;color:#C0592C}
+.frame{position:absolute;left:72px;width:936px;object-fit:cover;border-radius:28px;box-shadow:0 10px 30px rgba(90,62,49,.18)}
+.rows{position:absolute;left:72px;right:72px}
+.row{display:flex;align-items:center;gap:22px;padding:13px 0;border-bottom:1px solid rgba(166,124,100,.4)}
+.row:last-child{border-bottom:none}
+.num{flex:none;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:24px;color:#fff;background:#A67C64}
+.row .t{flex:1;font-size:30px;font-weight:500;line-height:1.25;color:#5A3E31}
+.row .t b{font-weight:700}
+.row .w{flex:none;font-family:Playfair;font-size:42px;color:#C0592C;line-height:1}
+.note{font-family:Playfair;font-style:italic;font-size:32px;color:#8A5F48;margin-top:10px}
+
+/* slide 9 ringkasan */
+.pilih .row{padding:30px 0}
+.pilih .row .t{font-size:34px}
+.pilih .row .w{font-size:48px}
+.ico{flex:none;width:76px;height:76px;border-radius:50%;background:#F3E4D3;display:flex;align-items:center;justify-content:center}
+.ico svg{width:44px;height:44px}
+
+/* CTA */
+.bar{position:absolute;left:0;right:0;bottom:0;height:262px;background:rgba(251,244,236,.96);color:#5A3E31;text-shadow:none;padding:30px 56px 0}
+.ajak{display:flex;gap:40px}
+.ajak div{display:flex;align-items:center;gap:14px;font-weight:600;font-size:24px;line-height:1.25}
+.ajak svg{width:42px;height:42px;flex:none}
+.cfoot{position:absolute;left:56px;right:56px;bottom:30px;display:flex;align-items:center;justify-content:space-between}
+.btn{display:flex;align-items:center;gap:14px;background:#FF8A5C;color:#FBF4EC;font-weight:700;font-size:30px;letter-spacing:.03em;padding:18px 32px;border-radius:999px}
+.btn svg{width:36px;height:36px}
+.small{font-weight:600;font-size:18px;letter-spacing:.08em;text-transform:uppercase;line-height:1.45;color:#5A3E31;text-align:right}

@@ -1,0 +1,31 @@
+@font-face{font-family:Playfair;src:url(../../brand/fonts/playfair-display-latin-400-normal.woff2)}
+@font-face{font-family:Playfair;font-style:italic;src:url(../../brand/fonts/playfair-display-latin-400-italic.woff2)}
+@font-face{font-family:Montserrat;font-weight:500;src:url(../../brand/fonts/montserrat-latin-500-normal.woff2)}
+@font-face{font-family:Montserrat;font-weight:600;src:url(../../brand/fonts/montserrat-latin-600-normal.woff2)}
+@font-face{font-family:Montserrat;font-weight:700;src:url(../../brand/fonts/montserrat-latin-700-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:transparent}
+.o{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Montserrat;color:#FBF4EC}
+.sh{text-shadow:0 2px 16px rgba(0,0,0,.6),0 1px 4px rgba(0,0,0,.45)}
+.kick{font-weight:600;font-size:28px;letter-spacing:.28em;text-transform:uppercase;color:#FDB15D}
+.hook{position:absolute;left:72px;right:150px;top:250px;padding:40px 0 0}
+.hook:before{content:"";position:absolute;left:-72px;right:-150px;top:-250px;height:1050px;background:linear-gradient(180deg,rgba(25,13,6,.55),rgba(25,13,6,.35) 60%,rgba(25,13,6,0));z-index:-1}
+.hook h1{font-family:Playfair;font-weight:400;font-size:132px;line-height:1;margin-top:22px}
+.hook h2{font-family:Playfair;font-style:italic;font-weight:400;font-size:84px;margin-top:10px;color:#FDB15D}
+.hook p{font-weight:500;font-size:36px;line-height:1.4;margin-top:28px}
+.cap{position:absolute;left:72px;right:150px;top:240px}
+.cap:before{content:"";position:absolute;left:-72px;right:-150px;top:-240px;height:820px;background:linear-gradient(180deg,rgba(25,13,6,.5),rgba(25,13,6,.25) 60%,rgba(25,13,6,0));z-index:-1}
+.jam{font-family:Playfair;font-size:170px;line-height:1}
+.jam span{font-family:Montserrat;font-weight:600;font-size:30px;letter-spacing:.2em;margin-left:16px;color:#FDB15D}
+.hari{font-weight:600;font-size:28px;letter-spacing:.22em;text-transform:uppercase;color:#FDB15D;margin-top:22px}
+.line{width:56px;height:5px;border-radius:3px;background:#FDB15D;margin:26px 0 22px}
+.cap h3{font-family:Playfair;font-style:italic;font-weight:400;font-size:76px;line-height:1.08}
+.cr{background:#FBF4EC;color:#5A3E31}
+.end{position:absolute;left:72px;right:150px;top:300px}
+.end .logo{width:330px;margin-bottom:70px}
+.end h1{font-family:Playfair;font-weight:400;font-size:120px;line-height:1}
+.end h2{font-family:Playfair;font-style:italic;font-weight:400;font-size:88px;color:#C0592C;margin-top:6px}
+.end p{font-weight:500;font-size:40px;line-height:1.4;margin-top:50px}
+.end p b{font-weight:700}
+.end p.sm{font-size:34px;margin-top:28px;color:#6B4C3B}
+.btn{display:inline-block;margin-top:56px;background:#FF8A5C;color:#5A3E31;font-weight:700;font-size:38px;padding:22px 40px;border-radius:999px}

@@ -30,6 +30,13 @@ Tulis sumber & tanggal verifikasi. Tanda [ISI] = belum diketahui, tanyakan sebel
 - Rute dari Makassar: lihat ../assets/maps/ dan ../location-carousel/ (3 rute)
 - Jadwal & tarif kapal/pesawat: [ISI: sebutkan sumber & tanggal]
 - Transfer & shuttle, paket tur: lihat ../services/ (tarif di sana, verifikasi sebelum dikutip)
+- Pesawat tiba di Selayar pagi hari (pemilik, 2026-12-14).
+- Tamu yang tiba sebelum check-in boleh menitip barang di resort bila kamar belum siap, lalu lanjut land tour (pemilik, 2026-12-14).
+- SunaRi bisa mengatur transportasi tamu dari Makassar sampai Selayar (pemilik, 2026-12-14).
+- Sleeper bus dari Makassar sampai Selayar, tiket sudah termasuk penyeberangan feri (pemilik, 2026-12-15).
+- Feri penyeberangan (Bira ↔ Pamatata) ke Selayar ada setiap hari; yang tidak setiap hari hanya kapal langsung Makassar → Benteng (pemilik, 2026-12-15).
+- Check-in 14.00 WITA, check-out 12.00 WITA (../services/01_Tarif_Transfer_Shuttle.html).
+- Jemputan Bandara H. Aroeppala / Pelabuhan Benteng / Pamatata ↔ resort bisa dipesan; kirim jadwal pesawat/kapal, reservasi paling lambat H-1 (../services/01; tarif di sana, verifikasi sebelum dikutip).
 
 ## Fasilitas & tipe kamar
 - 5 tipe kamar: Superior, VIP Superior, Family Superior, Standard, VIP Standard (bungalow)
@@ -55,3 +62,11 @@ Tulis sumber & tanggal verifikasi. Tanda [ISI] = belum diketahui, tanyakan sebel
   Hindari: siput kerucut (sengatan bisa mematikan), gurita cincin biru, ikan batu & lepu (seret kaki pelan), bulu babi, karang tajam,
   ubur-ubur, memasukkan tangan ke lubang/celah batu, tepi tubir (apalagi saat air naik), menginjak karang hidup, mengambil kerang kecil,
   makan kerang mati/berbau.
+
+## Acara Malam Tahun Baru 31 Des 2026 (dari pemilik, 2026-12-15)
+- Tiket acara Rp120.000 per orang (bukan tarif kamar; belum termasuk menginap). Kuota terbatas.
+- Pemesanan lewat WhatsApp 0821-8903-3044; DP 50%; pemesanan & pelunasan paling lambat 28 Des 2026.
+- Pembatalan oleh tamu tidak ada refund; dibatalkan panitia (cuaca buruk, dll.) refund penuh paling lambat 1 minggu.
+- Hujan ringan: acara pindah ke Bajoy Beach Resto. Boleh bawa kembang api sendiri di area yang ditentukan petugas.
+- Acara 17.30–00.30 WITA. Isi tiket: biaya masuk area, tempat duduk untuk ngobrol santai, makan malam prasmanan BBQ, api unggun, akses Wi‑Fi & toilet resort, parkir kendaraan, area aman kembang api sendiri dijaga petugas Menu BBQ: ikan bakar, ayam bakar, nasi, sambal, sayur. Kembang api tidak termasuk; tamu boleh bawa sendiri.
+- Terbuka untuk umum. Snack dan minuman bawaan peserta diperbolehkan.

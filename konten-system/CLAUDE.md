@@ -13,6 +13,7 @@ induk (brand, assets, social, dll.) hanya dibaca.
 - brand/brand-guide.md     → ringkasan brand untuk sistem ini + audiens & pilar
 - ../social/ATURAN_CAROUSEL.md → aturan carousel resmi akun (WAJIB)
 - sistem/hook-formula.md   → pustaka formula hook
+- sistem/formula-carousel.md → 12 elemen carousel + susunan 7–10 slide + checklist (WAJIB untuk setiap carousel)
 - sistem/skor-viral.md     → cara menilai ide (wajib dipakai sebelum produksi)
 - data/fakta.md            → SATU-SATUNYA sumber fakta (jarak, jam, tarif, fasilitas)
 - data/izin.md             → izin wajah/anak/testimoni
@@ -39,6 +40,11 @@ induk (brand, assets, social, dll.) hanya dibaca.
   Hasil paling jernih: `--maks --jernih 0.5` (potongan resolusi penuh + kontras lokal; render.py --ig
   yang memperkecil sekali dan menajamkan). `--crop x0,y0,x1,y1` untuk potong manual dulu.
   Cara lama `--hd --tajam 1.0` tetap bisa dipakai.
+- scripts/render_hq.py → render feed/story Instagram HQ (WAJIB untuk ekspor akhir): tulisan dirender 2x di
+  latar transparan lalu diperkecil; foto latar diambil langsung dari file mentah resolusi penuh (data-mentah/fx/fy
+  di <img class="bg">), satu kali Lanczos ke 1080 px + ditajamkan; JPEG q95 4:4:4 sRGB.
+  `python3 scripts/render_hq.py output/<folder>/carousel.html output/<folder>/ig --ukuran 1080x1350` (story: 1080x1920)
+- scripts/siap_ig.py → foto siap unggah IG (feed 4:5, rasio asli, story 9:16), 1080 px, tajam, sRGB. Untuk SETIAP foto upload.
 - scripts/warna.py → modul bersama edit_foto/render: P3→sRGB, jernihkan, pertajam, simpan + profil sRGB
 - scripts/render.py    → carousel/story PNG; 9 tipe slide (termasuk jam & kalender); gaya di template/gaya.css
 - scripts/reels.py     → Reels 9:16 MP4 dari klip video + foto, teks hook, audio, cover
@@ -78,3 +84,22 @@ induk (brand, assets, social, dll.) hanya dibaca.
 13. Setelah export, buka PNG hasilnya dan periksa: teks terpotong, kontras teks,
     logo menutupi objek penting. Jalankan /lint. Perbaiki sebelum melapor selesai.
 14. Setiap ide yang diproduksi dicatat di data/performa.csv (kolom metrik kosong dulu).
+15. **Foto yang di-upload pengguna langsung masuk pull request, TANPA menunggu perintah**
+    (permintaan tetap pemilik akun, 2026-12-14). Setiap kali ada foto baru di chat: salin ke
+    mentah/<tahun-bulan>-<slug>/ dengan nama `<tgl><bln>-<jam>-<isi>.jpg` (jam dari EXIF),
+    `git add -f` (mentah/ di-.gitignore), commit, push, dan buka/perbarui PR.
+    Repo ini PUBLIK: foto dengan wajah jelas atau anak yang belum ada di data/izin.md
+    TIDAK di-commit; simpan lokal saja dan sebutkan ke pengguna.
+16. **Setiap foto yang di-upload pengguna juga dibuat versi siap-IG: tajam, Full HD, tidak pecah**
+    (permintaan tetap pemilik akun, 2026-12-14; jalankan otomatis tanpa menunggu perintah):
+    `python3 scripts/siap_ig.py mentah/<folder> output/<tanggal>-foto-siap-ig[-slug] --lewati mentah/<folder>/lewati-ig.txt`
+    → feed/ 1080x1350, asli/ lebar 1080 rasio asli, story/ 1080x1920; sRGB, q95 4:4:4, ditajamkan di ukuran akhir.
+    Periksa beberapa hasil (potongan 100%), tulis CARA-UNGGAH.md, commit (`git add -f`), dan masukkan ke PR yang sama.
+    Foto wajah/anak tanpa izin dan bukan-foto (poster) masuk lewati-ig.txt.
+17. **Feed & story Instagram selalu kualitas tinggi, Full HD** (permintaan tetap pemilik akun, 2026-12-14):
+    ekspor akhir lewat scripts/render_hq.py (bukan screenshot biasa). Teks isi ≥ 30 px, label ≥ 17 px,
+    kicker ≥ 23 px, bayangan teks cukup tebal agar terbaca di atas foto. Periksa potongan 100% sebelum lapor selesai.
+    PR diarahkan ke cabang Konten-Sunari dan tidak di-merge kecuali diminta.
+18. **Setiap frame story selalu memuat nomor WhatsApp 0821-8903-3044** (permintaan tetap pemilik akun, 2026-12-15),
+    bukan hanya frame terakhir. Taruh di kartu info (baris "WhatsApp 0821-8903-3044" dengan ikon) atau pil kecil
+    di zona aman (di atas ±200–380 px bawah), terbaca (≥ 30 px), dan tidak menutupi objek foto atau label peta.
