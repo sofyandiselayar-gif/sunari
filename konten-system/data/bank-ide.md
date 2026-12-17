@@ -40,5 +40,26 @@ IDE-025 | Naik Sleeper Bus Makassar–Selayar: jam demi jam | Tips trip | Carous
 IDE-026 | Seri "Catatan Senja": satu kalimat + ilustrasi tinta kuas, diposting berkala | Senja & suasana | Feed 1 gambar / Story (seri) | 41* | siap | ilustrasi scripts/ilustrasi.py (gaya tinta kuas, kertas putih); kalimat hangat tanpa klaim; cocok dibagikan ke story orang lain
   hook: (A) "Kadang yang kita butuhkan cuma satu senja" [Perasaan] · (B) "Kirim ke orang yang perlu libur" [Ajakan share] · (C) "Senja tidak pernah buru-buru" [Kalimat]
 
+IDE-027 | Peta Spot Foto Senja di SunaRi: denah tinta kuas + 6 titik foto ber-jam | Senja & suasana | Carousel 8 slide + Story | 45* | siap | denah skematis (ilustrasi tinta kuas, BUKAN peta skala) dicek pemilik; foto per titik: aktivitas/05 ayunan, senja/34 bawah ketapang, malam/17 meja tepi pantai, senja/39 kayak, 09des-1829 gazebo, 12des-1735 pohon & kayak
+  hook: (A) "Simpan peta ini sebelum ke Selayar" [Ajakan simpan] · (B) "6 titik foto senja, nomor 4 paling sunyi" [Daftar] · (C) "Di sini kamu berdiri jam 17.50" [Waktu]
+IDE-028 | Kalender Purnama 2027: malam bulan penuh di atas Selayar | Malam & suasana | Carousel 13 slide (sampul + 12 bulan) + Story pengingat | 44* | siap setelah fakta | tanggal purnama dihitung astronomis (seperti tabel senja) lalu masuk data/fakta.md dulu; foto malam/19 bulan & jembatan, malam/24 Family Superior bulan, malam/18 kelapa & bintang, malam/20 gazebo
+  hook: (A) "Catat 12 tanggal ini untuk liburan 2027" [Angka] · (B) "Senja selesai, bulan purnama naik" [Waktu] · (C) "Tag orang yang mau kamu ajak di malam ke-14" [Ajakan tag]
+IDE-029 | Menu Bajoy: makan di resort tidak harus mahal (harga menu resto, bukan kamar) | Kuliner | Carousel 7 slide | 43* | perbaiki | harga dari ../resto/MENU_BAJOY.md (tanggal berlaku dicek pemilik); BUTUH 5–6 foto makanan/minuman tanpa wajah (yang ada hanya resto/02 bakar cumi-ayam); jam buka resto ada
+  hook: (A) "Makan di resort pasti mahal? Coba lihat ini" [Mitos] · (B) "Nasi goreng, ayam bakar, kelapa muda, sambil lihat laut" [Daftar] · (C) "Rp45.000 dan pemandangannya bonus" [Angka]
+IDE-030 | Foto Ayunan Raksasa: 3 pose siluet + jam terbaik | Tips & senja | Reels 12 detik / Carousel TikTok 7 slide | 42* | siap | aktivitas/05, 06, 07, 08, mentah 07des-1747-ayunan-raksasa (siluet aman); "gratis untuk tamu" hanya di katalog, konfirmasi & masukkan ke fakta.md sebelum ditulis
+  hook: (A) "Pose ini bikin fotomu terlihat terbang" [Rahasia] · (B) "3 pose di ayunan raksasa, pilih nomor berapa?" [Tebakan] · (C) "Datang jam 17.45, berayun, lalu simpan fotonya" [Waktu]
+IDE-031 | Pernah Coba Saronso? Minuman lokal di menu Bajoy | Kuliner | Reels 10 detik + Story kuis | 40* | perbaiki | BUTUH penjelasan Saronso dari pemilik (bahan, asal) + video/foto penyajian; harga dari MENU_BAJOY.md
+  hook: (A) "Pernah dengar Saronso? Tebak rasanya" [Tebakan] · (B) "Minuman yang belum tentu ada di kotamu" [Rahasia] · (C) "Pesan ini sambil menunggu senja" [Waktu]
+IDE-032 | Suara Senja di SunaRi: Reels tanpa musik (ombak, dayung, ayunan) | Senja & suasana | Reels 15 detik (format sensorik/ASMR, belum pernah dipakai) | 41* | perbaiki | BUTUH rekaman video ber-audio di lokasi (repo belum punya klip); tanpa wajah
+  hook: (A) "Naikkan volume. Ini suara jam 18.00 di Selayar" [Sensorik] · (B) "Kirim ke temanmu yang butuh tenang" [Ajakan share] · (C) "15 detik, tanpa musik, tanpa kata" [Tantangan]
+IDE-033 | Setelah Senja, Jangan Langsung Masuk Kamar: blue hour sampai lampu taman menyala | Malam & suasana | Reels POV 12 detik / Carousel 7 slide | 38* | perbaiki | foto ada: 09des-1829 blue hour gazebo, malam/23 jalan blue hour, malam/22 jalan ke pantai, malam/20 gazebo, malam/09 lilin; perlu klip video jalan setapak untuk versi Reels; hook kurang tajam
+  hook: (A) "18.30. Senja selesai, tapi malamnya baru mulai" [Waktu] · (B) "POV: jalan pelan ke makan malam di tepi pantai" [POV] · (C) "Bagian liburan yang sering terlewat" [Kesalahan]
+IDE-034 | Tempat Sama, Jam Berbeda: pagi biru vs senja jingga dari titik yang sama | Senja & suasana | Carousel 6 slide (slide geser/split) | 39* | perbaiki | BUTUH pasangan foto pagi & senja dari titik yang persis sama (yang ada: pantai/02–03 pagi, senja di bawah ketapang tetapi beda sudut)
+  hook: (A) "Tempat yang sama. Jam 08.00 dan 18.00" [Perbandingan] · (B) "Geser pelan, lihat langitnya berubah" [Tantangan] · (C) "Kamu tim pagi atau tim senja?" [Tebakan]
+IDE-035 | Teras Bungalow Saat Lampu Menyala (room tour malam, tanpa harga) | Kamar | Carousel 7 slide + Story | 35* | perbaiki | malam/11, 13, 14, 15, 24 ada; mirip IDE-024, perlu sudut cerita yang lebih tajam
+  hook: (A) "Begini kamarmu setelah senja" [Waktu] · (B) "Teras ini paling ramai jam 19.00" [Rahasia] · (C) "Duduk di sini, dengar ombak dari jauh" [Sensorik]
+IDE-036 | Pilih Senjamu: story polling 4 cara menikmati senja (kayak, ayunan, meja tepi pantai, jalan di pasir) | Senja & suasana | Story 5 frame + stiker polling | 32* | perbaiki | foto ada; mirip IDE-002, nilai simpan rendah
+  hook: (A) "Senjamu yang mana? Pilih satu" [Tebakan] · (B) "Kayak atau ayunan? Jawab jujur" [Tantangan] · (C) "Tag orang yang pasti pilih kayak" [Ajakan tag]
+
 *skor perkiraan (rubrik sistem/skor-viral.md); belum dinilai agen kritikus, data performa masih kosong.
 
