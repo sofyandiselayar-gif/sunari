@@ -103,7 +103,7 @@ parts.append(f'''<div class="a d5"><img class="lg" src="../assets/logo-sunari-co
 <div class="k" style="margin-top:56px">Detail paket</div><h2 class="pf">Traditional<br><i>Massage</i></h2>
 <div class="cards"><div><small>Durasi</small><b>60–90</b><span>menit</span></div>
 <div><small>Jam layanan</small><b>15.00–21.00</b><span>WITA</span></div>
-<div><small>Harga</small><b>250K</b><span>per orang</span></div></div>
+<div><small>Layanan</small><b>Full body</b><span>massage</span></div></div>
 <div class="inc"><div class="k">Termasuk</div><ul>{"".join(f"<li>{x}</li>" for x in INCL)}</ul></div>
 <div class="note">Khusus tamu menginap</div>
 <div class="btn">{PHONE}Reservasi {WA}</div><div class="ig">{IG}</div></div>''')
