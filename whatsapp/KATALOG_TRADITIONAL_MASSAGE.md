@@ -41,7 +41,7 @@ Setelah seharian snorkeling atau bermain di pantai, saatnya tubuh beristirahat.
 *Traditional Massage* di SunaRi Beach Resort Selayar:
 
 💆 Full body massage 60–90 menit
-🕒 Setiap sore–malam, 15.00–21.00 WITA
+🕒 Sore hingga malam, 15.00–21.00 WITA
 ✨ Termasuk minyak pijat, handuk bersih & teh hangat setelah sesi
 💰 *Rp 250.000* per orang
 
