@@ -43,7 +43,7 @@ Render ulang: `python3 social/build_massage_story_single.py && node social/rende
 Di frame 1 atau 5, tambahkan stiker tautan ke `wa.me/6282189033044` agar tamu bisa langsung chat. Jangan tulis harga di teks atau stiker Story.
 
 ### Sorotan (Highlight) Instagram (folder `social/highlight-massage/`)
-Lima slide 1080×1920 yang menyambung (satu kanvas 5400 px dipotong lima; garis emas dan latar melintasi sambungan). Unggah berurutan 01 sampai 05 sebagai Story, lalu simpan ke Sorotan "Massage" dengan `sampul-sorotan-massage.png` sebagai sampul. Tanpa harga.
+Lima slide 1080×1920 yang menyambung (satu kanvas 5400 px dipotong lima; garis emas dan latar melintasi sambungan). Unggah berurutan 01 sampai 05 sebagai Story, lalu simpan ke Sorotan "Massage" dengan `sampul-sorotan-massage.png` sebagai sampul (model sama dengan sampul sorotan SunaRi lain: latar krem, cincin dan ikon Driftwood, label MASSAGE). Tanpa harga.
 Render ulang: `python3 social/build_massage_highlight.py && node social/render_massage_highlight.js`
 
 | No | File | Isi |

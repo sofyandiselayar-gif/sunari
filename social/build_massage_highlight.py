@@ -46,7 +46,8 @@ body{{background:#888;font-family:Montserrat,sans-serif;color:{CREAM}}}
 .note{{font-family:'Playfair Display',serif;font-style:italic;font-size:44px;margin-top:66px}}
 .btn{{display:inline-flex;align-items:center;gap:12px;background:{CORAL};color:{DEEP};font-weight:600;font-size:28px;padding:18px 34px;border-radius:50px;margin-top:36px}}
 .ig{{font-size:21px;letter-spacing:.08em;color:{SAND};margin-top:22px}}
-#cover{{width:{W}px;height:1920px;position:relative;margin-top:40px;background:radial-gradient(circle at 50% 50%,#2E1A10,#1E100A 60%)}}
+#cover{{width:{W}px;height:1920px;margin-top:40px;background:#FBF4EC;display:flex;align-items:center;justify-content:center}}
+#cover .ring{{width:860px;height:860px;border:7px solid #A67C64;border-radius:50%;display:flex;align-items:center;justify-content:center}}
 """
 ARW = f'fill="none" stroke="{GOLD}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"'
 def arrow(d, tip, h1, h2):
@@ -108,12 +109,15 @@ parts.append(f'''<div class="a d5"><img class="lg" src="../assets/logo-sunari-co
 <div class="note">Khusus tamu menginap</div>
 <div class="btn">{PHONE}Reservasi {WA}</div><div class="ig">{IG}</div></div>''')
 
-# sampul sorotan: ikon di tengah (Instagram memotongnya jadi lingkaran)
-COVER = f'''<div id="cover"><svg class="a" style="left:240px;top:660px" width="600" height="600" viewBox="0 0 600 600">
-<circle cx="300" cy="300" r="250" fill="none" stroke="{GOLD}" stroke-width="5" opacity=".85"/>
-<g transform="translate(120 150) scale(9)" fill="none" stroke="{CREAM}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-<circle cx="9" cy="18" r="4"/><path d="M14 20c6-3 13-3 22 0"/><path d="M3 26h34"/><path d="M6 26v6M34 26v6"/></g>
-<path d="M300 108 c -14 16 14 26 0 44 M 330 112 c -14 16 14 26 0 44 M 270 112 c -14 16 14 26 0 44" fill="none" stroke="{GOLD}" stroke-width="5" stroke-linecap="round"/>
+# sampul sorotan: model sama dengan sampul sorotan SunaRi lain (konten-system/output/highlight-outbound/cover.html)
+D = "#A67C64"
+ST = f'fill="none" stroke="{D}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"'
+COVER = f'''<div id="cover"><div class="ring"><svg viewBox="0 0 200 200" width="620" height="620">
+<path d="M112 30 C 112 30 98 48 98 57 a14 14 0 0 0 28 0 C 126 48 112 30 112 30 Z" fill="{D}"/>
+<g {ST}><circle cx="46" cy="98" r="13"/><path d="M62 104 Q 108 88 160 106"/>
+<line x1="26" y1="122" x2="174" y2="122"/><line x1="40" y1="122" x2="40" y2="146"/><line x1="160" y1="122" x2="160" y2="146"/>
+<path d="M96 82 q6 -6 12 0 M120 80 q6 -6 12 0"/></g>
+<text x="100" y="176" text-anchor="middle" font-family="Playfair Display" font-size="26" letter-spacing="3" fill="{D}">MASSAGE</text>
 </svg></div></div>'''
 
 (H / "massage_highlight.html").write_text(
