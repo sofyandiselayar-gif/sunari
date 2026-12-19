@@ -4,7 +4,7 @@ import build_docs as B
 from build_docs import header, page, ul, FONTS, CSS, H
 
 def rp(v): return "Rp " + f"{v:,}".replace(",", ".")
-PRICE, MINUTES = 250000, 60
+PRICE, MINUTES = 250000, "60–90"
 
 p = header("SunaRi Beach Resort Selayar · Spa &amp; Wellness", 'Paket <span class="it">Traditional Massage</span>',
            "Pijat tradisional seluruh tubuh untuk melepas lelah setelah seharian di pantai",

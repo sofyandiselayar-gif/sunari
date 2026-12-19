@@ -43,7 +43,7 @@ html = f'''<!doctype html><html lang="id"><head><meta charset="utf-8">{FONTS}<st
 <div class="logo"><img src="../assets/logo-sunari-cream.png"></div>
 <div class="t"><div class="k">Spa &amp; Wellness · SunaRi</div>
 <h1 class="pf gold">Traditional<i>Massage</i></h1><p>Lepas lelah, sambut senja</p></div>
-<div class="box"><div class="hrs"><svg width="96" height="96" viewBox="0 0 100 100" fill="none" stroke="#C99A55" stroke-width="3.5" stroke-linecap="round"><circle cx="50" cy="50" r="44"/><path d="M50 22v28l18 12"/></svg><div style="text-align:left"><div class="h">15.00 – 21.00</div><div class="w">WITA</div><div class="d">60 menit · full body</div></div></div>
+<div class="box"><div class="hrs"><svg width="96" height="96" viewBox="0 0 100 100" fill="none" stroke="#C99A55" stroke-width="3.5" stroke-linecap="round"><circle cx="50" cy="50" r="44"/><path d="M50 22v28l18 12"/></svg><div style="text-align:left"><div class="h">15.00 – 21.00</div><div class="w">WITA</div><div class="d">60–90 menit · full body</div></div></div>
 <div><div class="pf gold m">250K</div><div class="b">per orang</div></div></div>
 <div class="inc"><div class="k">Termasuk</div><ul>{''.join(f'<li>{x}</li>' for x in INCL)}</ul></div>
 <div class="note">Khusus tamu menginap<small>*Reservasi lewat WhatsApp, sebutkan nomor kamar Anda</small></div>
