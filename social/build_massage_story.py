@@ -24,6 +24,10 @@ body{background:#bbb;font-family:Montserrat,sans-serif;color:#F3E6D2}
 .box .a{font-size:30px;letter-spacing:.3em;text-transform:uppercase;color:#E8D5BA}
 .box .m{font-size:104px;line-height:1.1}
 .box .b{font-size:26px;margin-top:6px;color:#D2A55B;letter-spacing:.16em;text-transform:uppercase;font-weight:600}
+.box .hrs{flex-direction:row;gap:26px}
+.box .h{font-size:46px;font-weight:600;color:#F3E6D2}
+.box .w{font-size:22px;letter-spacing:.24em;color:#D2A55B;font-weight:600;margin-top:4px}
+.box .d{font-size:24px;font-style:italic;color:#CDB594;margin-top:10px}
 .note{position:absolute;left:0;right:0;top:1675px;text-align:center;font-size:30px;font-weight:600}
 .note small{display:block;font-weight:400;font-style:italic;font-size:24px;margin-top:10px;color:#CDB594}
 .ft{position:absolute;left:72px;right:72px;bottom:56px;display:flex;justify-content:space-between;align-items:flex-end;font-size:25px;line-height:1.7;color:#D9C3A0}
@@ -34,7 +38,7 @@ html = f'''<!doctype html><html lang="id"><head><meta charset="utf-8">{FONTS}<st
 <div class="logo"><img src="../assets/logo-sunari-cream.png"></div>
 <div class="t"><div class="k">Spa &amp; Wellness · SunaRi</div>
 <h1 class="pf gold">Traditional<i>Massage</i></h1><p>Lepas lelah, sambut senja</p></div>
-<div class="box"><div><div class="a">90 menit</div><div class="b">Full body</div></div>
+<div class="box"><div class="hrs"><svg width="96" height="96" viewBox="0 0 100 100" fill="none" stroke="#C99A55" stroke-width="3.5" stroke-linecap="round"><circle cx="50" cy="50" r="44"/><path d="M50 22v28l18 12"/></svg><div style="text-align:left"><div class="h">15.00 – 21.00</div><div class="w">WITA</div><div class="d">90 menit · full body</div></div></div>
 <div><div class="pf gold m">250K</div><div class="b">per orang</div></div></div>
 <div class="note">Khusus tamu menginap<small>*Reservasi lewat WhatsApp, sebutkan nomor kamar Anda</small></div>
 <div class="ft"><div><b>WhatsApp {WA}</b><br>{IG}</div><div class="r">SunaRi Beach Resort Selayar<br>Kepulauan Selayar, Sulawesi Selatan</div></div>

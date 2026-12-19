@@ -9,7 +9,7 @@ PRICE, MINUTES = 250000, 90
 p = header("SunaRi Beach Resort Selayar · Spa &amp; Wellness", 'Paket <span class="it">Traditional Massage</span>',
            "Pijat tradisional seluruh tubuh untuk melepas lelah setelah seharian di pantai",
            '<span class="chip"><b>●</b> Khusus tamu menginap</span><span class="chip"><b>●</b> Full body massage</span>')
-facts = [("Harga paket", rp(PRICE), "per orang"), ("Durasi", f"{MINUTES} menit", "satu sesi"), ("Layanan", "Full body", "traditional massage")]
+facts = [("Harga paket", rp(PRICE), "per orang"), ("Durasi", f"{MINUTES} menit", "satu sesi"), ("Jam layanan", "15.00–21.00", "WITA")]
 p += '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px">' + "".join(
     f'<div class="card price"><div class="caps" style="font-size:9px">{k}</div><div class="v" style="{"color:#A84A24;font-size:26px" if i == 0 else "font-size:22px"}">{v}</div><div style="font-size:10.5px;margin-top:2px">{s}</div></div>'
     for i, (k, v, s) in enumerate(facts)) + "</div>"
@@ -20,6 +20,7 @@ p += '<h2><span class="n">01</span>Yang Anda <span class="it">dapatkan</span></h
     "<b>Suasana tenang</b> untuk benar-benar beristirahat."])
 p += '<h2><span class="n">02</span>Ketentuan &amp; <span class="it">reservasi</span></h2>' + ul([
     "<b>Untuk siapa:</b> khusus tamu yang menginap di SunaRi Beach Resort.",
+    "<b>Jam layanan:</b> pukul 15.00 – 21.00 WITA.",
     "<b>Harga:</b> " + rp(PRICE) + " per orang untuk satu sesi " + str(MINUTES) + " menit.",
     "<b>Reservasi:</b> hubungi kami lewat WhatsApp dan sebutkan nama serta nomor kamar Anda.",
     "<b>Kesehatan:</b> mohon informasikan kondisi khusus (hamil, cedera, alergi) sebelum sesi dimulai."], "dot")
