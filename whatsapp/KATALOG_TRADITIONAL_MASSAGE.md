@@ -1,6 +1,14 @@
 # Katalog WhatsApp Business: Traditional Massage
 
-Gambar (urutkan sesuai nomor): `social/massage-wa/wa-massage-01.png`, `social/massage-wa/wa-massage-02.png`
+Gambar (unggah sesuai urutan nomor, folder `social/massage-wa/`):
+
+| No | File | Isi |
+|---|---|---|
+| 1 | `wa-massage-01.png` | Sampul: pijat punggung, judul, durasi & harga |
+| 2 | `wa-massage-02.png` | Kepala & wajah: kulit kepala, pelipis, wajah & dahi |
+| 3 | `wa-massage-03.png` | Tangan & lengan: telapak, jari, pergelangan, lengan |
+| 4 | `wa-massage-04.png` | Telapak kaki: telapak, tumit, jari kaki |
+| 5 | `wa-massage-05.png` | Detail paket: jam, durasi, harga, termasuk, kontak |
 Render ulang: `python3 social/build_massage_wa.py && node social/render_massage_wa.js`
 
 ## Isi item katalog
@@ -24,6 +32,13 @@ Pijat tradisional seluruh tubuh untuk melepas lelah setelah seharian di pantai.
 🕒 Jam layanan: 15.00–21.00 WITA
 💆 Termasuk: full body massage, minyak pijat, handuk bersih, teh hangat setelah sesi
 
+Area pijat:
+• Punggung & bahu
+• Kepala & wajah: kulit kepala, pelipis, dahi
+• Tangan & lengan: telapak, jari, pergelangan
+• Telapak kaki: telapak, tumit, jari kaki
+Tekanan bisa disesuaikan: lembut, sedang, atau kuat.
+
 Khusus tamu yang menginap di SunaRi Beach Resort Selayar.
 Reservasi lewat WhatsApp, sebutkan nama dan nomor kamar Anda.
 ```
@@ -40,7 +55,7 @@ Lepas lelah, sambut senja 🌅
 Setelah seharian snorkeling atau bermain di pantai, saatnya tubuh beristirahat.
 *Traditional Massage* di SunaRi Beach Resort Selayar:
 
-💆 Full body massage 60–90 menit
+💆 Full body massage 60–90 menit: punggung, bahu, kepala, tangan, hingga telapak kaki
 🕒 Sore hingga malam, 15.00–21.00 WITA
 ✨ Termasuk minyak pijat, handuk bersih & teh hangat setelah sesi
 💰 *Rp 250.000* per orang

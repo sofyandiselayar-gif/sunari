@@ -1,10 +1,11 @@
-"""Gambar katalog WhatsApp Business: Traditional Massage, 2 slide (1080x1080), gaya Story v2 (palet SunaRi, foto grading SunaRi).
+"""Gambar katalog WhatsApp Business: Traditional Massage, 5 slide (1080x1080): sampul, kepala, tangan, kaki, detail paket, gaya Story v2 (palet SunaRi, foto grading SunaRi).
 Run: python3 social/build_massage_wa.py && node social/render_massage_wa.js -> social/massage-wa/*.png
 Caption: whatsapp/KATALOG_TRADITIONAL_MASSAGE.md"""
 import pathlib
 from build_massage_story import INCL, WA, IG, FONTS
 H = pathlib.Path(__file__).parent
 CREAM, SAND, CORAL, GOLD, DRIFT, DEEP = "#FBF4EC", "#E6C89B", "#FF8A5C", "#FDB15D", "#A67C64", "#5A3E31"
+HFADE = "#000 0%,#000 55%,rgba(0,0,0,.9) 62%,rgba(0,0,0,.7) 70%,rgba(0,0,0,.45) 79%,rgba(0,0,0,.2) 88%,rgba(0,0,0,.05) 95%,transparent 100%"
 FADE = "#000 0%,#000 66%,rgba(0,0,0,.92) 71%,rgba(0,0,0,.76) 76%,rgba(0,0,0,.55) 81%,rgba(0,0,0,.33) 86%,rgba(0,0,0,.15) 91%,rgba(0,0,0,.04) 96%,transparent 100%"
 CSS = f"""
 *{{margin:0;padding:0;box-sizing:border-box}}
@@ -39,6 +40,17 @@ body{{background:#bbb;font-family:Montserrat,sans-serif;color:{DEEP}}}
 .ft{{position:absolute;left:0;right:0;bottom:62px;display:flex;flex-direction:column;align-items:center;gap:18px}}
 .btn{{display:flex;align-items:center;gap:12px;background:{CORAL};color:{DEEP};font-weight:600;font-size:27px;padding:18px 38px;border-radius:60px}}
 .ig{{display:flex;align-items:center;gap:10px;font-size:23px;font-weight:500;color:{DRIFT}}}
+.ph{{position:absolute;left:0;top:0;width:600px;height:1080px;-webkit-mask-image:linear-gradient(90deg,{HFADE});mask-image:linear-gradient(90deg,{HFADE})}}
+.tx{{position:absolute;left:612px;right:56px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center}}
+.tx .lgs{{width:200px;margin-bottom:46px}}
+.tx .n{{font-size:15px;letter-spacing:.24em;white-space:nowrap}}
+.tx h2{{font-size:62px;line-height:1.08;margin-top:12px}} .tx h2 i{{color:{DRIFT}}}
+.tx .ln{{width:70px;height:3px;border-radius:2px;background:linear-gradient(90deg,{GOLD},{CORAL});margin:26px 0 24px}}
+.tx p{{font-size:24px;line-height:1.6}}
+.tx ul{{list-style:none;margin-top:24px;font-size:24px;line-height:1.5}}
+.tx li{{padding:6px 0}}
+.tx li::before{{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:13px;position:relative;top:-2px;background:radial-gradient(circle at 35% 30%,{GOLD},{CORAL} 70%)}}
+.tx .ftr{{position:absolute;left:0;right:0;bottom:56px;font-size:19px;color:{DRIFT}}}
 """
 SUN = f'''<svg viewBox="0 0 200 200" width="36" height="36"><defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{GOLD}"/><stop offset="1" stop-color="{CORAL}"/></linearGradient>
 <mask id="sm"><rect width="200" height="200" fill="white"/><rect y="112" width="200" height="6"/><rect y="128" width="200" height="8"/><rect y="146" width="200" height="10"/><rect y="166" width="200" height="12"/></mask></defs>
@@ -49,7 +61,7 @@ s1 = f'''<div class="t" id="wa-massage-01"><div class="photo"></div><div class="
 <img class="lgd" src="../assets/logo-sunari-color-dark.png" alt="">
 <div class="c1"><div class="caps k">Spa &amp; Wellness</div><h1 class="pf">Traditional <i>Massage</i></h1>
 <p><b>60–90 menit</b> · full body · <b>250K</b> per orang</p></div></div>'''
-s2 = f'''<div class="t" id="wa-massage-02"><img class="lgc" src="../assets/logo-sunari-color.png" alt="">
+s5 = f'''<div class="t" id="wa-massage-05"><img class="lgc" src="../assets/logo-sunari-color.png" alt="">
 <div class="t2h"><div class="caps k">Detail paket</div><h2 class="pf">Traditional <i>Massage</i></h2></div>
 <div class="card">
  <div><div class="caps k">Jam layanan</div><div class="v">15.00–21.00</div><div class="u">WITA</div></div>
@@ -59,6 +71,24 @@ s2 = f'''<div class="t" id="wa-massage-02"><img class="lgc" src="../assets/logo-
 <div class="note"><b>Khusus tamu menginap</b> · <span>sebutkan nomor kamar saat reservasi</span></div>
 <div class="sun"><i></i>{SUN}<i></i></div>
 <div class="ft"><div class="btn">{PHONE}WhatsApp {WA}</div><div class="ig">{INSTA}{IG}</div></div></div>'''
+DETAIL = [
+ ("02", "04-pijat-kepala.jpg", "50% 50%", 'Kepala &amp; <i>wajah</i>',
+  "Pijatan lembut di kulit kepala, pelipis, dan wajah membantu pikiran lebih tenang setelah hari yang panjang.",
+  ["Kulit kepala &amp; pelipis", "Wajah &amp; dahi", "Gerakan lembut dan perlahan"]),
+ ("03", "05-pijat-tangan.jpg", "100% 50%", 'Tangan &amp; <i>lengan</i>',
+  "Telapak tangan, jari, dan lengan dipijat dengan minyak untuk meredakan pegal setelah mendayung kayak atau berenang.",
+  ["Telapak tangan &amp; jari", "Pergelangan tangan", "Lengan bawah hingga atas"]),
+ ("04", "03-pijat-kaki.jpg", "50% 50%", 'Telapak <i>kaki</i>',
+  "Seharian berjalan di pasir pantai, kaki pantas dimanjakan. Pijatan di telapak kaki membuat langkah terasa ringan kembali.",
+  ["Telapak kaki &amp; tumit", "Jari kaki", "Tekanan sesuai keinginan"]),
+]
+def detail(n, img, pos, title, text, pts):
+    return f'''<div class="t" id="wa-massage-{n}"><div class="ph" style="background:url(../assets/photos/graded/spa__{img}) {pos}/cover"></div>
+<div class="tx"><img class="lgs" src="../assets/logo-sunari-color.png" alt="">
+<div class="caps n">Traditional Massage · {n}/05</div><h2 class="pf">{title}</h2><div class="ln"></div>
+<p>{text}</p><ul>{"".join(f"<li>{x}</li>" for x in pts)}</ul>
+<div class="ftr">60–90 menit · 250K per orang</div></div></div>'''
+
 FT = FONTS.replace("Montserrat:wght@400;500;600;700", "Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400")
-(H / "massage_wa.html").write_text(f'<!doctype html><html lang="id"><head><meta charset="utf-8">{FT}<style>{CSS}</style></head><body>{s1}{s2}</body></html>')
+(H / "massage_wa.html").write_text(f'<!doctype html><html lang="id"><head><meta charset="utf-8">{FT}<style>{CSS}</style></head><body>{s1}{"".join(detail(*d) for d in DETAIL)}{s5}</body></html>')
 print("ok wa")
