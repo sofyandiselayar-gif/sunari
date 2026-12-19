@@ -11,6 +11,20 @@ Gambar (unggah sesuai urutan nomor, folder `social/massage-wa/`):
 | 5 | `wa-massage-05.png` | Detail paket: jam, durasi, harga, termasuk, kontak |
 Render ulang: `python3 social/build_massage_wa.py && node social/render_massage_wa.js`
 
+### Set alternatif: gaya anotasi (folder `social/massage-wa-anotasi/`)
+Foto penuh dengan catatan miring (Playfair Display italic) dan panah Golden Hour, mengikuti poster feed `social/massage-feed/`.
+Render ulang: `python3 social/build_massage_wa_anotasi.py && node social/render_massage_wa_anotasi.js`
+
+| No | File | Isi |
+|---|---|---|
+| 1 | `wa-anotasi-01.png` | Sampul: "Lelah seharian? saatnya dimanjakan", baris ikon info, harga & WhatsApp |
+| 2 | `wa-anotasi-02.png` | Kepala & wajah |
+| 3 | `wa-anotasi-03.png` | Tangan & lengan |
+| 4 | `wa-anotasi-04.png` | Telapak kaki |
+| 5 | `wa-anotasi-05.png` | Detail paket (sama dengan `wa-massage-05.png`) |
+
+Pakai **salah satu** set saja di katalog. Deskripsi & caption di bawah berlaku untuk keduanya.
+
 ## Isi item katalog
 *Alat bisnis → Katalog → Tambah item*
 
