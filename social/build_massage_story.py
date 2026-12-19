@@ -8,7 +8,7 @@ CSS = """
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:#bbb;font-family:Montserrat,sans-serif;color:#F3E6D2}
 .s{width:1080px;height:1920px;position:relative;overflow:hidden;margin:30px auto;background:#2A1710}
-.photo{position:absolute;left:0;right:0;top:0;height:1180px;background:url(../assets/photos/spa/01-pijat-wajah-dan-tangan.jpg) center top/100% auto no-repeat}
+.photo{position:absolute;left:0;right:0;top:0;height:1180px;background:url(../assets/photos/spa/02-pijat-punggung.jpg) center top/100% auto no-repeat}
 .fade{position:absolute;left:0;right:0;top:0;height:1260px;background:linear-gradient(180deg,rgba(42,23,16,.55) 0%,rgba(42,23,16,0) 22%,rgba(42,23,16,0) 52%,rgba(42,23,16,.85) 82%,#2A1710 100%)}
 .logo{position:absolute;top:96px;left:0;right:0;text-align:center}.logo img{width:330px}
 .pf{font-family:'Playfair Display',serif;font-weight:500}
