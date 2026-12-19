@@ -13,11 +13,13 @@ facts = [("Harga paket", rp(PRICE), "per orang"), ("Durasi", f"{MINUTES} menit",
 p += '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px">' + "".join(
     f'<div class="card price"><div class="caps" style="font-size:9px">{k}</div><div class="v" style="{"color:#A84A24;font-size:26px" if i == 0 else "font-size:22px"}">{v}</div><div style="font-size:10.5px;margin-top:2px">{s}</div></div>'
     for i, (k, v, s) in enumerate(facts)) + "</div>"
-p += '<h2><span class="n">01</span>Yang Anda <span class="it">dapatkan</span></h2>' + ul([
+p += '<h2><span class="n">01</span>Termasuk dalam <span class="it">paket</span></h2>' + ul([
     f"<b>Traditional full body massage {MINUTES} menit</b> oleh terapis kami.",
     "<b>Seluruh tubuh:</b> punggung, bahu &amp; leher, lengan, tungkai dan kaki.",
     "<b>Tekanan sesuai kebutuhan:</b> lembut, sedang atau kuat, silakan sampaikan kepada terapis.",
-    "<b>Suasana tenang</b> untuk benar-benar beristirahat."])
+    "<b>Minyak pijat</b> selama sesi.",
+    "<b>Handuk bersih</b> dan perlengkapan pijat.",
+    "<b>Teh hangat</b> setelah sesi."])
 p += '<h2><span class="n">02</span>Ketentuan &amp; <span class="it">reservasi</span></h2>' + ul([
     "<b>Untuk siapa:</b> khusus tamu yang menginap di SunaRi Beach Resort.",
     "<b>Jam layanan:</b> pukul 15.00 – 21.00 WITA.",
