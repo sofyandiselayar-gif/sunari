@@ -37,6 +37,9 @@ Render ulang: `python3 social/build_massage_story_anotasi.py && node social/rend
 | 4 | `story-anotasi-04.png` | Telapak kaki |
 | 5 | `story-anotasi-05.png` | Detail paket tanpa harga: jam, durasi, termasuk, khusus tamu menginap, WhatsApp |
 
+Versi 1 gambar lengkap: `story-massage-lengkap.png` (folder yang sama). Isinya foto punggung dengan catatan berpanah, tiga area pijat (kepala & wajah, tangan & lengan, telapak kaki), durasi, jam layanan, daftar termasuk, "Khusus tamu menginap", dan tombol reservasi WhatsApp. Tanpa harga.
+Render ulang: `python3 social/build_massage_story_single.py && node social/render_massage_story_single.js`
+
 Di frame 1 atau 5, tambahkan stiker tautan ke `wa.me/6282189033044` agar tamu bisa langsung chat. Jangan tulis harga di teks atau stiker Story.
 
 ## Isi item katalog
