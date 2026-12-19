@@ -1,5 +1,5 @@
 """Story promo Traditional Massage versi 2 (1080x1920), palet SunaRi "Sunset Beach":
-foto penuh tanpa bingkai (grading SunaRi: grade_massage.py) yang memudar ke Shell Cream, logo berwarna langsung di atas Shell Cream (tanpa kotak), kartu info Sandy Shore, aksen Coral Glow, teks Driftwood Deep.
+foto penuh selebar poster, tanpa bingkai dan tanpa efek pudar (grading SunaRi: grade_massage.py), logo berwarna langsung di atas Shell Cream (tanpa kotak), kartu info Sandy Shore, aksen Coral Glow, teks Driftwood Deep.
 Isi sama dengan versi 1 (build_massage_story.py). Run: python3 social/build_massage_story_v2.py && node social/render_massage_story.js"""
 import pathlib
 from build_massage_story import INCL, WA, IG, FONTS
@@ -9,8 +9,7 @@ CSS = f"""
 *{{margin:0;padding:0;box-sizing:border-box}}
 body{{background:#bbb;font-family:Montserrat,sans-serif;color:{DEEP}}}
 .s{{width:1080px;height:1920px;position:relative;overflow:hidden;margin:30px auto;background:{CREAM}}}
-.photo{{position:absolute;left:0;right:0;top:232px;height:748px;background:url(../assets/photos/graded/spa__02-pijat-punggung.jpg) 60% 45%/cover;
-  -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 17%,#000 68%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,#000 17%,#000 68%,transparent 100%)}}
+.photo{{position:absolute;left:0;right:0;top:242px;height:650px;background:url(../assets/photos/graded/spa__02-pijat-punggung.jpg) 60% 34%/cover}}
 .logo{{position:absolute;top:50px;left:0;right:0;text-align:center}}.logo img{{width:340px}}
 .pf{{font-family:'Playfair Display',serif;font-weight:400}}
 .caps{{font-weight:500;text-transform:uppercase;letter-spacing:.4em;color:{DRIFT}}}
