@@ -1,5 +1,5 @@
 """Story promo Traditional Massage versi 2 (1080x1920), palet SunaRi "Sunset Beach":
-foto penuh tanpa bingkai yang memudar ke Shell Cream, kartu info Sandy Shore, aksen Coral Glow, teks Driftwood Deep.
+foto penuh tanpa bingkai (grading SunaRi: grade_massage.py) yang memudar ke Shell Cream, logo berwarna di kotak Shell Cream, kartu info Sandy Shore, aksen Coral Glow, teks Driftwood Deep.
 Isi sama dengan versi 1 (build_massage_story.py). Run: python3 social/build_massage_story_v2.py && node social/render_massage_story.js"""
 import pathlib
 from build_massage_story import INCL, WA, IG, FONTS
@@ -9,9 +9,9 @@ CSS = f"""
 *{{margin:0;padding:0;box-sizing:border-box}}
 body{{background:#bbb;font-family:Montserrat,sans-serif;color:{DEEP}}}
 .s{{width:1080px;height:1920px;position:relative;overflow:hidden;margin:30px auto;background:{CREAM}}}
-.photo{{position:absolute;left:0;right:0;top:0;height:950px;background:url(../assets/photos/spa/02-pijat-punggung.jpg) 60% 38%/cover;
+.photo{{position:absolute;left:0;right:0;top:0;height:950px;background:url(../assets/photos/graded/spa__02-pijat-punggung.jpg) 60% 38%/cover;
   -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 60%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 60%,transparent 100%)}}
-.logo{{position:absolute;top:84px;left:0;right:0;text-align:center}}.logo img{{width:340px}}
+.logo{{position:absolute;top:78px;left:50%;transform:translateX(-50%);background:rgba(251,244,236,.96);border-radius:34px;padding:16px 34px 12px;box-shadow:0 14px 36px rgba(40,20,10,.28)}}.logo img{{width:310px;display:block}}
 .pf{{font-family:'Playfair Display',serif;font-weight:400}}
 .caps{{font-weight:500;text-transform:uppercase;letter-spacing:.4em;color:{DRIFT}}}
 .t{{position:absolute;left:0;right:0;top:930px;text-align:center}}
@@ -47,7 +47,7 @@ PHONE = f'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="{D
 INSTA = f'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="{DRIFT}" stroke-width="1.9"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.6" cy="6.4" r="1.1" fill="{DRIFT}" stroke="none"/></svg>'
 html = f'''<!doctype html><html lang="id"><head><meta charset="utf-8">{FONTS.replace("Montserrat:wght@400;500;600;700", "Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400")}<style>{CSS}</style></head><body>
 <div class="s" id="massage-v2"><div class="photo"></div>
-<div class="logo"><img src="../assets/logo-sunari-color-dark.png"></div>
+<div class="logo"><img src="../assets/logo-sunari-color.png"></div>
 <div class="t"><div class="caps k">Spa &amp; Wellness</div>
 <h1 class="pf">Traditional<i>Massage</i></h1><p>Lepas lelah, sambut senja</p></div>
 <div class="sun"><i></i>{SUN}<i></i></div>
