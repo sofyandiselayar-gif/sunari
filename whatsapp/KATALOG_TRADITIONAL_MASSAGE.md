@@ -42,6 +42,18 @@ Render ulang: `python3 social/build_massage_story_single.py && node social/rende
 
 Di frame 1 atau 5, tambahkan stiker tautan ke `wa.me/6282189033044` agar tamu bisa langsung chat. Jangan tulis harga di teks atau stiker Story.
 
+### Sorotan (Highlight) Instagram (folder `social/highlight-massage/`)
+Lima slide 1080×1920 yang menyambung (satu kanvas 5400 px dipotong lima; garis emas dan latar melintasi sambungan). Unggah berurutan 01 sampai 05 sebagai Story, lalu simpan ke Sorotan "Massage" dengan `sampul-sorotan-massage.png` sebagai sampul. Harga 250K ada di slide 5.
+Render ulang: `python3 social/build_massage_highlight.py && node social/render_massage_highlight.js`
+
+| No | File | Isi |
+|---|---|---|
+| 1 | `sorotan-massage-01.png` | Sampul: foto punggung, "Traditional Massage", ajakan geser |
+| 2 | `sorotan-massage-02.png` | 01 Kepala & wajah |
+| 3 | `sorotan-massage-03.png` | 02 Tangan & lengan |
+| 4 | `sorotan-massage-04.png` | 03 Telapak kaki |
+| 5 | `sorotan-massage-05.png` | Detail: durasi 60–90 menit, jam 15.00–21.00 WITA, 250K per orang, termasuk, reservasi |
+
 ## Isi item katalog
 *Alat bisnis → Katalog → Tambah item*
 
