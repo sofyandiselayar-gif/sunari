@@ -1,0 +1,77 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#bbb;font-family:Montserrat,sans-serif;color:#FBF4EC}
+.s{width:1080px;height:1920px;position:relative;overflow:hidden;margin:30px auto;background:#1E100A}
+.ph{position:absolute;left:0;width:1080px;background-repeat:no-repeat;background-size:100% 100%;-webkit-mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.35) 4%,rgba(0,0,0,.8) 9%,#000 15%,#000 82%,rgba(0,0,0,.7) 89%,rgba(0,0,0,.3) 95%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.35) 4%,rgba(0,0,0,.8) 9%,#000 15%,#000 82%,rgba(0,0,0,.7) 89%,rgba(0,0,0,.3) 95%,transparent 100%)}
+.sh{position:absolute;inset:0}
+.lg{position:absolute;left:56px;top:230px;width:230px;filter:drop-shadow(0 2px 8px rgba(0,0,0,.5))}
+.hw{position:absolute;font-family:'Playfair Display',serif;font-style:italic;font-size:40px;line-height:1.1;color:#FBF4EC;text-shadow:0 2px 8px rgba(0,0,0,.65)}
+svg.ov{position:absolute;left:0;top:0;width:1080px;height:1920px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.55))}
+.bt{position:absolute;left:60px;right:60px;top:1390px}
+.bt .k{font-size:19px;font-weight:500;letter-spacing:.4em;text-transform:uppercase;color:#FDB15D}
+.bt h2{font-family:'Playfair Display',serif;font-weight:400;font-size:80px;line-height:1.05;margin-top:10px} .bt h2 i{color:#FDB15D}
+.bt p{font-size:27px;line-height:1.55;margin-top:18px;color:#F3E6D2}
+.bt ul{list-style:none;display:flex;flex-wrap:wrap;gap:12px 34px;margin-top:22px;font-size:24px;font-weight:500}
+.bt li::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:12px;position:relative;top:-2px;background:radial-gradient(circle at 35% 30%,#FDB15D,#FF8A5C 70%)}
+/* sampul */
+.hl{position:absolute;left:60px;top:370px;text-shadow:0 2px 14px rgba(0,0,0,.45)}
+.hl h1{font-family:'Playfair Display',serif;font-weight:400;font-size:92px;line-height:1}
+.hl h2{font-weight:300;font-size:52px;margin-top:8px}
+.row{position:absolute;left:24px;right:24px;top:1400px;display:grid;grid-template-columns:repeat(5,1fr)}
+.row>div{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;font-size:15.5px;font-weight:500;letter-spacing:.05em;text-transform:uppercase;line-height:1.4;white-space:nowrap}
+.row>div+div{border-left:1px solid rgba(251,244,236,.3)}
+.cta{position:absolute;left:0;right:0;top:1545px;display:flex;flex-direction:column;align-items:center;gap:28px}
+.tag{font-family:'Playfair Display',serif;font-style:italic;font-size:44px;position:relative}
+.tag::after{content:"";position:absolute;left:4px;right:8px;bottom:-10px;height:4px;border-radius:3px;background:linear-gradient(90deg,#FDB15D,#FF8A5C)}
+.btn{display:inline-flex;align-items:center;gap:12px;background:#FF8A5C;color:#5A3E31;font-weight:600;font-size:28px;padding:18px 34px;border-radius:50px}
+/* detail */
+.glow{position:absolute;inset:0;background:radial-gradient(ellipse 80% 45% at 50% 0%,rgba(253,177,93,.22),transparent 70%),radial-gradient(ellipse 70% 40% at 50% 100%,rgba(255,138,92,.18),transparent 70%)}
+.dt{position:absolute;left:70px;right:70px;top:270px;text-align:center}
+.dt .lg2{width:300px}
+.dt .k{font-size:19px;font-weight:500;letter-spacing:.4em;text-transform:uppercase;color:#FDB15D;margin-top:60px}
+.dt h1{font-family:'Playfair Display',serif;font-weight:400;font-size:112px;line-height:1.02;margin-top:14px} .dt h1 i{color:#FDB15D}
+.dt .sub{font-size:28px;line-height:1.5;color:#F3E6D2;margin-top:22px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);margin-top:70px;border:1px solid rgba(230,200,155,.45);border-radius:26px;background:rgba(251,244,236,.05)}
+.cards>div{padding:36px 10px} .cards>div+div{border-left:1px solid rgba(230,200,155,.35)}
+.cards small{display:block;font-size:17px;letter-spacing:.24em;text-transform:uppercase;color:#E6C89B}
+.cards b{display:block;font-family:'Playfair Display',serif;font-weight:400;font-size:44px;margin-top:12px;color:#FDB15D}
+.cards span{display:block;font-size:21px;margin-top:6px;color:#F3E6D2}
+.inc{margin-top:76px} .inc .k{margin-top:0}
+.inc ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:20px 30px;margin-top:30px;text-align:left;font-size:27px;font-weight:500;padding-left:80px}
+.inc li::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:14px;position:relative;top:-2px;background:radial-gradient(circle at 35% 30%,#FDB15D,#FF8A5C 70%)}
+.sun{margin:70px auto 0;display:flex;align-items:center;justify-content:center;gap:18px} .sun i{display:block;width:150px;height:1px;background:rgba(230,200,155,.6)}
+.note{font-family:'Playfair Display',serif;font-style:italic;font-size:40px;margin-top:44px}
+.dt .btn{margin-top:40px}
+.ig{font-size:21px;letter-spacing:.08em;color:#E6C89B;margin-top:24px}
+</style></head><body><div class="s" id="story-anotasi-01"><div class="ph" style="top:250px;height:1350px;background-image:url(../assets/photos/graded/spa__02-pijat-punggung.jpg)"></div><div class="sh" style="background:linear-gradient(180deg,rgba(28,14,7,.55) 0%,rgba(28,14,7,.25) 16%,rgba(28,14,7,0) 26%,rgba(28,14,7,0) 56%,rgba(28,14,7,.55) 66%,rgba(28,14,7,.9) 74%,rgba(28,14,7,.95) 100%)"></div>
+<svg class="ov" viewBox="0 0 1080 1920"><g transform="translate(0 331)"><path d="M712 300 C 712 370, 690 430, 660 484" fill="none" stroke="#FDB15D" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M660 484 l 20 -10 M660 484 l 1 -22" fill="none" stroke="#FDB15D" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M150 412 C 168 446, 196 468, 228 482" fill="none" stroke="#FDB15D" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M228 482 l -20 -10 M228 482 l -21 7" fill="none" stroke="#FDB15D" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M440 606 l -18 -10 M444 624 l -22 2 M452 640 l -14 14" stroke="#FDB15D" stroke-width="3" stroke-linecap="round"/></g></svg>
+<img class="lg" src="../assets/logo-sunari-color-dark.png" alt="">
+<div class="hl"><h1>Lelah seharian?</h1><h2>saatnya dimanjakan</h2></div>
+<div class="hw" style="left:612px;top:543px">Tekanan sesuai<br>keinginan</div>
+<div class="hw" style="left:46px;top:653px">Pikiran<br>lebih tenang</div>
+<div class="row"><div><svg width="44" height="44" viewBox="0 0 40 40" fill="none" stroke="#FBF4EC" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="21" r="14"/><path d="M20 12v9l6 4"/><path d="M16 4h8"/></svg><span>Durasi<br>60–90 menit</span></div><div><svg width="44" height="44" viewBox="0 0 40 40" fill="none" stroke="#FBF4EC" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 25a12 12 0 0 1 24 0"/><path d="M3 25h34M9 30h22M14 35h12"/><path d="M20 5v4M8 11l3 3M32 11l-3 3"/></svg><span>Jam layanan<br>15.00–21.00</span></div><div><svg width="44" height="44" viewBox="0 0 40 40" fill="none" stroke="#FBF4EC" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="18" r="4"/><path d="M14 20c6-3 13-3 22 0"/><path d="M3 26h34"/><path d="M6 26v6M34 26v6"/></svg><span>Full body<br>massage</span></div><div><svg width="44" height="44" viewBox="0 0 40 40" fill="none" stroke="#FBF4EC" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h22v6a9 9 0 0 1-9 9h-4a9 9 0 0 1-9-9z"/><path d="M29 20h3a4 4 0 0 1 0 8h-4"/><path d="M5 36h26"/><path d="M14 6c-2 2 2 4 0 7M20 5c-2 2 2 4 0 7"/></svg><span>Termasuk<br>teh hangat</span></div><div><svg width="44" height="44" viewBox="0 0 40 40" fill="none" stroke="#FBF4EC" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="20" r="7"/><path d="M20 20h16M31 20v6M36 20v4"/><circle cx="13" cy="20" r="2.5"/></svg><span>Khusus tamu<br>menginap</span></div></div>
+<div class="cta"><div class="tag">Lepas lelah, sambut senja</div><div class="btn"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#5A3E31" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Reservasi 0821-8903-3044</div></div></div><div class="s" id="story-anotasi-02"><div class="ph" style="top:0px;height:1785px;background-image:url(../assets/photos/graded/spa__04-pijat-kepala.jpg)"></div><div class="sh" style="background:linear-gradient(180deg,rgba(28,14,7,.55) 0%,rgba(28,14,7,.25) 16%,rgba(28,14,7,0) 26%,rgba(28,14,7,0) 56%,rgba(28,14,7,.55) 66%,rgba(28,14,7,.9) 74%,rgba(28,14,7,.95) 100%)"></div>
+<svg class="ov" viewBox="0 0 1080 1920"><g transform="translate(0 374)"><path d="M690 236 C 690 300, 660 340, 612 372" fill="none" stroke="#FDB15D" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M612 372 l 22 -4 M612 372 l 8 -20" fill="none" stroke="#FDB15D" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M150 256 C 160 320, 190 380, 232 420" fill="none" stroke="#FDB15D" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M232 420 l -20 -8 M232 420 l -14 16" fill="none" stroke="#FDB15D" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
+<img class="lg" src="../assets/logo-sunari-color-dark.png" alt="">
+<div class="hw" style="left:560px;top:524px">Sentuhan lembut<br>di pelipis</div><div class="hw" style="left:60px;top:544px">Kulit kepala<br>lebih rileks</div>
+<div class="bt"><div class="k">Traditional Massage</div><h2>Kepala &amp; <i>wajah</i></h2><p>Pijatan lembut di kulit kepala, pelipis, dan wajah membantu pikiran lebih tenang setelah hari yang panjang.</p><ul><li>Kulit kepala &amp; pelipis</li><li>Wajah &amp; dahi</li><li>Gerakan perlahan</li></ul></div></div><div class="s" id="story-anotasi-03"><div class="ph" style="top:250px;height:1620px;background-image:url(../assets/photos/graded/spa__05-pijat-tangan.jpg)"></div><div class="sh" style="background:linear-gradient(180deg,rgba(28,14,7,.55) 0%,rgba(28,14,7,.25) 16%,rgba(28,14,7,0) 26%,rgba(28,14,7,0) 56%,rgba(28,14,7,.55) 66%,rgba(28,14,7,.9) 74%,rgba(28,14,7,.95) 100%)"></div>
+<svg class="ov" viewBox="0 0 1080 1920"><g transform="translate(0 250)"><path d="M360 205 C 440 205, 530 245, 588 300" fill="none" stroke="#FDB15D" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M588 300 l -22 -4 M588 300 l -8 -21" fill="none" stroke="#FDB15D" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M300 480 C 380 505, 440 540, 486 590" fill="none" stroke="#FDB15D" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M486 590 l -21 -6 M486 590 l -4 -22" fill="none" stroke="#FDB15D" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
+<img class="lg" src="../assets/logo-sunari-color-dark.png" alt="">
+<div class="hw" style="left:70px;top:400px">Minyak pijat<br>di setiap gerakan</div><div class="hw" style="left:70px;top:650px">Lengan terasa<br>lebih ringan</div>
+<div class="bt"><div class="k">Traditional Massage</div><h2>Tangan &amp; <i>lengan</i></h2><p>Telapak tangan, jari, dan lengan dipijat dengan minyak untuk meredakan pegal setelah mendayung kayak atau berenang.</p><ul><li>Telapak &amp; jari</li><li>Pergelangan</li><li>Lengan</li></ul></div></div><div class="s" id="story-anotasi-04"><div class="ph" style="top:300px;height:1620px;background-image:url(../assets/photos/graded/spa__03-pijat-kaki.jpg)"></div><div class="sh" style="background:linear-gradient(180deg,rgba(28,14,7,.55) 0%,rgba(28,14,7,.25) 16%,rgba(28,14,7,0) 26%,rgba(28,14,7,0) 56%,rgba(28,14,7,.55) 66%,rgba(28,14,7,.9) 74%,rgba(28,14,7,.95) 100%)"></div>
+<svg class="ov" viewBox="0 0 1080 1920"><g transform="translate(0 408)"><path d="M300 225 C 360 280, 400 330, 430 380" fill="none" stroke="#FDB15D" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M430 380 l -20 -10 M430 380 l -1 -22" fill="none" stroke="#FDB15D" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M830 400 C 800 450, 770 480, 730 500" fill="none" stroke="#FDB15D" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M730 500 l 21 -3 M730 500 l 7 -20" fill="none" stroke="#FDB15D" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
+<img class="lg" src="../assets/logo-sunari-color-dark.png" alt="">
+<div class="hw" style="left:60px;top:538px">Setelah seharian<br>di pasir pantai</div><div class="hw" style="left:740px;top:698px">Langkah terasa<br>ringan kembali</div>
+<div class="bt"><div class="k">Traditional Massage</div><h2>Telapak <i>kaki</i></h2><p>Seharian berjalan di pasir pantai, kaki pantas dimanjakan. Pijatan di telapak kaki membuat langkah terasa ringan kembali.</p><ul><li>Telapak &amp; tumit</li><li>Jari kaki</li><li>Tekanan sesuai keinginan</li></ul></div></div><div class="s" id="story-anotasi-05"><div class="glow"></div><div class="dt">
+<img class="lg2" src="../assets/logo-sunari-color-dark.png" alt="">
+<div class="k">Spa &amp; Wellness</div><h1>Traditional<br><i>Massage</i></h1>
+<div class="sub">Pijat tradisional seluruh tubuh untuk melepas lelah<br>setelah seharian di pantai.</div>
+<div class="cards"><div><small>Jam layanan</small><b>15.00–21.00</b><span>WITA</span></div>
+<div><small>Durasi</small><b>60–90</b><span>menit</span></div><div><small>Layanan</small><b>Full body</b><span>massage</span></div></div>
+<div class="inc"><div class="k">Termasuk</div><ul><li>Full body massage</li><li>Minyak pijat</li><li>Handuk bersih</li><li>Teh hangat setelah sesi</li></ul></div>
+<div class="sun"><i></i><svg width="44" height="26" viewBox="0 0 44 26"><path d="M6 22a16 16 0 0 1 32 0" fill="none" stroke="#FDB15D" stroke-width="2"/><path d="M22 2v5M8 8l3 3M36 8l-3 3" stroke="#FDB15D" stroke-width="2" stroke-linecap="round"/><path d="M2 24h40" stroke="#FF8A5C" stroke-width="2" stroke-linecap="round"/></svg><i></i></div>
+<div class="note">Khusus tamu menginap</div>
+<div class="btn"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#5A3E31" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Reservasi 0821-8903-3044</div>
+<div class="ig">@sunaribeachresortselayar</div></div></div></body></html>

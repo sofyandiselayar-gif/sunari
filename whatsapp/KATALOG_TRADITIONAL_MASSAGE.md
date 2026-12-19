@@ -25,6 +25,20 @@ Render ulang: `python3 social/build_massage_wa_anotasi.py && node social/render_
 
 Pakai **salah satu** set saja di katalog. Deskripsi & caption di bawah berlaku untuk keduanya.
 
+### Story Instagram gaya anotasi (folder `social/story-massage-anotasi/`)
+Lima frame 1080×1920 dengan isi yang sama seperti set anotasi di atas, tetapi tanpa harga. Teks penting berada di antara y 250 dan 1670, jadi tidak tertutup tampilan Story.
+Render ulang: `python3 social/build_massage_story_anotasi.py && node social/render_massage_story_anotasi.js`
+
+| No | File | Isi |
+|---|---|---|
+| 1 | `story-anotasi-01.png` | Sampul: "Lelah seharian? saatnya dimanjakan", baris ikon info, tombol reservasi WhatsApp |
+| 2 | `story-anotasi-02.png` | Kepala & wajah |
+| 3 | `story-anotasi-03.png` | Tangan & lengan |
+| 4 | `story-anotasi-04.png` | Telapak kaki |
+| 5 | `story-anotasi-05.png` | Detail paket tanpa harga: jam, durasi, termasuk, khusus tamu menginap, WhatsApp |
+
+Di frame 1 atau 5, tambahkan stiker tautan ke `wa.me/6282189033044` agar tamu bisa langsung chat. Jangan tulis harga di teks atau stiker Story.
+
 ## Isi item katalog
 *Alat bisnis → Katalog → Tambah item*
 
