@@ -1,4 +1,4 @@
-"""Story Instagram Traditional Massage, 1 gambar lengkap (1080x1920), TANPA harga.
+"""Story Instagram Traditional Massage, 1 gambar lengkap (1080x1920), dengan harga 250K per orang.
 Gaya anotasi SunaRi (Playfair Display + Montserrat), foto grading SunaRi, logo berwarna versi latar gelap.
 Konten penting di antara y 250 dan 1670 (area aman UI Story).
 Run: python3 social/build_massage_story_single.py && node social/render_massage_story_single.js
@@ -31,6 +31,7 @@ svg.ov{{position:absolute;left:0;top:0;width:1080px;height:1920px;filter:drop-sh
 .row>div+div{{border-left:1px solid rgba(230,200,155,.35)}}
 .inc{{position:absolute;left:0;right:0;top:1522px;text-align:center;font-size:21px;color:#F3E6D2}} .inc b{{color:{GOLD};font-weight:500;letter-spacing:.3em;text-transform:uppercase;font-size:16px;margin-right:12px}}
 .cta{{position:absolute;left:60px;right:60px;top:1584px;display:flex;align-items:center;justify-content:space-between}}
+.price{{line-height:1}} .price b{{display:block;font-family:'Playfair Display',serif;font-weight:400;font-size:72px;color:{GOLD}}} .price span{{display:block;font-size:17px;letter-spacing:.14em;text-transform:uppercase;margin-top:8px}}
 .tag{{font-family:'Playfair Display',serif;font-style:italic;font-size:38px;position:relative}}
 .tag::after{{content:"";position:absolute;left:3px;right:6px;bottom:-9px;height:4px;border-radius:3px;background:linear-gradient(90deg,{GOLD},{CORAL})}}
 .btn{{display:inline-flex;align-items:center;gap:12px;background:{CORAL};color:{DEEP};font-weight:600;font-size:26px;padding:16px 30px;border-radius:50px}}
@@ -49,6 +50,6 @@ html = f'''<div class="s" id="story-massage-lengkap"><div class="ph"></div><div 
 <div class="area"><div class="kk">Area pijat</div><div class="circ">{"".join(f'<div><div class="c" style="background-image:url(../assets/photos/graded/spa__{img});background-position:{pos}"></div><b>{t}</b><span>{sub}</span></div>' for img, pos, t, sub in AREAS)}</div></div>
 <div class="row">{"".join(f"<div>{i}<span>{t}</span></div>" for i, t in ICONS[:3])}</div>
 <div class="inc"><b>Termasuk</b>minyak pijat · handuk bersih · teh hangat setelah sesi</div>
-<div class="cta"><div class="tag">Khusus tamu menginap</div><div class="btn">{PHONE}Reservasi {WA}</div></div></div>'''
+<div class="cta"><div class="price"><b>250K</b><span>per orang · khusus tamu menginap</span></div><div class="btn">{PHONE}Reservasi {WA}</div></div></div>'''
 (H / "massage_story_single.html").write_text(f'<!doctype html><html lang="id"><head><meta charset="utf-8">{FONTS}<style>{CSS}</style></head><body>{html}</body></html>')
 print("ok story lengkap")
