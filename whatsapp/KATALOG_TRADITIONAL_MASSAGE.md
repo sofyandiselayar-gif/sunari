@@ -4,11 +4,11 @@ Gambar (unggah sesuai urutan nomor, folder `social/massage-wa/`):
 
 | No | File | Isi |
 |---|---|---|
-| 1 | `wa-massage-01.png` | Sampul: pijat punggung, judul, durasi & harga |
+| 1 | `wa-massage-01.png` | Sampul: pijat punggung, judul, durasi |
 | 2 | `wa-massage-02.png` | Kepala & wajah: kulit kepala, pelipis, wajah & dahi |
 | 3 | `wa-massage-03.png` | Tangan & lengan: telapak, jari, pergelangan, lengan |
 | 4 | `wa-massage-04.png` | Telapak kaki: telapak, tumit, jari kaki |
-| 5 | `wa-massage-05.png` | Detail paket: jam, durasi, harga, termasuk, kontak |
+| 5 | `wa-massage-05.png` | Detail paket: jam, durasi, layanan, termasuk, kontak |
 Render ulang: `python3 social/build_massage_wa.py && node social/render_massage_wa.js`
 
 ### Set alternatif: gaya anotasi (folder `social/massage-wa-anotasi/`)
@@ -17,7 +17,7 @@ Render ulang: `python3 social/build_massage_wa_anotasi.py && node social/render_
 
 | No | File | Isi |
 |---|---|---|
-| 1 | `wa-anotasi-01.png` | Sampul: "Lelah seharian? saatnya dimanjakan", baris ikon info, harga & WhatsApp |
+| 1 | `wa-anotasi-01.png` | Sampul: "Lelah seharian? saatnya dimanjakan", baris ikon info, WhatsApp |
 | 2 | `wa-anotasi-02.png` | Kepala & wajah |
 | 3 | `wa-anotasi-03.png` | Tangan & lengan |
 | 4 | `wa-anotasi-04.png` | Telapak kaki |
@@ -26,7 +26,7 @@ Render ulang: `python3 social/build_massage_wa_anotasi.py && node social/render_
 Pakai **salah satu** set saja di katalog. Deskripsi & caption di bawah berlaku untuk keduanya.
 
 ### Story Instagram gaya anotasi (folder `social/story-massage-anotasi/`)
-Lima frame 1080×1920 dengan isi yang sama seperti set anotasi di atas, tetapi tanpa harga. Teks penting berada di antara y 250 dan 1670, jadi tidak tertutup tampilan Story.
+Lima frame 1080×1920 dengan isi yang sama seperti set anotasi di atas. Teks penting berada di antara y 250 dan 1670, jadi tidak tertutup tampilan Story.
 Render ulang: `python3 social/build_massage_story_anotasi.py && node social/render_massage_story_anotasi.js`
 
 | No | File | Isi |
@@ -48,9 +48,7 @@ Traditional Massage · 60–90 menit
 ```
 
 **Harga**
-```
-250000
-```
+Kosongkan. Gambar, nama item, dan deskripsi katalog sengaja tidak mencantumkan harga; harga disampaikan saat tamu bertanya lewat chat (lihat balasan cepat `/massage`).
 
 **Deskripsi**
 ```
@@ -86,7 +84,6 @@ Setelah seharian snorkeling atau bermain di pantai, saatnya tubuh beristirahat.
 💆 Full body massage 60–90 menit: punggung, bahu, kepala, tangan, hingga telapak kaki
 🕒 Sore hingga malam, 15.00–21.00 WITA
 ✨ Termasuk minyak pijat, handuk bersih & teh hangat setelah sesi
-💰 *Rp 250.000* per orang
 
 Khusus tamu yang menginap.
 Balas pesan ini dengan *nama & nomor kamar* untuk reservasi 🙏

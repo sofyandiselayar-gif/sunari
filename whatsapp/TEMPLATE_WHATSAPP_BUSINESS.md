@@ -282,7 +282,7 @@ Ada yang bisa kami siapkan sebelum Kakak tiba? (antar-jemput, Senja Dinner, extr
 | Family Superior Bungalow | `family-superior-bungalow/01-eksterior-taman.jpg` | 6 orang (maks. 8) · 2 lantai · 2 kamar mandi · sarapan |
 | Senja Dinner | `resto/05-makan-malam-taman.jpg` | Ikan bakar & seafood saat senja · pesan H-1 |
 | Sewa Kayak | `senja/03-kayak-matahari-merah.jpg` | Single Rp 50.000 · Double Rp 100.000 *(harga boleh diisi)* |
-| Traditional Massage | `social/massage-wa/wa-massage-01.png` s.d. `05.png` (5 slide) | 60–90 menit · 15.00–21.00 WITA · khusus tamu menginap · Rp 250.000 *(harga boleh diisi; teks lengkap: `KATALOG_TRADITIONAL_MASSAGE.md`)* |
+| Traditional Massage | `social/massage-wa/wa-massage-01.png` s.d. `05.png` (5 slide) | 60–90 menit · 15.00–21.00 WITA · khusus tamu menginap *(tanpa harga; teks lengkap: `KATALOG_TRADITIONAL_MASSAGE.md`)* |
 
 ---
 

@@ -60,13 +60,13 @@ INSTA = f'<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="{D
 s1 = f'''<div class="t" id="wa-massage-01"><div class="photo"></div><div class="veil"></div>
 <img class="lgd" src="../assets/logo-sunari-color-dark.png" alt="">
 <div class="c1"><div class="caps k">Spa &amp; Wellness</div><h1 class="pf">Traditional <i>Massage</i></h1>
-<p><b>60–90 menit</b> · full body · <b>250K</b> per orang</p></div></div>'''
+<p><b>60–90 menit</b> · full body · khusus tamu menginap</p></div></div>'''
 s5 = f'''<div class="t" id="wa-massage-05"><img class="lgc" src="../assets/logo-sunari-color.png" alt="">
 <div class="t2h"><div class="caps k">Detail paket</div><h2 class="pf">Traditional <i>Massage</i></h2></div>
 <div class="card">
  <div><div class="caps k">Jam layanan</div><div class="v">15.00–21.00</div><div class="u">WITA</div></div>
- <div><div class="caps k">Durasi</div><div class="v">60–90 menit</div><div class="u">full body</div></div>
- <div class="price"><div class="caps k">Harga</div><div class="p">250K</div><div class="u">per orang</div></div></div>
+ <div><div class="caps k">Durasi</div><div class="v">60–90 menit</div><div class="u">per sesi</div></div>
+ <div class="price"><div class="caps k">Layanan</div><div class="p" style="font-size:52px">Full body</div><div class="u">massage</div></div></div>
 <div class="inc"><div class="caps k">Termasuk</div><ul>{"".join(f"<li>{x}</li>" for x in INCL)}</ul></div>
 <div class="note"><b>Khusus tamu menginap</b> · <span>sebutkan nomor kamar saat reservasi</span></div>
 <div class="sun"><i></i>{SUN}<i></i></div>
@@ -87,7 +87,7 @@ def detail(n, img, pos, title, text, pts):
 <div class="tx"><img class="lgs" src="../assets/logo-sunari-color.png" alt="">
 <div class="caps n">Traditional Massage · {n}/05</div><h2 class="pf">{title}</h2><div class="ln"></div>
 <p>{text}</p><ul>{"".join(f"<li>{x}</li>" for x in pts)}</ul>
-<div class="ftr">60–90 menit · 250K per orang</div></div></div>'''
+<div class="ftr">60–90 menit · 15.00–21.00 WITA</div></div></div>'''
 
 FT = FONTS.replace("Montserrat:wght@400;500;600;700", "Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400")
 (H / "massage_wa.html").write_text(f'<!doctype html><html lang="id"><head><meta charset="utf-8">{FT}<style>{CSS}</style></head><body>{s1}{"".join(detail(*d) for d in DETAIL)}{s5}</body></html>')

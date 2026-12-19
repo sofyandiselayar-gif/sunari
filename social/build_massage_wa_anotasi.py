@@ -68,7 +68,7 @@ S.append(f'''<div class="t" id="wa-anotasi-01" style="{photo("02-pijat-punggung.
 <div class="hw" style="left:46px;top:332px">Pikiran<br>lebih tenang</div>
 <div class="row">{"".join(f"<div>{i}<span>{t}</span></div>" for i, t in ICONS)}</div>
 <div class="cta"><div class="tag">Lepas lelah, sambut senja</div>
-<div class="r"><div class="price"><b>250K</b><span>per orang</span></div><div class="btn">{PHONE}{WA}</div></div></div></div>''')
+<div class="r"><div class="btn">{PHONE}{WA}</div></div></div></div>''')
 
 # 02-04 penjelasan: (no, foto, posisi y %, judul, teks, poin, catatan [(teks, x, y)], panah svg)
 DET = [
