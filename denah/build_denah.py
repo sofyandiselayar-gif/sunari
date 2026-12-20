@@ -6,49 +6,70 @@ WA = "+62 821-8903-3044"
 
 # ------------------------------------------------------------------ CONTENT
 EVENT = "Wonderful Selayar"
-BATCH = "Batch 1"
-CHECKIN, CHECKOUT = "16 Desember 2026", "18 Desember 2026"
-# kamar: (penghuni, jumlah orang, extrabed, catatan)
-OCC = {
-    1: ("Stdu", 3, True, ""),
-    2: ("Pimpinan", 1, False, "Free upgrade"),
-    6: ("Lumting", 3, True, ""),
-    7: ("Lumcil", 3, True, ""),
-    8: ("Tr 01", 3, True, ""),
-    9: ("Tr 02", 3, True, ""),
-    10: ("Tr 03", 3, True, ""),
-    11: ("Tr 04", 3, True, ""),
-    12: ("Tr 05", 3, True, ""),
-    13: ("Tr 06", 3, True, ""),
-    14: ("Tr 07", 3, True, ""),
-    15: ("Tr 08", 3, True, ""),
-    16: ("Tr 09", 2, False, ""),
-    17: ("Tr 10", 2, False, ""),
-}
-# nama tamu per kamar (urutan mengikuti jumlah orang tiap kamar)
-GUESTS = {
-    1: ["Sahiron", "Cukup", "Usman U Goda"],
-    2: ["Wanto"],
-    6: ["Denny John", "Muhammad Alim", "Hendrik Laonda"],
-    7: ["Ahmad Gasali", "Sani Hamzah", "Fitransyah"],
-    8: ["Harisman", "Saparudin", "Riand Faiz"],
-    9: ["Guntur Prakoso", "Irwan Wahyu", "Nur Apriyanto"],
-    10: ["Hery Herman Tindas", "Abdul Malik Azis", "Armin"],
-    11: ["Asman L", "Elman Panjaitan", "Rudi"],
-    12: ["Matius K", "M. Elif Setiawan", "Abidin"],
-    13: ["Wisnu Pradana", "Achmad Lufi", "Akmal"],
-    14: ["Anwar", "Hadi Mansur", "Akbar Hadiraksa Usmaya"],
-    15: ["Isnaini Paino", "Nita Bonita Rombe", "Astina"],
-    16: ["Wendy Aden Saptutra", "Ramadona"],
-    17: ["Ainun Mayasari", "Christina Angella Dian Kartika"],
-}
-VIP = {2}  # kamar dengan bingkai ganda (pimpinan)
+# Tiap batch: kamar -> (rombongan, jumlah orang, jumlah extrabed, catatan) dan nama tamu per kamar.
+# Nama None = belum ada nama. Kamar di VIP diberi bingkai ganda (pimpinan).
+BATCHES = [
+    dict(
+        BATCH="Batch 1", CHECKIN="16 Desember 2026", CHECKOUT="18 Desember 2026", VIP={2}, POS_FIX={},
+        OCC={
+            1: ("Stdu", 3, 1, ""), 2: ("Pimpinan", 1, 0, "Free upgrade VIP"), 6: ("Lumting", 3, 1, ""),
+            7: ("Lumcil", 3, 1, ""), 8: ("Tr 01", 3, 1, ""), 9: ("Tr 02", 3, 1, ""), 10: ("Tr 03", 3, 1, ""),
+            11: ("Tr 04", 3, 1, ""), 12: ("Tr 05", 3, 1, ""), 13: ("Tr 06", 3, 1, ""), 14: ("Tr 07", 3, 1, ""),
+            15: ("Tr 08", 3, 1, ""), 16: ("Tr 09", 2, 0, ""), 17: ("Tr 10", 2, 0, ""),
+        },
+        GUESTS={
+            1: ["Sahiron", "Cukup", "Usman U Goda"],
+            2: ["Wanto"],
+            6: ["Denny John", "Muhammad Alim", "Hendrik Laonda"],
+            7: ["Ahmad Gasali", "Sani Hamzah", "Fitransyah"],
+            8: ["Harisman", "Saparudin", "Riand Faiz"],
+            9: ["Guntur Prakoso", "Irwan Wahyu", "Nur Apriyanto"],
+            10: ["Hery Herman Tindas", "Abdul Malik Azis", "Armin"],
+            11: ["Asman L", "Elman Panjaitan", "Rudi"],
+            12: ["Matius K", "M. Elif Setiawan", "Abidin"],
+            13: ["Wisnu Pradana", "Achmad Lufi", "Akmal"],
+            14: ["Anwar", "Hadi Mansur", "Akbar Hadiraksa Usmaya"],
+            15: ["Isnaini Paino", "Nita Bonita Rombe", "Astina"],
+            16: ["Wendy Aden Saptutra", "Ramadona"],
+            17: ["Ainun Mayasari", "Christina Angella Dian Kartika"],
+        },
+    ),
+    dict(
+        BATCH="Batch 2", CHECKIN="21 Desember 2026", CHECKOUT="23 Desember 2026", VIP={1, 10},
+        # klaster timur dilebarkan karena kamar 18 & 19 terisi
+        POS_FIX={20: (900, 1322), 21: (1012, 1322), 19: (900, 1412), 22: (1012, 1412), 18: (900, 1518), 23: (1012, 1518)},
+        OCC={
+            1: ("Stdu", 1, 0, "Pimpinan"), 5: ("Pagoda", 8, 2, ""), 8: ("Tr 01", 2, 0, ""),
+            9: ("Tr 02", 3, 1, ""), 10: ("Tr 03", 1, 0, "Pimpinan"), 11: ("Tr 04", 3, 1, ""),
+            12: ("Tr 05", 3, 1, ""), 13: ("Tr 06", 3, 1, ""), 14: ("Tr 07", 2, 0, ""),
+            15: ("Tr 08", 3, 1, ""), 16: ("Tr 09", 2, 0, ""), 17: ("Tr 10", 2, 0, ""),
+            18: ("Tr 11", 3, 1, ""), 19: ("Tr 12", 3, 1, ""),
+        },
+        GUESTS={
+            1: ["Abd. Azis"],
+            5: ["Sadrak Parulina", "Lewi Agri Syebat", "Ridwan Suyuti", "Surya Agung Nugroho",
+                "Mochamad Aprillianto", "Muhammad Syarga", "Bimo Sakti Saputro", "Denny Elvras"],
+            8: ["Ario Wendha", "Andi Imam Ramadhana"],
+            9: ["Ahmad Ayen", "Teguh Wiyono", "Onria Mukhlis"],
+            10: ["Yuspik"],
+            11: ["Ambo Asse", "Sugiono", None],
+            12: ["Wisnu Adhitia", "Ferry J Wowiling", "Hariyono Suyono"],
+            13: ["Saharudin", "Asdar", "Tahir"],
+            14: ["Xue Jingling", "Xu Zefeng"],
+            15: ["Fairus Mubakri", "Muhammad Apriajum", "M. Hasrul Arsyad"],
+            16: ["Aprillia Violeta Mangnga", "Febiyanti"],
+            17: ["Subair", "Istri"],
+            18: ["Ade Feriyanto", "Asep Renggawa", "Hasan Hariawan"],
+            19: ["Herzia Puspitaningrum", "Putri Diah Ragafadmi", "Alicya Chiara Ridzky Arsal"],
+        },
+    ),
+]
 
 TYPES = {1: "Standard", 2: "VIP Superior", 3: "Superior", 4: "Superior", 5: "Family Superior",
          6: "Standard", 7: "VIP Standard", 8: "Standard", 9: "Standard", 10: "VIP Standard",
          **{n: "Standard" for n in range(11, 25)}}
 # posisi kamar pada denah skematik (viewBox 1120 x 1990)
-POS = {1: (330, 80), 2: (500, 165), 3: (500, 265), 4: (500, 365), 5: (500, 490),
+BASE_POS = {1: (330, 80), 2: (500, 165), 3: (500, 265), 4: (500, 365), 5: (500, 490),
        6: (270, 800), 7: (265, 960), 8: (330, 1100), 9: (410, 1225), 10: (520, 1395),
        11: (390, 1580), 12: (340, 1820), 13: (650, 1800), 14: (650, 1655), 15: (790, 1655),
        16: (928, 1655), 17: (1058, 1655), 24: (770, 1385),
@@ -92,7 +113,7 @@ def svg_map():
           f'<text x="{x}" y="{y + 8}" class="fac" text-anchor="middle">{label}</text>')
     fac(260, 300, "STAGE"); fac(315, 598, "BAR · REACH CLUB"); fac(440, 660, "MEETING ROOM")
     fac(815, 580, "KITCHEN"); fac(815, 645, "POS JAGA"); fac(600, 795, "MUSALA")
-    fac(770, 1500, "BARUGA")
+    fac(760, 1500, "BARUGA")
     # kompas
     a('<g transform="translate(1040,90)"><circle r="40" fill="#fff" stroke="#000" stroke-width="2"/>'
       '<path d="M0,-34 L11,6 L0,0 L-11,6 Z" fill="#000"/><path d="M0,34 L11,-6 L0,0 L-11,-6 Z" fill="none" stroke="#000" stroke-width="2"/>'
@@ -176,10 +197,10 @@ td.r,th.r{text-align:right} td.b{font-weight:700}
 .gl td.nm{font-size:12.5px;font-weight:500;line-height:1.25;padding-left:8px}
 .gl td.nm b{font-weight:700}
 .gl tr.vip td.rm{background:#000;color:#fff;box-shadow:inset 0 0 0 3px #000,inset 0 0 0 4.5px #fff}
-.lg2{display:grid;grid-template-columns:1fr 1fr;gap:5px 8px;font-size:11px;font-weight:500;line-height:1.25;margin-top:10px}
+.lg2{display:grid;grid-template-columns:auto auto auto auto;justify-content:space-between;gap:5px 8px;padding-left:28px;font-size:11px;font-weight:500;line-height:1.25;margin-top:10px}
 .lg2 div{display:flex;align-items:center;gap:6px}
 .lg2 .sw{width:20px;height:14px}
-.one .note{font-size:10.5px;margin-top:8px;line-height:1.45}
+.one .note{font-size:10.5px;margin-top:5px;padding-left:28px;line-height:1.45}
 .one .ft{bottom:30px} .one .ft .wa{font-size:15px}
 @page{size:210mm 297mm;margin:0} @media print{body{background:none}.page{margin:0}}
 """
@@ -189,15 +210,17 @@ def footer():
 <div class="r">SunaRi Beach Resort Selayar<br>Kepulauan Selayar, Sulawesi Selatan</div></div>'''
 
 def build():
+    global POS
+    POS = {**BASE_POS, **POS_FIX}
     assert all(len(GUESTS[n]) == OCC[n][1] for n in OCC), "jumlah nama tidak sesuai jumlah orang"
     rows = ""
     for n, (grp, cnt, eb, note) in OCC.items():
-        names = "<br>".join(f"<b>{x}</b>" if n in VIP else x for x in GUESTS[n])
-        if n in VIP: names += '<br><span class="sm">Free upgrade VIP</span>'
-        extra = "1 org" if n in VIP else (f"{cnt} org · +EB" if eb else f"{cnt} org")
+        names = "<br>".join('<i style="color:#555">(nama belum ada)</i>' if x is None else (f"<b>{x}</b>" if n in VIP else x) for x in GUESTS[n])
+        if note: names += f'<br><span class="sm">{note}</span>'
+        extra = f"{cnt} org" + (f" · +{eb if eb > 1 else ''}EB" if eb else "")
         rows += (f'<tr class="{"vip" if n in VIP else ""}"><td class="rm"><div class="v">{n:02d}</div><div class="g">{grp}</div>'
                  f'<div class="x">{extra}</div></td><td class="nm">{names}</td></tr>')
-    pax = sum(v[1] for v in OCC.values()); eb = sum(1 for v in OCC.values() if v[2])
+    pax = sum(v[1] for v in OCC.values()); eb = sum(v[2] for v in OCC.values())
     empty = ", ".join(f"{n:02d}" for n in sorted(POS) if n not in OCC)
     x_bg = ("linear-gradient(to top right,transparent calc(50% - .7px),#777 calc(50% - .7px),#777 calc(50% + .7px),transparent calc(50% + .7px)),"
             "linear-gradient(to bottom right,transparent calc(50% - .7px),#777 calc(50% - .7px),#777 calc(50% + .7px),transparent calc(50% + .7px))")
@@ -208,17 +231,20 @@ def build():
 <div class="caps" style="font-size:9.5px">SunaRi Beach Resort Selayar · Denah Kamar</div>
 <h1>Pembagian Kamar <span class="it">{EVENT}</span></h1>
 <p><b>{BATCH}</b> &nbsp;·&nbsp; Check-in {CHECKIN} (14.00) &nbsp;·&nbsp; Check-out {CHECKOUT} (12.00) &nbsp;·&nbsp; <b>{len(OCC)} kamar · {pax} tamu</b></p></div>
-<div class="wrap">{svg_map()}
-<div class="side">
-<table class="gl">{rows}</table>
+<div class="wrap"><div class="left">{svg_map()}
 <div class="lg2"><div><span class="sw" style="background:#000;box-shadow:inset 0 0 0 2px #000,inset 0 0 0 3.5px #fff"></span>Pimpinan</div>
 <div><span class="sw" style="background:#000"></span>Kamar terisi</div>
 <div><span class="sw" style="border:1.2px solid #000;background:{x_bg}"></span>Tidak tersedia</div>
 <div><span class="sw" style="background:repeating-linear-gradient(45deg,#fff 0 3px,#999 3px 4.5px);border:1px solid #000"></span>Parkir</div></div>
 <div class="note"><b>+EB</b> = extrabed · <b>Tidak tersedia:</b> {empty}</div>
+</div>
+<div class="side">
+<table class="gl">{rows}</table>
 </div></div>
 {footer()}
 </div></body></html>'''
-    (H / "Denah_Kamar_Wonderful_Selayar_Batch1.html").write_text(html)
+    (H / f"Denah_Kamar_Wonderful_Selayar_{BATCH.replace(' ', '')}.html").write_text(html)
 
-build()
+for cfg in BATCHES:
+    globals().update(cfg)
+    build()
