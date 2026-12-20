@@ -3,7 +3,8 @@ Data: data/bmkg_patikarya.json (prakiraan per jam BMKG + kondisi 'now'). Jam sun
 Run: python3 social/build_story_hari_ini.py && node social/render_story_hari_ini.js -> social/story-hari-ini/"""
 import pathlib, math, json, datetime as dt
 H = pathlib.Path(__file__).parent
-LOGO = "../assets/logo-sunari-color-dark.png"; P = "../assets/photos/"; TAG = "#sunarisunsetmoment"; WA = "0821-8903-3044"
+LOGO = "../assets/logo-sunari-color-dark.png"; P = "../assets/photos/"; TAG = "#sunarisunsetmoment"
+BMKG_URL = "bmkg.go.id/cuaca/prakiraan-cuaca/73.01.05.2002"
 D = json.load(open(H / "data/bmkg_patikarya.json")); NOW = D["now"]
 TGL = dt.date.fromisoformat(NOW["tanggal"]); HRS = {int(k): v for k, v in D["days"][NOW["tanggal"]].items()}
 LAT, LON = -6.13, 120.47
@@ -35,6 +36,7 @@ def ic(kind, s=84, c="#FBF4EC"):
          "drop": '<path d="M60 18C60 18 34 52 34 72a26 26 0 0 0 52 0C86 52 60 18 60 18z" fill="#7BA7B6"/>',
          "umb": f'<path d="M14 62a46 46 0 0 1 92 0z" fill="#FF8A5C"/><path d="M60 62v32a8 8 0 0 1-16 0" stroke="{c}" stroke-width="6" fill="none" stroke-linecap="round"/>',
          "therm": f'<rect x="50" y="16" width="20" height="62" rx="10" fill="none" stroke="{c}" stroke-width="6"/><circle cx="60" cy="88" r="16" fill="#FF8A5C"/><rect x="56" y="40" width="8" height="46" fill="#FF8A5C"/>',
+         "info": f'<circle cx="60" cy="60" r="44" fill="#FF8A5C"/><rect x="54" y="32" width="12" height="36" rx="6" fill="{c}"/><circle cx="60" cy="84" r="7" fill="{c}"/>',
          "chat": f'<path d="M60 16a42 40 0 1 1-20 75L18 100l8-20A42 40 0 0 1 60 16z" fill="#FF8A5C"/><path d="M42 56h36M42 70h24" stroke="{c}" stroke-width="6" stroke-linecap="round"/>'}[kind]
     return f'<svg width="{s}" height="{s}" viewBox="0 0 120 120">{b}</svg>'
 # ---------- olah data ----------
@@ -109,7 +111,10 @@ body{background:#bbb;font-family:Montserrat,sans-serif}
 .cta{display:flex;align-items:center;gap:22px;margin-top:18px;background:#5A3E31;border-radius:26px;padding:16px 22px;color:#FBF4EC}
 .cta b{display:block;font-weight:800;font-size:27px}
 .cta span{font-size:21px;color:#E6C89B}
+.cta u{text-decoration:none;font-weight:700;color:#FDB15D;font-size:20px;display:block;margin-top:4px}
+.est{display:inline-block;margin-top:22px;font-weight:800;font-size:21px;letter-spacing:.18em;text-transform:uppercase;color:#fff;background:linear-gradient(90deg,#FDB15D,#FF8A5C);padding:10px 22px;border-radius:999px;text-shadow:none}
 """
+EST = '<div class="est">Hanya perkiraan</div>'
 top = f'<div class="top"><img src="{LOGO}" style="width:250px;filter:drop-shadow(0 2px 8px rgba(0,0,0,.5))" alt=""><span class="pill">Pantai Sunari</span></div>'
 def row(t, kind, b, sp, small=""):
     tt = f'<div class="t">{t}{f"<small>{small}</small>" if small else ""}</div>' if t else ""
@@ -119,25 +124,24 @@ know = [row("", "therm", f"Paling panas {tmax}°C, sekitar jam {hmax:02d}.00", "
 if rain: know.append(row("", "umb", "Hujan ringan jam " + " & ".join(rng(s) for s in rain), "Bawa payung tipis atau jas hujan"))
 know.append(row("", "wind", f"Angin {round(min(winds))}–{round(max(winds))} km/jam dari {NOW['dir']}", "Hati-hati saat naik kayak"))
 f1 = f'''<div class="s" id="story-1-cuaca-hari-ini"><img class="bg" src="{P}senja/03-kayak-matahari-merah.jpg" style="object-position:50% 50%" alt=""><div class="veil"></div>{top}
- <div class="hd sh"><div class="ttl">Cuaca <i>Hari Ini</i></div><div class="date">{DTXT}</div>
-  <div style="display:flex;align-items:center;gap:24px;margin-top:50px">{ic(KIND.get(NOW["c"], "cloud"), 200)}<div class="big">{NOW["t"]}<sup>°C</sup></div></div>
+ <div class="hd sh"><div class="ttl">Cuaca <i>Hari Ini</i></div><div class="date">{DTXT}</div>{EST}
+  <div style="display:flex;align-items:center;gap:24px;margin-top:30px">{ic(KIND.get(NOW["c"], "cloud"), 200)}<div class="big">{NOW["t"]}<sup>°C</sup></div></div>
   <div class="desc" style="margin-top:6px">{NOW["c"]}</div><div class="unit" style="margin-top:12px">Pukul {NOW["jam"]} WITA · Patikarya, Selayar</div>
   <div class="chips"><div class="chip">{ic("drop", 46)}<div><small>Lembap</small>{NOW["rh"]}%</div></div><div class="chip">{ic("wind", 46)}<div><small>Angin</small>{kmh(NOW["w"])} km/jam</div></div><div class="chip">{ic("sunset", 46)}<div><small>Sunset</small>{hm(SS)}</div></div></div></div>
- <div class="card"><div class="kicker">Yang perlu kamu tahu</div>{"".join(know)}<div class="ft"><span>Sumber: BMKG</span><span>Geser →</span></div></div></div>'''
+ <div class="card"><div class="kicker">Yang perlu kamu tahu</div>{"".join(know)}<div class="note">Hanya perkiraan, cuaca bisa berubah sewaktu-waktu.</div><div class="ft"><span>Sumber: bmkg.go.id</span><span>Geser →</span></div></div></div>'''
 # frame 2
 rows2 = "".join(row(rng(s), KIND.get(s["c"], "cloud") if not (s["a"] <= SH <= s["b"]+1 and s["a"] >= 15 and "Hujan" not in s["c"]) else "sunset", *seg_text(s),
                     small=(lambda ts: f"{min(ts)}°C" if min(ts) == max(ts) else f"{min(ts)}–{max(ts)}°C")([HRS[h]["t"] for h in range(s["a"], s["b"]+1)])) for s in segs)
 f2 = f'''<div class="s" id="story-2-jam-berapa"><img class="bg" src="{P}senja/07-payung-kursi-pantai.jpg" style="object-position:50% 50%" alt=""><div class="veil"></div>{top}
- <div class="hd sh"><div class="ttl">Jam <i>Berapa?</i></div><div class="date">Cuaca per jam hari ini · WITA</div></div>
- <div class="card">{rows2}<div class="note">Data per jam BMKG (pembaruan {D["update"]}). Kondisi bisa berubah.</div><div class="ft"><span>Sumber: BMKG</span><span>Geser →</span></div></div></div>'''
+ <div class="hd sh"><div class="ttl">Jam <i>Berapa?</i></div><div class="date">Cuaca per jam hari ini · WITA</div>{EST}</div>
+ <div class="card">{rows2}<div class="note">Hanya perkiraan dari data per jam BMKG (pembaruan {D["update"]}). Cuaca bisa berubah sewaktu-waktu.</div><div class="ft"><span>Sumber: bmkg.go.id</span><span>Geser →</span></div></div></div>'''
 # frame 3
 strip = "".join(f'<div class="h{" now" if h == SH else ""}"><div class="j">{h:02d}.00</div>{ic(KIND[HRS[h]["c"]], 70)}<div class="c">{HRS[h]["c"]}</div><div class="tt">{HRS[h]["t"]}°</div></div>' for h in range(SH-2, SH+2) if h in HRS)
 dots = "".join(f'<i class="{"on" if k < DOTS else ""}"></i>' for k in range(4))
 f3 = f'''<div class="s" id="story-3-prediksi-senja"><img class="bg" src="{P}senja/35-matahari-cakrawala-1751.jpg" style="object-position:50% 45%" alt=""><div class="veil"></div>{top}
- <div class="hd sh"><div class="ttl">Prediksi <i>Senja</i></div><div class="date">{DTXT}</div>
-  <div class="unit" style="margin-top:50px">Matahari terbenam</div><div class="big" style="font-size:220px">{hm(SS)}</div><div class="unit" style="margin-top:12px">WITA · Golden hour mulai {hm(SS-40)}</div></div>
+ <div class="hd sh"><div class="ttl">Prediksi <i>Senja</i></div><div class="date">{DTXT}</div>{EST}
+  <div class="unit" style="margin-top:36px">Matahari terbenam</div><div class="big" style="font-size:220px">{hm(SS)}</div><div class="unit" style="margin-top:12px">WITA · Golden hour mulai {hm(SS-40)}</div></div>
  <div class="card"><div class="v"><b>{LABEL}</b><div class="dots">{dots}</div></div><div class="why">{WHY}</div><div class="hrs">{strip}</div>
-  <div class="cta">{ic("chat", 64)}<div><b>Mau menikmati senja di SunaRi?</b><span>Reservasi via WhatsApp {WA}</span></div></div>
-  <div class="note">Perkiraan dari prakiraan cuaca BMKG, bukan jaminan.</div><div class="ft"><span>Pantai Sunari · Selayar</span><span>{TAG}</span></div></div></div>'''
+  <div class="cta">{ic("info", 64, "#5A3E31")}<div><b>Ini hanya perkiraan, bukan jaminan</b><span>Cuaca bisa berubah. Cek info terbaru di BMKG:</span><u>{BMKG_URL}</u></div></div><div class="ft"><span>Pantai Sunari · Selayar</span><span>{TAG}</span></div></div></div>'''
 (H / "story_hari_ini.html").write_text(f'<!doctype html><html lang="id"><head><meta charset="utf-8">{FONTS}<style>{CSS}</style></head><body>{f1}{f2}{f3}</body></html>')
 print(DTXT, hm(SS), LABEL, [(rng(s), s["c"]) for s in segs])
