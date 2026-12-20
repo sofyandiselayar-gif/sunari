@@ -35,22 +35,22 @@ BATCHES = [
         },
     ),
     dict(
-        BATCH="Batch 2", CHECKIN="21 Desember 2026", CHECKOUT="23 Desember 2026", VIP={1, 10},
+        BATCH="Batch 2", CHECKIN="21 Desember 2026", CHECKOUT="23 Desember 2026", VIP={9, 10},
         # klaster timur dilebarkan karena kamar 18 & 19 terisi
         POS_FIX={20: (900, 1322), 21: (1012, 1322), 19: (900, 1412), 22: (1012, 1412), 18: (900, 1518), 23: (1012, 1518)},
         OCC={
-            1: ("Stdu", 1, 0, "Pimpinan"), 5: ("Pagoda", 8, 2, ""), 8: ("Tr 01", 2, 0, ""),
-            9: ("Tr 02", 3, 1, ""), 10: ("Tr 03", 1, 0, "Pimpinan"), 11: ("Tr 04", 3, 1, ""),
+            1: ("Tr 02", 3, 1, ""), 5: ("Pagoda", 8, 2, ""), 8: ("Tr 01", 2, 0, ""),
+            9: ("Stdu", 1, 0, "Pimpinan"), 10: ("Tr 03", 1, 0, "Pimpinan"), 11: ("Tr 04", 3, 1, ""),
             12: ("Tr 05", 3, 1, ""), 13: ("Tr 06", 3, 1, ""), 14: ("Tr 07", 2, 0, ""),
             15: ("Tr 08", 3, 1, ""), 16: ("Tr 09", 2, 0, ""), 17: ("Tr 10", 2, 0, ""),
             18: ("Tr 11", 3, 1, ""), 19: ("Tr 12", 3, 1, ""),
         },
         GUESTS={
-            1: ["Abd. Azis"],
+            1: ["Ahmad Ayen", "Teguh Wiyono", "Onria Mukhlis"],
             5: ["Sadrak Parulina", "Lewi Agri Syebat", "Ridwan Suyuti", "Surya Agung Nugroho",
                 "Mochamad Aprillianto", "Muhammad Syarga", "Bimo Sakti Saputro", "Denny Elvras"],
             8: ["Ario Wendha", "Andi Imam Ramadhana"],
-            9: ["Ahmad Ayen", "Teguh Wiyono", "Onria Mukhlis"],
+            9: ["Abd. Azis"],
             10: ["Yuspik"],
             11: ["Ambo Asse", "Sugiono", None],
             12: ["Wisnu Adhitia", "Ferry J Wowiling", "Hariyono Suyono"],
