@@ -132,8 +132,12 @@ def svg_map():
         a(f'<rect x="{x - w / 2}" y="{y - h / 2}" width="{w}" height="{h}" rx="5" fill="#000"/>')
         if n in VIP:
             a(f'<rect x="{x - w / 2 + 6}" y="{y - h / 2 + 6}" width="{w - 12}" height="{h - 12}" rx="3" fill="none" stroke="#fff" stroke-width="2"/>')
-        a(f'<text x="{x}" y="{y + 4}" class="rn" text-anchor="middle">{n:02d}</text>'
+        a(f'<text x="{x - (20 if eb else 0)}" y="{y + 4}" class="rn" text-anchor="middle">{n:02d}</text>'
           f'<text x="{x}" y="{y + 36}" class="rp" text-anchor="middle">{name}</text>')
+        if eb:
+            t = f"+{eb if eb > 1 else ''}EB"; tw = len(t) * 14 + 10
+            a(f'<rect x="{x + w / 2 - tw - 4}" y="{y - h / 2 + 4}" width="{tw}" height="27" rx="13.5" fill="#fff"/>'
+              f'<text x="{x + w / 2 - tw / 2 - 4}" y="{y - h / 2 + 24.5}" class="eb" text-anchor="middle">{t}</text>')
     a('</svg>')
     return "".join(s)
 
@@ -161,6 +165,7 @@ body{background:#ddd;font-family:Montserrat,sans-serif;color:#000;font-variant-n
 .map .fac.b{font-weight:700}
 .map .en{font-family:Montserrat;font-weight:700;font-size:27px;fill:#000}
 .map .rn{font-family:Montserrat;font-weight:700;font-size:44px;fill:#fff}
+.map .eb{font-family:Montserrat;font-weight:800;font-size:20px;fill:#000}
 .map .rp{font-family:Montserrat;font-weight:700;font-size:25px;fill:#fff}
 .map .rx{font-family:Montserrat;font-weight:500;font-size:15px;letter-spacing:1px;fill:#fff}
 .side{flex:1;min-width:0}
@@ -197,7 +202,7 @@ td.r,th.r{text-align:right} td.b{font-weight:700}
 .gl td.nm{font-size:12.5px;font-weight:500;line-height:1.25;padding-left:8px}
 .gl td.nm b{font-weight:700}
 .gl tr.vip td.rm{background:#000;color:#fff;box-shadow:inset 0 0 0 3px #000,inset 0 0 0 4.5px #fff}
-.lg2{display:grid;grid-template-columns:auto auto auto auto;justify-content:space-between;gap:5px 8px;padding-left:28px;font-size:11px;font-weight:500;line-height:1.25;margin-top:10px}
+.left{width:440px;flex:none} .lg2{display:flex;flex-wrap:wrap;justify-content:space-between;gap:5px 6px;padding-left:28px;font-size:10.5px;font-weight:500;line-height:1.25;margin-top:10px}
 .lg2 div{display:flex;align-items:center;gap:6px}
 .lg2 .sw{width:20px;height:14px}
 .one .note{font-size:10.5px;margin-top:5px;padding-left:28px;line-height:1.45}
@@ -221,6 +226,7 @@ def build():
         rows += (f'<tr class="{"vip" if n in VIP else ""}"><td class="rm"><div class="v">{n:02d}</div><div class="g">{grp}</div>'
                  f'<div class="x">{extra}</div></td><td class="nm">{names}</td></tr>')
     pax = sum(v[1] for v in OCC.values()); eb = sum(v[2] for v in OCC.values())
+    ebrooms = sum(1 for v in OCC.values() if v[2])
     empty = ", ".join(f"{n:02d}" for n in sorted(POS) if n not in OCC)
     x_bg = ("linear-gradient(to top right,transparent calc(50% - .7px),#777 calc(50% - .7px),#777 calc(50% + .7px),transparent calc(50% + .7px)),"
             "linear-gradient(to bottom right,transparent calc(50% - .7px),#777 calc(50% - .7px),#777 calc(50% + .7px),transparent calc(50% + .7px))")
@@ -235,8 +241,9 @@ def build():
 <div class="lg2"><div><span class="sw" style="background:#000;box-shadow:inset 0 0 0 2px #000,inset 0 0 0 3.5px #fff"></span>Pimpinan</div>
 <div><span class="sw" style="background:#000"></span>Kamar terisi</div>
 <div><span class="sw" style="border:1.2px solid #000;background:{x_bg}"></span>Tidak tersedia</div>
-<div><span class="sw" style="background:repeating-linear-gradient(45deg,#fff 0 3px,#999 3px 4.5px);border:1px solid #000"></span>Parkir</div></div>
-<div class="note"><b>+EB</b> = extrabed · <b>Tidak tersedia:</b> {empty}</div>
+<div><span class="sw" style="background:repeating-linear-gradient(45deg,#fff 0 3px,#999 3px 4.5px);border:1px solid #000"></span>Parkir</div>
+<div><span class="sw" style="background:#000;width:30px;position:relative"><b style="position:absolute;right:2px;top:2px;background:#fff;border-radius:5px;font-size:6.5px;line-height:10px;padding:0 2px">+EB</b></span>Extrabed</div></div>
+<div class="note"><b>+EB</b> = kamar dengan extrabed ({ebrooms} kamar) · <b>Tidak tersedia:</b> {empty}</div>
 </div>
 <div class="side">
 <table class="gl">{rows}</table>
