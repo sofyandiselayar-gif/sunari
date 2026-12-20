@@ -41,8 +41,8 @@ BATCHES = [
         OCC={
             1: ("Stdu", 3, 1, ""), 5: ("Pagoda", 8, 2, ""), 6: ("Lumting", 3, 1, ""), 8: ("Tr 01", 2, 0, ""),
             9: ("Tr 02", 1, 0, "Pimpinan"), 10: ("Tr 03", 1, 0, "Pimpinan"), 11: ("Tr 04", 2, 0, ""),
-            12: ("Tr 05", 3, 1, ""), 13: ("Tr 06", 3, 1, ""), 14: ("Tr 07", 2, 0, ""),
-            15: ("Tr 08", 3, 1, ""), 16: ("Tr 09", 2, 0, ""), 17: ("Tr 10", 3, 1, ""),
+            12: ("Tr 05", 3, 1, ""), 13: ("Tr 06", 2, 0, ""), 14: ("Tr 07", 2, 0, ""),
+            15: ("Tr 08", 3, 1, ""), 16: ("Tr 09", 3, 1, ""), 17: ("Tr 10", 3, 1, ""),
             19: ("Tr 12", 3, 1, ""),
         },
         GUESTS={
@@ -55,10 +55,10 @@ BATCHES = [
             10: ["Yuspik"],
             11: ["Subair", "Istri"],
             12: ["Wisnu Adhitia", "Ferry J Wowiling", "Hariyono Suyono"],
-            13: ["Saharudin", "Asdar", "Tahir"],
+            13: ["Aprillia Violeta Mangnga", "Febiyanti"],
             14: ["Xue Jingling", "Xu Zefeng"],
             15: ["Fairus Mubakri", "Muhammad Apriajum", "M. Hasrul Arsyad"],
-            16: ["Aprillia Violeta Mangnga", "Febiyanti"],
+            16: ["Saharudin", "Asdar", "Tahir"],
             17: ["Ambo Asse", "Sugiono", None],
             19: ["Herzia Puspitaningrum", "Putri Diah Ragafadmi", "Alicya Chiara Ridzky Arsal"],
         },
