@@ -48,18 +48,18 @@ for h in hours:
     if segs and segs[-1]["c"] == c and segs[-1]["b"] == h - 1: segs[-1]["b"] = h
     else: segs.append({"c": c, "a": h, "b": h})
 rain = [s for s in segs if "Hujan" in s["c"] or "Petir" in s["c"]]
-rng = lambda s: f'{s["a"]:02d}.00' if s["a"] == s["b"] else f'{s["a"]:02d}.00–{s["b"]+1:02d}.00'
+rng = lambda s: f'{s["a"]:02d}.00' if s["a"] == s["b"] else f'{s["a"]:02d}.00–{(s["b"]+1)%24:02d}.00'
 winds = [HRS[h]["w"] for h in hours]
 win = [h for h in (SH-1, SH, SH+1) if h in HRS]
 avg = sum(SCORE[HRS[h]["c"]] for h in win) / len(win)
 if avg >= 3.5: DOTS, LABEL, WHY = 4, "Peluang bagus", "Langit relatif terbuka, matahari dan warna senja kemungkinan terlihat jelas."
-elif avg >= 2.5: DOTS, LABEL, WHY = 3, "Peluang sedang", "Berawan: matahari bisa terlihat, tapi awan mungkin menutupi sebagian cakrawala."
+elif avg >= 2.5: DOTS, LABEL, WHY = 3, "Peluang sedang", ((f"Hujan ringan diperkirakan reda sekitar jam {SH:02d}.00. " if any("Hujan" in HRS[h]["c"] for h in win if h < SH) else "Berawan: ") + "Matahari bisa terlihat, tapi awan mungkin menutupi sebagian cakrawala.")
 elif avg >= 1.5: DOTS, LABEL, WHY = 2, "Kurang cerah", "Langit cenderung kabur atau hujan ringan, warna senja mungkin pudar."
 else: DOTS, LABEL, WHY = 1, "Kurang pas untuk senja", "BMKG memprakirakan petir sekitar jam senja. Utamakan keselamatan."
 def seg_text(s):
     c, a, b = s["c"], s["a"], s["b"]
     if "Petir" in c: return "Ada petir", "Hindari pantai, laut & kayak dulu"
-    if "Hujan" in c: return c, ("Waktunya istirahat di kamar" if a >= 21 else "Ngopi dulu di resto, tunggu reda")
+    if "Hujan" in c: return c, ("Waktunya istirahat di kamar" if a >= 22 else "Makan malam di area beratap" if a >= 19 else "Ngopi dulu di resto, tunggu reda")
     if a <= SH <= b + 1 and a >= 15: return f"{c}, tidak hujan", f"Matahari terbenam {hm(SS)}, siap ke pantai!"
     if a >= 19: return f"{c}, nyaman", "Enak untuk makan malam & santai"
     return (f"{c} & terik" if max(HRS[h]["t"] for h in range(a, b+1)) >= 32 else c), f"Paling panas {tmax}°C sekitar jam {hmax:02d}.00" if a <= hmax <= b else "Cocok untuk santai di taman & pantai"
