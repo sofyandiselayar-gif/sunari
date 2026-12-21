@@ -4,6 +4,8 @@ Run: python3 social/build_story_hari_ini.py && node social/render_story_hari_ini
 import pathlib, math, json, datetime as dt
 H = pathlib.Path(__file__).parent
 LOGO = "../assets/logo-sunari-color-dark.png"; P = "../assets/photos/"; TAG = "#sunarisunsetmoment"
+# Foto latar per frame (ganti di sini untuk variasi harian)
+FOTO = {1: ("pantai/03-pulau-di-seberang.jpg", "50% 50%"), 2: ("taman/12-meja-taman-portrait.jpg", "50% 40%"), 3: ("aktivitas/07-ayunan-gaun-merah-tengah.jpg", "50% 45%")}
 BMKG_URL = "bmkg.go.id/cuaca/prakiraan-cuaca/73.01.05.2002"
 D = json.load(open(H / "data/bmkg_patikarya.json")); NOW = D["now"]
 TGL = dt.date.fromisoformat(NOW["tanggal"]); HRS = {int(k): v for k, v in D["days"][NOW["tanggal"]].items()}
@@ -123,7 +125,7 @@ def row(t, kind, b, sp, small=""):
 know = [row("", "therm", f"Paling panas {tmax}°C, sekitar jam {hmax:02d}.00", "Pakai tabir surya & minum air yang cukup")]
 if rain: know.append(row("", "umb", "Hujan ringan jam " + " & ".join(rng(s) for s in rain), "Bawa payung tipis atau jas hujan"))
 know.append(row("", "wind", f"Angin {round(min(winds))}–{round(max(winds))} km/jam dari {NOW['dir']}", "Hati-hati saat naik kayak"))
-f1 = f'''<div class="s" id="story-1-cuaca-hari-ini"><img class="bg" src="{P}senja/03-kayak-matahari-merah.jpg" style="object-position:50% 50%" alt=""><div class="veil"></div>{top}
+f1 = f'''<div class="s" id="story-1-cuaca-hari-ini"><img class="bg" src="{P}{FOTO[1][0]}" style="object-position:{FOTO[1][1]}" alt=""><div class="veil"></div>{top}
  <div class="hd sh"><div class="ttl">Cuaca <i>Hari Ini</i></div><div class="date">{DTXT}</div>{EST}
   <div style="display:flex;align-items:center;gap:24px;margin-top:30px">{ic(KIND.get(NOW["c"], "cloud"), 200)}<div class="big">{NOW["t"]}<sup>°C</sup></div></div>
   <div class="desc" style="margin-top:6px">{NOW["c"]}</div><div class="unit" style="margin-top:12px">Pukul {NOW["jam"]} WITA · Patikarya, Selayar</div>
@@ -132,13 +134,13 @@ f1 = f'''<div class="s" id="story-1-cuaca-hari-ini"><img class="bg" src="{P}senj
 # frame 2
 rows2 = "".join(row(rng(s), KIND.get(s["c"], "cloud") if not (s["a"] <= SH <= s["b"]+1 and s["a"] >= 15 and "Hujan" not in s["c"]) else "sunset", *seg_text(s),
                     small=(lambda ts: f"{min(ts)}°C" if min(ts) == max(ts) else f"{min(ts)}–{max(ts)}°C")([HRS[h]["t"] for h in range(s["a"], s["b"]+1)])) for s in segs)
-f2 = f'''<div class="s" id="story-2-jam-berapa"><img class="bg" src="{P}senja/07-payung-kursi-pantai.jpg" style="object-position:50% 50%" alt=""><div class="veil"></div>{top}
+f2 = f'''<div class="s" id="story-2-jam-berapa"><img class="bg" src="{P}{FOTO[2][0]}" style="object-position:{FOTO[2][1]}" alt=""><div class="veil" style="background:linear-gradient(180deg,rgba(15,8,4,.78) 0%,rgba(15,8,4,.45) 30%,rgba(15,8,4,.2) 50%,rgba(15,8,4,.75) 100%)"></div>{top}
  <div class="hd sh"><div class="ttl">Jam <i>Berapa?</i></div><div class="date">Cuaca per jam hari ini · WITA</div>{EST}</div>
  <div class="card">{rows2}<div class="note">Hanya perkiraan dari data per jam BMKG (pembaruan {D["update"]}). Cuaca bisa berubah sewaktu-waktu.</div><div class="ft"><span>Sumber: bmkg.go.id</span><span>Geser →</span></div></div></div>'''
 # frame 3
 strip = "".join(f'<div class="h{" now" if h == SH else ""}"><div class="j">{h:02d}.00</div>{ic(KIND[HRS[h]["c"]], 70)}<div class="c">{HRS[h]["c"]}</div><div class="tt">{HRS[h]["t"]}°</div></div>' for h in range(SH-2, SH+2) if h in HRS)
 dots = "".join(f'<i class="{"on" if k < DOTS else ""}"></i>' for k in range(4))
-f3 = f'''<div class="s" id="story-3-prediksi-senja"><img class="bg" src="{P}senja/35-matahari-cakrawala-1751.jpg" style="object-position:50% 45%" alt=""><div class="veil"></div>{top}
+f3 = f'''<div class="s" id="story-3-prediksi-senja"><img class="bg" src="{P}{FOTO[3][0]}" style="object-position:{FOTO[3][1]}" alt=""><div class="veil"></div>{top}
  <div class="hd sh"><div class="ttl">Prediksi <i>Senja</i></div><div class="date">{DTXT}</div>{EST}
   <div class="unit" style="margin-top:36px">Matahari terbenam</div><div class="big" style="font-size:220px">{hm(SS)}</div><div class="unit" style="margin-top:12px">WITA · Golden hour mulai {hm(SS-40)}</div></div>
  <div class="card"><div class="v"><b>{LABEL}</b><div class="dots">{dots}</div></div><div class="why">{WHY}</div><div class="hrs">{strip}</div>
