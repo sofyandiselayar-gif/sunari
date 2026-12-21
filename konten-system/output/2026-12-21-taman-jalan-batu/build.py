@@ -1,30 +1,28 @@
-"""Carousel BERSAMBUNG (panorama) 8 slide 1080x1350: "Jalan Batu di Taman SunaRi" (IDE-042, ulang IDE-037 fokus taman).
-Satu jalan batu tinta (scripts/ilustrasi.jalan_taman) mengalir melintasi semua slide; foto bulat detail bunga
-terbelah tepat di sambungan slide, jadi orang terdorong menggeser. Semua foto asli SunaRi, tanpa wajah.
+"""IDE-042 "Jalan Batu di Taman SunaRi" — gaya seri "Surat dari Pantai SunaRi" (acuan: postingan akun, dikirim pemilik 2026-12-21):
+foto besar berbingkai tipis di atas, nomor slide di pojok foto, kicker spasi lebar, judul Playfair dengan bagian miring
+warna driftwood, isi Montserrat, footer garis + titik coral "SURAT DARI PANTAI SUNARI" dan "GESER →".
+Menulis carousel.html (feed 8 slide 1080x1350) dan ../2026-12-21-taman-jalan-batu-story/story.html (story 7 frame 1080x1920).
 Jalankan dari konten-system/:
   python3 output/2026-12-21-taman-jalan-batu/build.py
   python3 scripts/render_hq.py output/2026-12-21-taman-jalan-batu/carousel.html output/2026-12-21-taman-jalan-batu/ig --ukuran 1080x1350
+  python3 scripts/render_hq.py output/2026-12-21-taman-jalan-batu-story/story.html output/2026-12-21-taman-jalan-batu-story/ig --ukuran 1080x1920
 """
 import sys, pathlib
 H = pathlib.Path(__file__).resolve().parent
 KS = H.parents[1]
+HS = H.parent / "2026-12-21-taman-jalan-batu-story"
 sys.path.insert(0, str(KS / "scripts"))
 import warna, ilustrasi
 
-ED = H / "edit"; ED.mkdir(exist_ok=True)
 F = "../assets/photos/"
-N = 8
 WA = "0821-8903-3044"
 WA_SVG = '<svg viewBox="0 0 32 32" fill="#fff"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7a.6.6 0 0 0 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.1-.3-.2-.6-.3z"/></svg>'
-PW, PH, PY = 860, 860, 250          # foto utama (besar, menonjol)
-JY = 1110                            # atas pita jalan batu (tinggi 300, terpotong di 1350)
-CD, CY = 300, 680                    # foto bulat di sambungan (diameter, pusat y)
 
 
-def foto(rel, w, h, fx=.5, fy=.5, kotak=None):
+def foto(dir_, rel, w, h, fx=.5, fy=.5, kotak=None):
+    ed = dir_ / "edit"; ed.mkdir(exist_ok=True)
     p = KS / rel
-    tag = "" if kotak is None else "-" + "-".join(f"{v:.2f}" for v in kotak)
-    out = ED / f"{p.stem}{tag}-{w}x{h}.jpg"
+    out = ed / f"{p.stem}-{w}x{h}.jpg"
     if not out.exists():
         im = warna.buka_srgb(p)
         if kotak:
@@ -34,71 +32,117 @@ def foto(rel, w, h, fx=.5, fy=.5, kotak=None):
     return f"edit/{out.name}"
 
 
-# (kicker, judul, teks kolom samping, foto utama, fx, fy)
-SLIDE = [
-    ("Seri taman SunaRi", 'Ada taman yang menunggumu, <i>tepat di depan pintu.</i>',
-     None, F + "vip-superior-bungalow/01-eksterior-a-frame.jpg", .5, .5),
-    ("Pelan-pelan saja", 'Liburan tak harus <i style="white-space:nowrap">ke mana-mana.</i>',
-     "Kadang cukup turun dari teras.", F + "taman/03-taman-dari-teras-bungalow.jpg", .5, .5),
-    ("Jalan batu", 'Berkelok <i>di bawah pohon kamboja.</i>',
-     "Daunnya menaungi langkahmu.", F + "taman/06-jalan-setapak-kamboja.jpg", .68, .5),
-    ("Warna di kiri-kanan", 'Bougenvil merah muda <i>di sepanjang taman.</i>',
-     "Siapkan kameramu.", F + "taman/02-bungalow-bougainvillea.jpg", .5, .28),
-    ("Tempat singgah", 'Meja kayu <i>di bawah kamboja.</i>',
-     "Duduk, baca buku, selama kamu mau.", F + "taman/08-meja-taman-kamboja-a.jpg", .45, .5),
-    ("Menjelang sore", 'Cahaya sore <i>di sela pohon kelapa.</i>',
-     "Jalan yang sama, warna yang berbeda.", F + "senja/36-jalan-setapak-taman-golden.jpg", .5, .5),
-    ("Setelah gelap", 'Malam hari, <i>taman berganti wajah.</i>',
-     "Bougenvil di bawah cahaya bulan.", F + "malam/19-taman-bulan-jembatan.jpg", .5, .5),
-    ("Seri taman SunaRi", 'Pelan-pelan saja. <i>Tamannya tidak <span style="white-space:nowrap">ke mana-mana.</span></i>',
-     None, F + "taman/11-meja-taman-dahan-kamboja.jpg", .4, .5),
+TANPA_CAP = (0, 0, 1, .9)            # taman/02 punya cap tanggal di bawah: dipotong
+# (kicker, judul, isi, foto, fx, fy, kotak)
+FEED = [
+    ("Seri taman", 'Ada taman<br><i>tepat di depan pintu.</i>', "Ikuti jalan batunya pelan-pelan. Geser.",
+     F + "vip-superior-bungalow/01-eksterior-a-frame.jpg", .55, .5, None),
+    ("Pelan-pelan saja", 'Liburan tak harus <i style="white-space:nowrap">ke mana-mana.</i>', "Kadang cukup turun dari teras, lalu lihat sekeliling.",
+     F + "taman/03-taman-dari-teras-bungalow.jpg", .5, .5, None),
+    ("Jalan batu", 'Berkelok <i>di bawah kamboja.</i>', "Daunnya menaungi setiap langkahmu.",
+     F + "taman/06-jalan-setapak-kamboja.jpg", .55, .5, None),
+    ("Warna di kiri-kanan", 'Bougenvil <i>merah muda.</i>', "Menyala di sepanjang taman. Siapkan kameramu.",
+     F + "taman/02-bungalow-bougainvillea.jpg", .5, .4, TANPA_CAP),
+    ("Tempat singgah", 'Meja kayu <i>di bawah kamboja.</i>', "Duduk, baca buku, selama kamu mau.",
+     F + "taman/08-meja-taman-kamboja-a.jpg", .45, .5, None),
+    ("Menjelang sore", 'Cahaya sore <i>di sela kelapa.</i>', "Jalan yang sama, warna yang berbeda.",
+     F + "senja/36-jalan-setapak-taman-golden.jpg", .5, .45, None),
+    ("Setelah gelap", 'Taman <i>berganti wajah.</i>', "Bougenvil di bawah cahaya bulan.",
+     F + "malam/19-taman-bulan-jembatan.jpg", .5, .5, None),
+    ("Sampai jumpa di taman", 'Pelan-pelan saja. <i>Tamannya tidak <span style="white-space:nowrap">ke mana-mana.</span></i>', "Simpan untuk liburanmu.<br>Tag orang yang mau kamu ajak.",
+     F + "taman/11-meja-taman-dahan-kamboja.jpg", .4, .5, None),
 ]
-# foto bulat detail di sambungan: (sambungan setelah slide ke-, foto, kotak potong pecahan x0,y0,x1,y1)
-BULAT = [
-    (1, F + "taman/07-meja-taman-bougenvil-a.jpg", (0.0, .45, .30, .85)),
-    (3, F + "taman/09-meja-taman-kamboja-b.jpg", (.42, .08, .66, .40)),
-    (5, F + "taman/10-meja-taman-a-frame-langit.jpg", (.72, .58, 1.0, .86)),
-    (7, F + "malam/06-taman-malam-bougainvillea.jpg", (.5, .52, 1.0, .80)),
+STORY = [
+    FEED[0][:4] + (.55, .5, None),
+    FEED[2],
+    FEED[3],
+    ("Jawab dulu", 'Duduk di sini, <i>atau jalan terus?</i>', "Pilih di polling.",
+     F + "taman/08-meja-taman-kamboja-a.jpg", .45, .5, None),
+    FEED[5],
+    FEED[6],
+    ("Sampai jumpa di taman", 'Pelan-pelan saja. <i>Tamannya tidak <span style="white-space:nowrap">ke mana-mana.</span></i>', "Simpan untuk liburanmu.<br>Tag orang yang mau kamu ajak.",
+     F + "taman/12-meja-taman-portrait.jpg", .5, .45, None),
 ]
 
-FRAME = "border:10px solid #FBF4EC;box-shadow:0 12px 30px rgba(90,62,49,.28)"
+CSS = """
+@font-face{font-family:Playfair;src:url(../../brand/fonts/playfair-display-latin-400-normal.woff2)}
+@font-face{font-family:Playfair;font-style:italic;src:url(../../brand/fonts/playfair-display-latin-400-italic.woff2)}
+@font-face{font-family:Montserrat;font-weight:400;src:url(../../brand/fonts/montserrat-latin-400-normal.woff2)}
+@font-face{font-family:Montserrat;font-weight:500;src:url(../../brand/fonts/montserrat-latin-500-normal.woff2)}
+@font-face{font-family:Montserrat;font-weight:600;src:url(../../brand/fonts/montserrat-latin-600-normal.woff2)}
+@font-face{font-family:Montserrat;font-weight:700;src:url(../../brand/fonts/montserrat-latin-700-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#ccc}
+.s{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:Montserrat;color:#5A3E31;
+   background:radial-gradient(120% 80% at 50% 0%,#FCF8F2 0%,#F7EFE4 70%,#F3E9DC 100%);margin-bottom:20px}
+.grain{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;opacity:.55;pointer-events:none}
+.bingkai{position:absolute;left:34px;right:34px;padding:12px;background:#FFFDF8;border:1px solid rgba(166,124,100,.22);
+         box-shadow:0 24px 46px -26px rgba(74,51,40,.55),0 2px 6px rgba(74,51,40,.08)}
+.bingkai img{display:block;width:100%;height:100%;object-fit:cover}
+.bingkai:after{content:"";position:absolute;inset:24px;border:1px solid rgba(255,253,248,.55);pointer-events:none}
+.no{position:absolute;right:40px;top:30px;color:#FFFDF8;font-family:Playfair;font-style:italic;font-size:30px;letter-spacing:.04em;
+    padding:2px 16px 4px;border-radius:999px;background:rgba(40,26,18,.38);text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.no b{font-weight:400;opacity:.75;font-size:24px}
+.kicker{display:flex;align-items:center;gap:16px;font-weight:600;font-size:23px;letter-spacing:.3em;text-transform:uppercase;color:#7A5A48}
+.kicker:before{content:"";width:40px;height:2px;background:#FF8A5C;border-radius:2px}
+.judul{font-family:Playfair;font-size:68px;line-height:1.08;color:#3F2B22;margin-top:14px;letter-spacing:-.005em}
+.judul i{color:#B0785A}
+.isi{font-size:30px;line-height:1.55;font-weight:400;color:#6B4E3F;margin-top:14px}
+.teks{position:absolute;left:46px;right:46px}
+.hook .judul{font-size:80px}
+.st .judul{font-size:70px}
+.st .isi{font-size:34px}
+.foot{position:absolute;left:46px;right:46px;border-top:1px solid rgba(166,124,100,.3);padding-top:24px;
+      display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:20px;letter-spacing:.28em;color:#A67C64}
+.foot .dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:#FF8A5C;margin-right:16px;vertical-align:1px;
+           box-shadow:0 0 0 5px rgba(255,138,92,.18)}
+.wa{display:inline-flex;align-items:center;gap:14px;background:#FF8A5C;color:#fff;font-weight:600;font-size:30px;letter-spacing:.02em;
+    padding:17px 34px;border-radius:999px;box-shadow:0 12px 24px -12px rgba(192,89,44,.7)}
+.wa svg{width:34px;height:34px}
+"""
 
 
-def slide(i):
-    kicker, judul, isi, f, fx, fy = SLIDE[i]
-    x0 = i * 1080
-    kanan = i % 2 == 0                               # slide 1,3,5,7: foto agak ke kanan; 2,4,6,8: agak ke kiri
-    akhir = i == N - 1
-    pw, ph = (600, 780) if akhir else (PW, PH)
-    px = 180 if kanan else 40
-    h = [ilustrasi.kertas(1080, 1350)]
-    h.append(f'<div style="position:absolute;left:0;top:{JY}px">{ilustrasi.jalan_taman(i, N, tanam_atas=False)}</div>')
-    h.append(f'<div style="position:absolute;left:56px;right:56px;top:52px;display:flex;justify-content:space-between">'
-             f'<span class="kicker" style="font-size:23px">{kicker}</span>'
-             f'<span style="font-weight:600;font-size:22px;letter-spacing:.18em;color:#A67C64">{i + 1:02d} / {N:02d}</span></div>')
-    h.append(f'<div class="judul" style="position:absolute;left:56px;right:56px;top:94px;font-size:{58 if i == 0 else 50 if akhir else 52}px;line-height:1.08">{judul}</div>')
-    h.append(f'<img class="ph" src="{foto(f, pw - 20, ph - 20, fx, fy)}" style="left:{px}px;top:{PY}px;width:{pw}px;height:{ph}px;border-radius:24px;{FRAME}" alt="">')
-    if isi:                                          # keterangan pendek di bawah foto, di sisi yang lega
-        h.append(f'<div class="isi" style="position:absolute;{"right:56px;text-align:right" if kanan else "left:56px"};'
-                 f'top:{PY + ph + 22}px;font-size:30px">{isi}</div>')
-    if i == 0:
-        h.append(f'<div class="isi" style="position:absolute;right:56px;top:{PY + ph + 22}px;font-size:30px;font-weight:700;color:#C0592C;'
-                 '">Ikuti jalan batunya, geser →</div>')
-    if akhir:
-        kx = px + pw + 36
-        h.append(f'<div style="position:absolute;left:{kx}px;right:40px;top:{PY + 40}px">'
-                 '<div class="isi" style="font-size:32px">Simpan untuk liburanmu.</div>'
-                 '<div class="isi" style="font-size:32px;margin-top:18px">Tag orang yang mau kamu ajak.</div>'
-                 '<img src="../../../assets/logo-sunari-color.png" style="width:300px;height:auto;margin-top:44px" alt="SunaRi Beach Resort Selayar"></div>')
-        h.append(f'<div style="position:absolute;left:0;right:0;top:{PY + ph + 30}px;text-align:center"><span class="wa">{WA_SVG}WhatsApp {WA}</span></div>')
-    for s_, bf, kotak in BULAT:                      # foto bulat yang terbelah di sambungan kiri/kanan slide ini
-        cx = s_ * 1080 - x0
-        if -CD < cx < 1080 + CD:
-            h.append(f'<img class="ph" src="{foto(bf, CD - 16, CD - 16, kotak=kotak)}" style="left:{cx - CD // 2}px;top:{CY - CD // 2}px;'
-                     f'width:{CD}px;height:{CD}px;border-radius:50%;{FRAME}" alt="">')
-    return f'<div class="s" style="{ilustrasi.LATAR}">' + "".join(h) + "</div>"
+def wa_pil():
+    return f'<span class="wa">{WA_SVG}WhatsApp {WA}</span>'
 
-CSS = (H / "gaya.css").read_text() + "\n.judul i{color:#C0592C}\n.isi b{color:#C0592C;font-weight:700}\n"
-(H / "carousel.html").write_text('<!doctype html><html lang="id"><head><meta charset="utf-8"><style>' + CSS +
-                                 '</style></head><body>' + "".join(slide(i) for i in range(N)) + '</body></html>')
-print(N, "slide ->", H / "carousel.html")
+
+def kartu(dir_, item, no, total, tinggi, foto_h, teks_y, foot_y, akhir=False, wa=False, wa_y=None, story=False):
+    kicker, judul, isi, f, fx, fy, kotak = item
+    src = foto(dir_, f, 1012 - 23, foto_h - 23, fx, fy, kotak)
+    kanan = "SIMPAN &amp; BAGIKAN" if akhir else ("KETUK &rarr;" if story else "GESER &rarr;")
+    nomor = f'<div class="no">{no:02d} <b>/ {total:02d}</b></div>' if no else ""
+    h = (f'<img class="grain" src="../_ilustrasi/kertas-1080-1920-grain.jpg" alt="">'
+         f'<div class="bingkai" style="top:34px;height:{foto_h}px"><img src="{src}" alt="">{nomor}</div>'
+         f'<div class="teks" style="top:{teks_y}px"><div class="kicker">{kicker}</div>'
+         f'<div class="judul">{judul}</div><div class="isi">{isi}</div></div>')
+    if wa:
+        h += f'<div style="position:absolute;left:46px;top:{wa_y}px">{wa_pil()}</div>'
+    h += f'<div class="foot" style="top:{foot_y}px"><span><span class="dot"></span>SURAT DARI PANTAI SUNARI</span><span>{kanan}</span></div>'
+    kls = "s" + (" st" if story else "") + (" hook" if no == 1 else "")
+    return f'<div class="{kls}" style="height:{tinggi}px">{h}</div>'
+
+
+def halaman(isi):
+    return '<!doctype html><html lang="id"><head><meta charset="utf-8"><style>' + CSS + '</style></head><body>' + isi + '</body></html>'
+
+
+# FEED 1080x1350: foto 34..934, teks mulai 972, footer 1262
+feed = []
+for n, it in enumerate(FEED, 1):
+    akhir = n == len(FEED)
+    if akhir:   # CTA: foto sedikit lebih pendek agar judul 2 baris + isi + WhatsApp muat
+        feed.append(kartu(H, it, n, len(FEED), 1350, 700, 768, 1262, akhir=True, wa=True, wa_y=1150))
+    elif n in (1, 2):   # judul 2 baris: foto sedikit lebih pendek supaya teks bernapas
+        feed.append(kartu(H, it, n, len(FEED), 1350, 830, 900, 1262))
+    else:
+        feed.append(kartu(H, it, n, len(FEED), 1350, 900, 972, 1262))
+(H / "carousel.html").write_text(halaman("".join(feed)))
+
+# STORY 1080x1920: foto 34..1084, teks 1122, WhatsApp 1494, footer 1620 (±250 px bawah kosong)
+story = []
+for n, it in enumerate(STORY, 1):
+    akhir = n == len(STORY)
+    story.append(kartu(HS, it, 0, 0, 1920, 1050, 1122, 1620, akhir=akhir, wa=True, wa_y=1494, story=True))
+HS.mkdir(exist_ok=True)
+(HS / "story.html").write_text(halaman("".join(story)))
+print(len(feed), "slide feed,", len(story), "frame story")

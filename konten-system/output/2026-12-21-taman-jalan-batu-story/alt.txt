@@ -1,7 +1,8 @@
-1. Bungalow beratap A-frame di antara tanaman tropis. Teks: "Ada taman yang menunggumu, tepat di depan pintu." WhatsApp 0821-8903-3044.
-2. Jalan setapak batu di bawah pohon kamboja. Teks: "Berkelok di bawah pohon kamboja. Daunnya menaungi langkahmu." WhatsApp 0821-8903-3044.
-3. Bougenvil merah muda lebat di depan bungalow, langit biru. Teks: "Bougenvil merah muda. Siapkan kameramu." WhatsApp 0821-8903-3044.
-4. Meja dan kursi kayu di bawah kamboja berbunga. Teks: "Duduk di sini, atau jalan terus? Pilih di polling bawah ini." WhatsApp 0821-8903-3044.
-5. Jalan setapak taman, matahari sore di sela pohon kelapa. Teks: "Cahaya sore di sela pohon kelapa." WhatsApp 0821-8903-3044.
-6. Taman malam: bougenvil dalam pot diterangi lampu, jembatan kayu, bulan. Teks: "Malam hari, taman berganti wajah. Bougenvil di bawah cahaya bulan." WhatsApp 0821-8903-3044.
-7. Meja taman di bawah dahan kamboja. Teks: "Pelan-pelan saja. Tamannya tidak ke mana-mana. Simpan untuk liburanmu. Tag orang yang mau kamu ajak." Logo SunaRi, WhatsApp 0821-8903-3044.
+Semua frame: foto taman besar berbingkai di atas, teks di bawah, tombol WhatsApp 0821-8903-3044, footer "Surat dari Pantai SunaRi".
+1. Bungalow beratap A-frame di antara tanaman tropis. Teks: "Ada taman tepat di depan pintu. Ikuti jalan batunya pelan-pelan."
+2. Jalan setapak batu di bawah pohon kamboja. Teks: "Berkelok di bawah kamboja. Daunnya menaungi setiap langkahmu."
+3. Bougenvil merah muda lebat di depan bungalow. Teks: "Bougenvil merah muda. Menyala di sepanjang taman. Siapkan kameramu."
+4. Meja dan kursi kayu di bawah kamboja berbunga. Teks: "Duduk di sini, atau jalan terus? Pilih di polling."
+5. Jalan setapak taman, matahari sore di sela pohon kelapa. Teks: "Cahaya sore di sela kelapa. Jalan yang sama, warna yang berbeda."
+6. Taman malam: bougenvil diterangi lampu, jembatan kayu, bulan. Teks: "Taman berganti wajah. Bougenvil di bawah cahaya bulan."
+7. Meja taman di antara batang palem dan kamboja. Teks: "Pelan-pelan saja. Tamannya tidak ke mana-mana. Simpan untuk liburanmu. Tag orang yang mau kamu ajak."

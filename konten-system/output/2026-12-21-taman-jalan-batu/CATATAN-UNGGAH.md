@@ -1,14 +1,16 @@
-# Carousel bersambung "Jalan Batu di Taman SunaRi" (8 slide, feed IG 4:5)
+# Carousel "Jalan Batu di Taman SunaRi" (8 slide, feed IG 4:5)
 
-Isi `ig/01.jpg` sampai `ig/08.jpg` (1080x1350, render HQ). Gambarnya **menyambung** antarslide: jalan batu tinta di bawah dan foto bulat bunga yang terbelah di sambungan.
+Gaya mengikuti seri akun "Surat dari Pantai SunaRi": foto taman besar berbingkai di atas, kicker, judul Playfair dengan bagian miring, isi singkat, footer "Surat dari Pantai SunaRi · Geser →". Sentuhan tambahan: tekstur kertas halus, bayangan lembut di bingkai, nomor slide berhuruf miring.
 
-## Supaya sambungannya tidak rusak
-1. Pilih ke-8 foto **berurutan 01 → 08**.
-2. Di layar pemilihan Instagram, ketuk ikon **perluas (⤢)** di foto pertama supaya rasio **4:5**, bukan kotak 1:1. Kalau terpotong kotak, sambungan antarslide akan meleset.
-3. Jangan crop, zoom, atau pakai filter per slide di Instagram.
-4. Aktifkan "Unggah dengan kualitas tertinggi". Kirim file ke HP lewat Google Drive atau WhatsApp **sebagai Dokumen**.
-5. Tambahkan lagu yang tenang dari aplikasi (aturan carousel akun).
+Isi: `ig/01.jpg` sampai `ig/08.jpg` (1080x1350, render HQ). Story pendamping ada di folder `story/` (lihat CATATAN-STORY.md).
 
-Caption: `caption.txt` · Teks alternatif: `alt.txt` · Story pendamping: folder `story/` (lihat CATATAN-STORY.md).
+## Cara unggah
+1. Pilih ke-8 foto berurutan 01 → 08. Ketuk ikon perluas (⤢) di foto pertama supaya rasionya 4:5, bukan kotak.
+2. Jangan crop atau pakai filter lagi di Instagram.
+3. Aktifkan "Unggah dengan kualitas tertinggi". Kirim file ke HP lewat Google Drive atau WhatsApp sebagai Dokumen.
+4. Tambahkan lagu yang tenang dari aplikasi.
 
-Semua foto asli SunaRi tanpa orang. Foto taman/02 dipotong tanpa cap tanggal. Isi teks hanya yang terlihat di foto: tidak ada klaim jarak, jam, atau jumlah tanaman.
+Caption: `caption.txt` · Teks alternatif: `alt.txt`.
+
+Semua foto asli SunaRi tanpa orang. Cap tanggal di foto bougenvil sudah dipotong. Teks hanya menyebut yang terlihat di foto: tidak ada klaim jarak, jam, atau jumlah tanaman.
+Catatan: foto jalan batu di bawah kamboja (slide 3) juga dipakai di carousel akun sebelumnya ("Setelah sarapan · Jalan kaki tanpa tujuan"). Kalau ingin diganti, bilang saja.
