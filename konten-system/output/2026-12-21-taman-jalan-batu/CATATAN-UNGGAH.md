@@ -9,6 +9,6 @@ Isi `ig/01.jpg` sampai `ig/08.jpg` (1080x1350, render HQ). Gambarnya **menyambun
 4. Aktifkan "Unggah dengan kualitas tertinggi". Kirim file ke HP lewat Google Drive atau WhatsApp **sebagai Dokumen**.
 5. Tambahkan lagu yang tenang dari aplikasi (aturan carousel akun).
 
-Caption: `caption.txt` · Teks alternatif: `alt.txt`.
+Caption: `caption.txt` · Teks alternatif: `alt.txt` · Story pendamping: folder `story/` (lihat CATATAN-STORY.md).
 
 Semua foto asli SunaRi tanpa orang. Foto taman/02 dipotong tanpa cap tanggal. Isi teks hanya yang terlihat di foto: tidak ada klaim jarak, jam, atau jumlah tanaman.

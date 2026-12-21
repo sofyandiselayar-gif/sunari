@@ -476,9 +476,10 @@ def _rumput(k, x, y, rr):
                 1.9, .85, .3, (.05, .8))
 
 
-def jalan_taman(i, n=8):
+def jalan_taman(i, n=8, tanam_atas=True):
     """Segmen ke-i (0..n-1) jalan batu tinta yang bersambung melintasi n slide 1080 px.
-    Batu & tanaman tidak pernah memotong tepi slide, jadi sambungan antarslide tetap rapi."""
+    Batu & tanaman tidak pernah memotong tepi slide, jadi sambungan antarslide tetap rapi.
+    tanam_atas=False: tanpa tanaman di sisi atas jalan (memberi ruang teks di atas pita)."""
     batu, tanam = _jalan_isi(n)
     x0 = i * 1080
 
@@ -497,7 +498,7 @@ def jalan_taman(i, n=8):
                    for t in np.linspace(t0, t0 + 5.0, 18)]
             k.gores(arc, 3.0, .86, .32, (.15, .4))
         for tx, ty, jenis, sd in tanam:
-            if not (x0 + 50 < tx < x0 + 1030):
+            if not (x0 + 50 < tx < x0 + 1030) or (not tanam_atas and ty < _jalan_y(tx)):
                 continue
             rr = np.random.default_rng(sd)
             lx = tx - x0
@@ -508,4 +509,4 @@ def jalan_taman(i, n=8):
                 _kamboja(k, lx + rr.uniform(26, 34), ty + rr.uniform(-12, 10), .8, rr)
             else:
                 _rumput(k, lx, ty, rr)
-    return _gambar(f"jalan-taman-{n}-{i}", 1080, JALAN_TINGGI, 1080, lukis, 100 + i)
+    return _gambar(f"jalan-taman-{n}-{i}" + ("" if tanam_atas else "-b"), 1080, JALAN_TINGGI, 1080, lukis, 100 + i)
