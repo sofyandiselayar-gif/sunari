@@ -36,14 +36,16 @@ BATCHES = [
     ),
     dict(
         BATCH="Batch 2", CHECKIN="21 Desember 2026", CHECKOUT="23 Desember 2026", VIP={9, 10},
-        # klaster timur dilebarkan karena kamar 18 & 19 terisi
-        POS_FIX={20: (900, 1322), 21: (1012, 1322), 19: (900, 1412), 22: (1012, 1412), 18: (900, 1518), 23: (1012, 1518)},
+        # klaster timur dilebarkan karena kamar 18, 19 & 20 terisi
+        POS_FIX={20: (945, 1240), 21: (1060, 1240), 19: (945, 1355), 22: (1060, 1355), 18: (945, 1470), 23: (1060, 1470)},
+        # parkir bawah dipersempit agar klaster 18-20 muat
+        PARK_LOW=(712, 1183, 160, 105),
         OCC={
             1: ("Stdu", 3, 1, ""), 5: ("Pagoda", 8, 2, ""), 6: ("Lumting", 3, 1, ""), 8: ("Tr 01", 2, 0, ""),
             9: ("Tr 02", 1, 0, "Pimpinan"), 10: ("Tr 03", 1, 0, "Pimpinan"), 11: ("Tr 04", 2, 0, ""),
-            12: ("Tr 05", 3, 1, ""), 13: ("Tr 06", 2, 0, ""), 14: ("Tr 07", 2, 0, ""),
+            13: ("Tr 06", 2, 0, ""),
             15: ("Tr 08", 3, 0, ""), 16: ("Tr 09", 3, 0, ""), 17: ("Tr 10", 3, 0, ""),
-            19: ("Tr 12", 3, 1, ""),
+            18: ("Tr 11", 2, 0, ""), 19: ("Tr 12", 3, 1, ""), 20: ("Tr 13", 3, 1, ""),
         },
         GUESTS={
             1: ["Ahmad Ayen", "Teguh Wiyono", "Onria Mukhlis"],
@@ -54,13 +56,13 @@ BATCHES = [
             9: ["Abd. Azis"],
             10: ["Yuspik"],
             11: ["Subair", "Istri"],
-            12: ["Wisnu Adhitia", "Ferry J Wowiling", "Hariyono Suyono"],
             13: ["Aprillia Violeta Mangnga", "Febiyanti"],
-            14: ["Xue Jingling", "Xu Zefeng"],
             15: ["Fairus Mubakri", "Muhammad Apriajum", "M. Hasrul Arsyad"],
             16: ["Saharudin", "Asdar", "Tahir"],
             17: ["Ambo Asse", "Sugiono", None],
+            18: ["Xue Jingling", "Xu Zefeng"],
             19: ["Herzia Puspitaningrum", "Putri Diah Ragafadmi", "Alicya Chiara Ridzky Arsal"],
+            20: ["Wisnu Adhitia", "Ferry J Wowiling", "Hariyono Suyono"],
         },
     ),
 ]
@@ -95,7 +97,7 @@ def svg_map():
     road("M355,705 H1100"); road("M690,705 V1585"); road("M520,1160 H1100")
     road("M960,1580 H600 Q560,1580 560,1620 V1990")
     # parkir
-    for x, y, w, h, vert in [(710, 728, 360, 105, False), (565, 870, 108, 270, True), (712, 1183, 310, 105, False)]:
+    for x, y, w, h, vert in [(710, 728, 360, 105, False), (565, 870, 108, 270, True), (*PARK_LOW, False)]:
         a(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="url(#hatch)" stroke="#000" stroke-width="2"/>')
         cx, cy = x + w / 2, y + h / 2
         rot = f' transform="rotate(-90 {cx} {cy})"' if vert else ""
@@ -253,5 +255,5 @@ def build():
     (H / f"Denah_Kamar_Wonderful_Selayar_{BATCH.replace(' ', '')}.html").write_text(html)
 
 for cfg in BATCHES:
-    globals().update(cfg)
+    globals().update({"PARK_LOW": (712, 1183, 310, 105), **cfg})
     build()
