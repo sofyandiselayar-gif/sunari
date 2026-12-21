@@ -414,3 +414,98 @@ def peta_spot(tampil_w=1000):
         for lx, ly in ((849, 360), (866, 368), (881, 371), (896, 368), (913, 360)):
             k.isi([(lx + 4.2 * math.cos(a), ly + 4 + 4.2 * math.sin(a)) for a in np.linspace(0, 6.28, 16)], .95, merah=True)
     return _gambar("peta-spot", *PETA_VB, tampil_w, lukis, 27)
+
+
+# ------------------------------------------------------------------ jalan batu taman (carousel bersambung)
+JALAN_TINGGI = 300
+
+
+def _jalan_y(x):
+    """Garis tengah jalan batu (koordinat global, satuan px slide)."""
+    return 150 + 38 * math.sin(2 * math.pi * x / 1700 + .6)
+
+
+def _jalan_isi(n, seed=41):
+    """Tata letak global (deterministik): batu pijakan + tanaman tepi jalan untuk n slide 1080 px."""
+    r = np.random.default_rng(seed)
+    batu, tanam = [], []
+    x = 150.0
+    while x < n * 1080 - 240:
+        rx = r.uniform(32, 40)
+        tepi = round(x / 1080) * 1080                      # jangan memotong tepi slide: geser ke kanan tepi
+        if abs(x - tepi) < rx + 10:
+            x = tepi + rx + 10
+        batu.append((x, _jalan_y(x) + r.uniform(-5, 5), rx, r.uniform(13, 17), r.uniform(-.12, .12)))
+        x += r.uniform(84, 100)
+    x, sisi = 300.0, 1
+    while x < n * 1080 - 200:
+        jenis = ("bougenvil", "kamboja", "rumput", "bougenvil", "kamboja")[int(r.integers(5))]
+        tanam.append((x, _jalan_y(x) + sisi * r.uniform(58, 70), jenis, int(r.integers(1 << 20))))
+        x += r.uniform(190, 250); sisi = -sisi
+    return batu, tanam
+
+
+def _kamboja(k, x, y, s, rr):
+    for j in range(5):
+        a = rr.uniform(0, .3) + j * 2 * math.pi / 5
+        ux, uy = math.cos(a), math.sin(a); nx, ny = -uy, ux
+        L, W = 17 * s, 6.5 * s
+        k.gores([(x + ux * 3 * s, y + uy * 3 * s), (x + ux * L * .55 + nx * W, y + uy * L * .55 + ny * W),
+                 (x + ux * L, y + uy * L), (x + ux * L * .6 - nx * W * .6, y + uy * L * .6 - ny * W * .6)],
+                2.6 * s, .88, .2, (.1, .3))
+    k.lingkaran(x, y, 3.2 * s)
+
+
+def _bougenvil(k, x, y, rr):
+    for _ in range(3):
+        a = rr.uniform(0, 2 * math.pi); L = rr.uniform(30, 42)
+        k.gores([(x, y), (x + math.cos(a) * L * .55, y + math.sin(a) * L * .45 - 5), (x + math.cos(a) * L, y + math.sin(a) * L * .6)],
+                rr.uniform(3.0, 3.8), .88, .35, (.1, .7))
+    for _ in range(int(rr.integers(16, 24))):
+        a, d = rr.uniform(0, 2 * math.pi), abs(rr.normal(0, 16))
+        cx, cy, rad = x + math.cos(a) * d, y + math.sin(a) * d * .7 - 4, rr.uniform(4.5, 7.5)
+        k.isi([(cx + rad * math.cos(t) * rr.uniform(.85, 1.1), cy + rad * .8 * math.sin(t)) for t in np.linspace(0, 6.28, 14)],
+              rr.uniform(.7, .95), merah=True, lembut=.25)
+
+
+def _rumput(k, x, y, rr):
+    for j in range(int(rr.integers(4, 7))):
+        a = math.radians(-90 + rr.uniform(-40, 40)); L = rr.uniform(22, 40)
+        bx = x + j * 4 - 10
+        k.gores([(bx, y), (bx + math.cos(a) * L * .5, y + math.sin(a) * L * .55), (bx + math.cos(a) * L * 1.1, y + math.sin(a) * L)],
+                1.9, .85, .3, (.05, .8))
+
+
+def jalan_taman(i, n=8):
+    """Segmen ke-i (0..n-1) jalan batu tinta yang bersambung melintasi n slide 1080 px.
+    Batu & tanaman tidak pernah memotong tepi slide, jadi sambungan antarslide tetap rapi."""
+    batu, tanam = _jalan_isi(n)
+    x0 = i * 1080
+
+    def lukis(k):
+        for bx, by, rx, ry, rot in batu:
+            if not (x0 + rx + 6 < bx < x0 + 1080 - rx - 6):
+                continue
+            lx = bx - x0
+            ang = math.atan2(_jalan_y(bx + 5) - _jalan_y(bx - 5), 10) + rot
+            ca, sa = math.cos(ang), math.sin(ang)
+            el = [(lx + rx * math.cos(t) * ca - ry * math.sin(t) * sa, by + rx * math.cos(t) * sa + ry * math.sin(t) * ca)
+                  for t in np.linspace(0, 6.28, 30)]
+            k.isi(el, .13, lembut=1.2)
+            t0 = k.rng.uniform(0, 6.28)
+            arc = [(lx + rx * math.cos(t) * ca - ry * math.sin(t) * sa, by + rx * math.cos(t) * sa + ry * math.sin(t) * ca)
+                   for t in np.linspace(t0, t0 + 5.0, 18)]
+            k.gores(arc, 3.0, .86, .32, (.15, .4))
+        for tx, ty, jenis, sd in tanam:
+            if not (x0 + 50 < tx < x0 + 1030):
+                continue
+            rr = np.random.default_rng(sd)
+            lx = tx - x0
+            if jenis == "bougenvil":
+                _bougenvil(k, lx, ty, rr)
+            elif jenis == "kamboja":
+                _kamboja(k, lx, ty, 1.0, rr)
+                _kamboja(k, lx + rr.uniform(26, 34), ty + rr.uniform(-12, 10), .8, rr)
+            else:
+                _rumput(k, lx, ty, rr)
+    return _gambar(f"jalan-taman-{n}-{i}", 1080, JALAN_TINGGI, 1080, lukis, 100 + i)
