@@ -4,6 +4,7 @@ const path = require('path');
   const [html, out, w, h] = {
     senja: ['senja.html', 'kartu-senja-A6', 105, 148],
     kasir: ['kasir.html', 'meja-kasir-A4', 210, 297],
+    menyatu: ['menyatu.html', 'poster-senja-menyatu-A4', 210, 297],
     foto: ['foto.html', 'poster-foto-senja-A4', 210, 297],
     dinding: ['dinding.html', 'poster-dinding-A4', 210, 297],
   }[process.argv[2]] || ['card.html', 'kartu-ulasan-A6', 105, 148];
