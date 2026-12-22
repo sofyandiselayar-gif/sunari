@@ -84,7 +84,7 @@ for x in (214, 651, 1094, 1530, 1846):
 {stars}
 <image href="../assets/logo-sunari-color-dark.png" x="110" y="2475" width="760" height="285" preserveAspectRatio="xMinYMid"/>
 <g fill="{CREAM}" text-anchor="end" font-family="Montserrat">
-<text x="1880" y="2592" font-weight="600" font-size="58">Pindai mataharinya,</text>
-<text x="1880" y="2664" font-weight="600" font-size="58">ulas kami di Google</text>
-<text x="1880" y="2734" font-weight="500" font-size="40" fill="#E9C9A0">Scan the sun to review us on Google</text>
+<text x="1880" y="2580" font-weight="600" font-size="76">Review tempat kami</text>
+<text x="1880" y="2668" font-weight="600" font-size="76">di Google</text>
+<text x="1880" y="2738" font-weight="500" font-size="40" fill="#E9C9A0">Pindai mataharinya · Scan to review us</text>
 </g></svg>''', encoding="utf-8")
