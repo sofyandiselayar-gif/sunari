@@ -66,10 +66,13 @@ elif avg >= 2.5: DOTS, LABEL, WHY = 3, "Peluang sedang", ((f"Hujan ringan diperk
 elif avg >= 1.5: DOTS, LABEL, WHY = 2, "Kurang cerah", "Langit cenderung kabur atau hujan ringan, warna senja mungkin pudar."
 elif any("Petir" in HRS[h]["c"] for h in win): DOTS, LABEL, WHY = 1, "Kurang pas untuk senja", "BMKG memprakirakan petir sekitar jam senja. Utamakan keselamatan."
 else: DOTS, LABEL, WHY = 1, "Kemungkinan tertutup hujan", "Hujan ringan diprakirakan turun sekitar jam senja, matahari kemungkinan tertutup awan."
+# Ubah label prediksi senja secara manual (None = otomatis dari data BMKG)
+OVERRIDE = {"2026-12-22": (3, "Peluang sedang", "BMKG memprakirakan hujan ringan sekitar jam senja, tapi awan bisa terbuka sewaktu-waktu. Pantau langit menjelang 18.00.")}
+if NOW["tanggal"] in OVERRIDE: DOTS, LABEL, WHY = OVERRIDE[NOW["tanggal"]]
 def seg_text(s):
     c, a, b = s["c"], s["a"], s["b"]
     if "Petir" in c: return "Ada petir", "Hindari pantai, laut & kayak dulu"
-    if "Hujan" in c and a <= SH <= b: return "Hujan ringan saat senja", f"Sunset {hm(SS)} kemungkinan tertutup awan"
+    if "Hujan" in c and a <= SH <= b: return "Hujan ringan saat senja", f"Sunset {hm(SS)}, pantau langit sebelum ke pantai"
     if "Hujan" in c: return c, ("Waktunya istirahat di kamar" if a >= 22 else "Makan malam di area beratap" if a >= 19 else "Ngopi dulu di resto, tunggu reda")
     if a <= SH <= b + 1 and a >= 15: return f"{c}, tidak hujan", f"Matahari terbenam {hm(SS)}, siap ke pantai!"
     if a >= 19: return f"{c}, nyaman", "Enak untuk makan malam & santai"
