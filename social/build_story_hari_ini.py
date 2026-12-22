@@ -5,7 +5,7 @@ import pathlib, math, json, datetime as dt
 H = pathlib.Path(__file__).parent
 LOGO = "../assets/logo-sunari-color-dark.png"; P = "../assets/photos/"; TAG = "#sunarisunsetmoment"
 # Foto latar per frame (ganti di sini untuk variasi harian)
-FOTO = {1: ("pantai/03-pulau-di-seberang.jpg", "50% 50%"), 2: ("taman/12-meja-taman-portrait.jpg", "50% 40%"), 3: ("aktivitas/07-ayunan-gaun-merah-tengah.jpg", "50% 45%")}
+FOTO = {1: ("pantai/04-kursi-santai-bawah-pohon.jpg", "50% 50%"), 2: ("taman/03-taman-dari-teras-bungalow.jpg", "50% 50%"), 3: ("senja/53-afterglow-lampu-gantung-1807.jpg", "50% 45%")}
 BMKG_URL = "bmkg.go.id/cuaca/prakiraan-cuaca/73.01.05.2002"
 D = json.load(open(H / "data/bmkg_patikarya.json")); NOW = D["now"]
 TGL = dt.date.fromisoformat(NOW["tanggal"]); HRS = {int(k): v for k, v in D["days"][NOW["tanggal"]].items()}
@@ -49,7 +49,14 @@ for h in hours:
     c = HRS[h]["c"]
     if segs and segs[-1]["c"] == c and segs[-1]["b"] == h - 1: segs[-1]["b"] = h
     else: segs.append({"c": c, "a": h, "b": h})
-rain = [s for s in segs if "Hujan" in s["c"] or "Petir" in s["c"]]
+wet = lambda c: "Hujan" in c or "Petir" in c
+m = []
+for sg in segs:
+    if m and not wet(sg["c"]) and not wet(m[-1]["c"]) and m[-1]["b"] == sg["a"] - 1:
+        m[-1]["b"] = sg["b"]; m[-1]["c"] = max(m[-1]["c"], sg["c"], key=lambda c: -SCORE.get(c, 3))
+    else: m.append(dict(sg))
+segs = m
+rain = [s for s in segs if wet(s["c"])]
 rng = lambda s: f'{s["a"]:02d}.00' if s["a"] == s["b"] else f'{s["a"]:02d}.00–{(s["b"]+1)%24:02d}.00'
 winds = [HRS[h]["w"] for h in hours]
 win = [h for h in (SH-1, SH, SH+1) if h in HRS]
@@ -57,10 +64,12 @@ avg = sum(SCORE[HRS[h]["c"]] for h in win) / len(win)
 if avg >= 3.5: DOTS, LABEL, WHY = 4, "Peluang bagus", "Langit relatif terbuka, matahari dan warna senja kemungkinan terlihat jelas."
 elif avg >= 2.5: DOTS, LABEL, WHY = 3, "Peluang sedang", ((f"Hujan ringan diperkirakan reda sekitar jam {SH:02d}.00. " if any("Hujan" in HRS[h]["c"] for h in win if h < SH) else "Berawan: ") + "Matahari bisa terlihat, tapi awan mungkin menutupi sebagian cakrawala.")
 elif avg >= 1.5: DOTS, LABEL, WHY = 2, "Kurang cerah", "Langit cenderung kabur atau hujan ringan, warna senja mungkin pudar."
-else: DOTS, LABEL, WHY = 1, "Kurang pas untuk senja", "BMKG memprakirakan petir sekitar jam senja. Utamakan keselamatan."
+elif any("Petir" in HRS[h]["c"] for h in win): DOTS, LABEL, WHY = 1, "Kurang pas untuk senja", "BMKG memprakirakan petir sekitar jam senja. Utamakan keselamatan."
+else: DOTS, LABEL, WHY = 1, "Kemungkinan tertutup hujan", "Hujan ringan diprakirakan turun sekitar jam senja, matahari kemungkinan tertutup awan."
 def seg_text(s):
     c, a, b = s["c"], s["a"], s["b"]
     if "Petir" in c: return "Ada petir", "Hindari pantai, laut & kayak dulu"
+    if "Hujan" in c and a <= SH <= b: return "Hujan ringan saat senja", f"Sunset {hm(SS)} kemungkinan tertutup awan"
     if "Hujan" in c: return c, ("Waktunya istirahat di kamar" if a >= 22 else "Makan malam di area beratap" if a >= 19 else "Ngopi dulu di resto, tunggu reda")
     if a <= SH <= b + 1 and a >= 15: return f"{c}, tidak hujan", f"Matahari terbenam {hm(SS)}, siap ke pantai!"
     if a >= 19: return f"{c}, nyaman", "Enak untuk makan malam & santai"
@@ -122,8 +131,9 @@ def row(t, kind, b, sp, small=""):
     tt = f'<div class="t">{t}{f"<small>{small}</small>" if small else ""}</div>' if t else ""
     return f'<div class="row">{tt}<div class="ico">{ic(kind, 60)}</div><div class="l"><b>{b}</b><span>{sp}</span></div></div>'
 # frame 1
-know = [row("", "therm", f"Paling panas {tmax}°C, sekitar jam {hmax:02d}.00", "Pakai tabir surya & minum air yang cukup")]
-if rain: know.append(row("", "umb", "Hujan ringan jam " + " & ".join(rng(s) for s in rain), "Bawa payung tipis atau jas hujan"))
+tmin = min(HRS[h]["t"] for h in hours)
+know = [row("", "therm", f"Paling panas {tmax}°C, sekitar jam {hmax:02d}.00", "Pakai tabir surya & minum air yang cukup") if tmax >= 31 else row("", "therm", f"Suhu {tmin}–{tmax}°C, tidak terlalu panas", "Bawa jaket tipis untuk malam hari")]
+if rain: know.append(row("", "umb", "Hujan ringan jam " + (", ".join(rng(s) for s in rain[:-1]) + " & " if len(rain) > 1 else "") + rng(rain[-1]), "Bawa payung tipis atau jas hujan"))
 know.append(row("", "wind", f"Angin {round(min(winds))}–{round(max(winds))} km/jam dari {NOW['dir']}", "Hati-hati saat naik kayak"))
 f1 = f'''<div class="s" id="story-1-cuaca-hari-ini"><img class="bg" src="{P}{FOTO[1][0]}" style="object-position:{FOTO[1][1]}" alt=""><div class="veil"></div>{top}
  <div class="hd sh"><div class="ttl">Cuaca <i>Hari Ini</i></div><div class="date">{DTXT}</div>{EST}
@@ -142,7 +152,7 @@ strip = "".join(f'<div class="h{" now" if h == SH else ""}"><div class="j">{h:02
 dots = "".join(f'<i class="{"on" if k < DOTS else ""}"></i>' for k in range(4))
 f3 = f'''<div class="s" id="story-3-prediksi-senja"><img class="bg" src="{P}{FOTO[3][0]}" style="object-position:{FOTO[3][1]}" alt=""><div class="veil"></div>{top}
  <div class="hd sh"><div class="ttl">Prediksi <i>Senja</i></div><div class="date">{DTXT}</div>{EST}
-  <div class="unit" style="margin-top:36px">Matahari terbenam</div><div class="big" style="font-size:220px">{hm(SS)}</div><div class="unit" style="margin-top:12px">WITA · Golden hour mulai {hm(SS-40)}</div></div>
+  <div class="unit" style="margin-top:36px">Matahari terbenam</div><div class="big" style="font-size:220px">{hm(SS)}</div><div class="unit" style="margin-top:12px">{f"WITA · Golden hour mulai {hm(SS-40)}" if DOTS >= 2 else "WITA · Pantai Sunari"}</div></div>
  <div class="card"><div class="v"><b>{LABEL}</b><div class="dots">{dots}</div></div><div class="why">{WHY}</div><div class="hrs">{strip}</div>
   <div class="cta">{ic("info", 64, "#5A3E31")}<div><b>Ini hanya perkiraan, bukan jaminan</b><span>Cuaca bisa berubah. Cek info terbaru di BMKG:</span><u>{BMKG_URL}</u></div></div><div class="ft"><span>Pantai Sunari · Selayar</span><span>{TAG}</span></div></div></div>'''
 (H / "story_hari_ini.html").write_text(f'<!doctype html><html lang="id"><head><meta charset="utf-8">{FONTS}<style>{CSS}</style></head><body>{f1}{f2}{f3}</body></html>')
