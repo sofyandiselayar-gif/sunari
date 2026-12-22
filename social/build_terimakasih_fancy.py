@@ -19,7 +19,7 @@ body{background:#000}
 .hd img{width:200px;filter:drop-shadow(0 2px 8px rgba(0,0,0,.4))}
 .eye{display:inline-block;margin-top:24px;padding:12px 30px;border:1.5px solid rgba(253,177,93,.8);border-radius:40px;font-weight:600;font-size:21px;letter-spacing:.36em;color:#FDD08A;text-transform:uppercase;background:rgba(20,12,6,.35);backdrop-filter:blur(4px)}
 .th{font-family:'Josefin Sans',sans-serif;font-weight:200;font-size:124px;line-height:1;letter-spacing:.05em;text-transform:uppercase;margin-top:26px;text-shadow:0 4px 30px rgba(0,0,0,.45)}
-.sub{font-family:'Playfair Display',serif;font-style:italic;font-size:52px;margin-top:6px;background:linear-gradient(90deg,#FFD38A,#FF9E6B 60%,#F7A7A1);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 2px 10px rgba(0,0,0,.35))}
+.sub{font-family:'Playfair Display',serif;font-style:italic;font-size:60px;margin-top:6px;background:linear-gradient(90deg,#FFD38A,#FF9E6B 60%,#F7A7A1);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 2px 10px rgba(0,0,0,.35))}
 .tkw{position:absolute;left:50%;top:585px;width:370px;margin-left:-165px;transform:rotate(4deg)}
 .tkw:before{content:"";position:absolute;inset:-40px;border-radius:80px;background:radial-gradient(closest-side,rgba(253,177,93,.45),transparent);filter:blur(30px);z-index:-1}
 .tkw img{width:100%;display:block;border-radius:24px 24px 0 0;box-shadow:0 40px 70px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.06)}
@@ -33,7 +33,7 @@ body{background:#000}
 .pill{display:flex;align-items:baseline;gap:14px;padding:14px 34px;border-radius:50px;background:linear-gradient(90deg,#FDB15D,#FF8A5C);color:#2A1508;box-shadow:0 10px 30px rgba(255,138,92,.4)}
 .pill b{font-family:'Josefin Sans',sans-serif;font-weight:400;font-size:52px;line-height:1}
 .pill span{font-weight:700;font-size:22px;letter-spacing:.2em}
-.dt{font-weight:600;font-size:23px;letter-spacing:.26em;text-transform:uppercase;color:rgba(251,244,236,.92)}
+.dt{font-weight:600;font-size:21px;letter-spacing:.16em;text-transform:uppercase;color:rgba(251,244,236,.92)}
 """
 FONTS = '<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@200;300;400&family=Playfair+Display:ital@1&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">'
 def page(ticket, n, t, today=datetime.date.today()):
@@ -48,8 +48,8 @@ def page(ticket, n, t, today=datetime.date.today()):
 <div class="st"><b>{n}</b><span>{t["guests"]}</span></div>
 <div class="cd"><div class="pill"><b>{days}</b><span>{t["days"]}</span></div><div class="dt">{t["date"]}</div></div>
 </div></body></html>'''
-ID = dict(eye="Reservasi diterima", th="Terima kasih", sub="sampai jumpa di malam tahun baru", guests="PESERTA", days="HARI LAGI", date="31.12 · Pantai Sunari")
-EN = dict(eye="Reservation confirmed", th="Thank you", sub="see you on new year\u2019s eve", guests="GUESTS", days="DAYS TO GO", date="31.12 · Sunari Beach")
+ID = dict(eye="Reservasi diterima", th="Terima kasih", sub="&amp; Selamat Tahun Baru 2027", guests="PESERTA", days="HARI LAGI", date="Sampai jumpa 31.12 · Pantai Sunari")
+EN = dict(eye="Reservation confirmed", th="Thank you", sub="&amp; Happy New Year 2027", guests="GUESTS", days="DAYS TO GO", date="See you 31.12 · Sunari Beach")
 (H / "terimakasih_sda_fancy.html").write_text(page("tiket-sda-blur.png", 15, ID))
 (H / "terimakasih_sda_fancy_en.html").write_text(page("tiket-sda-blur.png", 15, EN))
 print("ok")
