@@ -36,10 +36,11 @@ body{background:#000}
 .dt{font-weight:600;font-size:21px;letter-spacing:.16em;text-transform:uppercase;color:rgba(251,244,236,.92)}
 """
 FONTS = '<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@200;300;400&family=Playfair+Display:ital@1&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">'
-def page(ticket, n, t, today=datetime.date.today()):
+TODAY = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).date()  # WITA
+def page(ticket, n, t, bg=BG, today=TODAY):
     days = (EVENT - today).days
     sparks = spark(10, 20, 95, 0, .85) + spark(880, 60, 70, 15, .75) + spark(830, 700, 95, 8, .8) + spark(40, 640, 60, 20, .6) + spark(860, 1300, 50, 0, .55)
-    return f'''<!doctype html><html><head><meta charset="utf-8">{FONTS}<style>{CSS.replace("BGURL", BG)}</style></head><body><div id="s">
+    return f'''<!doctype html><html><head><meta charset="utf-8">{FONTS}<style>{CSS.replace("BGURL", bg)}</style></head><body><div id="s">
 <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE3A8"/><stop offset="1" stop-color="#FF8A5C"/></linearGradient></defs></svg>
 <div class="bg"></div><div class="ov"></div>{sparks}
 <div class="hd"><img src="../assets/logo-sunari-color-dark.png" alt=""><br><div class="eye">{t["eye"]}</div>
@@ -52,4 +53,7 @@ ID = dict(eye="Reservasi diterima", th="Terima kasih", sub="&amp; Selamat Tahun 
 EN = dict(eye="Reservation confirmed", th="Thank you", sub="&amp; Happy New Year 2027", guests="GUESTS", days="DAYS TO GO", date="See you 31.12 · Sunari Beach")
 (H / "terimakasih_sda_fancy.html").write_text(page("tiket-sda-blur.png", 15, ID))
 (H / "terimakasih_sda_fancy_en.html").write_text(page("tiket-sda-blur.png", 15, EN))
+BG_D = "../assets/photos/senja/47-payung-di-antara-kelapa-1755.jpg"
+(H / "terimakasih_diah_fancy.html").write_text(page("tiket-diah-blur.jpg", 3, ID, BG_D))
+(H / "terimakasih_diah_fancy_en.html").write_text(page("tiket-diah-blur.jpg", 3, EN, BG_D))
 print("ok")
