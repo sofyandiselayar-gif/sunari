@@ -14,7 +14,7 @@ Dicek terhadap semua sumber desain di repo (konten-system/output, social, ebook,
 - Slide 1, 6: mentah/2026-12-kayak-berdua (tanpa tanggal/jam)
 - Slide 3 (6 Des 18.02), 4 (11 Des 18.07), 5 (9 Des 18.13), 8 (4 Des 18.02)
 - Slide 7: 5 Des 17.45, 9 Des 18.04, 9 Des 18.20, malam 23 Nov 18.51
-- Story 2: 5 Des 18.05. Story 6: 5 Des 17.50
+- Story 2: 5 Des 18.05. Story 6: 11 Des 18.07
 Catatan: foto-foto ini pernah dibuatkan versi siap-IG satuan (output/*foto-siap-ig*), tetapi belum pernah masuk desain konten.
 
 ## Jujur soal foto

@@ -30,10 +30,10 @@ def foto(dir_, rel, w, h, fx=.5, fy=.5, kotak=None):
 
 
 
-def diagram(dir_, w, h):
+def diagram(dir_, w, h, tanah_y=.70, siang_kiri=False):
     """Jalur cahaya siang (pendek) vs senja (panjang) menembus lapisan udara. Bukan skala sebenarnya."""
     R, T = 900, 105
-    X, Y = 640, int(h * .70)
+    X, Y = 640, int(h * tanah_y)
     cy = Y + R
     masuk = X - math.sqrt((R + T) ** 2 - R ** 2)
     atas = Y - T
@@ -50,6 +50,7 @@ def diagram(dir_, w, h):
         titik += f'<circle cx="{X + acak.choice((-1, 1)) * acak.uniform(20, 46):.0f}" cy="{atas + 14 + k * 15}" r="5" fill="#3E86B8" opacity=".85"/>'
     sinar = "".join(f'<line x1="{X}" y1="{h*.17:.0f}" x2="{X}" y2="{h*.17-96:.0f}" transform="rotate({a} {X} {h*.17:.0f})"/>' for a in range(0, 360, 30))
     ys = h * .17
+    sx, sa = (X - 118, "end") if siang_kiri else (X + 118, "start")
     return f'''<svg viewBox="0 0 {w} {h}" font-family="Montserrat" font-weight="600" fill="#3F2B22">
 <defs><linearGradient id="lg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#FDF3E3"/><stop offset="1" stop-color="#FBD9B5"/></linearGradient>
 <linearGradient id="jl" gradientUnits="userSpaceOnUse" x1="{masuk:.0f}" x2="{X}" y1="0" y2="0"><stop offset="0" stop-color="#FFD98A"/><stop offset=".5" stop-color="#FF9F55"/><stop offset="1" stop-color="#E8532B"/></linearGradient></defs>
@@ -63,7 +64,7 @@ def diagram(dir_, w, h):
 <rect x="{masuk:.0f}" y="{Y-18.5}" width="{X-masuk-22:.0f}" height="13" rx="6" fill="url(#jl)"/>
 {titik}
 <g transform="translate({X},{Y})" fill="#3F2B22"><circle cx="0" cy="-34" r="11"/><path d="M-11 4 V-14 a11 11 0 0 1 22 0 V4z"/></g>
-<text x="{X+118}" y="{ys-4:.0f}" font-size="34">Siang</text><text x="{X+118}" y="{ys+34:.0f}" font-size="26" font-weight="500">jalur pendek</text>
+<text text-anchor="{sa}" x="{sx}" y="{ys-4:.0f}" font-size="34">Siang</text><text text-anchor="{sa}" x="{sx}" y="{ys+34:.0f}" font-size="26" font-weight="500">jalur pendek</text>
 <text x="34" y="{Y-168}" font-size="34">Senja</text><text x="34" y="{Y-130}" font-size="26" font-weight="500">jalur panjang</text>
 <text x="{w-26}" y="{Y-66}" font-size="26" fill="#2E6286" text-anchor="end">lapisan udara</text>
 <g fill="#FBF4EC"><text x="{X}" y="{Y+66}" font-size="28" text-anchor="middle">Kamu, di tepi pantai</text>
@@ -97,15 +98,6 @@ FEED = [
     EMPAT,
     ("Sampai jumpa di tepi pantai", 'Langit tak bisa dipesan,<br><i>tapi bisa ditunggu.</i>', TUTUP, M + "04des-1802-kursi-santai.jpg", .5, .5, None),
 ]
-STORY = [
-    FEED[0][:2] + ("Ketuk, ini cara membaca langitnya.",) + FEED[0][3:],
-    ("Tebak dulu", 'Awan mana yang bikin<br><i>senja berwarna?</i>', "Jawab di kuis, lalu ketuk.", M + "05des-1805-dua-tamu-perahu.jpg", .5, .5, None),
-    ("Jawabannya",) + LAYAR[1:],
-    JINGGA,
-    EMPAT,
-    FEED[7][:3] + (M + "05des-1750-dua-kayak-matahari.jpg", .3, .5, None),
-]
-
 CSS = """
 @font-face{font-family:Playfair;src:url(../../brand/fonts/playfair-display-latin-400-normal.woff2)}
 @font-face{font-family:Playfair;font-style:italic;src:url(../../brand/fonts/playfair-display-latin-400-italic.woff2)}
@@ -179,18 +171,15 @@ def halaman(isi):
     return '<!doctype html><html lang="id"><head><meta charset="utf-8"><style>' + CSS + '</style></head><body>' + isi + '</body></html>'
 
 
-# FEED: slide dengan judul/isi dua baris memakai foto lebih pendek
-DUA = {1: 830, 2: 830}
-feed = []
-for n, it in enumerate(FEED, 1):
-    if n == len(FEED):
-        feed.append(kartu(H, it, n, len(FEED), 1350, 700, 768, 1262, akhir=True, wa=True, wa_y=1150))
-    else:
-        fh = DUA.get(n, 900)
-        feed.append(kartu(H, it, n, len(FEED), 1350, fh, fh + 72, 1262))
-(H / "carousel.html").write_text(halaman("".join(feed)))
-
-HS.mkdir(exist_ok=True)
-story = [kartu(HS, it, 0, 0, 1920, 1050, 1122, 1620, akhir=n == len(STORY), wa=True, wa_y=1494, story=True) for n, it in enumerate(STORY, 1)]
-(HS / "story.html").write_text(halaman("".join(story)))
-print(len(feed), "slide feed,", len(story), "frame story")
+# FEED: slide dengan judul/isi dua baris memakai foto lebih pendek. Story dibuat terpisah: ../<folder>-story/build.py
+if __name__ == "__main__":
+    DUA = {1: 830, 2: 830}
+    feed = []
+    for n, it in enumerate(FEED, 1):
+        if n == len(FEED):
+            feed.append(kartu(H, it, n, len(FEED), 1350, 700, 768, 1262, akhir=True, wa=True, wa_y=1150))
+        else:
+            fh = DUA.get(n, 900)
+            feed.append(kartu(H, it, n, len(FEED), 1350, fh, fh + 72, 1262))
+    (H / "carousel.html").write_text(halaman("".join(feed)))
+    print(len(feed), "slide feed")
