@@ -9,7 +9,7 @@ b = importlib.util.module_from_spec(sp); sp.loader.exec_module(b)
 M, K, F = b.M, b.K, b.F
 
 CSS = b.CSS[:b.CSS.index(".s{position")] + """
-.s{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Montserrat;color:#FFFDF8;background:#2A1A12}
+.s{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Montserrat;color:#FFFDF8;background:transparent}
 .penuh{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .veil{position:absolute;inset:0}
 .bawah{background:linear-gradient(transparent 52%,rgba(28,16,10,.62) 72%,rgba(28,16,10,.86) 100%)}
@@ -41,16 +41,22 @@ def frame(latar, kicker, judul, isi, y, veil="bawah", akhir=False):
 
 
 def penuh(rel, fx=.5, fy=.5):
-    return f'<img class="penuh" src="{b.foto(H, rel, 1080, 1920, fx, fy)}" alt="">'
+    """Foto latar diambil render_hq.py langsung dari file asli resolusi penuh (satu kali perkecil + tajam di ukuran akhir)."""
+    return f'<img class="bg penuh" src="../../{rel}" data-mentah="{rel}" data-fx="{fx}" data-fy="{fy}" alt="">'
 
 
 def pita():
-    h, y = "", 0
+    """Empat foto disusun tanpa kompresi (PNG) di ukuran akhir, lalu ditajamkan sekali oleh render_hq.py."""
+    from PIL import Image
+    susun, h, y = Image.new("RGB", (1080, 1920), "#2A1A12"), "", 0
     for (nama, ket, f, fx, fy, *_), t in zip(b.BABAK, (430, 330, 330, 330)):
-        h += (f'<div class="pita" style="top:{y}px;height:{t}px"><img src="{b.foto(H, f, 1080, t, fx, fy)}" alt="">'
-              f'<p><b>{nama}</b><span>{ket}</span></p></div>')
+        susun.paste(b.warna.perkecil(b.warna.buka_srgb(b.KS / f), (1080, t), (fx, fy)), (0, y))
+        h += f'<div class="pita" style="top:{y}px;height:{t}px"><p><b>{nama}</b><span>{ket}</span></p></div>'
         y += t
-    return h
+    (H / "edit").mkdir(exist_ok=True)
+    susun.save(H / "edit" / "pita.png")
+    rel = (H / "edit" / "pita.png").relative_to(b.KS)
+    return f'<img class="bg penuh" src="edit/pita.png" data-mentah="{rel}" alt="">' + h
 
 
 diagram = '<div class="veil">' + b.diagram(H, 900, 1600, .5, True).replace("<svg ", '<svg width="1080" height="1920" ', 1) + "</div>"
