@@ -5,7 +5,9 @@ import pathlib, math, json, datetime as dt
 H = pathlib.Path(__file__).parent
 LOGO = "../assets/logo-sunari-color-dark.png"; P = "../assets/photos/"; TAG = "#sunarisunsetmoment"
 # Foto latar per frame (ganti di sini untuk variasi harian)
-FOTO = {1: ("pantai/02-perahu-nelayan-biru.jpg", "50% 50%"), 2: ("taman/06-jalan-setapak-kamboja.jpg", "50% 50%"), 3: ("senja/33-payung-kelapa-senja-1749.jpg", "50% 45%")}
+FOTO = {1: ("pantai/05-kursi-santai-dan-kayak.jpg", "50% 0%"), 2: ("taman/07-meja-taman-bougenvil-a.jpg", "50% 50%"), 3: ("senja/47-payung-di-antara-kelapa-1755.jpg", "50% 45%")}
+# foto yang punya cap tanggal di bagian bawah: diperbesar agar cap terpotong
+CAP = {"pantai/05-kursi-santai-dan-kayak.jpg": ";transform:scale(1.14);transform-origin:top center"}
 BMKG_URL = "bmkg.go.id/cuaca/prakiraan-cuaca/73.01.05.2002"
 D = json.load(open(H / "data/bmkg_patikarya.json")); NOW = D["now"]
 TGL = dt.date.fromisoformat(NOW["tanggal"]); HRS = {int(k): v for k, v in D["days"][NOW["tanggal"]].items()}
@@ -53,11 +55,11 @@ wet = lambda c: "Hujan" in c or "Petir" in c
 m = []
 for sg in segs:
     if m and not wet(sg["c"]) and not wet(m[-1]["c"]) and m[-1]["b"] == sg["a"] - 1:
-        m[-1]["b"] = sg["b"]; m[-1]["c"] = max(m[-1]["c"], sg["c"], key=lambda c: -SCORE.get(c, 3))
+        m[-1]["b"] = sg["b"]; cs = [HRS[h]["c"] for h in range(m[-1]["a"], sg["b"]+1)]; m[-1]["c"] = max(cs, key=cs.count)
     else: m.append(dict(sg))
 segs = []
 for sg in m:  # pecah blok kering yang panjang di jam senja (SH-1) dan malam (20) agar mudah dibaca
-    cuts = [x for x in (SH - 1, 20) if sg["a"] < x <= sg["b"]] if not wet(sg["c"]) else []
+    cuts = [x for x in (SH - 1, 20) if sg["a"] < x < sg["b"]] if not wet(sg["c"]) else []
     a = sg["a"]
     for x in cuts + [sg["b"] + 1]:
         segs.append({"c": sg["c"], "a": a, "b": x - 1}); a = x
@@ -143,7 +145,7 @@ tmin = min(HRS[h]["t"] for h in hours)
 know = [row("", "therm", f"Paling panas {tmax}°C, sekitar jam {hmax:02d}.00", "Pakai tabir surya & minum air yang cukup") if tmax >= 31 else row("", "therm", f"Suhu {tmin}–{tmax}°C, tidak terlalu panas", "Bawa jaket tipis untuk malam hari")]
 if rain: know.append(row("", "umb", "Hujan ringan jam " + (", ".join(rng(s) for s in rain[:-1]) + " & " if len(rain) > 1 else "") + rng(rain[-1]), "Bawa payung tipis atau jas hujan"))
 know.append(row("", "wind", f"Angin {round(min(winds))}–{round(max(winds))} km/jam dari {NOW['dir']}", "Hati-hati saat naik kayak"))
-f1 = f'''<div class="s" id="story-1-cuaca-hari-ini"><img class="bg" src="{P}{FOTO[1][0]}" style="object-position:{FOTO[1][1]}" alt=""><div class="veil"></div>{top}
+f1 = f'''<div class="s" id="story-1-cuaca-hari-ini"><img class="bg" src="{P}{FOTO[1][0]}" style="object-position:{FOTO[1][1]}{CAP.get(FOTO[1][0], "")}" alt=""><div class="veil"></div>{top}
  <div class="hd sh"><div class="ttl">Cuaca <i>Hari Ini</i></div><div class="date">{DTXT}</div>{EST}
   <div style="display:flex;align-items:center;gap:24px;margin-top:30px">{ic(KIND.get(NOW["c"], "cloud"), 200)}<div class="big">{NOW["t"]}<sup>°C</sup></div></div>
   <div class="desc" style="margin-top:6px">{NOW["c"]}</div><div class="unit" style="margin-top:12px">Pukul {NOW["jam"]} WITA · Patikarya, Selayar</div>
