@@ -10,6 +10,8 @@ sys.path.insert(0, str(KS / "scripts"))
 import warna
 
 F = "../assets/photos/"
+M = "mentah/2026-12-senja-minggu-lalu/"
+K = "mentah/2026-12-kayak-berdua/"
 WA = "0821-8903-3044"
 WA_SVG = '<svg viewBox="0 0 32 32" fill="#fff"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7a.6.6 0 0 0 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.1-.3-.2-.6-.3z"/></svg>'
 
@@ -68,40 +70,40 @@ def diagram(dir_, w, h):
 <circle cx="{X-196}" cy="{Y+128}" r="9" fill="#7DBBE0"/><text x="{X-174}" y="{Y+137}" font-size="25" font-weight="500">= cahaya biru yang tersebar</text></g></svg>'''
 
 
-BABAK = [("Golden hour", "40 menit sebelum terbenam", "senja/44-dua-kayak-emas-1743.jpg", .5, .75),
-         ("Terbenam", "Desember: 18.01–18.15", "senja/35-matahari-cakrawala-1751.jpg", .5, .55),
-         ("Afterglow", "±20 menit setelahnya", "senja/75-afterglow-dua-sahabat.jpg", .5, .5, (0, .38, .68, .97)),
-         ("Blue hour", "Setelah afterglow", "senja/38-blue-hour-kayak-1815.jpg", .5, .6)]
+BABAK = [("Golden hour", "40 menit sebelum terbenam", M + "05des-1745-perahu-bingkai-ketapang.jpg", .5, .6),
+         ("Terbenam", "Desember: 18.01–18.15", M + "09des-1804-matahari-bawah-daun.jpg", .6, .5),
+         ("Afterglow", "±20 menit setelahnya", M + "09des-1820-kayak-di-pasir.jpg", .4, .5),
+         ("Malam", "Lampu mulai menyala", F + "malam/21-bajoy-beach-resto-malam.jpg", .5, .5)]
 
 
 def babak(dir_, w, h):
     cw, ch = (w - 10) // 2, (h - 10) // 2
     return '<div class="babak">' + "".join(
-        f'<div><img src="{foto(dir_, F + f, cw, ch, fx, fy, *k)}" alt=""><p><b>{n}</b>{t}</p></div>' for n, t, f, fx, fy, *k in BABAK) + "</div>"
+        f'<div><img src="{foto(dir_, f, cw, ch, fx, fy, *k)}" alt=""><p><b>{n}</b>{t}</p></div>' for n, t, f, fx, fy, *k in BABAK) + "</div>"
 
 
 JINGGA = ("Kenapa begitu?", 'Kenapa senja <i>berwarna jingga?</i>', "Cahaya menembus udara lebih jauh. Birunya tersebar, jingganya sampai ke matamu.", diagram, 0, 0, None)
-LAYAR = ("Tanda baik 1", 'Awan tipis <i>jadi layarnya.</i>', "Awan tinggi menangkap jingga, lalu memantulkannya.", F + "senja/53-afterglow-lampu-gantung-1807.jpg", .5, .42, None)
+LAYAR = ("Tanda baik 1", 'Awan tipis <i>jadi layarnya.</i>', "Awan tinggi menangkap jingga, lalu memantulkannya.", M + "06des-1802-kayak-emas.jpg", .5, .45, None)
 EMPAT = ("Empat babak cahaya", 'Jangan pulang <i>terlalu cepat.</i>', "Datang 30 menit sebelum matahari terbenam.", babak, 0, 0, None)
 TUTUP = "Simpan untuk liburanmu.<br>Tag orang yang mau kamu ajak."
 # (kicker, judul, isi, foto/fungsi, fx, fy, kotak)
 FEED = [
-    ("Belajar membaca langit", 'Mendung bukan berarti<br><i>senja batal.</i>', "Geser, ini cara membaca langitnya.", F + "senja/60-berdua-bawah-payung-kelapa-1753.jpg", .5, .5, None),
+    ("Belajar membaca langit", 'Mendung bukan berarti<br><i>senja batal.</i>', "Geser, ini cara membaca langitnya.", K + "tanpajam-kayak-siluet-senja.jpg", .5, .55, None),
     JINGGA,
     LAYAR,
-    ("Tanda baik 2", 'Ada celah <i>di atas laut.</i>', "Langit terbuka di barat memberi jalan untuk cahaya.", F + "senja/57-matahari-cakrawala-emas-1753.jpg", .5, .4, None),
-    ("Tanda baik 3", 'Habis hujan, <i>tunggu sebentar.</i>', "Udara lebih bersih, warna senja bisa lebih tegas.", F + "senja/74-matahari-menyentuh-laut-kapal.jpg", .5, .5, None),
-    ("Jujur saja", 'Kalau awannya <i>rendah dan tebal?</i>', "Warnanya sering tertahan. Nikmati laut dan anginnya.", F + "senja/30-matahari-merah-dan-daun.jpg", .5, .6, None),
+    ("Tanda baik 2", 'Ada celah <i>di atas laut.</i>', "Langit terbuka di barat memberi jalan untuk cahaya.", M + "11des-1807-daun-laut.jpg", .5, .45, None),
+    ("Tanda baik 3", 'Habis hujan, <i>tunggu sebentar.</i>', "Udara lebih bersih, warna senja bisa lebih tegas.", M + "09des-1813-awan-kelapa.jpg", .7, .5, None),
+    ("Jujur saja", 'Kalau awannya <i>rendah dan tebal?</i>', "Warnanya sering tertahan. Nikmati laut dan anginnya.", K + "tanpajam-kayak-berdua-dari-belakang.jpg", .5, .4, None),
     EMPAT,
-    ("Sampai jumpa di tepi pantai", 'Langit tak bisa dipesan,<br><i>tapi bisa ditunggu.</i>', TUTUP, F + "senja/59-makan-senja-payung-1810.jpg", .5, .5, None),
+    ("Sampai jumpa di tepi pantai", 'Langit tak bisa dipesan,<br><i>tapi bisa ditunggu.</i>', TUTUP, M + "04des-1802-kursi-santai.jpg", .5, .5, None),
 ]
 STORY = [
     FEED[0][:2] + ("Ketuk, ini cara membaca langitnya.",) + FEED[0][3:],
-    ("Tebak dulu", 'Awan mana yang bikin<br><i>senja berwarna?</i>', "Jawab di kuis, lalu ketuk.", F + "senja/66-matahari-setengah-kayak-1754.jpg", .5, 1, None),
+    ("Tebak dulu", 'Awan mana yang bikin<br><i>senja berwarna?</i>', "Jawab di kuis, lalu ketuk.", M + "05des-1805-dua-tamu-perahu.jpg", .5, .5, None),
     ("Jawabannya",) + LAYAR[1:],
     JINGGA,
     EMPAT,
-    FEED[7][:3] + (F + "senja/47-payung-di-antara-kelapa-1755.jpg", .5, .5, None),
+    FEED[7][:3] + (M + "05des-1750-dua-kayak-matahari.jpg", .3, .5, None),
 ]
 
 CSS = """
