@@ -5,7 +5,7 @@ import pathlib, math, json, datetime as dt
 H = pathlib.Path(__file__).parent
 LOGO = "../assets/logo-sunari-color-dark.png"; P = "../assets/photos/"; TAG = "#sunarisunsetmoment"
 # Foto latar per frame (ganti di sini untuk variasi harian)
-FOTO = {1: ("pantai/04-kursi-santai-bawah-pohon.jpg", "50% 50%"), 2: ("taman/03-taman-dari-teras-bungalow.jpg", "50% 50%"), 3: ("senja/53-afterglow-lampu-gantung-1807.jpg", "50% 45%")}
+FOTO = {1: ("pantai/02-perahu-nelayan-biru.jpg", "50% 50%"), 2: ("taman/06-jalan-setapak-kamboja.jpg", "50% 50%"), 3: ("senja/33-payung-kelapa-senja-1749.jpg", "50% 45%")}
 BMKG_URL = "bmkg.go.id/cuaca/prakiraan-cuaca/73.01.05.2002"
 D = json.load(open(H / "data/bmkg_patikarya.json")); NOW = D["now"]
 TGL = dt.date.fromisoformat(NOW["tanggal"]); HRS = {int(k): v for k, v in D["days"][NOW["tanggal"]].items()}
@@ -55,14 +55,19 @@ for sg in segs:
     if m and not wet(sg["c"]) and not wet(m[-1]["c"]) and m[-1]["b"] == sg["a"] - 1:
         m[-1]["b"] = sg["b"]; m[-1]["c"] = max(m[-1]["c"], sg["c"], key=lambda c: -SCORE.get(c, 3))
     else: m.append(dict(sg))
-segs = m
+segs = []
+for sg in m:  # pecah blok kering yang panjang di jam senja (SH-1) dan malam (20) agar mudah dibaca
+    cuts = [x for x in (SH - 1, 20) if sg["a"] < x <= sg["b"]] if not wet(sg["c"]) else []
+    a = sg["a"]
+    for x in cuts + [sg["b"] + 1]:
+        segs.append({"c": sg["c"], "a": a, "b": x - 1}); a = x
 rain = [s for s in segs if wet(s["c"])]
 rng = lambda s: f'{s["a"]:02d}.00' if s["a"] == s["b"] else f'{s["a"]:02d}.00–{(s["b"]+1)%24:02d}.00'
 winds = [HRS[h]["w"] for h in hours]
 win = [h for h in (SH-1, SH, SH+1) if h in HRS]
 avg = sum(SCORE[HRS[h]["c"]] for h in win) / len(win)
 if avg >= 3.5: DOTS, LABEL, WHY = 4, "Peluang bagus", "Langit relatif terbuka, matahari dan warna senja kemungkinan terlihat jelas."
-elif avg >= 2.5: DOTS, LABEL, WHY = 3, "Peluang sedang", ((f"Hujan ringan diperkirakan reda sekitar jam {SH:02d}.00. " if any("Hujan" in HRS[h]["c"] for h in win if h < SH) else "Berawan: ") + "Matahari bisa terlihat, tapi awan mungkin menutupi sebagian cakrawala.")
+elif avg >= 2.5: DOTS, LABEL, WHY = 3, "Peluang sedang", ((f"Hujan ringan diperkirakan reda sekitar jam {SH:02d}.00. " if any("Hujan" in HRS[h]["c"] for h in win if h < SH) else "Berawan: ") + "matahari bisa terlihat, tapi awan mungkin menutupi sebagian cakrawala.").replace(". matahari", ". Matahari")
 elif avg >= 1.5: DOTS, LABEL, WHY = 2, "Kurang cerah", "Langit cenderung kabur atau hujan ringan, warna senja mungkin pudar."
 elif any("Petir" in HRS[h]["c"] for h in win): DOTS, LABEL, WHY = 1, "Kurang pas untuk senja", "BMKG memprakirakan petir sekitar jam senja. Utamakan keselamatan."
 else: DOTS, LABEL, WHY = 1, "Kemungkinan tertutup hujan", "Hujan ringan diprakirakan turun sekitar jam senja, matahari kemungkinan tertutup awan."
