@@ -1,0 +1,114 @@
+{
+ "format": "story",
+ "logo": "../assets/logo-sunari-color-dark.png",
+ "tajam_akhir": 0.8,
+ "slides": [
+  {
+   "tipe": "foto",
+   "foto": "output/2026-12-24-kamar-story/edit/01-senja-bungalow_story.jpg",
+   "label": "Kamar di SunaRi",
+   "judul": "Mau tidur di bungalow yang mana?",
+   "teks": "Ada 5 tipe bungalow kayu di Pantai Sunari"
+  },
+  {
+   "tipe": "foto",
+   "foto": "output/2026-12-24-kamar-story/edit/02-vipstd-eksterior_story.jpg",
+   "label": "VIP Standard",
+   "judul": "Rumah panggung di tepi pantai",
+   "teks": "Beratap rumbia, dengan king bed"
+  },
+  {
+   "tipe": "foto",
+   "foto": "output/2026-12-24-kamar-story/edit/03-vipstd-teras_story.jpg",
+   "label": "VIP Standard",
+   "judul": "Buka pintu, langsung laut",
+   "teks": "Unit tepi pantai: senja tepat di depan mata"
+  },
+  {
+   "tipe": "foto",
+   "foto": "output/2026-12-24-kamar-story/edit/04-std-teras_story.jpg",
+   "label": "Standard",
+   "judul": "Teras luas menghadap laut",
+   "teks": "Kopi pagi sambil melihat ombak"
+  },
+  {
+   "tipe": "foto",
+   "foto": "output/2026-12-24-kamar-story/edit/05-std-kamar_story.jpg",
+   "label": "Standard",
+   "judul": "Sejuk, bersih, atap tinggi",
+   "teks": "Queen bed dan kamar mandi bernuansa bambu",
+   "letak": "atas"
+  },
+  {
+   "tipe": "foto",
+   "foto": "output/2026-12-24-kamar-story/edit/06-sup-eksterior_story.jpg",
+   "label": "Superior",
+   "judul": "A-frame di antara pohon kelapa",
+   "teks": "Ada loteng di bawah atap kayu"
+  },
+  {
+   "tipe": "foto",
+   "foto": "output/2026-12-24-kamar-story/edit/07-sup-kamar-mandi_story.jpg",
+   "label": "Superior",
+   "judul": "Kamar mandi di tengah taman",
+   "teks": "Semi-outdoor, dengan rain shower dan langit terbuka"
+  },
+  {
+   "tipe": "foto",
+   "foto": "output/2026-12-24-kamar-story/edit/08-vipsup-kamar_story.jpg",
+   "label": "VIP Superior",
+   "judul": "Kelas tertinggi di SunaRi",
+   "teks": "Jendela segitiga, cahaya pagi masuk"
+  },
+  {
+   "tipe": "foto",
+   "foto": "output/2026-12-24-kamar-story/edit/09-vipsup-bathtub_story.jpg",
+   "label": "VIP Superior",
+   "judul": "Berendam air hangat",
+   "teks": "Satu-satunya tipe dengan bathtub dan air panas"
+  },
+  {
+   "tipe": "foto",
+   "foto": "output/2026-12-24-kamar-story/edit/10-fam-eksterior_story.jpg",
+   "label": "Family Superior",
+   "judul": "Satu rumah, dua lantai",
+   "teks": "Untuk 6 orang, semua bersama"
+  },
+  {
+   "tipe": "foto",
+   "foto": "output/2026-12-24-kamar-story/edit/11-fam-lantai-atas_story.jpg",
+   "label": "Family Superior",
+   "judul": "Lantai atas untuk 4–5 orang",
+   "teks": "Kamar mandi ada di tiap lantai",
+   "letak": "atas"
+  },
+  {
+   "tipe": "daftar",
+   "foto": "output/2026-12-24-kamar-story/edit/12-teras-malam_story.jpg",
+   "gelap": 0.8,
+   "judul": "Di setiap bungalow",
+   "poin": [
+    "Sarapan sudah termasuk",
+    "AC dan Wi-Fi",
+    "Teras pribadi dengan kursi santai",
+    "Kopi, teh, dan pemanas air",
+    "Perlengkapan mandi dan handuk"
+   ]
+  },
+  {
+   "tipe": "foto",
+   "foto": "output/2026-12-24-kamar-story/edit/13-a-frame-malam_story.jpg",
+   "label": "Giliranmu",
+   "judul": "Kamu tim yang mana?",
+   "teks": "Pilih di polling ini",
+   "letak": "atas"
+  },
+  {
+   "tipe": "cta",
+   "foto": "output/2026-12-24-kamar-story/edit/14-teras-senja_story.jpg",
+   "judul": "Simpan untuk liburanmu",
+   "teks": "Tag orang yang mau kamu ajak menginap",
+   "tombol": "WhatsApp 0821-8903-3044"
+  }
+ ]
+}

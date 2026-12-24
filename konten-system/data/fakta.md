@@ -34,6 +34,16 @@ Tulis sumber & tanggal verifikasi. Tanda [ISI] = belum diketahui, tanyakan sebel
 ## Fasilitas & tipe kamar
 - 5 tipe kamar: Superior, VIP Superior, Family Superior, Standard, VIP Standard (bungalow)
 - Restoran: Bajoy Beach Resto (lihat ../resto/MENU_BAJOY.md)
+- Detail per tipe (dari ../ota/DESKRIPSI_OTA_GOOGLE.md, tanpa harga):
+  - Semua: bungalow kayu, teras pribadi + kursi santai, AC, Wi-Fi, sarapan termasuk, kopi/teh + pemanas air,
+    perlengkapan mandi & handuk.
+  - VIP Standard: rumah panggung beratap rumbia di tepi pantai, king bed, lebih luas dari Standard; unit tepi pantai menghadap senja.
+  - Standard: queen bed, atap tinggi, teras luas menghadap laut, kamar mandi bernuansa bambu.
+  - Superior: A-frame di antara pohon kelapa, loteng, king bed, TV, kamar mandi semi-outdoor dengan rain shower.
+  - VIP Superior: kelas tertinggi, A-frame + loteng, jendela segitiga, king bed, TV, mini bar; kamar mandi semi-outdoor
+    beratap kaca dengan bathtub, rain shower, air panas (satu-satunya tipe dengan air panas).
+  - Family Superior: dua lantai, 6 orang (maks. 8 dengan extra bed berbayar); lantai 1 untuk 2–3 orang, lantai 2 untuk
+    4–5 orang (empat kasur); kamar mandi di tiap lantai.
 - Fasilitas bertanda ❓ di KATALOG_FOTO.md: BELUM dipromosikan
 
 ## Biaya trip yang boleh ditampilkan (bukan tarif kamar)
