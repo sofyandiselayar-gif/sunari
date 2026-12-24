@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E-Ticket Countdown by the Sea – New Year’s Eve 2027 – Sunari</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poiret+One&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#16130f; --paper:#fbf8f2; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh; background: #121212; color: var(--ink);
+    font-family: 'Montserrat', system-ui, sans-serif;
+    display: flex; flex-wrap: wrap; gap: 40px; justify-content: center; align-items: flex-start;
+    padding: 48px 20px;
+  }
+  .ticket {
+    --accent: #e3b862; --accent-ink: #2a2110;
+    width: 340px; position: relative; filter: drop-shadow(0 18px 40px rgba(0,0,0,.45));
+  }
+  .ticket.blue { --accent: #7e9ccb; --accent-ink: #101a2a; }
+
+  /* ---------- bagian atas ---------- */
+  .top {
+    background: var(--paper); border-radius: 22px 22px 0 0; padding: 12px 12px 22px;
+    -webkit-mask: radial-gradient(circle 15px at 0 100%, transparent 14.5px, #000 15px) left,
+                  radial-gradient(circle 15px at 100% 100%, transparent 14.5px, #000 15px) right;
+    -webkit-mask-size: 51% 100%; -webkit-mask-repeat: no-repeat;
+            mask: radial-gradient(circle 15px at 0 100%, transparent 14.5px, #000 15px) left,
+                  radial-gradient(circle 15px at 100% 100%, transparent 14.5px, #000 15px) right;
+            mask-size: 51% 100%; mask-repeat: no-repeat;
+  }
+  .art { border-radius: 18px; overflow: hidden; aspect-ratio: 316 / 300; display: block; }
+  .art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .date-row {
+    display: flex; align-items: center; gap: 12px; margin: 18px 4px 6px;
+    font-family: 'Poiret One', serif; font-size: 30px; line-height: 1;
+  }
+  .date-row .line { flex: 1; height: 2px; background: var(--ink); }
+  .date-row .right { text-align: right; position: relative; }
+  .date-row .right small { position: absolute; right: 0; top: 30px; font-size: 11px; font-family: 'Montserrat'; letter-spacing: .5px; }
+  h1 {
+    font-family: 'Poiret One', serif; font-weight: 400; text-align: center;
+    font-size: 34px; line-height: 1.08; letter-spacing: 1.5px; text-transform: uppercase; margin-top: 8px;
+  }
+  .kicker {
+    display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 18px;
+    font-size: 10px; font-weight: 600; letter-spacing: 4px; text-transform: uppercase; color: #b0662a;
+  }
+  .kicker i { width: 22px; height: 1px; background: currentColor; }
+  .kicker i:first-child::before, .kicker i:last-child::after { content: ''; }
+  .year { margin-top: 6px; }
+  .year svg { width: 100%; height: 62px; display: block; overflow: visible; }
+  .venue { text-align: center; font-size: 10.5px; letter-spacing: 3px; text-transform: uppercase; margin-top: 10px; color: #6b6255; }
+  .venue span { display: block; font-size: 9px; letter-spacing: 4px; margin-top: 4px; opacity: .8; }
+
+  /* ---------- perforasi ---------- */
+  .perf { height: 0; position: relative; z-index: 2; }
+  .perf::before {
+    content: ''; position: absolute; left: 18px; right: 18px; top: -1px; height: 2px;
+    background-image: radial-gradient(circle, #16130f 1px, transparent 1.3px); background-size: 6px 2px;
+  }
+
+  /* ---------- stub bawah ---------- */
+  .stub {
+    background: var(--accent); color: var(--accent-ink); padding: 18px 18px 30px; position: relative;
+    -webkit-mask: radial-gradient(circle 15px at 0 0, transparent 14.5px, #000 15px) left,
+                  radial-gradient(circle 15px at 100% 0, transparent 14.5px, #000 15px) right;
+    -webkit-mask-size: 51% 100%; -webkit-mask-repeat: no-repeat;
+            mask: radial-gradient(circle 15px at 0 0, transparent 14.5px, #000 15px) left,
+                  radial-gradient(circle 15px at 100% 0, transparent 14.5px, #000 15px) right;
+            mask-size: 51% 100%; mask-repeat: no-repeat;
+  }
+  .scallop {
+    height: 14px; margin-top: -1px;
+    background: radial-gradient(circle at 50% 100%, transparent 7px, var(--accent) 7.5px) 0 0 / 22px 14px repeat-x;
+  }
+  .stub-head { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; letter-spacing: 2px; }
+  .stub-head .dot { width: 11px; height: 11px; border-radius: 50%; background: var(--accent-ink); }
+  .stub-body { display: flex; gap: 14px; margin-top: 14px; align-items: stretch; }
+  .details { flex: 1; font-size: 10px; line-height: 1.35; }
+  .details dl { display: grid; grid-template-columns: auto 1fr; column-gap: 8px; row-gap: 4px; }
+  .details dt { text-transform: uppercase; letter-spacing: .6px; opacity: .75; }
+  .details dd { font-weight: 600; }
+  .pax {
+    margin-top: 10px; display: inline-flex; align-items: baseline; gap: 6px;
+    background: var(--accent-ink); color: var(--accent); border-radius: 8px; padding: 5px 10px;
+  }
+  .pax b { font-size: 20px; font-family: 'Poiret One', serif; }
+  .pax span { font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase; font-weight: 600; }
+  .details-side { display: flex; flex-direction: column; justify-content: flex-end; }
+  .qr { margin-top: 14px; display: flex; flex-direction: column; align-items: center; }
+  .qr .qr-box { background: #fff; border-radius: 12px; padding: 10px; }
+  .qr svg { width: 150px; height: 150px; display: block; }
+  .qr .code { font-size: 10px; letter-spacing: 1.5px; margin-top: 6px; font-weight: 700; }
+  .qr .hint { font-size: 8.5px; margin-top: 3px; display: flex; align-items: center; gap: 4px; opacity: .85; }
+  .qr .hint svg { width: 10px; height: 10px; }
+  .note { font-size: 8.5px; margin-top: 12px; opacity: .8; line-height: 1.4; }
+  .sample-tag {
+    position: absolute; top: 22px; right: 22px; z-index: 3; background: rgba(0,0,0,.55); color: #fff;
+    font-size: 9px; letter-spacing: 2px; padding: 4px 8px; border-radius: 4px; font-weight: 600;
+  }
+  .toolbar { width: 100%; display: flex; justify-content: center; }
+  .toolbar button {
+    background: #e3b862; border: 0; color: #2a2110; font: 600 13px Montserrat, sans-serif;
+    padding: 10px 22px; border-radius: 30px; cursor: pointer;
+  }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .toolbar, .sample-tag { display: none; }
+    .ticket { filter: none; break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<div id="tickets" style="display:contents"></div>
+<div class="toolbar"><button onclick="window.print()">Simpan / Cetak sebagai PDF</button></div>
+
+<script src="qrcode.js"></script>
+<script>
+/* ================== DATA BOOKING (ganti di sini) ================== */
+const EVENT = {
+  kicker: 'New Year’s Eve',
+  title: ['Countdown', 'by the Sea'],
+  newYear: '2027',
+  venue: 'Sunari Beach Resort',
+  city: 'Selayar',
+  day: '31', month: '12', year: '2026',
+  time: '20.00 WITA – Selesai',
+  whatsapp: '6282189033044', // 0821-8903-3044
+};
+// Tambahkan reservasi baru di BAWAH, sesuai urutan masuk.
+// Kode booking (SNR-NYE-0001, 0002, ...), warna, dan foto dibuat otomatis berurutan.
+// Kosongkan payment ('') bila status pembayaran belum diketahui.
+const BOOKINGS = [
+  { name: 'Jek',  pax: 2, payment: 'DP 50%' },
+  { name: 'Ikal', pax: 4, payment: '' },
+  { name: 'Yuli', pax: 2, payment: 'DP 50%' },
+  { name: 'Selayar Dive Adventure', pax: 15, payment: '' },
+  { name: 'Diah', pax: 3, payment: 'DP 50%' },
+  { name: 'Diah-02', pax: 1, payment: 'Bayar di lokasi' },
+  { name: 'Sri Ayu Widyasari', pax: 4, payment: 'DP 50%' },
+  { name: 'Sri Wahyuni', pax: 2, payment: '' },
+].map((b, i) => ({
+  ...b,
+  code: 'SNR-NYE-' + String(i + 1).padStart(4, '0'),
+  theme: i % 2 === 0 ? 'gold' : 'blue',
+}));
+const SAMPLE = false; // ubah ke false untuk tiket asli
+/* ================================================================== */
+
+/* ---------- QR code -> WhatsApp ---------- */
+function waLink(b) {
+  const msg = [
+    'Halo Sunari Beach Resort, berikut detail tiket ' + EVENT.title.join(' ') + ' (' + EVENT.kicker + ' ' + EVENT.newYear + ') saya:',
+    '',
+    'Kode Booking: ' + b.code,
+    'Nama: ' + b.name,
+    'Jumlah Peserta: ' + b.pax + ' orang',
+    'Tanggal: ' + EVENT.day + '/' + EVENT.month + '/' + EVENT.year + ', ' + EVENT.time,
+    'Tempat: ' + EVENT.venue + ', ' + EVENT.city,
+    b.payment ? 'Status: ' + b.payment : null,
+  ].filter(x => x !== null).join('\n');
+  return 'https://wa.me/' + EVENT.whatsapp + '?text=' + encodeURIComponent(msg);
+}
+function qrSvg(text, color) {
+  const qr = qrcode(0, 'M'); qr.addData(text, 'Byte'); qr.make();
+  const n = qr.getModuleCount(); let d = '';
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (qr.isDark(r, c)) d += `M${c} ${r}h1v1h-1z`;
+  return `<svg viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges" role="img" aria-label="QR code WhatsApp"><path d="${d}" fill="${color}"/></svg>`;
+}
+
+/* ---------- foto sunset Sunari (bergantian tiap tiket) ---------- */
+const PHOTOS = [
+  ['foto/57-matahari-cakrawala-emas-1753.jpg', '50% 50%'],
+  ['foto/33-payung-kelapa-senja-1749.jpg', '50% 50%'],
+  ['foto/29-dua-kursi-menghadap-senja.jpg', '50% 40%'],
+  ['foto/74-matahari-menyentuh-laut-kapal.jpg', '50% 50%'],
+  ['foto/47-payung-di-antara-kelapa-1755.jpg', '50% 45%'],
+  ['foto/53-afterglow-lampu-gantung-1807.jpg', '50% 58%'],
+  ['foto/35-matahari-cakrawala-1751.jpg', '50% 50%'],
+  ['foto/51-kayak-double-jalur-cahaya-1751.jpg', '50% 55%'],
+  ['foto/28-matahari-di-bawah-daun.jpg', '50% 50%'],
+  ['foto/52-pohon-kelapa-bungalow-1747.jpg', '50% 55%'],
+];
+
+/* ---------- render ---------- */
+const wrap = document.getElementById('tickets');
+BOOKINGS.forEach((b, i) => {
+  const t = document.createElement('article');
+  t.className = 'ticket' + (b.theme === 'blue' ? ' blue' : '');
+  const ink = b.theme === 'blue' ? '#101a2a' : '#2a2110';
+  t.innerHTML = `
+    ${SAMPLE ? '<div class="sample-tag">CONTOH</div>' : ''}
+    <div class="top">
+      <div class="art"><img src="${PHOTOS[i % PHOTOS.length][0]}" style="object-position:${PHOTOS[i % PHOTOS.length][1]}" alt="Sunset di Sunari Beach Resort"></div>
+      <div class="date-row"><span>${EVENT.day}</span><span class="line"></span><span class="right">${EVENT.month}<small>${EVENT.year}</small></span></div>
+      <div class="kicker"><i></i>${EVENT.kicker}<i></i></div>
+      <h1>${EVENT.title.join('<br>')}</h1>
+      <div class="year"><svg viewBox="0 0 300 64" aria-label="${EVENT.newYear}"><defs><linearGradient id="yg${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2b33d"/><stop offset=".55" stop-color="#e5733a"/><stop offset="1" stop-color="#a8325a"/></linearGradient></defs><text x="150" y="56" text-anchor="middle" font-family="Poiret One, serif" font-size="64" letter-spacing="4" fill="url(#yg${i})">${EVENT.newYear}</text></svg></div>
+      <div class="venue">— ${EVENT.venue} —<span>${EVENT.city}</span></div>
+    </div>
+    <div class="perf"></div>
+    <div class="stub">
+      <div class="stub-head"><span class="dot"></span>TICKET</div>
+      <div class="stub-body">
+        <div class="details">
+          <dl>
+            <dt>Nama</dt><dd>${b.name}</dd>
+            <dt>Waktu</dt><dd>${EVENT.time}</dd>
+            <dt>Tempat</dt><dd>${EVENT.venue},<br>${EVENT.city}</dd>
+            ${b.payment ? `<dt>Status</dt><dd>${b.payment}</dd>` : ''}
+          </dl>
+        </div>
+        <div class="details-side"><div class="pax"><b>${b.pax}</b><span>Peserta</span></div></div>
+      </div>
+      <div class="qr">
+        <a class="qr-box" href="${waLink(b)}" target="_blank" rel="noopener">${qrSvg(waLink(b), ink)}</a>
+        <div class="code">${b.code}</div>
+        <div class="hint"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.1.1.3 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.2.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Scan untuk kirim detail ke WhatsApp</div>
+      </div>
+      <p class="note">Tunjukkan QR code ini di pintu masuk. Satu tiket berlaku untuk ${b.pax} orang sesuai bookingan.</p>
+    </div>
+    <div class="scallop"></div>`;
+  wrap.appendChild(t);
+});
+</script>
+</body>
+</html>
