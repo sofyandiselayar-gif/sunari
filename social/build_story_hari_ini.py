@@ -1,16 +1,18 @@
 """Story Instagram "Hari Ini di SunaRi" 3 frame (1080x1920): cuaca sekarang + yang perlu diketahui, cuaca per jam, prediksi senja + reservasi.
 Data: data/bmkg_patikarya.json (prakiraan per jam BMKG + kondisi 'now'). Jam sunset: hitungan astronomis Pantai Sunari.
 Run: python3 social/build_story_hari_ini.py && node social/render_story_hari_ini.js -> social/story-hari-ini/"""
-import pathlib, math, json, datetime as dt
+import pathlib, math, json, sys, datetime as dt
+BESOK = "besok" in sys.argv  # python3 social/build_story_hari_ini.py besok -> social/story_besok.html
 H = pathlib.Path(__file__).parent
 LOGO = "../assets/logo-sunari-color-dark.png"; P = "../assets/photos/"; TAG = "#sunarisunsetmoment"
 # Foto latar per frame (ganti di sini untuk variasi harian)
 FOTO = {1: ("pantai/05-kursi-santai-dan-kayak.jpg", "50% 0%"), 2: ("taman/07-meja-taman-bougenvil-a.jpg", "50% 50%"), 3: ("senja/47-payung-di-antara-kelapa-1755.jpg", "50% 45%")}
 # foto yang punya cap tanggal di bagian bawah: diperbesar agar cap terpotong
 CAP = {"pantai/05-kursi-santai-dan-kayak.jpg": ";transform:scale(1.14);transform-origin:top center"}
+if BESOK: FOTO = {1: ("taman/05-meja-taman-view-laut-gazebo.jpg", "50% 50%"), 2: ("taman/10-meja-taman-a-frame-langit.jpg", "50% 50%"), 3: ("aktivitas/08-ayunan-gaun-merah-kelapa.jpg", "50% 45%")}
 BMKG_URL = "bmkg.go.id/cuaca/prakiraan-cuaca/73.01.05.2002"
 D = json.load(open(H / "data/bmkg_patikarya.json")); NOW = D["now"]
-TGL = dt.date.fromisoformat(NOW["tanggal"]); HRS = {int(k): v for k, v in D["days"][NOW["tanggal"]].items()}
+TGL = dt.date.fromisoformat(NOW["tanggal"]) + dt.timedelta(BESOK); HRS = {int(k): v for k, v in D["days"][TGL.isoformat()].items()}
 LAT, LON = -6.13, 120.47
 def sunset_min(d):
     g = 2*math.pi/365*(d.timetuple().tm_yday-1)
@@ -44,7 +46,7 @@ def ic(kind, s=84, c="#FBF4EC"):
          "chat": f'<path d="M60 16a42 40 0 1 1-20 75L18 100l8-20A42 40 0 0 1 60 16z" fill="#FF8A5C"/><path d="M42 56h36M42 70h24" stroke="{c}" stroke-width="6" stroke-linecap="round"/>'}[kind]
     return f'<svg width="{s}" height="{s}" viewBox="0 0 120 120">{b}</svg>'
 # ---------- olah data ----------
-hours = sorted(h for h in HRS if h >= int(NOW["jam"][:2]))
+hours = sorted(h for h in HRS if h >= (6 if BESOK else int(NOW["jam"][:2])))
 tmax = max(HRS[h]["t"] for h in hours); hmax = min(h for h in hours if HRS[h]["t"] == tmax)
 segs = []
 for h in hours:
@@ -62,7 +64,7 @@ for sg in m:  # pecah blok kering yang panjang di jam senja (SH-1) dan malam (20
     cuts = [x for x in (SH - 1, 20) if sg["a"] < x < sg["b"]] if not wet(sg["c"]) else []
     a = sg["a"]
     for x in cuts + [sg["b"] + 1]:
-        segs.append({"c": sg["c"], "a": a, "b": x - 1}); a = x
+        cs = [HRS[h]["c"] for h in range(a, x)]; segs.append({"c": max(cs, key=cs.count), "a": a, "b": x - 1}); a = x
 rain = [s for s in segs if wet(s["c"])]
 rng = lambda s: f'{s["a"]:02d}.00' if s["a"] == s["b"] else f'{s["a"]:02d}.00–{(s["b"]+1)%24:02d}.00'
 winds = [HRS[h]["w"] for h in hours]
@@ -75,7 +77,7 @@ elif any("Petir" in HRS[h]["c"] for h in win): DOTS, LABEL, WHY = 1, "Kurang pas
 else: DOTS, LABEL, WHY = 1, "Kemungkinan tertutup hujan", "Hujan ringan diprakirakan turun sekitar jam senja, matahari kemungkinan tertutup awan."
 # Ubah label prediksi senja secara manual (None = otomatis dari data BMKG)
 OVERRIDE = {"2026-12-22": (3, "Peluang sedang", "BMKG memprakirakan hujan ringan sekitar jam senja, tapi awan bisa terbuka sewaktu-waktu. Pantau langit menjelang 18.00.")}
-if NOW["tanggal"] in OVERRIDE: DOTS, LABEL, WHY = OVERRIDE[NOW["tanggal"]]
+if TGL.isoformat() in OVERRIDE: DOTS, LABEL, WHY = OVERRIDE[TGL.isoformat()]
 def seg_text(s):
     c, a, b = s["c"], s["a"], s["b"]
     if "Petir" in c: return "Ada petir", "Hindari pantai, laut & kayak dulu"
@@ -151,6 +153,15 @@ f1 = f'''<div class="s" id="story-1-cuaca-hari-ini"><img class="bg" src="{P}{FOT
   <div class="desc" style="margin-top:6px">{NOW["c"]}</div><div class="unit" style="margin-top:12px">Pukul {NOW["jam"]} WITA · Patikarya, Selayar</div>
   <div class="chips"><div class="chip">{ic("drop", 46)}<div><small>Lembap</small>{NOW["rh"]}%</div></div><div class="chip">{ic("wind", 46)}<div><small>Angin</small>{kmh(NOW["w"])} km/jam</div></div><div class="chip">{ic("sunset", 46)}<div><small>Sunset</small>{hm(SS)}</div></div></div></div>
  <div class="card"><div class="kicker">Yang perlu kamu tahu</div>{"".join(know)}<div class="note">Hanya perkiraan, cuaca bisa berubah sewaktu-waktu.</div><div class="ft"><span>Sumber: bmkg.go.id</span><span>Geser →</span></div></div></div>'''
+if BESOK:
+    cs = [HRS[h]["c"] for h in hours]; utama = max(cs, key=cs.count)
+    dini = "Dini hari hujan ringan, " if wet(HRS.get(3, {"c": ""})["c"]) else ""
+    f1 = f'''<div class="s" id="story-1-cuaca-besok"><img class="bg" src="{P}{FOTO[1][0]}" style="object-position:{FOTO[1][1]}" alt=""><div class="veil"></div>{top}
+ <div class="hd sh"><div class="ttl">Cuaca <i>Besok</i></div><div class="date">{DTXT}</div>{EST}
+  <div style="display:flex;align-items:center;gap:24px;margin-top:30px">{ic(KIND[utama], 190)}<div class="big" style="font-size:190px">{min(HRS[h]["t"] for h in hours)}–{tmax}<sup style="font-size:70px;top:18px">°C</sup></div></div>
+  <div class="desc" style="margin-top:16px">{utama}</div><div class="unit" style="margin-top:12px">Perkiraan 06.00–23.00 · Patikarya, Selayar</div>
+  <div class="chips"><div class="chip">{ic("wind", 46)}<div><small>Angin</small>{round(min(winds))}–{round(max(winds))} km/jam</div></div><div class="chip">{ic("sunset", 46)}<div><small>Sunset</small>{hm(SS)}</div></div></div></div>
+ <div class="card"><div class="kicker">Yang perlu kamu tahu</div>{row("", "umb", "Hujan ringan jam " + " & ".join(rng(s) for s in rain), dini + "bawa payung siang hari" if dini else "Bawa payung tipis atau jas hujan")}{row("", "sun", "Waktu terbaik: pagi & sore", "Main di pantai jam 07.00–11.00 atau setelah 16.00")}{row("", "sunset", f"{LABEL} untuk senja", f"Matahari terbenam {hm(SS)} WITA")}<div class="note">Hanya perkiraan, cuaca bisa berubah sewaktu-waktu.</div><div class="ft"><span>Sumber: bmkg.go.id</span><span>Geser →</span></div></div></div>'''
 # frame 2
 rows2 = "".join(row(rng(s), KIND.get(s["c"], "cloud") if not (s["a"] <= SH <= s["b"]+1 and s["a"] >= 15 and "Hujan" not in s["c"]) else "sunset", *seg_text(s),
                     small=(lambda ts: f"{min(ts)}°C" if min(ts) == max(ts) else f"{min(ts)}–{max(ts)}°C")([HRS[h]["t"] for h in range(s["a"], s["b"]+1)])) for s in segs)
@@ -165,5 +176,7 @@ f3 = f'''<div class="s" id="story-3-prediksi-senja"><img class="bg" src="{P}{FOT
   <div class="unit" style="margin-top:36px">Matahari terbenam</div><div class="big" style="font-size:220px">{hm(SS)}</div><div class="unit" style="margin-top:12px">{f"WITA · Golden hour mulai {hm(SS-40)}" if DOTS >= 2 else "WITA · Pantai Sunari"}</div></div>
  <div class="card"><div class="v"><b>{LABEL}</b><div class="dots">{dots}</div></div><div class="why">{WHY}</div><div class="hrs">{strip}</div>
   <div class="cta">{ic("info", 64, "#5A3E31")}<div><b>Ini hanya perkiraan, bukan jaminan</b><span>Cuaca bisa berubah. Cek info terbaru di BMKG:</span><u>{BMKG_URL}</u></div></div><div class="ft"><span>Pantai Sunari · Selayar</span><span>{TAG}</span></div></div></div>'''
-(H / "story_hari_ini.html").write_text(f'<!doctype html><html lang="id"><head><meta charset="utf-8">{FONTS}<style>{CSS}</style></head><body>{f1}{f2}{f3}</body></html>')
+if BESOK:
+    f2 = f2.replace("per jam hari ini", "per jam besok"); f3 = f3.replace("Prediksi <i>Senja</i>", "Senja <i>Besok</i>")
+(H / ("story_besok.html" if BESOK else "story_hari_ini.html")).write_text(f'<!doctype html><html lang="id"><head><meta charset="utf-8">{FONTS}<style>{CSS}</style></head><body>{f1}{f2}{f3}</body></html>')
 print(DTXT, hm(SS), LABEL, [(rng(s), s["c"]) for s in segs])
