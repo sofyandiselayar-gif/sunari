@@ -1,0 +1,342 @@
+{
+ "format": "story",
+ "gaya": "panorama",
+ "logo": "../assets/logo-sunari-color-dark.png",
+ "tajam_akhir": 0.5,
+ "slides": [
+  {
+   "tipe": "foto",
+   "foto": "../assets/photos/aktivitas/08-ayunan-gaun-merah-kelapa.jpg",
+   "posisi": [
+    0.5,
+    0.5
+   ],
+   "x": 90,
+   "y": 1345,
+   "baris": [
+    [
+     "ringan",
+     "Pulang liburan,"
+    ],
+    [
+     "miring",
+     "kok malah capek?"
+    ],
+    [
+     "isi",
+     "Ketuk, mungkin ini sebabnya"
+    ]
+   ],
+   "gradien": [
+    "top",
+    0.6,
+    40
+   ]
+  },
+  {
+   "tipe": "foto",
+   "foto": "../assets/photos/superior-bungalow/01-eksterior-samping.jpg",
+   "posisi": [
+    0.7,
+    0.5
+   ],
+   "x": 90,
+   "y": 1235,
+   "baris": [
+    [
+     "ringan",
+     "Tiga hari libur,"
+    ],
+    [
+     "miring",
+     "sepuluh tempat"
+    ],
+    [
+     "miring",
+     "didatangi"
+    ]
+   ],
+   "gradien": [
+    "top",
+    0.88,
+    42
+   ]
+  },
+  {
+   "tipe": "foto",
+   "foto": "../assets/photos/senja/34-pasangan-selfie-bawah-daun.jpg",
+   "posisi": [
+    0.5,
+    0.5
+   ],
+   "x": 90,
+   "y": 1365,
+   "baris": [
+    [
+     "ringan",
+     "Fotonya ratusan,"
+    ],
+    [
+     "miring",
+     "istirahatnya sebentar"
+    ]
+   ],
+   "gradien": [
+    "top",
+    0.9,
+    46
+   ]
+  },
+  {
+   "tipe": "foto",
+   "foto": "../assets/photos/senja/05-tamu-di-meja.jpg",
+   "posisi": [
+    0.4,
+    0.5
+   ],
+   "x": 90,
+   "y": 360,
+   "baris": [
+    [
+     "ringan",
+     "Kita takut rugi waktu,"
+    ],
+    [
+     "miring",
+     "jadi semua jam diisi"
+    ]
+   ],
+   "gradien": [
+    "bottom",
+    0.55,
+    35
+   ]
+  },
+  {
+   "tipe": "foto",
+   "foto": "../assets/photos/taman/05-meja-taman-view-laut-gazebo.jpg",
+   "posisi": [
+    0.2,
+    0.5
+   ],
+   "x": 90,
+   "y": 290,
+   "baris": [
+    [
+     "ringan",
+     "Coba balik:"
+    ],
+    [
+     "miring",
+     "satu hari, satu rencana"
+    ],
+    [
+     "isi",
+     "Sisanya biarkan kosong"
+    ]
+   ],
+   "gradien": [
+    "bottom",
+    0.75,
+    38
+   ]
+  },
+  {
+   "tipe": "foto",
+   "foto": "../assets/photos/vip-superior-bungalow/04-kamar-tempat-tidur.jpg",
+   "posisi": [
+    0.6,
+    0.5
+   ],
+   "x": 90,
+   "y": 1120,
+   "baris": [
+    [
+     "pov",
+     "Pagi"
+    ],
+    [
+     "ringan",
+     "Bangun tanpa alarm"
+    ],
+    [
+     "isi",
+     "Kopi dan sarapan dulu,<br>baru pikirkan hari ini"
+    ]
+   ],
+   "gradien": [
+    "top",
+    0.85,
+    45
+   ]
+  },
+  {
+   "tipe": "foto",
+   "foto": "../assets/photos/pantai/03-pulau-di-seberang.jpg",
+   "posisi": [
+    0.5,
+    0.5
+   ],
+   "x": 90,
+   "y": 1230,
+   "baris": [
+    [
+     "pov",
+     "Siang"
+    ],
+    [
+     "ringan",
+     "Tidak ke mana-mana"
+    ],
+    [
+     "isi",
+     "Duduk di pantai juga sebuah rencana"
+    ]
+   ],
+   "gradien": [
+    "top",
+    0.5,
+    45
+   ]
+  },
+  {
+   "tipe": "foto",
+   "foto": "../assets/photos/senja/50-meja-dua-gelas-bawah-daun-1752.jpg",
+   "posisi": [
+    0.5,
+    0.4
+   ],
+   "x": 90,
+   "y": 1120,
+   "baris": [
+    [
+     "pov",
+     "17.45"
+    ],
+    [
+     "ringan",
+     "Ini satu-satunya janji"
+    ],
+    [
+     "isi",
+     "31 Desember, matahari terbenam<br>pukul 18.15 WITA"
+    ]
+   ],
+   "gradien": [
+    "top",
+    0.8,
+    45
+   ]
+  },
+  {
+   "tipe": "foto",
+   "foto": "../assets/photos/senja/28-matahari-di-bawah-daun.jpg",
+   "posisi": [
+    0.5,
+    0.5
+   ],
+   "x": 90,
+   "y": 1290,
+   "baris": [
+    [
+     "salah",
+     "Datang pas 18.15"
+    ],
+    [
+     "miring",
+     "Datang pukul 17.45"
+    ],
+    [
+     "isi",
+     "Masih sempat memilih kursi"
+    ]
+   ],
+   "gradien": [
+    "top",
+    0.4,
+    40
+   ]
+  },
+  {
+   "tipe": "foto",
+   "foto": "../assets/photos/senja/75-afterglow-dua-sahabat.jpg",
+   "posisi": [
+    0.5,
+    0.5
+   ],
+   "x": 90,
+   "y": 820,
+   "baris": [
+    [
+     "salah",
+     "Langsung pulang"
+    ],
+    [
+     "miring",
+     "Tunggu 20 menit lagi"
+    ],
+    [
+     "isi",
+     "Langitnya masih berganti warna"
+    ]
+   ],
+   "bayang": 0.5
+  },
+  {
+   "tipe": "foto",
+   "foto": "../assets/photos/malam/24-family-superior-bulan.jpg",
+   "posisi": [
+    0.6,
+    0.5
+   ],
+   "x": 90,
+   "y": 1050,
+   "baris": [
+    [
+     "ringan",
+     "Libur nanti,"
+    ],
+    [
+     "miring",
+     "kamu tim yang mana?"
+    ]
+   ],
+   "gradien": [
+    "top",
+    0.95,
+    72
+   ]
+  },
+  {
+   "tipe": "cta",
+   "foto": "../assets/photos/senja/35-matahari-cakrawala-1751.jpg",
+   "posisi": [
+    0.5,
+    0.5
+   ],
+   "x": 90,
+   "y": 640,
+   "tengah": true,
+   "baris": [
+    [
+     "ringan",
+     "Libur yang pelan"
+    ],
+    [
+     "miring",
+     "tetap libur, kok"
+    ]
+   ],
+   "cta": [
+    "Kirim ke orang yang mau kamu ajak",
+    "WhatsApp 0821-8903-3044"
+   ],
+   "gradien": [
+    "bottom",
+    0.7,
+    42
+   ],
+   "cta_y": 1140
+  }
+ ]
+}

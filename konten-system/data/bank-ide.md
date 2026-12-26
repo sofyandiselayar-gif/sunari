@@ -17,7 +17,7 @@ IDE-010 | Aktivitas di depan resort saat air surut: laut cermin, bintang laut, i
 IDE-011 | Kamar di SunaRi: 5 tipe bungalow, "Mau tidur di bungalow yang mana?" + polling | Pengalaman di resort | Story 14 frame | – | diproduksi | assets/photos (5 folder kamar), malam/05, malam/14, senja/42, senja/52
 IDE-012 | Satu hari di SunaRi, pagi sampai malam (panorama bersambung, foto berbingkai) | Pengalaman di resort | Carousel 10 slide | – | diproduksi | assets/photos (senja, malam, pantai, resto, vip-standard, vip-superior); scripts/panorama.py
 IDE-013 | Liburan akhir tahun: 31 Desember ke 1 Januari di SunaRi (panorama bersambung) | Promo & musiman | Carousel 10 slide | – | diproduksi | assets/photos (senja, family-superior, taman, aktivitas, resto, malam)
-IDE-014 | Pulang liburan kok malah capek? (pola hook, masalah, sebab, solusi, contoh, kesalahan, ajakan, simpan) | Tips & biaya trip | Carousel 12 slide (permintaan pemilik) | – | diproduksi | assets/photos (aktivitas, senja, taman, pantai, malam, superior, vip-superior)
+IDE-014 | Pulang liburan kok malah capek? (pola hook, masalah, sebab, solusi, contoh, kesalahan, ajakan, simpan) | Tips & biaya trip | Carousel 12 slide (permintaan pemilik) + Story 12 frame | – | diproduksi | assets/photos (aktivitas, senja, taman, pantai, malam, superior, vip-superior)
 
 *skor perkiraan (rubrik sistem/skor-viral.md); belum dinilai agen kritikus, data performa masih kosong.
 

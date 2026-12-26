@@ -3,6 +3,9 @@
 Pakai:  python scripts/panorama.py output/<tanggal>-<slug>/konten.json
 Hasil:  feed_NN.png, ig/NN.jpg (1080x1350, siap unggah), pratinjau.jpg (semua slide berjajar)
 
+format "story": 1080x1920 (story_NN.png), tiap frame berdiri sendiri; bingkai menempel ke tepi kiri
+dan teks berada di zona aman (atas 250 px, bawah 340 px). Kunci cta_y = posisi CTA.
+
 Slide ganjil = foto penuh, slide genap = foto berbingkai di atas krem, slide terakhir = foto + CTA.
 Kunci per slide: foto, posisi [x,y] 0-1, zoom, baris [[gaya, teks], ...] (gaya: pov | ringan | miring | isi | salah | lokasi),
 x/y (posisi teks di dalam slide, px), warna, bayang (kegelapan halus di belakang teks, 0-1),
@@ -23,7 +26,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from warna import buka_srgb, pertajam, simpan  # noqa: E402
 
 AKAR = Path(__file__).resolve().parent.parent
-L, T, S = 1080, 1350, 2          # ukuran slide; S = teks & foto dirender 2x lalu diperkecil
+L, S = 1080, 2          # ukuran slide; S = teks & foto dirender 2x lalu diperkecil
 MASUK = 151                      # foto penuh mengintip di tepi kanan slide sebelumnya
 BX, BY, BL, BT, TEBAL = 948, 130, 1153, 1090, 40   # bingkai, dihitung dari slide sebelumnya
 TEPI = 58                        # margin krem slide terakhir
@@ -47,6 +50,9 @@ def main():
     berkas = Path(sys.argv[1]).resolve()
     d = json.loads(berkas.read_text(encoding="utf-8"))
     slides, n = d["slides"], len(d["slides"])
+    story = d.get("format") == "story"
+    T, awalan, skala = (1920, "story", 1.12) if story else (1350, "feed", 1)
+    kecil_t = T * 432 // L
     font = "".join(
         f"@font-face{{font-family:'{a}';font-weight:{b};font-style:{c};src:url(data:font/woff2;base64,"
         f"{base64.b64encode((AKAR / 'brand/fonts' / (f + '.woff2')).read_bytes()).decode()})}}"
@@ -60,8 +66,10 @@ def main():
             if i == n - 1:
                 x, y, w, h, jenis = x0 + TEPI, TEPI, L - 2 * TEPI, T - 2 * TEPI, "bingkai"
             elif i % 2 == 0:
-                m = MASUK if i else 0
+                m = MASUK if i and not story else 0
                 x, y, w, h, jenis = x0 - m, 0, L + m, T, "penuh"
+            elif story:
+                x, y, w, h, jenis = x0, 250 + TEBAL, 980, 1230, "bingkai"
             else:
                 x, y, jenis = x0 - L + BX + TEBAL, BY + TEBAL, "bingkai"
                 w, h = BL - 2 * TEBAL, BT - 2 * TEBAL
@@ -69,8 +77,8 @@ def main():
             tugas.append(kerja.submit(lambda a, f: potong(*a).save(f, quality=96, subsampling=0),
                                       (AKAR / s["foto"], w, h, s.get("posisi", [.5, .5]), s.get("zoom", 1)), f))
             if jenis == "bingkai" and i < n - 1:
-                lapis[jenis].append(f'<div class="mat" style="left:{x-TEBAL}px;top:{y-TEBAL}px;'
-                                    f'width:{BL}px;height:{BT}px"></div>')
+                lapis[jenis].append(f'<div class="mat" style="left:{max(x-TEBAL, x0) if story else x-TEBAL}px;top:{y-TEBAL}px;'
+                                    f'width:{w + (1 if story else 2)*TEBAL}px;height:{h + 2*TEBAL}px"></div>')
             gelap = ""
             if s.get("bayang"):
                 cx, cy = x0 + s["x"] + 330 - x, s["y"] + s.get("tinggi", 90) - y
@@ -89,12 +97,13 @@ def main():
             if i == n - 1:
                 cta = "".join(f"<div>{t}</div>" for t in s["cta"])
                 lapis["teks"].append(
-                    f'<div class="cta" style="left:{x0}px">{cta}</div>'
+                    f'<div class="cta" style="left:{x0}px;{"bottom:auto;top:%dpx" % s["cta_y"] if "cta_y" in s else ""}">{cta}</div>'
                     f'<img src="file://{(AKAR / d["logo"]).resolve()}" style="position:absolute;'
-                    f'left:{x0 + L//2 - 160}px;top:120px;width:320px">')
+                    f'left:{x0 + L//2 - 160}px;top:{290 if story else 120}px;width:320px">')
         for t in tugas:
             t.result()
         html = f"""<meta charset="utf-8"><style>{font}
+.teks>div,.cta>div{{zoom:{skala}}}
 *{{box-sizing:border-box;margin:0}} body{{width:{n*L}px;height:{T}px;background:#FBF4EC;position:relative;overflow:hidden}}
 .foto,.mat,.teks,.cta{{position:absolute}} .foto{{background-size:100% 100%}} .mat{{background:#E6C89B}}
 .teks{{white-space:nowrap;text-shadow:0 1px 3px rgba(40,24,16,.35),0 2px 18px rgba(40,24,16,.4)}}
@@ -111,7 +120,7 @@ def main():
         h.write_text(html, encoding="utf-8")
         ig = berkas.parent / "ig"
         ig.mkdir(exist_ok=True)
-        jajar = Image.new("RGB", (n * 432, 540))
+        jajar = Image.new("RGB", (n * 432, kecil_t))
         with sync_playwright() as p:
             b = p.chromium.launch(executable_path=os.environ.get("CHROMIUM_PATH") or None,
                                   args=["--force-color-profile=srgb"])
@@ -126,9 +135,9 @@ def main():
         def akhir(i):
             im = Image.open(Path(tmp) / f"s{i}.png").convert("RGB").resize((L, T), Image.LANCZOS)
             im = pertajam(im, d.get("tajam_akhir", .5))
-            im.save(berkas.parent / f"feed_{i+1:02d}.png")
+            im.save(berkas.parent / f"{awalan}_{i+1:02d}.png")
             simpan(im, ig / f"{i+1:02d}.jpg")
-            return im.resize((432, 540), Image.LANCZOS)
+            return im.resize((432, kecil_t), Image.LANCZOS)
 
         for i, kecil in enumerate(kerja.map(akhir, range(n))):
             jajar.paste(kecil, (i * 432, 0))
