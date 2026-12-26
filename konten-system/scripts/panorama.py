@@ -4,7 +4,7 @@ Pakai:  python scripts/panorama.py output/<tanggal>-<slug>/konten.json
 Hasil:  feed_NN.png, ig/NN.jpg (1080x1350, siap unggah), pratinjau.jpg (semua slide berjajar)
 
 Slide ganjil = foto penuh, slide genap = foto berbingkai di atas krem, slide terakhir = foto + CTA.
-Kunci per slide: foto, posisi [x,y] 0-1, zoom, baris [[gaya, teks], ...] (gaya: ringan | miring),
+Kunci per slide: foto, posisi [x,y] 0-1, zoom, baris [[gaya, teks], ...] (gaya: pov | ringan | miring | isi | salah | lokasi),
 x/y (posisi teks di dalam slide, px), warna, bayang (kegelapan halus di belakang teks, 0-1),
 gradien [arah CSS, kuat 0-1, sampai %], tengah (rata tengah).
 """
@@ -13,6 +13,7 @@ import json
 import os
 import sys
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from PIL import Image
@@ -51,6 +52,8 @@ def main():
         f"{base64.b64encode((AKAR / 'brand/fonts' / (f + '.woff2')).read_bytes()).decode()})}}"
         for a, b, c, f in FONT)
     with tempfile.TemporaryDirectory() as tmp:
+        kerja = ThreadPoolExecutor(3)
+        tugas = []
         lapis = {"penuh": [], "bingkai": [], "teks": []}
         for i, s in enumerate(slides):
             x0 = i * L
@@ -63,8 +66,8 @@ def main():
                 x, y, jenis = x0 - L + BX + TEBAL, BY + TEBAL, "bingkai"
                 w, h = BL - 2 * TEBAL, BT - 2 * TEBAL
             f = Path(tmp) / f"{i}.jpg"
-            potong(AKAR / s["foto"], w, h, s.get("posisi", [.5, .5]), s.get("zoom", 1)).save(
-                f, quality=96, subsampling=0)
+            tugas.append(kerja.submit(lambda a, f: potong(*a).save(f, quality=96, subsampling=0),
+                                      (AKAR / s["foto"], w, h, s.get("posisi", [.5, .5]), s.get("zoom", 1)), f))
             if jenis == "bingkai" and i < n - 1:
                 lapis[jenis].append(f'<div class="mat" style="left:{x-TEBAL}px;top:{y-TEBAL}px;'
                                     f'width:{BL}px;height:{BT}px"></div>')
@@ -89,11 +92,15 @@ def main():
                     f'<div class="cta" style="left:{x0}px">{cta}</div>'
                     f'<img src="file://{(AKAR / d["logo"]).resolve()}" style="position:absolute;'
                     f'left:{x0 + L//2 - 160}px;top:120px;width:320px">')
+        for t in tugas:
+            t.result()
         html = f"""<meta charset="utf-8"><style>{font}
 *{{box-sizing:border-box;margin:0}} body{{width:{n*L}px;height:{T}px;background:#FBF4EC;position:relative;overflow:hidden}}
 .foto,.mat,.teks,.cta{{position:absolute}} .foto{{background-size:100% 100%}} .mat{{background:#E6C89B}}
 .teks{{white-space:nowrap;text-shadow:0 1px 3px rgba(40,24,16,.35),0 2px 18px rgba(40,24,16,.4)}}
 .ringan{{font:400 50px/1.24 Montserrat;letter-spacing:.055em}}
+.isi{{font:500 35px/1.45 Montserrat;letter-spacing:.01em;margin-top:18px}}
+.salah{{font:400 50px/1.3 Montserrat;letter-spacing:.055em;width:max-content;text-decoration:line-through;text-decoration-color:#FF8A5C;text-decoration-thickness:4px}}
 .miring{{font:italic 500 72px/1.2 'Playfair Display';letter-spacing:.008em}}
 .pov{{font:italic 500 92px/1.05 'Playfair Display';color:#FDB15D;margin-bottom:12px}}
 .lokasi{{font:500 32px/1 Montserrat;letter-spacing:.03em;margin-top:26px;display:flex;align-items:center;gap:12px}}
@@ -114,12 +121,17 @@ def main():
             for i in range(n):
                 png = Path(tmp) / f"s{i}.png"
                 pg.screenshot(path=str(png), clip={"x": i * L, "y": 0, "width": L, "height": T})
-                im = Image.open(png).convert("RGB").resize((L, T), Image.LANCZOS)
-                im = pertajam(im, d.get("tajam_akhir", .5))
-                im.save(berkas.parent / f"feed_{i+1:02d}.png")
-                simpan(im, ig / f"{i+1:02d}.jpg")
-                jajar.paste(im.resize((432, 540), Image.LANCZOS), (i * 432, 0))
             b.close()
+
+        def akhir(i):
+            im = Image.open(Path(tmp) / f"s{i}.png").convert("RGB").resize((L, T), Image.LANCZOS)
+            im = pertajam(im, d.get("tajam_akhir", .5))
+            im.save(berkas.parent / f"feed_{i+1:02d}.png")
+            simpan(im, ig / f"{i+1:02d}.jpg")
+            return im.resize((432, 540), Image.LANCZOS)
+
+        for i, kecil in enumerate(kerja.map(akhir, range(n))):
+            jajar.paste(kecil, (i * 432, 0))
         jajar.save(berkas.parent / "pratinjau.jpg", quality=92)
     print(f"{n} slide -> {berkas.parent}")
 
