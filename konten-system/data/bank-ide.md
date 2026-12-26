@@ -16,6 +16,7 @@ IDE-009 | SunaRi ramah anak: tas kecil di pendopo, outbound TK, pantai landai, b
 IDE-010 | Aktivitas di depan resort saat air surut: laut cermin, bintang laut, ikan badut, kima, tips aman | Pengalaman di resort | Carousel 20 slide (sampul kolase, 2 slide dua foto) + Story 20 frame | – | diproduksi | foto unggahan pemilik 2026-12-12 (tanpa wajah; d07624de dipotong di bawah wajah)
 IDE-011 | Kamar di SunaRi: 5 tipe bungalow, "Mau tidur di bungalow yang mana?" + polling | Pengalaman di resort | Story 14 frame | – | diproduksi | assets/photos (5 folder kamar), malam/05, malam/14, senja/42, senja/52
 IDE-012 | Kano tersedia hari ini (permintaan pemilik) | Pengalaman di resort | Story 1 frame, 5 foto | – | diproduksi | senja/17,45,65,51,03
+IDE-013 | Dia masih di gunung, senjanya di sini (permintaan pemilik) | Senja & suasana | Story 1 frame + polling | – | diproduksi | selfie kiriman pemilik (izin: data/izin.md), senja/14
 
 *skor perkiraan (rubrik sistem/skor-viral.md); belum dinilai agen kritikus, data performa masih kosong.
 
