@@ -1,0 +1,243 @@
+{
+ "format": "feed",
+ "gaya": "panorama",
+ "logo": "../assets/logo-sunari-color-dark.png",
+ "tajam_akhir": 0.5,
+ "slides": [
+  {
+   "tipe": "foto",
+   "foto": "../assets/photos/senja/53-afterglow-lampu-gantung-1807.jpg",
+   "posisi": [
+    0.5,
+    0.8
+   ],
+   "x": 90,
+   "y": 1000,
+   "gradien": [
+    "top",
+    0.55,
+    36
+   ],
+   "baris": [
+    [
+     "pov",
+     "31 Desember"
+    ],
+    [
+     "ringan",
+     "Senja terakhir 2026,"
+    ],
+    [
+     "miring",
+     "kamu mau di mana?"
+    ]
+   ]
+  },
+  {
+   "tipe": "foto",
+   "foto": "../assets/photos/senja/29-dua-kursi-menghadap-senja.jpg",
+   "posisi": [
+    0.5,
+    0.24
+   ],
+   "x": 90,
+   "y": 640,
+   "bayang": 0.45,
+   "baris": [
+    [
+     "ringan",
+     "Matahari 31 Desember"
+    ],
+    [
+     "miring",
+     "pamit pukul 18.15 WITA"
+    ]
+   ]
+  },
+  {
+   "tipe": "foto",
+   "foto": "../assets/photos/family-superior-bungalow/01-eksterior-taman.jpg",
+   "posisi": [
+    0.3,
+    0.5
+   ],
+   "x": 90,
+   "y": 1100,
+   "gradien": [
+    "top",
+    0.88,
+    42
+   ],
+   "baris": [
+    [
+     "ringan",
+     "Ajak serumah,"
+    ],
+    [
+     "miring",
+     "tinggal berdekatan"
+    ]
+   ]
+  },
+  {
+   "tipe": "foto",
+   "foto": "../assets/photos/family-superior-bungalow/09-lantai-atas-4-kasur.jpg",
+   "posisi": [
+    0.3,
+    0.5
+   ],
+   "x": 90,
+   "y": 1000,
+   "bayang": 0.75,
+   "baris": [
+    [
+     "ringan",
+     "Empat kasur berjajar,"
+    ],
+    [
+     "miring",
+     "cerita sampai larut"
+    ]
+   ]
+  },
+  {
+   "tipe": "foto",
+   "foto": "../assets/photos/taman/07-meja-taman-bougenvil-a.jpg",
+   "posisi": [
+    0.2,
+    0.5
+   ],
+   "x": 90,
+   "y": 110,
+   "gradien": [
+    "bottom",
+    0.72,
+    38
+   ],
+   "baris": [
+    [
+     "ringan",
+     "Sisa cuti,"
+    ],
+    [
+     "miring",
+     "habiskan di taman"
+    ]
+   ]
+  },
+  {
+   "tipe": "foto",
+   "foto": "../assets/photos/aktivitas/05-ayunan-raksasa-senja.jpg",
+   "posisi": [
+    0.5,
+    0.95
+   ],
+   "x": 90,
+   "y": 250,
+   "bayang": 0.4,
+   "baris": [
+    [
+     "ringan",
+     "Ayun pelan-pelan,"
+    ],
+    [
+     "miring",
+     "lepaskan 2026"
+    ]
+   ]
+  },
+  {
+   "tipe": "foto",
+   "foto": "../assets/photos/senja/32-payung-lampu-senja-1751.jpg",
+   "posisi": [
+    0.45,
+    0.5
+   ],
+   "x": 90,
+   "y": 130,
+   "bayang": 0.35,
+   "baris": [
+    [
+     "ringan",
+     "Orang-orang yang sama,"
+    ],
+    [
+     "miring",
+     "langit yang istimewa"
+    ]
+   ]
+  },
+  {
+   "tipe": "foto",
+   "foto": "../assets/photos/resto/05-makan-malam-taman.jpg",
+   "posisi": [
+    0.5,
+    0.4
+   ],
+   "x": 90,
+   "y": 230,
+   "bayang": 0.3,
+   "baris": [
+    [
+     "ringan",
+     "Makan malam"
+    ],
+    [
+     "miring",
+     "ditemani suara laut"
+    ]
+   ]
+  },
+  {
+   "tipe": "foto",
+   "foto": "../assets/photos/malam/18-kelapa-dan-bintang.jpg",
+   "posisi": [
+    0.3,
+    0.5
+   ],
+   "x": 430,
+   "y": 150,
+   "bayang": 0.35,
+   "baris": [
+    [
+     "pov",
+     "1 Januari"
+    ],
+    [
+     "ringan",
+     "Dimulai di bawah"
+    ],
+    [
+     "miring",
+     "langit berbintang"
+    ]
+   ]
+  },
+  {
+   "tipe": "cta",
+   "foto": "../assets/photos/senja/57-matahari-cakrawala-emas-1753.jpg",
+   "posisi": [
+    0.5,
+    0.3
+   ],
+   "x": 90,
+   "y": 455,
+   "tengah": true,
+   "baris": [
+    [
+     "ringan",
+     "Sampai jumpa di"
+    ],
+    [
+     "miring",
+     "senja pertama 2027"
+    ]
+   ],
+   "cta": [
+    "Simpan untuk liburanmu",
+    "Tag orang yang mau kamu ajak",
+    "WhatsApp 0821-8903-3044"
+   ]
+  }
+ ]
+}

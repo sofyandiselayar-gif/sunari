@@ -95,7 +95,7 @@ def main():
 .teks{{white-space:nowrap;text-shadow:0 1px 3px rgba(40,24,16,.35),0 2px 18px rgba(40,24,16,.4)}}
 .ringan{{font:400 50px/1.24 Montserrat;letter-spacing:.055em}}
 .miring{{font:italic 500 72px/1.2 'Playfair Display';letter-spacing:.008em}}
-.pov{{font:italic 500 92px/1.05 'Playfair Display';color:#FDB15D}}
+.pov{{font:italic 500 92px/1.05 'Playfair Display';color:#FDB15D;margin-bottom:12px}}
 .lokasi{{font:500 32px/1 Montserrat;letter-spacing:.03em;margin-top:26px;display:flex;align-items:center;gap:12px}}
 .lokasi svg{{width:36px;height:36px;fill:none;stroke:#FF8A5C;stroke-width:2.2}}
 .cta{{width:{L}px;bottom:112px;text-align:center;color:#FBF4EC;font:500 37px/1.6 Montserrat;letter-spacing:.02em;text-shadow:0 1px 10px rgba(40,24,16,.5)}}
