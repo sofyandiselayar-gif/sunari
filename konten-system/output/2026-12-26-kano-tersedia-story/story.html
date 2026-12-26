@@ -1,0 +1,29 @@
+<!doctype html><html lang="id"><meta charset="utf-8"><style>
+@font-face{font-family:PF;src:url(../../brand/fonts/playfair-display-latin-400-normal.woff2)}
+@font-face{font-family:PF;font-style:italic;src:url(../../brand/fonts/playfair-display-latin-400-italic.woff2)}
+@font-face{font-family:MS;font-weight:400;src:url(../../brand/fonts/montserrat-latin-400-normal.woff2)}
+@font-face{font-family:MS;font-weight:500;src:url(../../brand/fonts/montserrat-latin-500-normal.woff2)}
+*{margin:0;box-sizing:border-box}
+body{width:1080px;height:1920px;background:#FBF4EC;color:#5A3E31;font-family:MS;position:relative;overflow:hidden;font-variant-numeric:lining-nums}
+.f{position:absolute;overflow:hidden}.f img{position:absolute}
+.c{position:absolute;left:72px;right:72px;text-align:center}
+.k{font-weight:500;font-size:24px;letter-spacing:.34em;margin-right:-.34em;color:#8A6350}
+h1{font:400 99px/1.05 PF;letter-spacing:-.01em}h1 i{color:#A67C64}
+.p{display:flex;border-top:1px solid #A67C6473;border-bottom:1px solid #A67C6473}
+.p div{flex:1;padding:18px 0 20px;font:400 42px/1 PF;display:flex;justify-content:center;align-items:baseline;gap:20px}
+.p div+div{border-left:1px solid #A67C6473}.p span{font:400 28px/1 MS}
+.p div{font-variant-numeric:lining-nums}</style><body><script>
+// foto, kotak tujuan (x,y,w,h), potongan asli (x,y,lebar), ukuran asli
+const F=[['17-kayak-berdua',0,0,1080,860,0,500,1800,1800],
+['45-dua-kayak-matahari-1751',0,870,262,330,0,690,1351,1351],
+['65-kayak-single-matahari-terbenam-1753',272,870,263,330,420,1780,1400,2192],
+['51-kayak-double-jalur-cahaya-1751',545,870,263,330,190,790,900,1351],
+['03-kayak-matahari-merah',818,870,262,330,299,230,1500,1799]];
+for(const[n,x,y,w,h,cx,cy,cw,iw]of F){const s=w/cw;document.write(`<div class=f style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"><img src="../../../assets/photos/senja/${n}.jpg" style="width:${iw*s}px;left:${-cx*s}px;top:${-cy*s}px"></div>`)}
+</script>
+<div class="c k" style="top:1244px">DI PANTAI SUNARI</div>
+<h1 class=c style="top:1282px;left:0;right:0">Kano tersedia <i>hari ini</i></h1>
+<div class="c p" style="top:1428px"><div><span>Single</span>Rp 50.000</div><div><span>Double</span>Rp 100.000</div></div>
+<div class=c style="top:1536px;font-size:30px">Yuk, mendayung ke arah senja. WA 0821-8903-3044</div>
+<img src="../../../assets/logo-sunari-color.png" style="position:absolute;left:400px;top:1690px;width:280px">
+</body></html>
