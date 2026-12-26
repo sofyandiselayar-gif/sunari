@@ -295,3 +295,8 @@ Pasangan mirip (60/61, 66/67): pakai salah satu dalam satu seri, atau beda crop.
 | `senja/123-awan-jingga-kayak-kecil-pulau-9des-1814.jpg` | Awan jingga besar di atas pulau, kayak kecil di laut (9 Des 2026, 18.14 WITA, zoom 5x) | Story senja 9 Des s3 |
 | `senja/124-kayak-pendayung-bawah-daun-9des-1814.jpg` | Pendayung kayak siluet di laut emas, daun gelap di atas (9 Des 2026, 18.14 WITA, zoom 5x) | Story senja 9 Des s4 |
 | `senja/125-kelapa-siluet-pergola-lampu-9des-1829.jpg` | Siluet kelapa, pergola bambu & lampu bohlam menyala, langit biru-jingga (9 Des 2026, 18.29 WITA, lensa 1x) | Story senja 9 Des s5 |
+| `taman/22-bungalow-bingkai-daun-kelapa-kamboja.jpg` | Halaman rumput, dua SunaRi Bungalow di kejauhan, daun kelapa & pohon kamboja membingkai (diunggah 26 Des 2026, tanpa EXIF) | Siap pakai 9:16 & 4:5 |
+| `taman/23-bungalow-aframe-bingkai-daun-zoom.jpg` | SunaRi Bungalow atap segitiga dibingkai daun kelapa & kamboja, rumput disinari matahari sore (diunggah 26 Des 2026, tanpa EXIF) | Siap pakai 9:16 & 4:5 |
+| `taman/24-jalan-batu-kamboja-merah.jpg` | Jalan setapak batu kerikil berliku, bunga kamboja merah, palem di kiri-kanan (diunggah 26 Des 2026, tanpa EXIF) | Siap pakai 9:16 & 4:5 |
+| `taman/25-kelapa-dari-bawah-langit-biru.jpg` | Pucuk-pucuk kelapa dari bawah, langit biru bersih (diunggah 26 Des 2026, tanpa EXIF) | Siap pakai 9:16 & 4:5 |
+| `pantai/20-daun-ketapang-laut-pulau.jpg` | Daun ketapang di atas, laut tenang & pulau di cakrawala (diunggah 26 Des 2026, tanpa EXIF) | Siap pakai 9:16 & 4:5 |
