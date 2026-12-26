@@ -15,6 +15,7 @@ IDE-008 | Kalender Senja Januari–Desember: jam matahari terbenam per bulan (pe
 IDE-009 | SunaRi ramah anak: tas kecil di pendopo, outbound TK, pantai landai, bungalow keluarga (permintaan pemilik) | Keluarga | Carousel 20 slide (sampul kolase) + Story 20 frame | – | diproduksi | foto unggahan pemilik (izin wajah: data/izin.md), pantai/04, family/01, taman/05
 IDE-010 | Aktivitas di depan resort saat air surut: laut cermin, bintang laut, ikan badut, kima, tips aman | Pengalaman di resort | Carousel 20 slide (sampul kolase, 2 slide dua foto) + Story 20 frame | – | diproduksi | foto unggahan pemilik 2026-12-12 (tanpa wajah; d07624de dipotong di bawah wajah)
 IDE-011 | Kamar di SunaRi: 5 tipe bungalow, "Mau tidur di bungalow yang mana?" + polling | Pengalaman di resort | Story 14 frame | – | diproduksi | assets/photos (5 folder kamar), malam/05, malam/14, senja/42, senja/52
+IDE-012 | Satu hari di SunaRi, pagi sampai malam (panorama bersambung, foto berbingkai) | Pengalaman di resort | Carousel 10 slide | – | diproduksi | assets/photos (senja, malam, pantai, resto, vip-standard, vip-superior); scripts/panorama.py
 
 *skor perkiraan (rubrik sistem/skor-viral.md); belum dinilai agen kritikus, data performa masih kosong.
 

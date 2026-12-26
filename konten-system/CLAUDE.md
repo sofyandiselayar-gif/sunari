@@ -41,6 +41,7 @@ induk (brand, assets, social, dll.) hanya dibaca.
   Cara lama `--hd --tajam 1.0` tetap bisa dipakai.
 - scripts/warna.py → modul bersama edit_foto/render: P3→sRGB, jernihkan, pertajam, simpan + profil sRGB
 - scripts/render.py    → carousel/story PNG; 9 tipe slide (termasuk jam & kalender); gaya di template/gaya.css
+- scripts/panorama.py  → carousel panorama bersambung (foto berbingkai menyeberang antar-slide), langsung ekspor ig/
 - scripts/reels.py     → Reels 9:16 MP4 dari klip video + foto, teks hook, audio, cover
 - scripts/lint.py      → periksa konten.json + caption.txt terhadap aturan brand
 - scripts/kalender_senja.py → konten.json "Kalender Senja" Jan–Des (jam terbenam astronomis)

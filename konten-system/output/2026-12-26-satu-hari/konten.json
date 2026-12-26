@@ -1,0 +1,238 @@
+{
+ "format": "feed",
+ "gaya": "panorama",
+ "logo": "../assets/logo-sunari-color-dark.png",
+ "tajam_akhir": 0.5,
+ "slides": [
+  {
+   "tipe": "foto",
+   "foto": "../assets/photos/senja/72-ayunan-di-antara-kelapa.jpg",
+   "posisi": [
+    0.35,
+    0.5
+   ],
+   "x": 90,
+   "y": 1002,
+   "bayang": 0.35,
+   "baris": [
+    [
+     "pov",
+     "POV:"
+    ],
+    [
+     "ringan",
+     "Kamu menemukan"
+    ],
+    [
+     "miring",
+     "tempat senja pulang"
+    ],
+    [
+     "lokasi",
+     "SunaRi, Pulau Selayar"
+    ]
+   ]
+  },
+  {
+   "tipe": "foto",
+   "foto": "../assets/photos/vip-standard-bungalow/02-teras-view-pantai.jpg",
+   "posisi": [
+    0.5,
+    0.5
+   ],
+   "x": 330,
+   "y": 990,
+   "bayang": 0.7,
+   "baris": [
+    [
+     "ringan",
+     "Pagi dimulai dari"
+    ],
+    [
+     "miring",
+     "teras tepi pantai"
+    ]
+   ]
+  },
+  {
+   "tipe": "foto",
+   "foto": "../assets/photos/vip-superior-bungalow/01-eksterior-a-frame.jpg",
+   "posisi": [
+    0.3,
+    0.5
+   ],
+   "x": 90,
+   "y": 1100,
+   "baris": [
+    [
+     "ringan",
+     "Rumah kayu di antara"
+    ],
+    [
+     "miring",
+     "taman dan kelapa"
+    ]
+   ],
+   "gradien": [
+    "top",
+    0.88,
+    42
+   ]
+  },
+  {
+   "tipe": "foto",
+   "foto": "../assets/photos/resto/coffee-milk.jpg",
+   "posisi": [
+    0.5,
+    0.72
+   ],
+   "x": 90,
+   "y": 240,
+   "bayang": 0.5,
+   "baris": [
+    [
+     "ringan",
+     "Kopi hangat,"
+    ],
+    [
+     "miring",
+     "tanpa terburu-buru"
+    ]
+   ]
+  },
+  {
+   "tipe": "foto",
+   "foto": "../assets/photos/pantai/04-kursi-santai-bawah-pohon.jpg",
+   "posisi": [
+    0.5,
+    0.75
+   ],
+   "x": 90,
+   "y": 110,
+   "baris": [
+    [
+     "ringan",
+     "Siang cukup di sini,"
+    ],
+    [
+     "miring",
+     "di bawah ketapang"
+    ]
+   ],
+   "gradien": [
+    "bottom",
+    0.8,
+    36
+   ]
+  },
+  {
+   "tipe": "foto",
+   "foto": "../assets/photos/vip-superior-bungalow/06-bathtub-semi-outdoor.jpg",
+   "posisi": [
+    0.5,
+    0.8
+   ],
+   "x": 90,
+   "y": 570,
+   "bayang": 0.78,
+   "baris": [
+    [
+     "miring",
+     "Berendam"
+    ],
+    [
+     "ringan",
+     "di bawah cahaya langit"
+    ]
+   ]
+  },
+  {
+   "tipe": "foto",
+   "foto": "../assets/photos/senja/09-kayak-pasangan.jpg",
+   "posisi": [
+    0.6,
+    0.5
+   ],
+   "x": 90,
+   "y": 190,
+   "baris": [
+    [
+     "miring",
+     "Sore milik berdua,"
+    ],
+    [
+     "ringan",
+     "dayungnya pelan saja"
+    ]
+   ]
+  },
+  {
+   "tipe": "foto",
+   "foto": "../assets/photos/senja/61-berdua-bawah-payung-dekat-1753.jpg",
+   "posisi": [
+    0.5,
+    0.46
+   ],
+   "x": 90,
+   "y": 205,
+   "bayang": 0.3,
+   "baris": [
+    [
+     "ringan",
+     "Lalu duduk sebentar,"
+    ],
+    [
+     "miring",
+     "menemani senja"
+    ]
+   ]
+  },
+  {
+   "tipe": "foto",
+   "foto": "../assets/photos/malam/20-gazebo-berlampu-kelapa.jpg",
+   "posisi": [
+    0.35,
+    0.5
+   ],
+   "x": 90,
+   "y": 150,
+   "bayang": 0.35,
+   "baris": [
+    [
+     "ringan",
+     "Malam pun"
+    ],
+    [
+     "miring",
+     "menyala pelan-pelan"
+    ]
+   ]
+  },
+  {
+   "tipe": "cta",
+   "foto": "../assets/photos/senja/74-matahari-menyentuh-laut-kapal.jpg",
+   "posisi": [
+    0.6,
+    0.5
+   ],
+   "x": 90,
+   "y": 420,
+   "baris": [
+    [
+     "ringan",
+     "Satu hari di SunaRi"
+    ],
+    [
+     "miring",
+     "rasanya seperti ini"
+    ]
+   ],
+   "cta": [
+    "Simpan untuk liburanmu",
+    "Tag orang yang mau kamu ajak",
+    "WhatsApp 0821-8903-3044"
+   ],
+   "tengah": true
+  }
+ ]
+}
