@@ -40,7 +40,7 @@ html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .judul h1 i{color:#FDB15D}
 .judul hr{border:0;border-top:.25mm solid #C9AE85;width:58mm;margin:3mm 0 2.400mm}
 .judul p{font-size:7.500pt;letter-spacing:.02em}
-.info{left:0;top:60mm;width:158mm;height:18mm;padding:0 5mm 0 9mm;display:grid;grid-template-columns:39mm 34mm 35mm 1fr;align-items:center}
+.info{left:0;top:60mm;width:158mm;height:18mm;padding:0 5mm 0 9mm;display:grid;grid-template-columns:37mm 31mm 33mm 1fr;align-items:center}
 .info>div{display:flex;gap:2.200mm;align-items:center;height:11mm}
 .info>div+div{border-left:.2mm solid #D9C39C;padding-left:2.600mm}
 .ic{width:7.400mm;height:7.400mm;flex:none;fill:none;stroke:#A67C64;stroke-width:1.100;stroke-linecap:round;stroke-linejoin:round}
@@ -74,7 +74,7 @@ const tiket = (tema, d = {}) => {
 <div class="foto" style="background-image:url(${url('voucer/src/' + tema + '-rata.jpg')})"></div>
 <div class="judul"><img src="${url('assets/logo-sunari-color-dark.png')}"><h1>Voucer <i>Menginap</i></h1><hr><p>Sebuah jeda di tepi pantai, khusus untuk Anda.</p></div>
 <div class="info">${n(I.tgl, 'Tanggal', v('tanggal'), 1)}${n(I.jam, 'Check-in', '14.00 WITA')}${n(I.lok, 'Lokasi', 'Pulau Selayar')}${n(I.kmr, 'Tipe kamar', v('tipe'), 1)}</div>
-<div class="pita"><em>Tempat senja pulang</em><div class="f"><span class="lb">No. voucer</span><div class="kt" style="width:31mm">${v('nomor')}</div></div><div class="f"><span class="lb">Nama tamu</span><div class="kt" style="width:28mm">${v('nama')}</div></div></div>
+<div class="pita"><em>Tempat senja pulang</em><div class="f"><span class="lb">No. voucer</span><div class="kt" style="width:36mm">${v('nomor')}</div></div><div class="f"><span class="lb">Nama tamu</span><div class="kt" style="width:25mm">${v('nama')}</div></div></div>
 <svg class="sobek" viewBox="0 0 3.2 96">${Array.from({ length: 30 }, (_, i) => `<circle cx="1.6" cy="${(1.6 + i * 3.2).toFixed(1)}" r=".62" fill="#A67C64"/>`).join('')}</svg>
 <div class="stub"><h2>Voucer <i>Menginap</i></h2>${r('Nama', 'nama')}${r('No. voucer', 'nomor')}${r('Lama menginap', 'lama')}${r(d.berlaku === 'Selamanya' ? 'Masa berlaku' : 'Berlaku hingga', 'berlaku')}${d.tema && !d.pesan ? '' : r('Pesan', 'pesan')}
 <div class="k">Berlaku untuk satu kali pakai.<br>Tidak dapat dipindahtangankan.</div><div class="b"><b>Selamat beristirahat</b>WA +62 821-8903-3044</div></div>
