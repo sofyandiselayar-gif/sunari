@@ -20,3 +20,7 @@ Keduanya sengaja diabaikan git karena repo ini publik (nama tamu + nomor voucer)
 Nomor voucer = `SNR-<kode tipe kamar>-<urut>`, contoh `SNR-SUPERIOR-0001`.
 
 Satu tamu saja (lebih cepat): `node voucer/build.js <nama-berkas>`.
+
+## Aplikasi voucer digital
+
+Cek dan tandai status voucer: lihat `aplikasi/PANDUAN.md`.
