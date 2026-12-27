@@ -19,16 +19,16 @@ var Utilities = { getUuid: function () { return 'xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxx
 `;
 const contoh = `var DATA_AWAL = [{nama:'Tamu Contoh',tipe:'Superior Bungalow',malam:1,berlaku:'Selamanya',jumlah:3},{nama:'Tamu Lama',tipe:'VIP Standard Bungalow',malam:2,berlaku:'2020-01-01',jumlah:1}];`;
 const kode = baca('Code.gs').replace(/var DATA_AWAL = .*;/, contoh);
-const g = new Function(TIRUAN + kode + ';return {siapkan,apiMasuk,apiPakai,apiStaf,apiStafUbah,apiStafTambah,t:__t,c:__c}')();
+const g = new Function(TIRUAN + kode + ';return {siapkan,apiMasuk,apiStaf,apiStafUbah,apiStafTambah,t:__t,c:__c}')();
 g.siapkan(); g.siapkan();
 const V = () => g.t.Voucer.d, S = 'SNR-SUPERIOR-000', pin = V()[1][5], staf = g.t.Pengaturan.d[0][1];
 assert.equal(V().length, 5); assert.match(pin, /^[1-9]\d{5}$/); assert.match(staf, /^[1-9]\d{7}$/);
 assert.equal(g.apiMasuk(S + 1, '0').ok, false); assert.equal(g.apiMasuk('SNR-X', pin).ok, false);
 let r = g.apiMasuk(' snr-superior-0001 ', pin); assert.equal(r.data.voucer.length, 3); assert(!JSON.stringify(r).includes(pin));
-assert.equal(g.apiPakai(S + 1, pin, 'SNR-VIP-STANDARD-0001').ok, false, 'voucer orang lain');
-r = g.apiPakai(S + 1, pin, S + 2); assert.equal(r.data.voucer[1].status, 'Terpakai'); assert(r.data.voucer[1].dipakai);
-assert.equal(g.apiPakai(S + 1, pin, S + 2).ok, false, 'pakai dua kali');
-const lama = V()[4]; r = g.apiMasuk(lama[0], lama[5]); assert.equal(r.data.voucer[0].status, 'Kedaluwarsa'); assert.equal(g.apiPakai(lama[0], lama[5], lama[0]).ok, false);
+assert(!/apiPakai|Gunakan/.test(baca('Code.gs') + baca('Index.html')), 'tamu tidak boleh mengubah status'); assert.equal(g.apiStafUbah(pin, S + 2, 'Terpakai').ok, false, 'PIN tamu bukan PIN admin');
+assert(g.apiStafUbah(staf, S + 2, 'Terpakai').ok); r = g.apiMasuk(S + 1, pin); assert.equal(r.data.voucer[1].status, 'Terpakai'); assert(r.data.voucer[1].dipakai);
+assert.equal(g.apiStafUbah(staf, S + 2, 'Terpakai').ok, false, 'pakai dua kali');
+const lama = V()[4]; r = g.apiMasuk(lama[0], lama[5]); assert.equal(r.data.voucer[0].status, 'Kedaluwarsa');
 assert.equal(g.apiStaf(pin).ok, false); assert.equal(g.apiStafUbah('', S + 2, 'Berlaku').ok, false);
 assert.equal(g.apiStafUbah(staf, S + 2, 'Berlaku').data.voucer[1].status, 'Berlaku'); assert.equal(V()[2][7], '');
 r = g.apiStafTambah(staf, { nama: 'tamu contoh', tipe: 'Superior Bungalow', malam: '1', jumlah: '2' }); assert.equal(r.data.voucer[5].kode, S + 5); assert.equal(r.data.voucer[5].pin, pin);
@@ -36,10 +36,10 @@ for (const x of [{ nama: '=', tipe: 'Superior Bungalow', malam: 1, jumlah: 1 }, 
 for (let i = 0; i < 5; i++) g.apiMasuk(S + 3, '1'); assert.match(g.apiMasuk(S + 3, pin).pesan, /Terlalu banyak/);
 console.log('Logika: lolos');
 
-const demo = baca('Index.html').replace('<main>', '<main><p style="background:#E6C89B;padding:10px 14px;border-radius:8px;font-size:14px;margin:0 0 20px">Demo, data tidak tersimpan. Tamu: SNR-SUPERIOR-0001, PIN 123456. Staf: PIN 12345678.</p>')
+const demo = baca('Index.html').replace('<main>', '<main><p style="background:#E6C89B;padding:10px 14px;border-radius:8px;font-size:14px;margin:0 0 20px">Demo, data tidak tersimpan. Tamu: SNR-SUPERIOR-0001, PIN 123456. Admin: PIN 12345678.</p>')
   .replace('<script>', () => `<script>(function(){${TIRUAN}${kode}
 siapkan();__t.Pengaturan.d[0][1]='12345678';__t.Voucer.d.forEach(function(b,i){if(i)b[5]=i<4?'123456':'654321'});
-var F={apiMasuk:apiMasuk,apiPakai:apiPakai,apiStaf:apiStaf,apiStafUbah:apiStafUbah,apiStafTambah:apiStafTambah};
+var F={apiMasuk:apiMasuk,apiStaf:apiStaf,apiStafUbah:apiStafUbah,apiStafTambah:apiStafTambah};
 function run(ok){var o={withSuccessHandler:function(f){return run(f)},withFailureHandler:function(){return o}};Object.keys(F).forEach(function(k){o[k]=function(){var a=arguments;setTimeout(function(){ok(JSON.parse(JSON.stringify(F[k].apply(null,a))))},250)}});return o}
 window.google={script:{run:run(function(){})}}})()</script>\n<script>`);
 fs.writeFileSync(path.join(__dirname, 'demo.html'), demo);
@@ -54,8 +54,7 @@ fs.writeFileSync(path.join(__dirname, 'demo.html'), demo);
   await Promise.all([
     uji('tamu', { width: 390, height: 844 }, async (p, foto) => {
       await foto(1); await p.fill('#kode', 'snr-superior-0001'); await p.fill('#pin', '123456'); await p.click('#fMasuk .utama');
-      await p.click('text=Gunakan >> nth=0'); await p.waitForSelector('#dlg[open]'); if (out) await p.screenshot({ path: path.join(out, 'app-tamu-2.png') });
-      await p.click('#dYa'); await p.waitForSelector('.tiket.mati'); assert.equal(await p.locator('.mati').count(), 1); await foto(3);
+      await p.waitForSelector('.tiket'); assert.equal(await p.locator('.tiket').count(), 3); assert.equal(await p.locator('.tiket button').count(), 0); await foto(2);
     }),
     uji('staf', { width: 390, height: 844 }, async (p, foto) => {
       await p.click('#keStaf'); await p.fill('#pinStaf', '12345678'); await p.click('#fStaf .utama'); await p.click('summary');

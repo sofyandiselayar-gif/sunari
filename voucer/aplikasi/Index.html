@@ -61,15 +61,15 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding-top:14px;font-si
     <form id="fMasuk">
       <label for="kode">Kode voucer</label><input id="kode" autocomplete="off" autocapitalize="characters" placeholder="SNR-SUPERIOR-0001" required>
       <label for="pin">PIN</label><input id="pin" type="password" inputmode="numeric" autocomplete="off" required>
-      <p class="kecil">PIN dikirim SunaRi bersama voucer Anda. Cukup masukkan salah satu kode, semua voucer Anda akan tampil.</p>
+      <p class="kecil">PIN dikirim SunaRi bersama voucer Anda. Cukup masukkan salah satu kode, semua voucer Anda akan tampil. Status diperbarui admin SunaRi saat Anda check-in.</p>
       <button class="utama">Lihat voucer</button>
     </form>
-    <button class="teks" id="keStaf" style="margin-top:16px">Masuk sebagai staf SunaRi</button>
+    <button class="teks" id="keStaf" style="margin-top:16px">Masuk sebagai admin SunaRi</button>
   </section>
 
   <section id="vStafMasuk" hidden>
-    <h2 style="font-size:27px">Masuk staf</h2>
-    <form id="fStaf"><label for="pinStaf">PIN Staf</label><input id="pinStaf" type="password" autocomplete="off" required><button class="utama">Masuk</button></form>
+    <h2 style="font-size:27px">Masuk admin</h2>
+    <form id="fStaf"><label for="pinStaf">PIN Admin</label><input id="pinStaf" type="password" autocomplete="off" required><button class="utama">Masuk</button></form>
     <button class="teks" id="keTamu" style="margin-top:16px">Kembali ke halaman tamu</button>
   </section>
 
@@ -135,12 +135,8 @@ function kartu(v) {
     const k = el('button', 'Pesan WhatsApp', 'teks'); k.onclick = () => kirim(v); isi.append(k);
     const balik = v.status === 'Terpakai', b = el('button', balik ? 'Batalkan' : 'Tandai terpakai');
     if (v.status !== 'Kedaluwarsa') { b.onclick = () => ubah(v, balik ? 'Berlaku' : 'Terpakai'); sisi.append(b); }
-  } else if (v.status === 'Berlaku') { const b = el('button', 'Gunakan', 'utama'); b.onclick = () => pakai(v); sisi.append(b); }
+  }
   a.append(isi, sisi); return a;
-}
-async function pakai(v) {
-  if (!await tanya('Gunakan voucer ini?', `${v.kode} akan ditandai terpakai dan tidak bisa dipakai lagi. Lakukan ini saat check-in, di depan staf SunaRi.`, 'Ya, gunakan')) return;
-  const d = await panggil('apiPakai', sesi.kode, sesi.pin, v.kode); if (d) { data = d; gambar(); pesan(v.kode + ' sudah ditandai terpakai. Selamat beristirahat!'); }
 }
 async function ubah(v, s) {
   const p = s === 'Terpakai';

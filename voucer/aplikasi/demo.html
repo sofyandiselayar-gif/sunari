@@ -53,7 +53,7 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding-top:14px;font-si
 </head>
 <body>
 <header id="kepala"><div><img id="logo" alt="SunaRi Beach Resort Selayar"><h1>Voucer <i>Menginap</i></h1></div></header>
-<main><p style="background:#E6C89B;padding:10px 14px;border-radius:8px;font-size:14px;margin:0 0 20px">Demo, data tidak tersimpan. Tamu: SNR-SUPERIOR-0001, PIN 123456. Staf: PIN 12345678.</p>
+<main><p style="background:#E6C89B;padding:10px 14px;border-radius:8px;font-size:14px;margin:0 0 20px">Demo, data tidak tersimpan. Tamu: SNR-SUPERIOR-0001, PIN 123456. Admin: PIN 12345678.</p>
   <div id="pesan" role="status" aria-live="polite" hidden></div>
 
   <section id="vMasuk">
@@ -61,15 +61,15 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding-top:14px;font-si
     <form id="fMasuk">
       <label for="kode">Kode voucer</label><input id="kode" autocomplete="off" autocapitalize="characters" placeholder="SNR-SUPERIOR-0001" required>
       <label for="pin">PIN</label><input id="pin" type="password" inputmode="numeric" autocomplete="off" required>
-      <p class="kecil">PIN dikirim SunaRi bersama voucer Anda. Cukup masukkan salah satu kode, semua voucer Anda akan tampil.</p>
+      <p class="kecil">PIN dikirim SunaRi bersama voucer Anda. Cukup masukkan salah satu kode, semua voucer Anda akan tampil. Status diperbarui admin SunaRi saat Anda check-in.</p>
       <button class="utama">Lihat voucer</button>
     </form>
-    <button class="teks" id="keStaf" style="margin-top:16px">Masuk sebagai staf SunaRi</button>
+    <button class="teks" id="keStaf" style="margin-top:16px">Masuk sebagai admin SunaRi</button>
   </section>
 
   <section id="vStafMasuk" hidden>
-    <h2 style="font-size:27px">Masuk staf</h2>
-    <form id="fStaf"><label for="pinStaf">PIN Staf</label><input id="pinStaf" type="password" autocomplete="off" required><button class="utama">Masuk</button></form>
+    <h2 style="font-size:27px">Masuk admin</h2>
+    <form id="fStaf"><label for="pinStaf">PIN Admin</label><input id="pinStaf" type="password" autocomplete="off" required><button class="utama">Masuk</button></form>
     <button class="teks" id="keTamu" style="margin-top:16px">Kembali ke halaman tamu</button>
   </section>
 
@@ -131,7 +131,7 @@ function siapkan() {
     var ss = SpreadsheetApp.getActiveSpreadsheet();
     if (!ss.getSheetByName('Pengaturan')) {
       var p = ss.insertSheet('Pengaturan');
-      p.getRange(1, 1, 2, 2).setNumberFormat('@').setValues([['PIN Staf', acak_(8)], ['Catatan', 'PIN Staf boleh diganti, minimal 8 karakter. Jangan bagikan Sheet ini.']]);
+      p.getRange(1, 1, 2, 2).setNumberFormat('@').setValues([['PIN Admin', acak_(8)], ['Catatan', 'PIN Admin boleh diganti, minimal 8 karakter. Jangan bagikan Sheet ini.']]);
     }
     if (!ss.getSheetByName('Voucer')) {
       var s = ss.insertSheet('Voucer');
@@ -142,18 +142,9 @@ function siapkan() {
   });
 }
 
-/* ---------- Dipanggil halaman pemilik voucer ---------- */
+/* ---------- Dipanggil halaman pemilik voucer (hanya melihat; status hanya diubah staf) ---------- */
 function apiMasuk(kode, pin) {
   return aman_(function () { return { nama: pemilik_(kode, pin)[0].nama, voucer: pemilik_(kode, pin).map(publik_) }; });
-}
-function apiPakai(kode, pin, target) {
-  return aman_(function () {
-    var milik = pemilik_(kode, pin), v = cari_(milik, target);
-    if (!v) gagal_('Voucer tidak ditemukan.');
-    if (status_(v) !== 'Berlaku') gagal_('Voucer ini sudah ' + status_(v).toLowerCase() + '.');
-    tandai_(v, 'Terpakai', 'Pemilik');
-    return { nama: v.nama, voucer: pemilik_(kode, pin).map(publik_) };
-  });
 }
 
 /* ---------- Dipanggil halaman staf ---------- */
@@ -165,7 +156,7 @@ function apiStafUbah(pin, kode, status) {
     if (!v) gagal_('Voucer tidak ditemukan.');
     if (status !== 'Berlaku' && status !== 'Terpakai') gagal_('Status tidak dikenal.');
     if (v.status === status) gagal_('Status sudah ' + status + '. Muat ulang daftar.');
-    tandai_(v, status, 'Staf');
+    tandai_(v, status, 'Admin');
     return dataStaf_();
   });
 }
@@ -249,7 +240,7 @@ function pemilik_(kode, pin) {
 }
 function staf_(pin) {
   var asli = teks_(SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Pengaturan').getRange(1, 2).getValue());
-  periksa_('staf', asli.length >= 8 && asli === String(pin || '').trim(), 'PIN Staf salah.');
+  periksa_('staf', asli.length >= 8 && asli === String(pin || '').trim(), 'PIN Admin salah.');
 }
 function dataStaf_() {
   return { tautan: ScriptApp.getService().getUrl(), tipe: Object.keys(TIPE), voucer: baca_().map(function (v) {
@@ -271,7 +262,7 @@ function tambah_(d) {
 }
 
 siapkan();__t.Pengaturan.d[0][1]='12345678';__t.Voucer.d.forEach(function(b,i){if(i)b[5]=i<4?'123456':'654321'});
-var F={apiMasuk:apiMasuk,apiPakai:apiPakai,apiStaf:apiStaf,apiStafUbah:apiStafUbah,apiStafTambah:apiStafTambah};
+var F={apiMasuk:apiMasuk,apiStaf:apiStaf,apiStafUbah:apiStafUbah,apiStafTambah:apiStafTambah};
 function run(ok){var o={withSuccessHandler:function(f){return run(f)},withFailureHandler:function(){return o}};Object.keys(F).forEach(function(k){o[k]=function(){var a=arguments;setTimeout(function(){ok(JSON.parse(JSON.stringify(F[k].apply(null,a))))},250)}});return o}
 window.google={script:{run:run(function(){})}}})()</script>
 <script>
@@ -316,12 +307,8 @@ function kartu(v) {
     const k = el('button', 'Pesan WhatsApp', 'teks'); k.onclick = () => kirim(v); isi.append(k);
     const balik = v.status === 'Terpakai', b = el('button', balik ? 'Batalkan' : 'Tandai terpakai');
     if (v.status !== 'Kedaluwarsa') { b.onclick = () => ubah(v, balik ? 'Berlaku' : 'Terpakai'); sisi.append(b); }
-  } else if (v.status === 'Berlaku') { const b = el('button', 'Gunakan', 'utama'); b.onclick = () => pakai(v); sisi.append(b); }
+  }
   a.append(isi, sisi); return a;
-}
-async function pakai(v) {
-  if (!await tanya('Gunakan voucer ini?', `${v.kode} akan ditandai terpakai dan tidak bisa dipakai lagi. Lakukan ini saat check-in, di depan staf SunaRi.`, 'Ya, gunakan')) return;
-  const d = await panggil('apiPakai', sesi.kode, sesi.pin, v.kode); if (d) { data = d; gambar(); pesan(v.kode + ' sudah ditandai terpakai. Selamat beristirahat!'); }
 }
 async function ubah(v, s) {
   const p = s === 'Terpakai';

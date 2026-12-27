@@ -23,7 +23,7 @@ function siapkan() {
     var ss = SpreadsheetApp.getActiveSpreadsheet();
     if (!ss.getSheetByName('Pengaturan')) {
       var p = ss.insertSheet('Pengaturan');
-      p.getRange(1, 1, 2, 2).setNumberFormat('@').setValues([['PIN Staf', acak_(8)], ['Catatan', 'PIN Staf boleh diganti, minimal 8 karakter. Jangan bagikan Sheet ini.']]);
+      p.getRange(1, 1, 2, 2).setNumberFormat('@').setValues([['PIN Admin', acak_(8)], ['Catatan', 'PIN Admin boleh diganti, minimal 8 karakter. Jangan bagikan Sheet ini.']]);
     }
     if (!ss.getSheetByName('Voucer')) {
       var s = ss.insertSheet('Voucer');
@@ -34,18 +34,9 @@ function siapkan() {
   });
 }
 
-/* ---------- Dipanggil halaman pemilik voucer ---------- */
+/* ---------- Dipanggil halaman pemilik voucer (hanya melihat; status hanya diubah staf) ---------- */
 function apiMasuk(kode, pin) {
   return aman_(function () { return { nama: pemilik_(kode, pin)[0].nama, voucer: pemilik_(kode, pin).map(publik_) }; });
-}
-function apiPakai(kode, pin, target) {
-  return aman_(function () {
-    var milik = pemilik_(kode, pin), v = cari_(milik, target);
-    if (!v) gagal_('Voucer tidak ditemukan.');
-    if (status_(v) !== 'Berlaku') gagal_('Voucer ini sudah ' + status_(v).toLowerCase() + '.');
-    tandai_(v, 'Terpakai', 'Pemilik');
-    return { nama: v.nama, voucer: pemilik_(kode, pin).map(publik_) };
-  });
 }
 
 /* ---------- Dipanggil halaman staf ---------- */
@@ -57,7 +48,7 @@ function apiStafUbah(pin, kode, status) {
     if (!v) gagal_('Voucer tidak ditemukan.');
     if (status !== 'Berlaku' && status !== 'Terpakai') gagal_('Status tidak dikenal.');
     if (v.status === status) gagal_('Status sudah ' + status + '. Muat ulang daftar.');
-    tandai_(v, status, 'Staf');
+    tandai_(v, status, 'Admin');
     return dataStaf_();
   });
 }
@@ -141,7 +132,7 @@ function pemilik_(kode, pin) {
 }
 function staf_(pin) {
   var asli = teks_(SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Pengaturan').getRange(1, 2).getValue());
-  periksa_('staf', asli.length >= 8 && asli === String(pin || '').trim(), 'PIN Staf salah.');
+  periksa_('staf', asli.length >= 8 && asli === String(pin || '').trim(), 'PIN Admin salah.');
 }
 function dataStaf_() {
   return { tautan: ScriptApp.getService().getUrl(), tipe: Object.keys(TIPE), voucer: baca_().map(function (v) {
