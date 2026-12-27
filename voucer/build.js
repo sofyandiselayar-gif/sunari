@@ -78,7 +78,7 @@ const tiket = (tema, d = {}) => {
 <div class="foto ${tema === 'senja' ? '' : 'kamar'}" style="background-image:url(${url('voucer/src/' + tema + '.jpg')})"></div>
 <div class="judul"><img src="${url('assets/logo-sunari-color-dark.png')}"><h1>Voucer <i>Menginap</i></h1><hr><p>Sebuah jeda di tepi pantai, khusus untuk Anda.</p></div>
 <div class="info">${n(I.tgl, 'Tanggal', v('tanggal'), 1)}${n(I.jam, 'Check-in', '14.00 WITA')}${n(I.lok, 'Lokasi', 'Pulau Selayar')}${n(I.kmr, 'Tipe kamar', v('tipe'), 1)}</div>
-<div class="pita"><em>Tempat senja pulang</em><div class="f"><span class="lb">No. voucer</span><div class="kt" style="width:22mm">${v('nomor')}</div></div><div class="f"><span class="lb">Nama tamu</span><div class="kt" style="width:32mm">${v('nama')}</div></div></div>
+<div class="pita"><em>Tempat senja pulang</em><div class="f"><span class="lb">No. voucer</span><div class="kt" style="width:31mm">${v('nomor')}</div></div><div class="f"><span class="lb">Nama tamu</span><div class="kt" style="width:28mm">${v('nama')}</div></div></div>
 <div class="sobek"></div>
 <div class="stub"><h2>Voucer <i>Menginap</i></h2>${r('Nama', 'nama')}${r('No. voucer', 'nomor')}${r('Lama menginap', 'lama')}${r(d.berlaku === 'Selamanya' ? 'Masa berlaku' : 'Berlaku hingga', 'berlaku')}${d.tema && !d.pesan ? '' : r('Pesan', 'pesan')}
 <div class="k">Berlaku untuk satu kali pakai.<br>Tidak dapat dipindahtangankan.</div><div class="b"><b>Selamat beristirahat</b>WA +62 821-8903-3044</div></div>
@@ -125,7 +125,7 @@ const html = (body, extra) => `<!doctype html><html lang="id"><meta charset="utf
   }
   for (const [k, d] of tamu) {
     const dir = path.join(__dirname, 'output-tamu', k); fs.mkdirSync(dir, { recursive: true });
-    const ds = Array.from({ length: d.jumlah || 1 }, (_, i) => ({ ...d, nomor: 'SNR-' + String(d.nomor_awal + i).padStart(4, '0') }));
+    const ds = Array.from({ length: d.jumlah || 1 }, (_, i) => ({ ...d, nomor: 'SNR-' + (d.kode ? d.kode + '-' : '') + String(d.nomor_awal + i).padStart(4, '0') }));
     for (const x of ds) await png(d.tema, x, path.join(dir, `voucer-${k}-${x.nomor}.png`));
     await pdf(d.tema, ds, path.join(dir, `voucer-${k}`));
   }

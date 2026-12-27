@@ -14,5 +14,7 @@ Keduanya sengaja diabaikan git karena repo ini publik (nama tamu + nomor voucer)
 
 ```json
 { "nama-berkas": { "tema": "superior", "nama": "...", "tanggal": "Sesuai reservasi", "tipe": "Superior Bungalow",
-  "lama": "1 malam", "berlaku": "Selamanya", "pesan": "", "nomor_awal": 1, "jumlah": 5 } }
+  "lama": "1 malam", "berlaku": "Selamanya", "pesan": "", "kode": "SUPERIOR", "nomor_awal": 1, "jumlah": 5 } }
 ```
+
+Nomor voucer = `SNR-<kode tipe kamar>-<urut>`, contoh `SNR-SUPERIOR-0001`.
