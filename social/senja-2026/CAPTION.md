@@ -2,6 +2,7 @@
 
 - `carousel-01` … `carousel-10` (4:5): satu carousel, memuat semua 83 foto senja yang aman dipublikasikan, masing-masing satu kali.
 - `story-01` … `story-10` (9:16): versi story, 83 foto yang sama. Unggah berurutan.
+- `highlight-senja-2026.png`: sampul highlight, nama highlight **Senja 2026**.
 - Foto asli Pantai Sunari dari arsip resort. Foto yang tercatat tanggalnya: Juni–November.
 - Tidak dipakai: senja 58, 80, 82, 83, 84 (wajah/anak), 69 (botol minuman), 79 (barang pribadi), 02b (kembar).
 
