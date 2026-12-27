@@ -33,3 +33,8 @@ Coba dulu lewat jendela penyamaran (incognito) sebelum dibagikan.
 
 Setelah mengubah kode: **Terapkan > Kelola penerapan** > pensil > Versi: **Versi baru**. Tautannya tetap sama.
 Uji: `node voucer/aplikasi/tes.js` (juga memperbarui `demo.html`).
+
+## Versi di Claude (khusus staf)
+
+`claude.html` dijalankan sebagai artifact Claude: hanya pemilik dan Editor yang bisa membuka datanya. Uji: `node voucer/aplikasi/tes-claude.js`.
+Tamu tanpa akun tetap memerlukan versi Google di atas. Pakai salah satu saja, datanya tidak tersambung.
