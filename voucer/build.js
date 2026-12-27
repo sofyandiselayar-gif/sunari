@@ -1,6 +1,6 @@
 // Voucer Menginap SunaRi: tiket 210 x 90 mm (bleed 3 mm untuk cetak).
 // Pakai: node voucer/build.js            -> semua berkas di voucer/output/
-// Voucer terisi: tambah entri di voucer/data.json (kunci = nama berkas), lalu jalankan lagi.
+// Voucer terisi: isi voucer/data-tamu.json (lihat README), lalu jalankan lagi.
 const { chromium } = require('playwright');
 const { execFileSync } = require('child_process');
 const fs = require('fs'), path = require('path');
@@ -9,6 +9,7 @@ const url = p => 'file://' + path.join(ROOT, p);
 const F = 'konten-system/brand/fonts/';
 const FOTO = {
   kamar: { file: 'assets/photos/vip-standard-bungalow/05-kamar-sudut.jpg', crop: '4000x2060+0+620', warna: ['-channel','R','-evaluate','multiply','1.13','-channel','G','-evaluate','multiply','0.97','-channel','B','-evaluate','multiply','0.88','+channel'] },
+  superior: { file: 'assets/photos/superior-bungalow/05-kamar-tempat-tidur.jpg', crop: '4000x2060+0+760' },
   senja: { file: 'assets/photos/senja/33-payung-kelapa-senja-1749.jpg', crop: '2400x1020+0+1010' },
 };
 const esc = s => String(s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -74,12 +75,12 @@ const tiket = (tema, d = {}) => {
   const r = (l, k) => `<div class="r"><div class="lb">${l}</div><div class="vl">${v(k)}</div></div>`;
   const n = (i, l, t, isi) => `<div>${i}<div class="tx"><div class="lb">${l}</div><div class="vl ${isi ? 'isi' : ''}">${t}</div></div></div>`;
   return `<section class="v">
-<div class="foto ${tema}" style="background-image:url(${url('voucer/src/' + tema + '.jpg')})"></div>
+<div class="foto ${tema === 'senja' ? '' : 'kamar'}" style="background-image:url(${url('voucer/src/' + tema + '.jpg')})"></div>
 <div class="judul"><img src="${url('assets/logo-sunari-color-dark.png')}"><h1>Voucer <i>Menginap</i></h1><hr><p>Sebuah jeda di tepi pantai, khusus untuk Anda.</p></div>
 <div class="info">${n(I.tgl, 'Tanggal', v('tanggal'), 1)}${n(I.jam, 'Check-in', '14.00 WITA')}${n(I.lok, 'Lokasi', 'Pulau Selayar')}${n(I.kmr, 'Tipe kamar', v('tipe'), 1)}</div>
 <div class="pita"><em>Tempat senja pulang</em><div class="f"><span class="lb">No. voucer</span><div class="kt" style="width:22mm">${v('nomor')}</div></div><div class="f"><span class="lb">Nama tamu</span><div class="kt" style="width:32mm">${v('nama')}</div></div></div>
 <div class="sobek"></div>
-<div class="stub"><h2>Voucer <i>Menginap</i></h2>${r('Nama', 'nama')}${r('No. voucer', 'nomor')}${r('Lama menginap', 'lama')}${r('Berlaku hingga', 'berlaku')}${r('Pesan', 'pesan')}
+<div class="stub"><h2>Voucer <i>Menginap</i></h2>${r('Nama', 'nama')}${r('No. voucer', 'nomor')}${r('Lama menginap', 'lama')}${r(d.berlaku === 'Selamanya' ? 'Masa berlaku' : 'Berlaku hingga', 'berlaku')}${d.tema && !d.pesan ? '' : r('Pesan', 'pesan')}
 <div class="k">Berlaku untuk satu kali pakai.<br>Tidak dapat dipindahtangankan.</div><div class="b"><b>Selamat beristirahat</b>WA +62 821-8903-3044</div></div>
 <div class="sisi">${matahari}<span>SUNARI SELAYAR</span>${matahari}</div></section>`;
 };
@@ -90,6 +91,10 @@ const html = (body, extra) => `<!doctype html><html lang="id"><meta charset="utf
   for (const [t, f] of Object.entries(FOTO))
     execFileSync('convert', [path.join(ROOT, f.file), '-auto-orient', '-crop', f.crop, '+repage', ...(f.warna || []), '-resize', '2600x', '-quality', '93', path.join(SRC, t + '.jpg')]);
   const data = JSON.parse(fs.readFileSync(path.join(__dirname, 'data.json')));
+  const privat = path.join(__dirname, 'data-tamu.json');
+  if (fs.existsSync(privat)) Object.assign(data, JSON.parse(fs.readFileSync(privat)));
+  // Voucer untuk tamu: entri dengan "tema" + "nomor_awal" + "jumlah" -> satu folder per entri
+  const umum = Object.entries(data).filter(([, d]) => !d.tema), tamu = Object.entries(data).filter(([, d]) => d.tema);
   const b = await chromium.launch();
   const load = async (page, name, h) => {
     const f = path.join(SRC, `_${name}.html`); fs.writeFileSync(f, h);
@@ -98,18 +103,31 @@ const html = (body, extra) => `<!doctype html><html lang="id"><meta charset="utf
     if (over.length) console.warn('TEKS TERLALU PANJANG', name, over);
   };
   const page = await b.newPage({ viewport: { width: 900, height: 420 }, deviceScaleFactor: 4 });
+  const png = async (t, d, file) => {
+    await load(page, t, html(tiket(t, d), 'body{width:210mm;height:90mm;overflow:hidden}.v{margin:-3mm}#w{width:210mm;height:90mm;overflow:hidden}').replace('<body>', '<body><div id="w">').replace('</body>', '</div></body>'));
+    await page.locator('#w').screenshot({ path: file });
+  };
+  const pdf = async (t, ds, base, ulang) => {
+    // Percetakan: 216 x 96 mm termasuk bleed 3 mm, satu tiket per halaman
+    await load(page, t, html(ds.map(d => tiket(t, d)).join(''), '@page{size:216mm 96mm;margin:0}.v{break-inside:avoid}'));
+    await page.pdf({ path: base + '-cetak-bleed3mm.pdf', width: '216mm', height: '96mm', printBackground: true });
+    // Printer sendiri: A4, 3 tiket ukuran jadi per halaman, garis potong putus-putus
+    const isi = ulang ? [ds[0], ds[0], ds[0]] : ds; let hal = '';
+    for (let i = 0; i < isi.length; i += 3) hal += `<main>${isi.slice(i, i + 3).map(d => `<div class="w">${tiket(t, d)}</div>`).join('')}</main>`;
+    await load(page, t, html(hal, '@page{size:A4 portrait;margin:0}main{width:210mm;height:296.500mm;padding-top:13mm;overflow:hidden;break-after:page}main:last-child{break-after:auto}.w{width:210mm;height:90mm;overflow:hidden;position:relative}.w .v{margin:-3mm}.w:after{content:"";position:absolute;inset:0;border-bottom:.2mm dashed #A67C64}.w:first-child:after{border-top:.2mm dashed #A67C64}'));
+    await page.pdf({ path: base + '-A4-isi3.pdf', format: 'A4', printBackground: true });
+  };
   for (const t of Object.keys(FOTO)) {
-    for (const [k, d] of [['kosong', {}], ...Object.entries(data)]) {
-      await load(page, t, html(tiket(t, d), 'body{width:210mm;height:90mm;overflow:hidden}.v{margin:-3mm}#w{width:210mm;height:90mm;overflow:hidden}').replace('<body>', '<body><div id="w">').replace('</body>', '</div></body>'));
-      await page.locator('#w').screenshot({ path: path.join(OUT, `voucer-${t}-${k}.png`) });
+    for (const [k, d] of [['kosong', {}], ...umum]) {
+      await png(t, d, path.join(OUT, `voucer-${t}-${k}.png`));
     }
-    // Percetakan: 216 x 96 mm termasuk bleed 3 mm
-    await load(page, t, html(tiket(t), '@page{size:216mm 96mm;margin:0}'));
-    await page.pdf({ path: path.join(OUT, `voucer-${t}-cetak-bleed3mm.pdf`), width: '216mm', height: '96mm', printBackground: true, pageRanges: '1' });
-    // Printer sendiri: A4, 3 tiket ukuran jadi, garis potong putus-putus
-    const w = `<div class="w">${tiket(t)}</div>`;
-    await load(page, t, html(`<main>${w}${w}${w}</main>`, '@page{size:A4 portrait;margin:0}main{width:210mm;height:296.500mm;padding-top:13mm;overflow:hidden}.w{width:210mm;height:90mm;overflow:hidden;position:relative}.w .v{margin:-3mm}.w:after{content:"";position:absolute;inset:0;border-bottom:.2mm dashed #A67C64}.w:first-child:after{border-top:.2mm dashed #A67C64}'));
-    await page.pdf({ path: path.join(OUT, `voucer-${t}-A4-isi3.pdf`), format: 'A4', printBackground: true, pageRanges: '1' });
+    await pdf(t, [{}], path.join(OUT, `voucer-${t}`), true);
+  }
+  for (const [k, d] of tamu) {
+    const dir = path.join(__dirname, 'output-tamu', k); fs.mkdirSync(dir, { recursive: true });
+    const ds = Array.from({ length: d.jumlah || 1 }, (_, i) => ({ ...d, nomor: 'SNR-' + String(d.nomor_awal + i).padStart(4, '0') }));
+    for (const x of ds) await png(d.tema, x, path.join(dir, `voucer-${k}-${x.nomor}.png`));
+    await pdf(d.tema, ds, path.join(dir, `voucer-${k}`));
   }
   await b.close();
 })();

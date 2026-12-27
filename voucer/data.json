@@ -1,6 +1,11 @@
 {
   "contoh": {
-    "nama": "Nama Tamu", "tanggal": "12 Februari 2027", "tipe": "VIP Standard", "lama": "2 malam",
-    "berlaku": "30 Juni 2027", "nomor": "SNR-0001", "pesan": "Selamat ulang tahun!"
+    "nama": "Nama Tamu",
+    "tanggal": "12 Februari 2027",
+    "tipe": "VIP Standard",
+    "lama": "2 malam",
+    "berlaku": "30 Juni 2027",
+    "nomor": "CONTOH",
+    "pesan": "Selamat ulang tahun!"
   }
 }

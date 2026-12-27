@@ -1,6 +1,6 @@
 # Voucer Menginap SunaRi
 
-Tiket 210 × 90 mm, dua tema foto: `kamar` (VIP Standard Bungalow) dan `senja`.
+Tiket 210 × 90 mm, tiga tema foto: `kamar` (VIP Standard Bungalow), `superior` (Superior Bungalow) dan `senja`.
 
 | Berkas di `output/` | Kegunaan |
 |---|---|
@@ -9,4 +9,10 @@ Tiket 210 × 90 mm, dua tema foto: `kamar` (VIP Standard Bungalow) dan `senja`.
 | `voucer-*-A4-isi3.pdf` | Cetak sendiri: 3 tiket per A4, skala 100%, potong di garis putus-putus |
 | `voucer-*-cetak-bleed3mm.pdf` | Percetakan: 216 × 96 mm termasuk bleed 3 mm |
 
-Voucer terisi: tambah entri di `data.json` (kunci = nama berkas), lalu `node voucer/build.js`.
+Voucer untuk tamu: buat `data-tamu.json`, lalu `node voucer/build.js`. Hasil di `output-tamu/<kunci>/`.
+Keduanya sengaja diabaikan git karena repo ini publik (nama tamu + nomor voucer).
+
+```json
+{ "nama-berkas": { "tema": "superior", "nama": "...", "tanggal": "Sesuai reservasi", "tipe": "Superior Bungalow",
+  "lama": "1 malam", "berlaku": "Selamanya", "pesan": "", "nomor_awal": 1, "jumlah": 5 } }
+```
