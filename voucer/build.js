@@ -67,7 +67,8 @@ html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .sisi .sun:first-child{top:7mm}.sisi .sun:last-child{bottom:7mm}
 `;
 const tiket = (tema, d = {}) => {
-  const v = k => esc(d[k]);
+  // Kode panjang (mis. SNR-VIP-STANDARD-0001) memakai huruf sedikit lebih kecil
+  const v = k => k === 'nomor' && (d[k] || '').length > 18 ? `<span style="font-size:6.100pt">${esc(d[k])}</span>` : esc(d[k]);
   const r = (l, k) => `<div class="r"><div class="lb">${l}</div><div class="vl">${v(k)}</div></div>`;
   const n = (i, l, t, isi) => `<div>${i}<div class="tx"><div class="lb">${l}</div><div class="vl ${isi ? 'isi' : ''}">${t}</div></div></div>`;
   return `<section class="v">
@@ -93,11 +94,12 @@ const html = (body, extra) => `<!doctype html><html lang="id"><meta charset="utf
   fs.mkdirSync(OUT, { recursive: true }); fs.mkdirSync(SRC, { recursive: true });
   for (const [t, f] of Object.entries(FOTO))
     execFileSync('convert', [path.join(ROOT, f.file), '-auto-orient', '-crop', f.crop, '+repage', ...(f.warna || []), '-resize', '2600x', '-quality', '93', path.join(SRC, t + '.jpg')]);
+  const hanya = process.argv[2]; // node voucer/build.js <kunci tamu> -> hanya voucer tamu itu
   const data = JSON.parse(fs.readFileSync(path.join(__dirname, 'data.json')));
   const privat = path.join(__dirname, 'data-tamu.json');
   if (fs.existsSync(privat)) Object.assign(data, JSON.parse(fs.readFileSync(privat)));
   // Voucer untuk tamu: entri dengan "tema" + "nomor_awal" + "jumlah" -> satu folder per entri
-  const umum = Object.entries(data).filter(([, d]) => !d.tema), tamu = Object.entries(data).filter(([, d]) => d.tema);
+  const umum = Object.entries(data).filter(([, d]) => !d.tema), tamu = Object.entries(data).filter(([k, d]) => d.tema && (!hanya || k === hanya));
   const b = await chromium.launch();
   const load = async (page, name, h) => {
     const f = path.join(SRC, `_${name}.html`); fs.writeFileSync(f, h);
@@ -125,7 +127,7 @@ const html = (body, extra) => `<!doctype html><html lang="id"><meta charset="utf
     await load(page, t, html(hal, '@page{size:A4 portrait;margin:0}main{width:210mm;height:296.500mm;padding-top:13mm;overflow:hidden;break-after:page}main:last-child{break-after:auto}.w{width:210mm;height:90mm;overflow:hidden;position:relative}.w .v{margin:-3mm}.w:after{content:"";position:absolute;inset:0;border-bottom:.2mm dashed #A67C64}.w:first-child:after{border-top:.2mm dashed #A67C64}'));
     await page.pdf({ path: base + '-A4-isi3.pdf', format: 'A4', printBackground: true });
   };
-  for (const t of Object.keys(FOTO)) {
+  if (!hanya) for (const t of Object.keys(FOTO)) {
     for (const [k, d] of [['kosong', {}], ...umum]) {
       await png(t, d, path.join(OUT, `voucer-${t}-${k}.png`));
     }
