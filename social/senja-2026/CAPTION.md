@@ -1,15 +1,18 @@
 # Senja 2026: kolase foto cetak
 
-- `story-01` … `story-06` (9:16): unggah berurutan. `feed-01` … `feed-08` (4:5): satu carousel.
-- Gambar pertama berisi kartu "Senja 2026", gambar terakhir "Sampai jumpa di senja 2027".
+- `carousel-01` … `carousel-10` (4:5): satu carousel, memuat semua 83 foto senja yang aman dipublikasikan, masing-masing satu kali.
+- `story-01` … `story-06` (9:16): unggah berurutan.
 - Foto asli Pantai Sunari dari arsip resort. Foto yang tercatat tanggalnya: Juni–November.
+- Tidak dipakai: senja 58, 80, 82, 83, 84 (wajah/anak), 69 (botol minuman), 79 (barang pribadi), 02b (kembar).
 
 **Caption**
 ```
 Terima kasih, 2026. 🌅
 Untuk setiap senja di Pantai Sunari, dan setiap orang yang duduk menikmatinya bersama kami.
 
-Senja mana yang paling kamu ingat tahun ini?
+Geser pelan-pelan: ada 83 foto senja di sini.
+Mana favoritmu? Tulis nomor slidenya di komentar.
+
 Simpan, dan kirim ke orang yang ingin kamu ajak menyambut senja 2027.
 
 Selamat Tahun Baru dari kami di SunaRi.
