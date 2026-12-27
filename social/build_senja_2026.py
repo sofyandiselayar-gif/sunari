@@ -1,7 +1,7 @@
-"""Kolase "tumpukan foto cetak" senja Pantai Sunari untuk Desember.
+"""Kolase "tumpukan foto cetak" senja Pantai Sunari tahun 2026.
 
 6 story (1080x1920) + 8 slide feed (1080x1350), foto asli, tidak berulang dalam satu seri.
-Pakai: python3 social/build_sunset_desember.py && node social/render_sunset_desember.js
+Pakai: python3 social/build_senja_2026.py && node social/render_senja_2026.js
 """
 import random
 from concurrent.futures import ThreadPoolExecutor
@@ -9,7 +9,7 @@ from pathlib import Path
 from PIL import Image, ImageOps
 
 ROOT = Path(__file__).resolve().parent.parent
-TMP = ROOT / "social/sunset-desember/.tmp"
+TMP = ROOT / "social/senja-2026/.tmp"
 TMP.mkdir(parents=True, exist_ok=True)
 
 # Titik fokus vertikal (0 atas, 1 bawah). Tidak dipakai: 02b (kembar), 58/80/82/83/84 (wajah),
@@ -73,10 +73,13 @@ def bagi(susunan, papan):
     return [{t: kolam[t][:n[t]][i::papan] for t in "LSP"} for i in range(papan)]
 
 
-KARTU = """<div class="kartu"><i>Senja</i><b>Desember</b><span></span><em>18.01 – 18.15 WITA</em><small>Pantai Sunari, Selayar</small></div>"""
+KARTU = {
+    "buka": '<div class="kartu"><i>Senja</i><b>2026</b><span></span><em>Terima kasih, 2026</em><small>Pantai Sunari, Selayar</small></div>',
+    "tutup": '<div class="kartu"><i>Sampai jumpa di senja</i><b>2027</b><span></span><em>Selamat Tahun Baru</em><small>SunaRi Beach Resort</small></div>',
+}
 
 
-def papan(id_, H, susunan, foto, rnd, kartu=False):
+def papan(id_, H, susunan, foto, rnd, kartu=None):
     W = 1200
     blok = []
     baris = [list(b) for b in susunan]
@@ -106,7 +109,7 @@ def papan(id_, H, susunan, foto, rnd, kartu=False):
                 cx = x + w / 2 + rnd.uniform(-10, 10)
                 cy = yy + fh * skala / 2 + geser
                 lapis = 90 if besar else 95 if pakai_kartu else rnd.randint(1, 60)
-                isi = KARTU if pakai_kartu else f'<img src="sunset-desember/.tmp/{foto[t].pop()}-{t}.jpg">'
+                isi = KARTU[kartu] if pakai_kartu else f'<img src="senja-2026/.tmp/{foto[t].pop()}-{t}.jpg">'
                 if pakai_kartu:
                     rot = -4
                 html.append(f'<div class="f" style="left:{cx-fw/2:.0f}px;top:{cy-fhh/2:.0f}px;width:{fw:.0f}px;'
@@ -129,9 +132,9 @@ CSS = """
 .f:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--g) 0,rgba(255,240,220,.13),transparent 55%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.13)}
 .kilau{position:absolute;inset:0;z-index:99;background:radial-gradient(ellipse at 45% 40%,rgba(255,235,210,.07),transparent 55%,rgba(0,0,0,.2))}
 .kartu{width:100%;height:100%;background:#FBF4EC;color:#5A3E31;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:PF;text-align:center}
-.kartu i{font-size:46px;line-height:1}.kartu b{font-size:62px;font-weight:400;line-height:1.15}
+.kartu i{font-size:32px;line-height:1.1}.kartu b{font-size:104px;font-weight:400;line-height:1.05}
 .kartu span{width:56px;height:2px;background:#FF8A5C;margin:16px 0}
-.kartu em{font:600 23px MS;letter-spacing:.5px}.kartu small{font:600 17px MS;margin-top:10px;color:#A67C64}
+.kartu em{font:600 22px MS}.kartu small{font:600 17px MS;margin-top:10px;color:#A67C64}
 """
 
 
@@ -142,10 +145,10 @@ def main():
     for nama, H, sus, n in (("story", 1920, STORY, 6), ("feed", 1350, FEED, 8)):
         for i, f in enumerate(bagi(sus, n)):
             jobs |= {(k, t, fokus.get(k, .55)) for t, v in f.items() for k in v}
-            out.append(papan(f"{nama}-{i+1:02d}", H, sus, f, rnd, kartu=i == 0))
+            out.append(papan(f"{nama}-{i+1:02d}", H, sus, f, rnd, kartu="buka" if i == 0 else "tutup" if i == n - 1 else None))
     with ThreadPoolExecutor(4) as ex:
         list(ex.map(potong, sorted(jobs)))
-    (ROOT / "social/sunset_desember.html").write_text(
+    (ROOT / "social/senja_2026.html").write_text(
         f'<!doctype html><meta charset="utf-8"><style>{CSS}</style>' + "\n".join(out))
     print(len(out), "papan,", len({j[0] for j in jobs}), "foto berbeda dari", len(SRC))
 
