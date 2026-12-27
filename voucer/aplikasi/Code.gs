@@ -1,7 +1,15 @@
 /**
- * Voucer Digital SunaRi: Google Apps Script yang menempel pada Google Sheets.
+ * Voucer Digital SunaRi (Google Apps Script + Google Sheets).
  * Cara pasang: lihat PANDUAN.md. Fungsi berakhiran _ tidak bisa dipanggil dari luar.
  */
+
+/** Jalankan sekali saat pasang. Hasilnya (alamat Sheet & PIN Admin) tampil di log, hanya terlihat oleh pemilik. */
+function mulai() {
+  siapkan();
+  console.log('BERHASIL. PIN Admin: ' + teks_(ss_().getSheetByName('Pengaturan').getRange(1, 2).getValue()));
+  console.log('Data voucer: ' + ss_().getUrl());
+}
+
 var ZONA = 'Asia/Makassar';
 var KOLOM = ['Kode', 'Nama', 'Tipe kamar', 'Malam', 'Berlaku hingga', 'PIN', 'Status', 'Dipakai pada', 'Ditandai oleh', 'Dibuat'];
 var TIPE = {
@@ -13,14 +21,14 @@ var DATA_AWAL = [];
 
 function doGet() {
   siapkan();
-  return HtmlService.createHtmlOutputFromFile('Index').setTitle('Voucer SunaRi')
+  return (typeof HTML_SATU === 'string' ? HtmlService.createHtmlOutput(HTML_SATU) : HtmlService.createHtmlOutputFromFile('Index')).setTitle('Voucer SunaRi')
     .addMetaTag('viewport', 'width=device-width, initial-scale=1');
 }
 
 /** Membuat tab Voucer & Pengaturan bila belum ada. Aman dijalankan berulang. */
 function siapkan() {
   kunci_(function () {
-    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var ss = ss_();
     if (!ss.getSheetByName('Pengaturan')) {
       var p = ss.insertSheet('Pengaturan');
       p.getRange(1, 1, 2, 2).setNumberFormat('@').setValues([['PIN Admin', acak_(8)], ['Catatan', 'PIN Admin boleh diganti, minimal 8 karakter. Jangan bagikan Sheet ini.']]);
@@ -30,6 +38,7 @@ function siapkan() {
       s.getRange(1, 1, 1, KOLOM.length).setValues([KOLOM]);
       s.setFrozenRows(1);
       DATA_AWAL.forEach(tambah_);
+      ss.getSheets().forEach(function (t) { if (['Voucer', 'Pengaturan'].indexOf(t.getName()) < 0 && t.getLastRow() === 0) ss.deleteSheet(t); });
     }
   });
 }
@@ -82,7 +91,18 @@ function aman_(f) {
   }
 }
 function gagal_(pesan) { var e = new Error(pesan); e.tamu = true; throw e; }
-function sheet_() { return SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Voucer'); }
+var bukaan_ = null;
+/** Sheet tempat skrip menempel, atau Sheet "Voucer SunaRi" yang dibuat otomatis untuk skrip mandiri. */
+function ss_() {
+  if (bukaan_) return bukaan_;
+  bukaan_ = SpreadsheetApp.getActiveSpreadsheet();
+  if (bukaan_) return bukaan_;
+  var p = PropertiesService.getScriptProperties(), id = p.getProperty('SHEET_ID');
+  bukaan_ = id ? SpreadsheetApp.openById(id) : SpreadsheetApp.create('Voucer SunaRi');
+  if (!id) p.setProperty('SHEET_ID', bukaan_.getId());
+  return bukaan_;
+}
+function sheet_() { return ss_().getSheetByName('Voucer'); }
 function teks_(x, pola) { return x instanceof Date ? Utilities.formatDate(x, ZONA, pola) : String(x == null ? '' : x).trim(); }
 function bersih_(x) { return String(x || '').replace(/\s+/g, ' ').trim().replace(/^[=+\-@]+/, '').slice(0, 60); }
 function acak_(n) { // angka acak, digit pertama tidak nol
@@ -131,7 +151,7 @@ function pemilik_(kode, pin) {
   return semua.filter(function (x) { return x.pin === v.pin && x.nama.toLowerCase() === v.nama.toLowerCase(); });
 }
 function staf_(pin) {
-  var asli = teks_(SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Pengaturan').getRange(1, 2).getValue());
+  var asli = teks_(ss_().getSheetByName('Pengaturan').getRange(1, 2).getValue());
   periksa_('staf', asli.length >= 8 && asli === String(pin || '').trim(), 'PIN Admin salah.');
 }
 function dataStaf_() {

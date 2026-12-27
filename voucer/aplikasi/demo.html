@@ -100,16 +100,27 @@ function __sheet() { var d = []; return { d: d, setFrozenRows: function () {}, g
     setValues: function (v) { if (v.length !== h || v[0].length !== w) throw new Error('ukuran range'); v.forEach(function (b, i) { d[r - 1 + i] = d[r - 1 + i] || []; b.forEach(function (x, j) { d[r - 1 + i][c - 1 + j] = x; }); }); return R; },
     getValues: function () { var o = []; for (var i = 0; i < h; i++) { o.push([]); for (var j = 0; j < w; j++) o[i].push((d[r - 1 + i] || [])[c - 1 + j]); } return o; },
     getValue: function () { return d[r - 1][c - 1]; } }; return R; } }; }
-var SpreadsheetApp = { flush: function () {}, getActiveSpreadsheet: function () { return { getSheetByName: function (n) { return __t[n] || null; }, insertSheet: function (n) { return __t[n] = __sheet(); } }; } };
+var __ss = { getId: function () { return 'ID'; }, getUrl: function () { return 'https://docs.google.com/CONTOH'; }, getSheetByName: function (n) { return __t[n] || null; }, insertSheet: function (n) { __t[n] = __sheet(); __t[n].getName = function () { return n; }; return __t[n]; }, getSheets: function () { return Object.keys(__t).map(function (n) { return __t[n]; }); }, deleteSheet: function (s) { delete __t[s.getName()]; } };
+var __p = {}, PropertiesService = { getScriptProperties: function () { return { getProperty: function (k) { return __p[k] || null; }, setProperty: function (k, v) { __p[k] = v; } }; } };
+var __buat = 0, SpreadsheetApp = { flush: function () {}, getActiveSpreadsheet: function () { return null; }, openById: function () { return __ss; }, create: function () { __buat++; __ss.insertSheet('Sheet1'); return __ss; } };
+var HtmlService = { createHtmlOutput: function (h) { var o = { isi: h, setTitle: function () { return o; }, addMetaTag: function () { return o; } }; return o; } };
 var LockService = { getScriptLock: function () { return { waitLock: function () {}, releaseLock: function () {} }; } };
 var CacheService = { getScriptCache: function () { return { get: function (k) { return __c[k] || null; }, put: function (k, v) { __c[k] = v; }, remove: function (k) { delete __c[k]; } }; } };
 var ScriptApp = { getService: function () { return { getUrl: function () { return 'https://script.google.com/macros/s/CONTOH/exec'; } }; } };
 var Utilities = { getUuid: function () { return 'xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx'.replace(/x/g, function () { return Math.floor(Math.random() * 16).toString(16); }); },
   formatDate: function (d, z, p) { var s = new Date(d.getTime() + 288e5).toISOString(); return p === 'yyyy-MM-dd' ? s.slice(0, 10) : s.slice(0, 16).replace('T', ' '); } };
 /**
- * Voucer Digital SunaRi: Google Apps Script yang menempel pada Google Sheets.
+ * Voucer Digital SunaRi (Google Apps Script + Google Sheets).
  * Cara pasang: lihat PANDUAN.md. Fungsi berakhiran _ tidak bisa dipanggil dari luar.
  */
+
+/** Jalankan sekali saat pasang. Hasilnya (alamat Sheet & PIN Admin) tampil di log, hanya terlihat oleh pemilik. */
+function mulai() {
+  siapkan();
+  console.log('BERHASIL. PIN Admin: ' + teks_(ss_().getSheetByName('Pengaturan').getRange(1, 2).getValue()));
+  console.log('Data voucer: ' + ss_().getUrl());
+}
+
 var ZONA = 'Asia/Makassar';
 var KOLOM = ['Kode', 'Nama', 'Tipe kamar', 'Malam', 'Berlaku hingga', 'PIN', 'Status', 'Dipakai pada', 'Ditandai oleh', 'Dibuat'];
 var TIPE = {
@@ -121,14 +132,14 @@ var DATA_AWAL = [{nama:'Tamu Contoh',tipe:'Superior Bungalow',malam:1,berlaku:'S
 
 function doGet() {
   siapkan();
-  return HtmlService.createHtmlOutputFromFile('Index').setTitle('Voucer SunaRi')
+  return (typeof HTML_SATU === 'string' ? HtmlService.createHtmlOutput(HTML_SATU) : HtmlService.createHtmlOutputFromFile('Index')).setTitle('Voucer SunaRi')
     .addMetaTag('viewport', 'width=device-width, initial-scale=1');
 }
 
 /** Membuat tab Voucer & Pengaturan bila belum ada. Aman dijalankan berulang. */
 function siapkan() {
   kunci_(function () {
-    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var ss = ss_();
     if (!ss.getSheetByName('Pengaturan')) {
       var p = ss.insertSheet('Pengaturan');
       p.getRange(1, 1, 2, 2).setNumberFormat('@').setValues([['PIN Admin', acak_(8)], ['Catatan', 'PIN Admin boleh diganti, minimal 8 karakter. Jangan bagikan Sheet ini.']]);
@@ -138,6 +149,7 @@ function siapkan() {
       s.getRange(1, 1, 1, KOLOM.length).setValues([KOLOM]);
       s.setFrozenRows(1);
       DATA_AWAL.forEach(tambah_);
+      ss.getSheets().forEach(function (t) { if (['Voucer', 'Pengaturan'].indexOf(t.getName()) < 0 && t.getLastRow() === 0) ss.deleteSheet(t); });
     }
   });
 }
@@ -190,7 +202,18 @@ function aman_(f) {
   }
 }
 function gagal_(pesan) { var e = new Error(pesan); e.tamu = true; throw e; }
-function sheet_() { return SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Voucer'); }
+var bukaan_ = null;
+/** Sheet tempat skrip menempel, atau Sheet "Voucer SunaRi" yang dibuat otomatis untuk skrip mandiri. */
+function ss_() {
+  if (bukaan_) return bukaan_;
+  bukaan_ = SpreadsheetApp.getActiveSpreadsheet();
+  if (bukaan_) return bukaan_;
+  var p = PropertiesService.getScriptProperties(), id = p.getProperty('SHEET_ID');
+  bukaan_ = id ? SpreadsheetApp.openById(id) : SpreadsheetApp.create('Voucer SunaRi');
+  if (!id) p.setProperty('SHEET_ID', bukaan_.getId());
+  return bukaan_;
+}
+function sheet_() { return ss_().getSheetByName('Voucer'); }
 function teks_(x, pola) { return x instanceof Date ? Utilities.formatDate(x, ZONA, pola) : String(x == null ? '' : x).trim(); }
 function bersih_(x) { return String(x || '').replace(/\s+/g, ' ').trim().replace(/^[=+\-@]+/, '').slice(0, 60); }
 function acak_(n) { // angka acak, digit pertama tidak nol
@@ -239,7 +262,7 @@ function pemilik_(kode, pin) {
   return semua.filter(function (x) { return x.pin === v.pin && x.nama.toLowerCase() === v.nama.toLowerCase(); });
 }
 function staf_(pin) {
-  var asli = teks_(SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Pengaturan').getRange(1, 2).getValue());
+  var asli = teks_(ss_().getSheetByName('Pengaturan').getRange(1, 2).getValue());
   periksa_('staf', asli.length >= 8 && asli === String(pin || '').trim(), 'PIN Admin salah.');
 }
 function dataStaf_() {

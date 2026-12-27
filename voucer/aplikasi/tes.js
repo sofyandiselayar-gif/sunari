@@ -10,7 +10,10 @@ function __sheet() { var d = []; return { d: d, setFrozenRows: function () {}, g
     setValues: function (v) { if (v.length !== h || v[0].length !== w) throw new Error('ukuran range'); v.forEach(function (b, i) { d[r - 1 + i] = d[r - 1 + i] || []; b.forEach(function (x, j) { d[r - 1 + i][c - 1 + j] = x; }); }); return R; },
     getValues: function () { var o = []; for (var i = 0; i < h; i++) { o.push([]); for (var j = 0; j < w; j++) o[i].push((d[r - 1 + i] || [])[c - 1 + j]); } return o; },
     getValue: function () { return d[r - 1][c - 1]; } }; return R; } }; }
-var SpreadsheetApp = { flush: function () {}, getActiveSpreadsheet: function () { return { getSheetByName: function (n) { return __t[n] || null; }, insertSheet: function (n) { return __t[n] = __sheet(); } }; } };
+var __ss = { getId: function () { return 'ID'; }, getUrl: function () { return 'https://docs.google.com/CONTOH'; }, getSheetByName: function (n) { return __t[n] || null; }, insertSheet: function (n) { __t[n] = __sheet(); __t[n].getName = function () { return n; }; return __t[n]; }, getSheets: function () { return Object.keys(__t).map(function (n) { return __t[n]; }); }, deleteSheet: function (s) { delete __t[s.getName()]; } };
+var __p = {}, PropertiesService = { getScriptProperties: function () { return { getProperty: function (k) { return __p[k] || null; }, setProperty: function (k, v) { __p[k] = v; } }; } };
+var __buat = 0, SpreadsheetApp = { flush: function () {}, getActiveSpreadsheet: function () { return null; }, openById: function () { return __ss; }, create: function () { __buat++; __ss.insertSheet('Sheet1'); return __ss; } };
+var HtmlService = { createHtmlOutput: function (h) { var o = { isi: h, setTitle: function () { return o; }, addMetaTag: function () { return o; } }; return o; } };
 var LockService = { getScriptLock: function () { return { waitLock: function () {}, releaseLock: function () {} }; } };
 var CacheService = { getScriptCache: function () { return { get: function (k) { return __c[k] || null; }, put: function (k, v) { __c[k] = v; }, remove: function (k) { delete __c[k]; } }; } };
 var ScriptApp = { getService: function () { return { getUrl: function () { return 'https://script.google.com/macros/s/CONTOH/exec'; } }; } };
@@ -19,8 +22,8 @@ var Utilities = { getUuid: function () { return 'xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxx
 `;
 const contoh = `var DATA_AWAL = [{nama:'Tamu Contoh',tipe:'Superior Bungalow',malam:1,berlaku:'Selamanya',jumlah:3},{nama:'Tamu Lama',tipe:'VIP Standard Bungalow',malam:2,berlaku:'2020-01-01',jumlah:1}];`;
 const kode = baca('Code.gs').replace(/var DATA_AWAL = .*;/, contoh);
-const g = new Function(TIRUAN + kode + ';return {siapkan,apiMasuk,apiStaf,apiStafUbah,apiStafTambah,t:__t,c:__c}')();
-g.siapkan(); g.siapkan();
+const g = new Function(TIRUAN + kode + ';return {siapkan,mulai,doGet,lupa:function(){bukaan_=null},buat:function(){return __buat},apiMasuk,apiStaf,apiStafUbah,apiStafTambah,t:__t,c:__c}')();
+g.siapkan(); g.lupa(); g.siapkan(); assert.equal(g.buat(), 1); assert.deepEqual(Object.keys(g.t), ['Pengaturan', 'Voucer']);
 const V = () => g.t.Voucer.d, S = 'SNR-SUPERIOR-000', pin = V()[1][5], staf = g.t.Pengaturan.d[0][1];
 assert.equal(V().length, 5); assert.match(pin, /^[1-9]\d{5}$/); assert.match(staf, /^[1-9]\d{7}$/);
 assert.equal(g.apiMasuk(S + 1, '0').ok, false); assert.equal(g.apiMasuk('SNR-X', pin).ok, false);
@@ -34,6 +37,9 @@ assert.equal(g.apiStafUbah(staf, S + 2, 'Berlaku').data.voucer[1].status, 'Berla
 r = g.apiStafTambah(staf, { nama: 'tamu contoh', tipe: 'Superior Bungalow', malam: '1', jumlah: '2' }); assert.equal(r.data.voucer[5].kode, S + 5); assert.equal(r.data.voucer[5].pin, pin);
 for (const x of [{ nama: '=', tipe: 'Superior Bungalow', malam: 1, jumlah: 1 }, { nama: 'A', tipe: 'toString', malam: 1, jumlah: 1 }, { nama: 'A', tipe: 'Superior Bungalow', malam: 1, jumlah: 51 }]) assert.equal(g.apiStafTambah(staf, x).ok, false);
 for (let i = 0; i < 5; i++) g.apiMasuk(S + 3, '1'); assert.match(g.apiMasuk(S + 3, pin).pesan, /Terlalu banyak/);
+// Versi satu berkas: HTML ikut tertanam di Code.gs
+const satu = new Function(TIRUAN + require('./satu-berkas.js').buat([{ nama: 'Uji', tipe: 'Superior Bungalow', malam: 1, berlaku: 'Selamanya', jumlah: 2 }]) + ';return {doGet,t:__t}')();
+assert(satu.doGet().isi.startsWith('<!DOCTYPE html>') && satu.doGet().isi.trim().endsWith('</html>')); assert.equal(satu.t.Voucer.d.length, 3);
 console.log('Logika: lolos');
 
 const demo = baca('Index.html').replace('<main>', '<main><p style="background:#E6C89B;padding:10px 14px;border-radius:8px;font-size:14px;margin:0 0 20px">Demo, data tidak tersimpan. Tamu: SNR-SUPERIOR-0001, PIN 123456. Admin: PIN 12345678.</p>')

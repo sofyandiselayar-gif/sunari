@@ -2,20 +2,16 @@
 
 Halaman web untuk tamu dan admin. Data tersimpan di Google Sheets milik SunaRi. Gratis, tamu tidak perlu akun.
 
-## Pasang (sekali saja, sekitar 10 menit, pakai komputer)
+## Pasang (sekali saja, bisa dari HP)
 
-1. Buka <https://sheets.new> dengan akun Google SunaRi. Beri nama **Voucer SunaRi**.
-2. Menu **Ekstensi > Apps Script**.
-3. Di berkas `Code.gs`, hapus isinya, lalu tempel seluruh isi `Code.gs.txt`.
-4. Klik **+** di samping "File" > **HTML**, beri nama `Index` (tanpa .html). Hapus isinya, lalu tempel seluruh isi `Index.html.txt`.
-5. Klik **Simpan**. Di atas, pilih fungsi **siapkan**, lalu **Jalankan**. Google meminta izin: pilih akun Anda > **Lanjutan** > **Buka (tidak aman)** > **Izinkan**. Peringatan ini muncul karena aplikasinya buatan sendiri.
-6. Kembali ke Sheet. Tab **Voucer** berisi daftar voucer dan PIN tamu, tab **Pengaturan** berisi **PIN Admin**.
-7. Di Apps Script: **Terapkan > Penerapan baru** > ikon roda gigi > **Aplikasi web**.
-   - Jalankan sebagai: **Saya**
-   - Yang memiliki akses: **Siapa saja** (bukan "Siapa saja yang memiliki akun Google")
-8. Klik **Terapkan**, lalu salin tautan yang berakhiran `/exec`. Itulah alamat aplikasinya.
+Siapkan kode sekali tempel: `node voucer/aplikasi/satu-berkas.js`. Hasilnya di `voucer/output-tamu/aplikasi/`:
+`salin-kode.html` (tombol salin + langkah) dan `Kode-satu-berkas.gs.txt`.
 
-Coba dulu lewat jendela penyamaran (incognito) sebelum dibagikan.
+1. Buka <https://script.google.com/home/projects/create> dengan akun Google SunaRi, tempel kodenya, simpan.
+2. Jalankan fungsi **mulai**, beri izin. Log menampilkan **PIN Admin** dan alamat Sheet "Voucer SunaRi" yang dibuat otomatis.
+3. **Terapkan > Penerapan baru > Aplikasi web**. Jalankan sebagai: **Saya**. Akses: **Siapa saja**. Salin tautan `/exec`.
+
+Coba dulu lewat tab samaran sebelum dibagikan.
 
 ## Pakai sehari-hari
 

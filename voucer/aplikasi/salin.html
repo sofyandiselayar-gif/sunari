@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pasang voucer di HP</title>
+<meta name="claude:search" content="Panduan memasang aplikasi voucer SunaRi di Google Apps Script lewat HP. Ada satu tombol untuk menyalin kode, lalu langkah berurutan yang bisa dicentang. Disebut juga halaman instalasi atau salin kode.">
+<style>
+:root{color-scheme:light}*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:#5A3E31;font:17px/1.55 Montserrat,Arial,sans-serif}
+header{background:#E6C89B;padding:28px 20px}header>div,main{max-width:640px;margin:auto}
+h1{font:400 34px/1.1 Georgia,serif;margin:0 0 8px}h2{font:400 24px/1.2 Georgia,serif;margin:32px 0 4px}p{margin:0 0 14px}
+main{padding:4px 20px 48px}
+button{width:100%;min-height:56px;border:0;border-radius:10px;background:#FDB15D;color:inherit;font:700 18px Arial,sans-serif;cursor:pointer}
+:focus-visible{outline:3px solid #7BA7B6;outline-offset:2px}
+label{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #E4D3B4;cursor:pointer}
+input{width:24px;height:24px;flex:none;margin:1px 0 0;accent-color:#A67C64}
+input:checked+span{opacity:.55}small{display:block;font-size:15px}a{color:inherit;font-weight:700}
+textarea{width:100%;height:140px;margin-top:12px}[hidden]{display:none}
+</style></head><body>
+<header><div><h1>Pasang voucer di HP</h1><p>Salin kodenya di sini, lalu ikuti langkahnya sambil dicentang. Pakai Chrome.</p>
+<button id="salin">Salin kode</button><p id="info" role="status" style="margin:10px 0 0"></p><textarea id="teks" readonly hidden aria-label="Kode"></textarea></div></header>
+<main id="isi"></main>
+<script>
+{
+const KODE = @@KODE@@;
+const $ = id => document.getElementById(id);
+const T = [
+ ['A. Tempel kode', [
+  ['Tekan tombol Salin kode di atas.'],
+  ['Buka <a href="https://script.google.com/home/projects/create" target="_blank" rel="noopener">script.google.com</a> di Chrome dengan akun Google SunaRi.', 'Kalau diminta, masuk dulu. Lalu tekan menu titik tiga Chrome dan centang Situs desktop.'],
+  ['Tekan lama di area kode, pilih Pilih semua, lalu Tempel.', 'Pilih semua tidak muncul? Ketuk tepat setelah tanda } terakhir, tekan Enter, lalu tekan lama dan Tempel. Sisa kode bawaan tidak mengganggu.'],
+  ['Tekan ikon disket (Simpan).']]],
+ ['B. Jalankan dan beri izin', [
+  ['Di bagian atas, pastikan fungsi yang terpilih adalah mulai, lalu tekan Jalankan.'],
+  ['Tekan Tinjau izin, pilih akun Anda, lalu Lanjutan, Buka (tidak aman), dan Izinkan.', 'Peringatan ini muncul karena aplikasinya buatan sendiri.'],
+  ['Di Log eksekusi muncul BERHASIL dan PIN Admin. Catat PIN itu.', 'PIN juga tersimpan di Google Sheet Voucer SunaRi, tab Pengaturan.']]],
+ ['C. Terbitkan', [
+  ['Tekan Terapkan, lalu Penerapan baru.'],
+  ['Tekan ikon roda gigi, pilih Aplikasi web.'],
+  ['Jalankan sebagai: Saya. Yang memiliki akses: Siapa saja.', 'Jangan pilih Siapa saja yang memiliki akun Google.'],
+  ['Tekan Terapkan, lalu salin tautan Aplikasi web yang berakhiran /exec.']]],
+ ['D. Coba', [
+  ['Buka tautan itu di tab samaran Chrome. Halaman Voucer Menginap harus tampil tanpa diminta masuk Google.'],
+  ['Pilih Masuk sebagai admin, masukkan PIN Admin, tandai satu voucer, lalu batalkan.']]]
+];
+let n = 0;
+$('isi').innerHTML = T.map(([j, l]) => `<h2>${j}</h2>` + l.map(([a, b]) => `<label><input type="checkbox" id="c${++n}"><span>${a}${b ? `<small>${b}</small>` : ''}</span></label>`).join('')).join('');
+let ada = {}; try { ada = JSON.parse(localStorage.getItem('langkah') || '{}'); } catch (e) {}
+document.querySelectorAll('input').forEach(c => { c.checked = !!ada[c.id]; c.onchange = () => { ada[c.id] = c.checked; try { localStorage.setItem('langkah', JSON.stringify(ada)); } catch (e) {} }; });
+$('salin').onclick = async () => {
+  try { await navigator.clipboard.writeText(KODE); $('info').textContent = 'Kode tersalin. Lanjut ke langkah berikutnya.'; }
+  catch (e) { $('teks').hidden = false; $('teks').value = KODE; $('teks').focus(); $('teks').select(); $('info').textContent = 'Tekan lama teks di bawah, Pilih semua, lalu Salin.'; }
+};
+}
+</script></body></html>
