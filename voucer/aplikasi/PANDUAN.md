@@ -34,3 +34,5 @@ Uji: `node voucer/aplikasi/tes.js` (juga memperbarui `demo.html`).
 
 `claude.html` dijalankan sebagai artifact Claude: hanya pemilik dan Editor yang bisa membuka datanya. Uji: `node voucer/aplikasi/tes-claude.js`.
 Tamu tanpa akun tetap memerlukan versi Google di atas. Pakai salah satu saja, datanya tidak tersambung.
+
+PDF di versi Claude dibuat oleh `pdf.js` (aset di `pdf/`, disiapkan `siapkan-aset-pdf.js`).

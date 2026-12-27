@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Voucer SunaRi</title>
-<meta name="claude:search" content="Aplikasi pencatat voucer menginap SunaRi Beach Resort Selayar untuk staf. Menampilkan voucer yang berlaku, terpakai, dan kedaluwarsa, menandai voucer saat check-in, dan membuat nomor voucer baru. Bergaya tiket dengan foto senja; disebut juga voucher tracker atau daftar voucer hotel.">
+<meta name="claude:search" content="Aplikasi pencatat voucer menginap SunaRi Beach Resort Selayar untuk staf. Menampilkan voucer yang berlaku, terpakai, dan kedaluwarsa, menandai voucer saat check-in, membuat nomor voucer baru, dan mengunduh tiket serta laporan PDF. Bergaya tiket dengan foto senja; disebut juga voucher tracker atau daftar voucer hotel.">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--ink:#5A3E31;--wood:#A67C64;--sand:#E6C89B;--gold:#FDB15D;--line:#E4D3B4;--dark:#2d1b12}
@@ -40,6 +40,7 @@ form{max-width:420px}form .utama{width:100%;margin-top:22px}
 .sisi b{font:400 22px/1.1 "Playfair Display",Georgia,serif}.sisi small{font-size:13px}
 .sisi button{width:100%;padding:0 6px}
 .mati .sisi{background:#EFEBE4}.mati h3,.mati .kode{text-decoration:line-through;opacity:.7}
+.unduh{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 20px}.unduh button{flex:1 1 150px}.unduh p{flex-basis:100%;margin:0}.aksi{display:flex;gap:16px;flex-wrap:wrap;margin-top:4px}
 .saring{display:flex;gap:10px;margin:0 0 16px}.saring select{width:160px}
 details{border:1px solid var(--line);border-radius:10px;padding:0 18px;margin:18px 0}
 summary{padding:14px 0;font-weight:600;cursor:pointer}details form{padding-bottom:18px}
@@ -67,6 +68,7 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding-top:14px;font-si
         <button class="utama">Buat voucer</button></form></details>
       <div class="saring"><input id="cari" type="search" placeholder="Cari nama atau kode" aria-label="Cari nama atau kode">
       <select id="saring" aria-label="Status"><option value="">Semua</option><option>Berlaku</option><option>Terpakai</option><option>Kedaluwarsa</option></select></div>
+    <div class="unduh" id="unduh" hidden><button id="pLembar">PDF voucer untuk cetak</button><button id="pLaporan">PDF laporan</button><p class="kecil">Mengikuti pencarian dan status yang dipilih di atas. PDF cetak hanya memuat voucer yang masih berlaku, 3 per lembar A4.</p></div>
     <div id="daftar"></div>
   </section>
 </main>
@@ -75,7 +77,7 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding-top:14px;font-si
 {
 const $ = id => document.getElementById(id);
 const KODE = { 'Standard Bungalow': 'STANDARD', 'VIP Standard Bungalow': 'VIP-STANDARD', 'Superior Bungalow': 'SUPERIOR', 'VIP Superior Bungalow': 'VIP-SUPERIOR', 'Family Superior Bungalow': 'FAMILY-SUPERIOR' };
-let db = null, semua = [], sibuk = false;
+let db = null, unduhan = null, semua = [], sibuk = false;
 const el = (tag, teks, cls) => { const e = document.createElement(tag); if (teks != null) e.textContent = teks; if (cls) e.className = cls; return e; };
 const pesan = t => { $('pesan').textContent = t || ''; $('pesan').hidden = !t; if (t) $('pesan').scrollIntoView({ block: 'center' }); };
 const BLN = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
@@ -100,17 +102,39 @@ async function simpan(f, sukses) {
   sibuk = false; document.querySelectorAll('button').forEach(b => b.disabled = false);
   return ok;
 }
+const terpilih = () => { const q = $('cari').value.trim().toLowerCase(), f = $('saring').value; return semua.filter(v => (!f || status(v) === f) && (v.nama + ' ' + v.kode).toLowerCase().includes(q)); };
+const pendek = s => /^\d{4}-/.test(s || '') ? `${s.slice(8, 10)}/${s.slice(5, 7)}/${s.slice(0, 4)}` : '';
+const untukPDF = v => ({ ...v, st: status(v), kunci: KODE[v.tipe] || 'VIP-STANDARD', berlakuTeks: tgl(v.berlaku), berlakuPendek: pendek(v.berlaku), dipakaiTeks: status(v) === 'Terpakai' && v.dipakai ? 'Dipakai ' + tgl(v.dipakai) : '', dipakaiPendek: status(v) === 'Terpakai' ? pendek(v.dipakai) : '' });
+const skrip = src => new Promise((ok, gagal) => { const e = el('script'); e.src = src; e.onload = ok; e.onerror = () => { e.remove(); gagal(new Error(src)); }; document.head.append(e); });
+async function pdf(nama, buat) {
+  if (sibuk) return;
+  sibuk = true; document.querySelectorAll('button').forEach(b => b.disabled = true); pesan('Menyiapkan PDF...');
+  try {
+    if (!window.jspdf) await skrip('https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js');
+    if (!window.BuatPDF) await skrip('pdf.js');
+    const data = await buat(window.BuatPDF);
+    await unduhan.save({ filename: nama, data }); pesan('PDF siap: ' + nama);
+  } catch (e) {
+    pesan(e.code === 'declined' ? 'Unduhan dibatalkan.' : e.code === 'host_unavailable' ? 'Aplikasi Claude di HP ini tidak bisa menyimpan berkas. Buka halaman ini lewat Chrome.' : 'PDF belum bisa dibuat. Periksa internet Anda, lalu coba lagi.');
+  }
+  sibuk = false; document.querySelectorAll('button').forEach(b => b.disabled = false);
+}
+const berkas = s => s.replace(/[^\w-]+/g, '-').replace(/^-+|-+$/g, '');
+$('pLembar').onclick = () => { const p = terpilih().filter(v => status(v) === 'Berlaku').map(untukPDF); if (!p.length) return pesan('Tidak ada voucer berlaku di daftar ini.'); pdf(`Voucer-SunaRi-${berkas($('cari').value) || 'semua'}.pdf`, b => b.lembar(p)); };
+$('pLaporan').onclick = () => { const p = terpilih().map(untukPDF); if (!p.length) return pesan('Tidak ada voucer di daftar ini.'); pdf(`Laporan-Voucer-SunaRi-${wita().slice(0, 10)}.pdf`, b => b.laporan(p, { waktu: tgl(wita()), saring: [$('saring').value && 'Status: ' + $('saring').value, $('cari').value.trim() && 'Pencarian: ' + $('cari').value.trim()].filter(Boolean).join(', ') })); };
 function gambar() {
-  const n = s => semua.filter(v => status(v) === s).length, q = $('cari').value.trim().toLowerCase(), f = $('saring').value;
+  const n = s => semua.filter(v => status(v) === s).length;
   $('hitung').replaceChildren(...['Berlaku', 'Terpakai', 'Kedaluwarsa'].filter(s => s !== 'Kedaluwarsa' || n(s)).map(s => { const d = el('div'); d.append(el('b', n(s)), s); return d; }));
-  const pilih = semua.filter(v => (!f || status(v) === f) && (v.nama + ' ' + v.kode).toLowerCase().includes(q));
+  const pilih = terpilih();
   $('daftar').replaceChildren(...pilih.map(kartu));
   if (!pilih.length) $('daftar').append(el('p', semua.length ? 'Tidak ada voucer yang cocok.' : 'Belum ada voucer. Buka "Tambah voucer" untuk membuat yang pertama.'));
 }
 function kartu(v) {
   const s = status(v), a = el('article', null, 'tiket' + (s === 'Berlaku' ? '' : ' mati')), isi = el('div', null, 'isi'), sisi = el('div', null, 'sisi'), st = el('div');
   const k = el('button', 'Status untuk tamu', 'teks'); k.onclick = () => kirim(v);
-  isi.append(el('h3', v.tipe), el('div', v.kode, 'kode'), el('p', `${v.nama} · ${v.malam} malam · ${masa(v)}`), k);
+  isi.append(el('h3', v.tipe), el('div', v.kode, 'kode'), el('p', `${v.nama} · ${v.malam} malam · ${masa(v)}`));
+  const aksi = el('div', null, 'aksi'); aksi.append(k); isi.append(aksi);
+  if (unduhan) { const u = el('button', 'Unduh PDF', 'teks'); u.onclick = () => pdf(`Voucer-${berkas(v.nama)}-${v.kode}.pdf`, b => b.satu(untukPDF(v))); aksi.prepend(u); }
   st.append(el('b', s)); if (s === 'Terpakai' && v.dipakai) st.append(el('br'), el('small', tgl(v.dipakai)));
   sisi.append(st);
   if (s !== 'Kedaluwarsa') { const balik = s === 'Terpakai', b = el('button', balik ? 'Batalkan' : 'Tandai terpakai', balik ? '' : 'utama'); b.onclick = () => ubah(v, balik ? 'Berlaku' : 'Terpakai'); sisi.append(b); }
@@ -152,6 +176,7 @@ $('cari').oninput = $('saring').onchange = gambar;
   const lambat = setTimeout(() => pesan('Data belum bisa dimuat. Pastikan Anda sudah masuk ke Claude dan internet tersambung.'), 10000);
   db = window.claude ? await claude.use('db') : null;
   if (!db) { clearTimeout(lambat); return pesan('Data voucer hanya bisa dibuka oleh staf SunaRi yang sudah masuk ke Claude.'); }
+  claude.use('downloads').then(d => { unduhan = d; $('unduh').hidden = !d; if (d && semua.length) gambar(); });
   let pertama = true;
   db.collection('voucer').onSnapshot(s => {
     semua = s.docs.map(d => ({ ...d.data(), kode: d.id }));
