@@ -17,7 +17,7 @@ Aset brand untuk resort tepi pantai di Kepulauan Selayar dengan pemandangan mata
 | `social/STORY_BOOKING.md` | Story "Cara Reservasi": 6 story alur pemesanan 3 langkah + tautan WhatsApp siap pakai untuk stiker (`social/story-booking/`) |
 | `social/KAYAK_TIPS.md` | Carousel 20 slide "Tips Kano/Kayak Saat Senja" (`social/kayak-tips/`) |
 | `social/SUNSET_GUIDE.md` | Seri "Panduan Senja": carousel 10 slide + 6 story, waktu terbaik, jam tiba, spot & tips foto sunset (`social/sunset-guide/`) |
-| `social/senja-2026/` | Kolase akhir tahun "Senja 2026" gaya tumpukan foto cetak: carousel 10 slide (83 foto) + 6 story (`build_senja_2026.py`, `render_senja_2026.js`) |
+| `social/senja-2026/` | Kolase akhir tahun "Senja 2026" gaya tumpukan foto cetak: carousel 10 slide + 10 story, masing-masing memuat 83 foto (`build_senja_2026.py`, `render_senja_2026.js`) |
 | `social/STORY_QNA.md` | Story Q&A "Tanya SunaRi": 16 pertanyaan tamu sebelum menginap + sampul, penutup & template stiker (`social/story-qna/`) |
 | `ebook/` | E-book A4 "Panduan Lengkap SunaRi" (22 halaman): kamar, fasilitas, resto & menu, aktivitas, tur pulau, rute, antar-jemput, reservasi & FAQ. PDF `SunaRi_Ebook_Panduan_Lengkap.pdf` + PNG per halaman. Versi English: `SunaRi_Ebook_Guest_Guide_EN.pdf` (`build_ebook_en.py`, `node ebook/render.js en`) |
 | `services/` | Dokumen tarif Transfer & Shuttle + paket tur (Gusung, Bahuluang, Polassi & Tambolongan, Open Trip) — PDF A4 & PNG gaya SunaRi, versi English dan Bahasa Indonesia |

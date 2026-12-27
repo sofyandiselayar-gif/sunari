@@ -1,6 +1,6 @@
 """Kolase "tumpukan foto cetak" senja Pantai Sunari tahun 2026.
 
-6 story (1080x1920) + carousel 10 slide (1080x1350). Carousel memuat SEMUA foto senja yang
+Carousel 10 slide (1080x1350) + versi story 10 gambar (1080x1920). Tiap seri memuat SEMUA foto senja yang
 aman dipublikasikan, masing-masing satu kali.
 Pakai: python3 social/build_senja_2026.py && node social/render_senja_2026.js
 """
@@ -16,7 +16,7 @@ TMP.mkdir(parents=True, exist_ok=True)
 # Titik fokus vertikal (0 atas, 1 bawah). Tidak dipakai: 02b (kembar), 58/80/82/83/84 (wajah),
 # 69 (botol minuman), 79 (barang pribadi). Foto ber-cap tanggal dipotong di bagian capnya.
 LEBAR = {"59": .5, "70": .6, "73": .65, "81": .45, "71": .5, "33": .7, "a01": .7, "35": .5, "57": .5, "30": .75,
-         "28": .5, "19": .6, "15": .42, "16": .58, "17": .55, "18": .55, "20": .72, "37": .62, "56": .72,
+         "28": .5, "19": .6, "15": .48, "16": .58, "17": .55, "18": .55, "20": .72, "37": .62, "56": .72,
          "54": .62, "44": .6, "66": .92, "39": .55, "40": .62, "11": .6}
 KOTAK = {"76": .5, "77": .5, "72": .5, "09": .5, "10": .5, "74": .55, "75": .6, "78": .5, "32": .5, "05": .65,
          "12": .5, "61": .5}
@@ -57,7 +57,6 @@ def potong(job):
 
 
 # Susunan baris: huruf = satu foto, tuple = dua foto ditumpuk.
-STORY = [["P", ("L", "L"), "P"], ["L", "P"], ["P", ("S", "L"), "P"], ["P", "S", "P"]]
 # Carousel: K = kartu teks. Total slot foto harus sama dengan jumlah foto di SRC.
 C_KARTU = [["L", "P"], ["P", ("K", "L"), "P"], ["P", "L"]]
 C_9 = [["P", ("L", "L"), "P"], ["L", "P"], ["P", "P", "P"]]
@@ -65,6 +64,14 @@ C_8 = [["P", "P", "P"], ["L", "P"], ["P", "P", "P"]]
 CAROUSEL = [C_KARTU, C_9, C_8, C_9, C_9, C_8, C_9, C_8, C_9, C_KARTU]
 # Foto kotak bersubjek lebar dipakai mendatar di carousel; yang di ekor daftar jadi tegak.
 LEBAR_C = ["09", "32", "78"] + [k for k in LEBAR if k not in ("28", "39", "40")]
+
+
+# Story: lebih tinggi, jadi lebih banyak foto mendatar. Kartu di tengah, di luar zona UI Instagram.
+S_KARTU = [["L", "P"], ["P", ("K", "L"), "P"], ["P", "P"]]
+S_9 = [["L", "P"], ["P", "P", "P"], ["L", "L"], ["P", "L"]]
+S_8 = [["P", ("L", "L"), "P"], ["L", "P"], ["P", "P"]]
+STORY = [S_KARTU, S_9, S_8, S_9, S_9, S_8, S_9, S_8, S_9, S_KARTU]
+LEBAR_S = LEBAR_C + ["28", "39", "40", "10", "74", "75", "61", "12", "68"]
 
 
 def isi_slot(susunan):
@@ -89,16 +96,15 @@ def bagi(daftar, lebar, kotak):
 
 
 KARTU = {
-    "buka": '<div class="kartu"><i>Senja</i><b>2026</b><span></span><em>Terima kasih, 2026</em><small>Pantai Sunari, Selayar</small></div>',
-    "tutup": '<div class="kartu"><i>Sampai jumpa di senja</i><b>2027</b><span></span><em>Selamat Tahun Baru</em><small>SunaRi Beach Resort</small></div>',
-    "c-buka": '<div class="kartu"><i>Kumpulan senja</i><b>2026</b><span></span><em>Geser, cari favoritmu</em><small>Pantai Sunari, Selayar</small></div>',
-    "c-tutup": '<div class="kartu"><i>Sampai jumpa di</i><b>2027</b><span></span><em>Simpan &amp; tag temanmu</em><small>WhatsApp 0821-8903-3044</small></div>',
+    "carousel-buka": '<div class="kartu"><i>Kumpulan senja</i><b>2026</b><span></span><em>Geser, cari favoritmu</em><small>Pantai Sunari, Selayar</small></div>',
+    "carousel-tutup": '<div class="kartu"><i>Sampai jumpa di</i><b>2027</b><span></span><em>Simpan &amp; tag temanmu</em><small>WhatsApp 0821-8903-3044</small></div>',
 }
+KARTU["story-buka"] = KARTU["carousel-buka"].replace("Geser, cari", "Ketuk, cari")
+KARTU["story-tutup"] = KARTU["carousel-tutup"].replace("Simpan &amp; tag temanmu", "Balas dengan favoritmu")
 
 
 def papan(id_, H, susunan, foto, rnd, kartu=None):
-    rapat = id_.startswith("carousel")  # carousel: hampir tanpa potongan tepi & sedikit tumpukan
-    W = 1130 if rapat else 1200
+    W = 1130  # hampir tanpa potongan tepi, tumpukan tipis
     blok = []
     baris = [list(b) for b in susunan]
     no = int(id_[-2:]) - 1  # variasi letak foto besar: kiri/kanan, atas/bawah
@@ -109,21 +115,23 @@ def papan(id_, H, susunan, foto, rnd, kartu=None):
     for b in baris:
         rs = [1 / sum(1 / RASIO[t] for t in c) if isinstance(c, tuple) else RASIO[c] for c in b]
         blok.append((b, rs, W / sum(rs)))
-    skala = (H + (40 if rapat else 110)) / sum(h for *_, h in blok)
-    y, html = -20 if rapat else -55, []
+    skala = (H + 40) / sum(h for *_, h in blok)
+    y, html = -20, []
     foto = {t: v[:] for t, v in foto.items()}
     for b, rs, h in blok:
         x = (1080 - W) / 2
         for c, r in zip(b, rs):
             w, yy = r * h, y
-            geser = rnd.uniform(-10, 10) if rapat else rnd.uniform(-26, 26)
+            geser = rnd.uniform(-10, 10)
             for t in (c if isinstance(c, tuple) else (c,)):
                 fh = w / RASIO[t]
                 besar = t == "L" and w > 600
-                pakai_kartu = t == "K" or (kartu and not rapat and t == "S" and isinstance(c, tuple))
-                s = 1.02 if besar and rapat else 1.04 if besar else rnd.uniform(1.02, 1.05) if rapat else rnd.uniform(1.05, 1.11)
-                fw, fhh = w * s, fh * s * (skala if rapat and t != "K" else 1)
-                rot = rnd.choice([-1, 1]) * rnd.uniform(1.5, 2.5 if besar and rapat else 4 if rapat else 3.5 if besar else 7)
+                pakai_kartu = t == "K"
+                s = 1.02 if besar else rnd.uniform(1.02, 1.05)
+                fw, fhh = w * s, fh * s * (skala if t != "K" else 1)
+                if pakai_kartu and H > 1500:
+                    fw, fhh = fw * 1.18, fhh * 1.18
+                rot = rnd.choice([-1, 1]) * rnd.uniform(1.5, 2.5 if besar else 4)
                 cx = x + w / 2 + rnd.uniform(-10, 10)
                 cy = yy + fh * skala / 2 + geser
                 lapis = 90 if besar else 95 if pakai_kartu else rnd.randint(1, 60)
@@ -150,7 +158,7 @@ CSS = """
 .f:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--g) 0,rgba(255,240,220,.13),transparent 55%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.13)}
 .kilau{position:absolute;inset:0;z-index:99;background:radial-gradient(ellipse at 45% 40%,rgba(255,235,210,.07),transparent 55%,rgba(0,0,0,.2))}
 .kartu{width:100%;height:100%;background:#FBF4EC;color:#5A3E31;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:PF;text-align:center}
-.kartu i{font-size:32px;line-height:1.1}.kartu b{font-size:104px;font-weight:400;line-height:1.05}
+#story-01 .kartu,#story-10 .kartu{zoom:1.18}.kartu i{font-size:32px;line-height:1.1}.kartu b{font-size:104px;font-weight:400;line-height:1.05}
 .kartu span{width:56px;height:2px;background:#FF8A5C;margin:16px 0}
 .kartu em{font:600 22px MS}.kartu small{font:600 17px MS;margin-top:10px;color:#A67C64}
 """
@@ -160,13 +168,13 @@ def main():
     rnd = random.Random(12)
     fokus = {**LEBAR, **KOTAK, **TEGAK}
     out, jobs = [], set()
-    for nama, H, daftar, f in (("story", 1920, [STORY] * 6, bagi([STORY] * 6, list(LEBAR), list(KOTAK))),
-                               ("carousel", 1350, CAROUSEL, bagi(CAROUSEL, LEBAR_C, []))):
-        n, awal = len(daftar), "c-" if nama == "carousel" else ""
+    for nama, H, daftar, f in (("carousel", 1350, CAROUSEL, bagi(CAROUSEL, LEBAR_C, [])),
+                               ("story", 1920, STORY, bagi(STORY, LEBAR_S, []))):
+        n = len(daftar)
         for i, (sus, ft) in enumerate(zip(daftar, f)):
             jobs |= {(k, t, fokus.get(k, .55)) for t, v in ft.items() for k in v}
             out.append(papan(f"{nama}-{i+1:02d}", H, sus, ft, rnd,
-                             kartu=awal + "buka" if i == 0 else awal + "tutup" if i == n - 1 else None))
+                             kartu=nama + "-buka" if i == 0 else nama + "-tutup" if i == n - 1 else None))
         pakai = [k for ft in f for v in ft.values() for k in v]
         assert len(pakai) == len(set(pakai)), "foto berulang"
         print(nama, n, "gambar,", len(pakai), "foto dari", len(SRC), "| tidak masuk:", sorted(set(SRC) - set(pakai)))
