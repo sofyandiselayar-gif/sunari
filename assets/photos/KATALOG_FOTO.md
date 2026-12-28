@@ -134,6 +134,12 @@ Pasangan mirip (60/61, 66/67): pakai salah satu dalam satu seri, atau beda crop.
 | `taman/21-halaman-kelapa-gazebo-laut.jpg` | Halaman rumput, kelapa, gazebo bambu, laut biru, pagar bougenvil di depan | OTA/Google (area taman), feed |
 | `taman/22-meja-bundar-bougenvil-kamboja.jpg` | Meja kayu bundar di bawah pohon kamboja, bougenvil merah muda di depan | Feed tempat santai, katalog |
 | `taman/23-teras-kayu-view-taman-laut.jpg` | Dari lantai teras kayu, daun palem membingkai taman, jalan batu & laut | Story "pagi dari teras", room tour |
+| `taman/24-halaman-kelapa-langit-lebar.jpg` | Sudut lebar: halaman rumput, deretan kelapa, gazebo bambu, laut, langit biru berawan | Sampul feed/story (langit luas untuk teks), OTA/Google |
+| `taman/25-meja-taman-kamboja-langit.jpg` | Meja & dua kursi kayu di bawah kamboja, meja putih di rumput, langit berawan | Feed tempat santai, latar quote |
+| `taman/26-tangga-teras-jalan-batu.jpg` | Dari teras kayu bungalow ke jalan batu & taman, dibingkai palem (ada sandal hitam di tangga) | Slow living, story "pagi dari teras"; untuk OTA pilih `taman/23` |
+| `taman/27-meja-taman-dari-teras.jpg` | Meja kayu dengan bunga kamboja jatuh, halaman rumput, bangunan resto di belakang (ada gerobak dorong di dekat dinding) | Slow living; potong bagian atas/tengah bila gerobak mengganggu |
+| `taman/28-family-superior-jembatan-kucing.jpg` | Family Superior Bungalow, jembatan kayu lengkung, meja putih, kucing oranye di bawah meja | Story ringan/kucing SunaRi, Family Superior |
+| `taman/29-a-frame-daun-kamboja.jpg` | Bungalow A-frame & tangga batu, daun kamboja tembus cahaya di depan | Sampul feed, konten kamar (eksterior) |
 
 ## Resto: Bajoy Beach Resto
 | File | Isi | Status | Cocok untuk |
