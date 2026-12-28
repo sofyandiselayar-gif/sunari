@@ -18,7 +18,8 @@ r, g, b, a = (im[..., i] for i in range(4))
 gelap = (r < 128) & (a > 0)
 x = np.arange(im.shape[1])[None, :]
 teks = gelap & (x > 900)
-coral = (r > 210) & (a > 0) & (x < 900)
+coral = (r > 235) & (r - b > 110) & (a > 0) & (x < 900)
+huruf = np.asarray(Image.fromarray(np.where(coral & (a > 200), 255, 0).astype("uint8")).filter(ImageFilter.MinFilter(3)).filter(ImageFilter.MaxFilter(3))) > 0
 
 
 def topeng(m):
@@ -28,7 +29,7 @@ def topeng(m):
 kata = topeng(coral)
 daun = topeng((a > 0) & ~coral & ~teks)
 # Lanjutkan daun sedikit ke bawah huruf supaya tidak ada celah tipis di sambungannya
-daun.paste(255, (0, 0), Image.fromarray(np.where((np.asarray(daun.filter(ImageFilter.MaxFilter(13))) > 128) & coral, 255, 0).astype("uint8")))
+daun.paste(255, (0, 0), Image.fromarray(np.where((np.asarray(daun.filter(ImageFilter.MaxFilter(13))) > 128) & huruf, 255, 0).astype("uint8")))
 # Tangkai daun yang tadinya tertutup huruf B
 ImageDraw.Draw(daun).polygon([(936, 619), (1060, 634), (1060, 655), (936, 637)], fill=255)
 
