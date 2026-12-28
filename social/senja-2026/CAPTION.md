@@ -9,7 +9,7 @@
 **Versi bersambung, hanya foto (`bersambung/`)**
 - `carousel-01` … `carousel-10` (4:5): satu panorama, unggah sebagai satu carousel.
 - `teks-carousel-01` … `teks-carousel-11` (4:5): panorama yang sama dengan tulisan hook di slide 1 dan penutup di slide 11, 83 foto.
-- `story-01` … `story-10` (9:16): panorama versi story, hanya foto, tanpa tulisan.
+- `story-01` … `story-10` (9:16): panorama versi story, hanya foto, dengan kartu logo SunaRi di story 1 dan 10.
 - `grid-1` … `grid-9` (3:4): 9 postingan yang membentuk satu gambar di grid profil. Unggah satu per satu mulai `grid-1` (kanan bawah) sampai `grid-9` (kiri atas).
 
 **Caption**

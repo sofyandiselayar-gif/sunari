@@ -30,13 +30,16 @@ RASIO["K"] = 1.12
 BUKA = [["K", "P"], ["P", "P", "P"]]
 TUTUP = [["P", "P", "P"], ["P", "K"]]
 KARTU = {
-    "buka": '<div class="k"><i>Senja tahun<br>2026.</i><b>83 senja dari satu pantai.<br>Mana favoritmu?</b><span></span><em>Geser pelan-pelan &rarr;</em></div>',
-    "tutup": '<div class="k"><i>Mari sambut<br>tahun 2027.</i><b>Senja pertamanya, semoga<br>kita nikmati bersama.</b><span></span><em>WhatsApp 0821-8903-3044</em></div>',
+    "buka": '<div class="k"><img src="../assets/logo-sunari-color.png"><i>Senja tahun<br>2026.</i><b>83 senja dari satu pantai.<br>Mana favoritmu?</b><span></span><em>Geser pelan-pelan &rarr;</em></div>',
+    "tutup": '<div class="k"><img src="../assets/logo-sunari-color.png"><i>Mari sambut<br>tahun 2027.</i><b>Senja pertamanya, semoga<br>kita nikmati bersama.</b><span></span><em>WhatsApp 0821-8903-3044</em></div>',
 }
 CSS_K = """
 .k{width:100%;height:100%;background:#FBF4EC;color:#5A3E31;display:flex;flex-direction:column;justify-content:center;padding:0 70px;font-family:PF}
-.k i{font-size:104px;line-height:1.08}.k b{font-size:50px;font-weight:400;line-height:1.25;margin-top:26px}
-.k span{width:90px;height:4px;background:#FF8A5C;margin:34px 0 26px}.k em{font:600 32px MS;color:#A67C64}
+.f .k img{width:230px;height:auto;filter:none;margin:0 0 20px -6px}
+.logo{position:absolute;z-index:96;background:#FBF4EC;border-radius:2px;padding:34px 40px;box-shadow:0 0 0 1px rgba(0,0,0,.3),0 12px 26px rgba(0,0,0,.6)}
+.logo img{display:block;width:400px}
+.k i{font-size:104px;line-height:1.08}.k b{font-size:50px;font-weight:400;line-height:1.25;margin-top:20px}
+.k span{width:90px;height:4px;background:#FF8A5C;margin:26px 0 22px}.k em{font:600 32px MS;color:#A67C64}
 """
 
 
@@ -49,7 +52,7 @@ def tinggi(blok):
     return sum(1 / sum(r_blok(c) for c in b) for b in blok)
 
 
-def kanvas(id_, W, H, strip, rnd, lebar=LEBAR_C):
+def kanvas(id_, W, H, strip, rnd, lebar=LEBAR_C, logo=()):
     """strip: daftar baris besar, tiap baris besar berisi blok berdampingan dengan tinggi sama."""
     semua = [b for s in strip for b in s]
     foto = iter(bagi(semua, lebar, []))
@@ -98,6 +101,9 @@ def kanvas(id_, W, H, strip, rnd, lebar=LEBAR_C):
     assert sorted(j[0] for j in jobs) == sorted(SRC), "tiap foto harus muncul tepat satu kali"
     with ThreadPoolExecutor(4) as ex:
         list(ex.map(potong, jobs))
+    for x, y, rot in logo:  # titik tengah kartu logo
+        html.append(f'<div class="logo" style="left:{x - 240}px;top:{y - 135}px;transform:rotate({rot}deg)">'
+                    '<img src="../assets/logo-sunari-color.png"></div>')
     return f'<section class="s" id="{id_}" style="width:{W}px;height:{H}px">{"".join(html)}</section>'
 
 
@@ -105,6 +111,7 @@ rnd = random.Random(26)
 out = [kanvas("carousel", 10800, 1350, [[A, B, C, F, A, B, A, E, C, B, A]], rnd),
        kanvas("grid", 3240, 4320, [[G], [D, A, B, C], [G]], rnd),
        kanvas("teks", 11880, 1350, [[BUKA, A, C, A, C, B, C, A, C, A, TUTUP]], rnd),
-       kanvas("story", 10800, 1920, [[S_9, H1, S_9, S_8, Q, S_9, S_8, S_9, H1, S_9]], rnd, LEBAR_S)]
+       kanvas("story", 10800, 1920, [[S_9, H1, S_9, S_8, Q, S_9, S_8, S_9, H1, S_9]], rnd, LEBAR_S,
+              logo=[(540, 930, -3), (9720 + 560, 1010, 3)])]
 (ROOT / "social/senja_2026_bersambung.html").write_text(
     f'<!doctype html><meta charset="utf-8"><style>{CSS}{CSS_K} .s{{margin:0}}</style>' + "\n".join(out))
