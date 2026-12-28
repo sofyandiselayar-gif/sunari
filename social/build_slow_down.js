@@ -20,9 +20,9 @@ const panah = (x, y, d, s) => `<g transform="translate(${x} ${y}) rotate(${d}) s
 const svg = [
  `<g transform="translate(220 186) scale(.56)">` + H(430, 262, 'S') + H(505, 262, 'L') + O(592, 262, 0) + H(700, 262, 'W') + H(414, 402, 'D') + O(512, 402, 1) + H(622, 402, 'W') + H(728, 402, 'N') + H(572, 540, 'DULU') + '</g>' +
  // tiap kalimat menempel pada objek di foto yang menjadi maknanya
- kata(540, 160, 'awan pun berlalu', 36) + kata(216, 216, 'lentur, tak patah', 36) + kata(866, 330, 'tinggi karena berakar', 36) + kata(226, 500, 'ada tempat pulang', 36),
- kata(560, 205, 'jalani', 46, KR, 5, 2.2) + panah(503, 500, -76, .85) + kata(222, 262, 'mekar pada waktunya', 36, EM, 2, 2.4) + kata(866, 190, 'indah dengan caranya', 36, EM, 2, 2.4) + kata(548, 566, 'satu langkah pun cukup', 36, KR, 2, 2.4),
- kata(500, 226, 'berani melepas', 38, KR, 1, 3) + `<path d="M588,196C606,186 622,170 634,146M618,154L635,143L639,163" stroke="${KR}" stroke-width="3"/>` + kata(540, 506, 'tenggelam, bukan hilang', 38, KR, 2, 2.6) + kata(872, 372, 'SunaRi, Selayar', 34, KR, 1, 2.6),
+ kata(540, 160, 'pikiran ikut ringan', 36) + kata(216, 216, 'dininabobokan angin', 36) + kata(866, 330, 'jauh dari yang bising', 36) + kata(226, 500, 'rumahmu di sini', 36),
+ kata(545, 205, 'tanpa jadwal', 40, KR, 5, 2.2) + panah(503, 500, -76, .85) + kata(222, 262, 'pagi tanpa alarm', 36, EM, 2, 2.4) + kata(880, 190, 'bahagia yang kecil', 36, EM, 2, 2.4) + kata(548, 566, 'tak ada yang dikejar', 36, KR, 2, 2.4),
+ kata(500, 226, 'lelahmu gugur di sini', 38, KR, 1, 3) + `<path d="M588,196C606,186 622,170 634,146M618,154L635,143L639,163" stroke="${KR}" stroke-width="3"/>` + kata(540, 506, 'senja untuk dibawa pulang', 38, KR, 2, 2.6) + kata(872, 372, 'SunaRi, Selayar', 34, KR, 1, 2.6),
 ];
 const P = [['graded/taman__24-halaman-kelapa-langit-lebar.jpg', .2, 'brightness(.56) saturate(.8) sepia(.12)'], ['graded/taman__16-jalan-batu-asoka-bougenvil.jpg', .45, 'brightness(.74) saturate(.95)'], ['senja/19-pantai-di-bawah-daun.jpg', .235, 'brightness(.8)']];
 (async () => {
