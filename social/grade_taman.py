@@ -7,6 +7,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "konten-
 from warna import buka_srgb, simpan
 R = pathlib.Path(__file__).resolve().parent.parent / "assets/photos"
 LUM = np.array([.299, .587, .114])
+LEMBUT = {"13", "14", "18", "22", "24", "25", "29"}                # langit penuh awan: 0.6 agar awan tetap putih
 def rgb2hsv(a):
     mx, mn = a.max(-1), a.min(-1); d = mx - mn; e = d + 1e-9; r, g, b = np.moveaxis(a, -1, 0)
     h = np.where(mx == r, ((g - b) / e) % 6, np.where(mx == g, (b - r) / e + 2, (r - g) / e + 4)) * 60
@@ -35,7 +36,8 @@ def grade(img, s=1.0):
     a = .018 + np.clip(a, 0, 1) * .972                          # matte tipis
     return Image.fromarray((np.clip(a0 * (1 - s) + a * s, 0, 1) * 255 + .5).astype(np.uint8))
 if __name__ == "__main__":
-    p = argparse.ArgumentParser(); p.add_argument("nama", nargs="*", default=["32-tangga-batu-ke-pantai.jpg"]); p.add_argument("--kuat", type=float, default=1.0)
+    p = argparse.ArgumentParser(); p.add_argument("nama", nargs="*", default=["32-tangga-batu-ke-pantai.jpg"]); p.add_argument("--kuat", type=float, help="default 1.0, atau 0.6 untuk foto di LEMBUT")
     o = p.parse_args()
     for n in o.nama:
-        simpan(grade(buka_srgb(R / "taman" / n), o.kuat), R / "graded" / f"taman__{n}"); print(n)
+        k = o.kuat if o.kuat is not None else (.6 if n[:2] in LEMBUT else 1.0)
+        simpan(grade(buka_srgb(R / "taman" / n), k), R / "graded" / f"taman__{n}"); print(n)

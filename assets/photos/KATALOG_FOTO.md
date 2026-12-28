@@ -158,6 +158,8 @@ Pasangan mirip (60/61, 66/67): pakai salah satu dalam satu seri, atau beda crop.
 | `taman/32-tangga-batu-ke-pantai.jpg` | Tangga batu turun ke halaman kelapa, meja piknik, pasir & laut | Sampul feed "taman ke pantai", OTA/Google |
 | `taman/33-kelapa-kamboja-jalan-setapak.jpg` | Deretan kelapa, pohon kamboja, jalan setapak & rumput (kabel lampu gantung dengan tali biru melintang di bagian atas) | Pengisi carousel; potong bagian atas (sisakan ±70% bawah) agar kabel & bohlam hilang |
 
+**Versi siap unggah:** `taman/13`–`33` sudah di-grading "Pagi Hangat SunaRi" di `graded/taman__<nama file>` (sRGB, ukuran sama, asli tidak diubah). Foto taman baru: `python3 social/grade_taman.py <nama-file.jpg>`.
+
 ## Resto: Bajoy Beach Resto
 | File | Isi | Status | Cocok untuk |
 |---|---|---|---|
