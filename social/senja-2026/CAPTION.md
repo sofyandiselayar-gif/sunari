@@ -6,6 +6,10 @@
 - Foto asli Pantai Sunari dari arsip resort. Foto yang tercatat tanggalnya: Juni–November.
 - Tidak dipakai: senja 58, 80, 82, 83, 84 (wajah/anak), 69 (botol minuman), 79 (barang pribadi), 02b (kembar).
 
+**Versi bersambung, hanya foto (`bersambung/`)**
+- `carousel-01` … `carousel-10` (4:5): satu panorama, unggah sebagai satu carousel.
+- `grid-1` … `grid-9` (3:4): 9 postingan yang membentuk satu gambar di grid profil. Unggah satu per satu mulai `grid-1` (kanan bawah) sampai `grid-9` (kiri atas).
+
 **Caption**
 ```
 Terima kasih, 2026. 🌅

@@ -184,4 +184,5 @@ def main():
         f'<!doctype html><meta charset="utf-8"><style>{CSS}</style>' + "\n".join(out))
 
 
-main()
+if __name__ == "__main__":
+    main()
