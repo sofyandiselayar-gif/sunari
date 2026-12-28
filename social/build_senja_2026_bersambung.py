@@ -25,8 +25,8 @@ RASIO["K"] = 1.12
 BUKA = [["K", "P"], ["P", "P", "P"]]
 TUTUP = [["P", "P", "P"], ["P", "K"]]
 KARTU = {
-    "buka": '<div class="k"><i>83 senja,<br>satu pantai.</i><b>Kamu pilih yang mana?</b><span></span><em>Geser pelan-pelan &rarr;</em></div>',
-    "tutup": '<div class="k"><i>Sampai jumpa<br>di senja 2027.</i><b>Simpan, lalu kirim ke orang<br>yang ingin kamu ajak.</b><span></span><em>WhatsApp 0821-8903-3044</em></div>',
+    "buka": '<div class="k"><i>Senja tahun<br>2026.</i><b>83 senja dari satu pantai.<br>Mana favoritmu?</b><span></span><em>Geser pelan-pelan &rarr;</em></div>',
+    "tutup": '<div class="k"><i>Mari sambut<br>tahun 2027.</i><b>Senja pertamanya, semoga<br>kita nikmati bersama.</b><span></span><em>WhatsApp 0821-8903-3044</em></div>',
 }
 CSS_K = """
 .k{width:100%;height:100%;background:#FBF4EC;color:#5A3E31;display:flex;flex-direction:column;justify-content:center;padding:0 70px;font-family:PF}

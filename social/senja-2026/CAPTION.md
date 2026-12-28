@@ -31,19 +31,19 @@ Reservasi: WhatsApp 0821-8903-3044
 
 **Carousel**
 ```
-Kalau 2026 cuma boleh diingat lewat satu senja, kamu pilih yang mana? 🌅
+Senja tahun 2026, kami kumpulkan di sini. 🌅
 
-Ada 83 di sini, semuanya dari pantai yang sama.
+Ada 83, semuanya dari Pantai Sunari.
 Ada yang dinikmati dari atas kayak, ada yang dari ayunan, ada yang cukup duduk diam di bawah payung.
 Geser pelan-pelan, fotonya bersambung sampai slide terakhir.
 
-Terima kasih sudah menutup hari bersama kami tahun ini.
-Mataharinya boleh terbenam, ceritanya kita sambung di 2027.
+Terima kasih, 2026, untuk setiap sore yang ditutup dengan indah.
+Sekarang, mari sambut tahun 2027. Semoga senja pertamanya kita nikmati bersama.
 
-Simpan dulu, lalu kirim ke orang yang ingin kamu ajak duduk di sini.
+Simpan dulu, lalu kirim ke orang yang ingin kamu ajak menyambutnya di sini.
 Reservasi: WhatsApp 0821-8903-3044
 
-#sunarisunsetmoment #SunaRiSelayar #PantaiSunari #Senja2026 #Selayar
+#sunarisunsetmoment #SunaRiSelayar #PantaiSunari #Senja2026 #Sambut2027 #Selayar
 ```
 
 **Hook pengganti**
