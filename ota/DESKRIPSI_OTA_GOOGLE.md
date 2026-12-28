@@ -143,7 +143,7 @@ Tombol: **Hubungi** (nomor WA).
 **Urutan foto Google (unggah minimal 10):**
 1. Sampul: `senja/20-payung-lampu-gantung.jpg`
 2. Logo: `logo-sunari-driftwood.png` (gunakan versi persegi/simbol `mark-sunari-driftwood.svg` jika diminta 1:1)
-3. Eksterior: `vip-standard-bungalow/01`, `vip-superior-bungalow/01`, `family-superior-bungalow/01`
+3. Eksterior: `vip-standard-bungalow/01`, `standard-bungalow/07`, `vip-superior-bungalow/01`, `family-superior-bungalow/01`
 4. Kamar: satu foto kamar dari tiap tipe
 5. Senja & aktivitas: `senja/08`, `senja/09`, `senja/17`, `senja/19`
 6. Resto: foto makanan Bajoy Beach Resto *(belum ada)*
