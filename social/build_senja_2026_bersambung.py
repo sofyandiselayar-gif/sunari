@@ -2,18 +2,23 @@
 
 - carousel: satu panorama 10800x1350 dipotong jadi 10 slide yang menyambung saat digeser.
 - teks: sama seperti carousel, 11 slide, dengan kartu hook di slide 1 & penutup di slide 11.
+- story: panorama 10800x1920 dipotong jadi 10 story, hanya foto.
 - grid: satu gambar 3240x4320 dipotong jadi 9 postingan 3:4 untuk grid profil 3x3.
 Pakai: python3 social/build_senja_2026_bersambung.py && node social/render_senja_2026_bersambung.js
 """
 import random
 from concurrent.futures import ThreadPoolExecutor
-from build_senja_2026 import (CSS, C_8, C_9, KOTAK, LEBAR, LEBAR_C, RASIO, ROOT, SRC, TEGAK, bagi, potong)
+from build_senja_2026 import (CSS, C_8, C_9, KOTAK, LEBAR, LEBAR_C, LEBAR_S, RASIO, ROOT, S_8, S_9,
+                              SRC, TEGAK, bagi, potong)
 
 A, C = C_9, C_8
 B = [["L", "P"], ["P", "P"], ["P", "P", "P"]]
 D = [["P", "P", "P"], ["L", "P"]]
 E = [["L"], ["P", "P", "P"], ["L", "P"]]
 F = [["P", "L"], ["L", "P"]]
+# Blok tinggi untuk story.
+H1 = [["L"], ["P", "P"], ["L", "P"]]
+Q = [["P", "P", "P"], ["L", "P"], ["P", "P", "P"], ["P", ("L", "L"), "P"]]
 # Selebar 3 postingan; urutannya dipilih supaya ada foto yang melintasi tiap batas postingan.
 G = [["P", "P", "L", "P", ("L", "L"), "P", "P", "P"],
      [("L", "L"), "L", "P", "P", "P", "P", "P", "P"],
@@ -44,10 +49,10 @@ def tinggi(blok):
     return sum(1 / sum(r_blok(c) for c in b) for b in blok)
 
 
-def kanvas(id_, W, H, strip, rnd):
+def kanvas(id_, W, H, strip, rnd, lebar=LEBAR_C):
     """strip: daftar baris besar, tiap baris besar berisi blok berdampingan dengan tinggi sama."""
     semua = [b for s in strip for b in s]
-    foto = iter(bagi(semua, LEBAR_C, []))
+    foto = iter(bagi(semua, lebar, []))
     fokus = {**LEBAR, **KOTAK, **TEGAK}
     hs = [(W + 50) / sum(1 / tinggi(b) for b in s) for s in strip]
     skala = (H + 40) / sum(hs)
@@ -99,6 +104,7 @@ def kanvas(id_, W, H, strip, rnd):
 rnd = random.Random(26)
 out = [kanvas("carousel", 10800, 1350, [[A, B, C, F, A, B, A, E, C, B, A]], rnd),
        kanvas("grid", 3240, 4320, [[G], [D, A, B, C], [G]], rnd),
-       kanvas("teks", 11880, 1350, [[BUKA, A, C, A, C, B, C, A, C, A, TUTUP]], rnd)]
+       kanvas("teks", 11880, 1350, [[BUKA, A, C, A, C, B, C, A, C, A, TUTUP]], rnd),
+       kanvas("story", 10800, 1920, [[S_9, H1, S_9, S_8, Q, S_9, S_8, S_9, H1, S_9]], rnd, LEBAR_S)]
 (ROOT / "social/senja_2026_bersambung.html").write_text(
     f'<!doctype html><meta charset="utf-8"><style>{CSS}{CSS_K} .s{{margin:0}}</style>' + "\n".join(out))
