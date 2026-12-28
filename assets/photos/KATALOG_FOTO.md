@@ -156,7 +156,7 @@ Pasangan mirip (60/61, 66/67): pakai salah satu dalam satu seri, atau beda crop.
 | `taman/30-tangga-teras-meja-taman.jpg` | Dari teras kayu: tangga, jalan batu, meja kayu di taman, dibingkai palem (tangga bersih, tanpa sandal) | OTA (view dari teras), story "pagi dari teras"; versi rapi dari `taman/26` |
 | `taman/31-gerbang-jalan-batu-laut.jpg` | Dua tiang hitam mengapit jalan batu, pohon besar, laut & langit berawan (ada keran air di tiang kanan, benda biru kecil di tepi kanan) | Story/Reels "menuju pantai", latar teks di langit; potong sisi kanan bila perlu |
 | `taman/32-tangga-batu-ke-pantai.jpg` | Tangga batu turun ke halaman kelapa, meja piknik, pasir & laut | Sampul feed "taman ke pantai", OTA/Google |
-| `taman/33-kelapa-kamboja-jalan-setapak.jpg` | Deretan kelapa, pohon kamboja, jalan setapak & rumput (kabel lampu gantung dengan tali biru melintang di bagian atas) | Pengisi carousel; potong bagian atas (sisakan ±75% bawah) agar kabel hilang |
+| `taman/33-kelapa-kamboja-jalan-setapak.jpg` | Deretan kelapa, pohon kamboja, jalan setapak & rumput (kabel lampu gantung dengan tali biru melintang di bagian atas) | Pengisi carousel; potong bagian atas (sisakan ±70% bawah) agar kabel & bohlam hilang |
 
 ## Resto: Bajoy Beach Resto
 | File | Isi | Status | Cocok untuk |
