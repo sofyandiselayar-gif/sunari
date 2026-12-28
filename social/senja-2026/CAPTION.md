@@ -25,3 +25,35 @@ Reservasi: WhatsApp 0821-8903-3044
 
 #sunarisunsetmoment #SunaRiSelayar #PantaiSunari #Senja2026 #Selayar
 ```
+
+## Caption versi bersambung (hook + penutup)
+
+**Carousel**
+```
+Kalau 2026 cuma boleh diingat lewat satu senja, kamu pilih yang mana? 🌅
+
+Ada 83 di sini, semuanya dari pantai yang sama.
+Ada yang dinikmati dari atas kayak, ada yang dari ayunan, ada yang cukup duduk diam di bawah payung.
+Geser pelan-pelan, fotonya bersambung sampai slide terakhir.
+
+Terima kasih sudah menutup hari bersama kami tahun ini.
+Mataharinya boleh terbenam, ceritanya kita sambung di 2027.
+
+Simpan dulu, lalu kirim ke orang yang ingin kamu ajak duduk di sini.
+Reservasi: WhatsApp 0821-8903-3044
+
+#sunarisunsetmoment #SunaRiSelayar #PantaiSunari #Senja2026 #Selayar
+```
+
+**Hook pengganti**
+- Satu pantai, 83 senja, dan tidak ada yang benar-benar sama.
+- Coba geser sampai habis, lalu bilang senja mana yang paling kamu.
+- Tahun ini kami banyak duduk diam menghadap barat. Ini hasilnya.
+
+**Penutup pengganti**
+- Sampai jumpa di senja pertama 2027. Kursinya kami siapkan.
+- Kalau tahun ini belum sempat, semoga senja berikutnya ada kamu di dalamnya.
+
+**Grid profil**
+- `grid-1` … `grid-8`: `Satu potong dari senja 2026. Lihat utuhnya di profil kami. 🌅 #sunarisunsetmoment`
+- `grid-9` (terakhir): caption carousel di atas, ganti baris "Geser pelan-pelan…" dengan "Buka profil kami, sembilan postingan ini menyatu jadi satu gambar."
