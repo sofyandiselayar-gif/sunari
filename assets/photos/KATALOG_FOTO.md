@@ -119,6 +119,22 @@ Pasangan mirip (60/61, 66/67): pakai salah satu dalam satu seri, atau beda crop.
 | `taman/08`–`11-meja-taman-*.jpg` | Variasi meja taman dengan kamboja & bungalow A-frame (08/09 mirip, 10/11 persegi) | Pakai salah satu per seri |
 | `taman/12-meja-taman-portrait.jpg` | Versi potret 9:16, dibingkai batang palem & kamboja | Story, Reels |
 
+### Taman hijau, potret 3:4 (ditambahkan 28 Des 2026), semua tanpa orang ✅
+(1659×2212 px. Rumput hijau, berbeda dari foto Oktober–November yang rumputnya kering: jangan dicampur dalam satu carousel.)
+| File | Isi | Cocok untuk |
+|---|---|---|
+| `taman/13-bingkai-kamboja-a-frame.jpg` | Batang & daun kamboja membingkai halaman rumput, deretan atap A-frame, pohon kelapa | Sampul feed/story, slow living |
+| `taman/14-bingkai-kamboja-gazebo-laut.jpg` | Daun kamboja membingkai gazebo bambu, pohon kelapa, laut di belakang | Sampul feed, latar quote (atas gelap, cocok untuk teks terang) |
+| `taman/15-family-superior-bunga-asoka.jpg` | Family Superior Bungalow tampak depan dari taman, bunga asoka merah, langit biru | Sampul Family Superior, OTA (eksterior) |
+| `taman/16-jalan-batu-asoka-bougenvil.jpg` | Jalan batu lurus diapit asoka merah & bougenvil, kelapa di kiri | Reels/story POV jalan pagi, slow living |
+| `taman/17-pintu-masuk-bajoy-beach-resto.jpg` | Pintu masuk Bajoy Beach Resto, atap A-frame putih, pijakan batu motif bintang (papan nama sebagian tertutup daun) | Konten resto siang, Google |
+| `taman/18-palem-botol-taman.jpg` | Palem botol dari dekat, gazebo & laut di kejauhan | Detail taman, pengisi carousel |
+| `taman/19-jembatan-kayu-taman.jpg` | Jembatan kayu lengkung di balik daun palem, halaman rumput (ada daun kering di papan jembatan) | Slow living, versi siang dari `malam/19` |
+| `taman/20-pijakan-batu-ke-pantai.jpg` | Pijakan batu bundar diapit asoka merah, menuju halaman rumput & laut | Sampul feed "taman ke pantai", OTA |
+| `taman/21-halaman-kelapa-gazebo-laut.jpg` | Halaman rumput, kelapa, gazebo bambu, laut biru, pagar bougenvil di depan | OTA/Google (area taman), feed |
+| `taman/22-meja-bundar-bougenvil-kamboja.jpg` | Meja kayu bundar di bawah pohon kamboja, bougenvil merah muda di depan | Feed tempat santai, katalog |
+| `taman/23-teras-kayu-view-taman-laut.jpg` | Dari lantai teras kayu, daun palem membingkai taman, jalan batu & laut | Story "pagi dari teras", room tour |
+
 ## Resto: Bajoy Beach Resto
 | File | Isi | Status | Cocok untuk |
 |---|---|---|---|
