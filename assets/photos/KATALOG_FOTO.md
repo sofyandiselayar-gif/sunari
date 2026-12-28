@@ -7,6 +7,13 @@ Semua foto asli, sudah diputar sesuai orientasi dan diperkecil ke maks. 2400 px 
 ## Kamar (5 tipe)
 `superior-bungalow/` · `vip-superior-bungalow/` · `family-superior-bungalow/` · `standard-bungalow/` · `vip-standard-bungalow/` ✅
 
+### Eksterior Standard Bungalow (ditambahkan 28 Des 2026), tanpa orang ✅
+(1659×2212 px, potret 3:4. Foto eksterior pertama untuk tipe ini.)
+| File | Isi | Cocok untuk |
+|---|---|---|
+| `standard-bungalow/06-eksterior-depan.jpg` | Tampak depan: atap rumbia, teras berpagar kisi putih, tangga batu, dua tiang hitam (plafon teritisan kiri terlihat melengkung/terkelupas) | Katalog, room tour; untuk OTA potong sisi kiri atau pakai 07 |
+| `standard-bungalow/07-eksterior-tangga-batu-kamboja.jpg` | Dari bawah tangga batu, bungalow dibingkai pohon kamboja, langit biru | Sampul Standard Bungalow, OTA/Google, story |
+
 ## Senja: `senja/` (85 foto)
 ✅ kecuali 01–02 dan 26 ✂️ (cap tanggal). Wajah tidak terlihat (siluet), aman dipakai.
 
