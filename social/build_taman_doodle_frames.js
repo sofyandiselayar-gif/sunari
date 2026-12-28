@@ -2,19 +2,23 @@
 // Garis objek (F) memakai titik foto 1500x2000; tulisan & ikon memakai piksel frame. Font: Caveat Brush & Gochi Hand (lisensi OFL).
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path');
 const D = path.join(__dirname, 'story-taman-doodle'), G = path.join(__dirname, '../assets/photos/graded');
+// Warna: default putih; `--sunari` = palet Sunset Beach (BRAND_GUIDE 4.2), hasil ke story-taman-doodle/warna-sunari/.
+const SR = process.argv.includes('--sunari'), OUT = SR ? D + '/warna-sunari' : D; fs.mkdirSync(OUT, { recursive: true });
+const AK = /segitiga|meong|yuk|^aja|ke pantai/;   // kata aksen Golden Hour
+const CSS = SR ? `.t,.h{fill:#FBF4EC}.e{fill:#FDB15D}.o{stroke:#FF8A5C}.i{stroke:#FDB15D}.k{stroke:#FBF4EC}.emas .o{stroke:#FDB15D}.kr .o{stroke:#FBF4EC}` : '';
 const b64 = p => fs.readFileSync(p).toString('base64');
 const foto = n => `data:image/jpeg;base64,${b64(path.join(G, fs.readdirSync(G).find(f => f.startsWith('taman__' + n))))}`;
 const c = (p, tutup) => { // titik -> kurva halus
   const n = p.length, a = i => tutup ? p[(i + n) % n] : p[Math.max(0, Math.min(n - 1, i))]; let d = `M${p[0]}`;
   for (let i = 0; i < (tutup ? n : n - 1); i++) { const [q, r, s, t] = [a(i - 1), a(i), a(i + 1), a(i + 2)];
     d += `C${r[0] + (s[0] - q[0]) / 6},${r[1] + (s[1] - q[1]) / 6} ${s[0] - (t[0] - r[0]) / 6},${s[1] - (t[1] - r[1]) / 6} ${s}`; } return d; };
-const L = (p, w = 4.5, x = '', z) => `<path d="${c(p, z)}" stroke-width="${w}" ${x}/>`;
-const P = (d, w = 4.5, x = '') => `<path d="${d}" stroke-width="${w}" ${x}/>`;
-const T = (x, y, s, t, r = 0, f = 'B', a = 'start') => `<text x="${x}" y="${y}" font-size="${s}" font-family="${f}" text-anchor="${a}" transform="rotate(${r} ${x} ${y})">${t}</text>`;
+const L = (p, w = 4.5, x = '', z) => `<path class="o" d="${c(p, z)}" stroke-width="${w}" ${x}/>`;
+const P = (d, w = 4.5, x = '') => `<path class="i" d="${d}" stroke-width="${w}" ${x}/>`;
+const T = (x, y, s, t, r = 0, f = 'B', a = 'start') => `<text class="${AK.test(t) ? 'e' : f == 'H' ? 'h' : 't'}" x="${x}" y="${y}" font-size="${s}" font-family="${f}" text-anchor="${a}" transform="rotate(${r} ${x} ${y})">${t}</text>`;
 const putus = 'stroke-dasharray="11 11"';
 const K = .96, F = (x0, p, w = 9) => L(p.map(([x, y]) => [(x - x0) * K, y * K]), w);
 const S = (x, y, w, p) => p.map(([a, b]) => [x + a * w / 540, y + b * w / 540]);   // titik sel kolase -> titik foto
-const I = (x, y, s, isi, w = 9) => `<g transform="translate(${x} ${y}) scale(${s})" stroke-width="${w / s}">${isi}</g>`;
+const I = (x, y, s, isi, w = 9) => `<g class="${isi == awan ? 'k' : isi == hati ? 'o' : 'i'}" transform="translate(${x} ${y}) scale(${s})" stroke-width="${w / s}">${isi}</g>`;
 const p = d => `<path d="${d}"/>`, dash = 'stroke-dasharray="22 24"';
 const awan = p('M12,48C-8,46 -4,20 16,24C16,2 48,-4 56,14C72,0 96,12 90,30C108,32 106,50 90,49Z');
 const hati = p('M4,10q8,-18 18,-4q14,-10 16,6q0,14 -20,26q-20,-12 -14,-28Z');
@@ -35,7 +39,7 @@ const sel = [
    T(430, 1610, 118, 'hai, rumah') + T(540, 1722, 134, 'segitiga!') + P('M408,1550C320,1350 480,1260 486,1080M448,1126L484,1074L524,1118', 8) + T(40, 1662, 66, 'jalan pulang', -10, 'H') },
  { id: '03-lagi-ngadem', n: 28, x0: 300, s:
    F(300, [[335,585],[430,500],[512,390],[545,268],[592,246],[640,268],[668,390],[750,520],[880,630],[1078,752]]) + F(300, [[650,250],[690,350],[730,430]], 7) +
-   F(300, S(420, 790, 1020, [[300,590],[296,574],[298,555],[311,563],[323,556],[327,573],[347,588],[361,608],[374,630]])) + F(300, S(420, 790, 1020, [[341,572],[358,586],[371,606]]), 7) +
+   '<g class="kr">' + F(300, S(420, 790, 1020, [[300,590],[296,574],[298,555],[311,563],[323,556],[327,573],[347,588],[361,608],[374,630]])) + F(300, S(420, 790, 1020, [[341,572],[358,586],[371,606]]), 7) + '</g>' +
    F(300, S(420, 790, 1020, [[150,455],[166,441],[220,433],[290,431],[360,433],[408,440],[423,452],[418,468],[380,476]])) + F(300, S(420, 790, 1020, [[186,330],[206,292],[232,258],[262,240],[290,250],[312,276],[326,304]])) +
    T(80, 1010, 190, 'lagi ngadem', -4) + I(900, 860, 2.6, hati) +
    T(832, 1696, 90, 'meong!', -5) + P('M900,1724C886,1750 862,1768 826,1782M840,1748L820,1784L862,1792', 8) + T(866, 1824, 50, 'penjaga', -3, 'H') + T(866, 1874, 50, 'taman :)', -3, 'H') },
@@ -56,10 +60,10 @@ const sel = [
   for (const o of sel) {
     await g.setContent(`<style>@font-face{font-family:B;src:url(data:font/woff2;base64,${b64(D + '/caveat-brush-latin-400-normal.woff2')})}@font-face{font-family:H;src:url(data:font/woff2;base64,${b64(D + '/gochi-hand-latin-400-normal.woff2')})}
     body{margin:0;overflow:hidden;background:#222}img{position:absolute;width:1440px;height:1920px;left:${-o.x0 * K}px;top:0;filter:brightness(.86) contrast(1.05)}
-    svg{position:absolute;inset:0;fill:none;stroke:#fff;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 2px 4px rgba(40,28,20,.55)) drop-shadow(0 0 18px rgba(40,28,20,.45))}text{fill:#fff;stroke:none}</style>
-    <img src="${foto(o.n)}"><svg width="1080" height="1920">${o.s}</svg>`);
+    svg{position:absolute;inset:0;fill:none;stroke:#fff;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 2px 4px rgba(40,28,20,.55)) drop-shadow(0 0 18px rgba(40,28,20,.45))}text{fill:#fff;stroke:none}${CSS}</style>
+    <img src="${foto(o.n)}"><svg class="${o.n == 20 ? 'emas' : ''}" width="1080" height="1920">${o.s}</svg>`);
     await g.evaluate(() => Promise.all([document.fonts.load('20px B'), document.fonts.load('20px H'), document.images[0].decode()]));
-    await g.screenshot({ path: `${D}/taman-${o.id}.png` });
+    await g.screenshot({ path: `${OUT}/taman-${o.id}.png` });
   }
   await b.close();
 })();

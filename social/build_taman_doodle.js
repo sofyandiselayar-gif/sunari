@@ -2,17 +2,21 @@
 // Koordinat garis = piksel sel 540x640. Font: Caveat Brush & Gochi Hand (lisensi OFL).
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path');
 const D = path.join(__dirname, 'story-taman-doodle'), G = path.join(__dirname, '../assets/photos/graded');
+// Warna: default putih; `--sunari` = palet Sunset Beach (BRAND_GUIDE 4.2), hasil ke story-taman-doodle/warna-sunari/.
+const SR = process.argv.includes('--sunari'), OUT = SR ? D + '/warna-sunari' : D; fs.mkdirSync(OUT, { recursive: true });
+const AK = /segitiga|meong|yuk|^aja|ke pantai/;   // kata aksen Golden Hour
+const CSS = SR ? `.t,.h{fill:#FBF4EC}.e{fill:#FDB15D}.o{stroke:#FF8A5C}.i,circle{stroke:#FDB15D}.k{stroke:#FBF4EC}.emas .o{stroke:#FDB15D}.kr .o{stroke:#FBF4EC}` : '';
 const b64 = p => fs.readFileSync(p).toString('base64');
 const foto = n => `data:image/jpeg;base64,${b64(path.join(G, fs.readdirSync(G).find(f => f.startsWith('taman__' + n))))}`;
 const c = (p, tutup) => { // titik -> kurva halus
   const n = p.length, a = i => tutup ? p[(i + n) % n] : p[Math.max(0, Math.min(n - 1, i))]; let d = `M${p[0]}`;
   for (let i = 0; i < (tutup ? n : n - 1); i++) { const [q, r, s, t] = [a(i - 1), a(i), a(i + 1), a(i + 2)];
     d += `C${r[0] + (s[0] - q[0]) / 6},${r[1] + (s[1] - q[1]) / 6} ${s[0] - (t[0] - r[0]) / 6},${s[1] - (t[1] - r[1]) / 6} ${s}`; } return d; };
-const L = (p, w = 4.5, x = '', z) => `<path d="${c(p, z)}" stroke-width="${w}" ${x}/>`;
-const P = (d, w = 4.5, x = '') => `<path d="${d}" stroke-width="${w}" ${x}/>`;
-const T = (x, y, s, t, r = 0, f = 'B', a = 'start') => `<text x="${x}" y="${y}" font-size="${s}" font-family="${f}" text-anchor="${a}" transform="rotate(${r} ${x} ${y})">${t}</text>`;
+const L = (p, w = 4.5, x = '', z) => `<path class="o" d="${c(p, z)}" stroke-width="${w}" ${x}/>`;
+const P = (d, w = 4.5, x = '') => `<path class="i" d="${d}" stroke-width="${w}" ${x}/>`;
+const T = (x, y, s, t, r = 0, f = 'B', a = 'start') => `<text class="${AK.test(t) ? 'e' : f == 'H' ? 'h' : 't'}" x="${x}" y="${y}" font-size="${s}" font-family="${f}" text-anchor="${a}" transform="rotate(${r} ${x} ${y})">${t}</text>`;
 const putus = 'stroke-dasharray="11 11"';
-const awan = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})">${P('M12,48C-8,46 -4,20 16,24C16,2 48,-4 56,14C72,0 96,12 90,30C108,32 106,50 90,49Z')}</g>`;
+const awan = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})">${P('M12,48C-8,46 -4,20 16,24C16,2 48,-4 56,14C72,0 96,12 90,30C108,32 106,50 90,49Z').replace('"i"', '"k"')}</g>`;
 const sel = [
  { n: 24, x: 0, y: 215, w: 1500, s:
    L([[42,168],[62,190],[84,180],[108,196],[132,186],[160,212],[186,220],[204,202],[232,216],[256,198],[284,204],[304,188],[326,196]]) + L([[70,204],[90,196],[112,212]], 3.5) +
@@ -26,10 +30,10 @@ const sel = [
    L([[340,474],[338,440],[348,400],[380,358],[428,322],[474,282],[512,244]]) + L([[356,496],[386,508],[404,478],[430,436]]) +
    T(284, 566, 56, 'hai, rumah') + T(318, 616, 62, 'segitiga!') + P('M270,540C246,500 288,440 280,364M266,382L279,360L296,378', 4) + T(30, 606, 34, 'jalan pulang', -8, 'H') + P('M36,618C80,620 122,606 168,590', 3.5, putus) },
  { n: 28, x: 600, y: 1099, w: 760, s:
-   `<g transform="translate(-128 -219.5) scale(1.342)">` + L([[300,590],[296,574],[298,555],[311,563],[323,556],[327,573],[347,588],[361,608],[374,630]], 3.6) + L([[338,574],[356,588],[368,606]], 2.8) + L([[299,602],[304,618],[298,636]], 3.4) +
+   `<g transform="translate(-128 -219.5) scale(1.342)"><g class="kr">` + L([[300,590],[296,574],[298,555],[311,563],[323,556],[327,573],[347,588],[361,608],[374,630]], 3.6) + L([[338,574],[356,588],[368,606]], 2.8) + L([[299,602],[304,618],[298,636]], 3.4) + '</g>' +
    L([[150,455],[166,441],[220,433],[290,431],[360,433],[408,440],[423,452],[418,468],[380,476]], 3.4) + '</g>' +
    T(384, 448, 52, 'meong!', -6) + P('M434,474C424,490 408,504 388,516M392,500L386,517L404,518', 4) + T(386, 566, 32, 'penjaga', 0, 'H') + T(386, 598, 32, 'taman :)', 0, 'H') +
-   T(88, 84, 78, 'lagi ngadem', -3) + P('M456,40q8,-18 18,-4q14,-10 16,6q0,14 -20,26q-20,-12 -14,-28Z', 3.8) },
+   T(88, 84, 78, 'lagi ngadem', -3) + P('M456,40q8,-18 18,-4q14,-10 16,6q0,14 -20,26q-20,-12 -14,-28Z', 3.8).replace('"i"', '"o"') },
  { n: 20, x: 0, y: 222, w: 1500, s:
    L([[96,632],[130,584],[152,548],[172,512],[194,484],[204,458],[213,438]]) + L([[392,632],[360,590],[342,556],[326,520],[314,486],[302,458],[294,436]]) + L([[116,574],[138,540],[156,512]], 3.5) + L([[362,566],[346,530]], 3.5) +
    P('M248,620C244,570 256,530 250,470', 4.5, putus) + P('M234,482L250,460L266,480') +
@@ -49,8 +53,8 @@ const sel = [
   const b = await chromium.launch(), g = await b.newPage({ viewport: { width: 1080, height: 1920 } });
   await g.setContent(`<style>@font-face{font-family:B;src:url(data:font/woff2;base64,${b64(D + '/caveat-brush-latin-400-normal.woff2')})}@font-face{font-family:H;src:url(data:font/woff2;base64,${b64(D + '/gochi-hand-latin-400-normal.woff2')})}
   body{margin:0;width:1080px;display:grid;grid-template-columns:540px 540px;grid-auto-rows:640px}.s{position:relative;overflow:hidden}.s img{position:absolute;filter:brightness(.86) contrast(1.05)}
-  svg{position:absolute;inset:0;fill:none;stroke:#fff;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 2px rgba(40,28,20,.55)) drop-shadow(0 0 9px rgba(40,28,20,.45))}text{fill:#fff;stroke:none}</style>` +
-    sel.map(o => { const k = 540 / o.w; return `<div class="s"><img src="${foto(o.n)}" style="width:${1500 * k}px;left:${-o.x * k}px;top:${-o.y * k}px"><svg width="540" height="640">${o.s}</svg></div>`; }).join(''));
+  svg{position:absolute;inset:0;fill:none;stroke:#fff;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 2px rgba(40,28,20,.55)) drop-shadow(0 0 9px rgba(40,28,20,.45))}text{fill:#fff;stroke:none}${CSS}</style>` +
+    sel.map(o => { const k = 540 / o.w; return `<div class="s${o.n == 20 ? ' emas' : ''}"><img src="${foto(o.n)}" style="width:${1500 * k}px;left:${-o.x * k}px;top:${-o.y * k}px"><svg width="540" height="640">${o.s}</svg></div>`; }).join(''));
   await g.evaluate(() => Promise.all([document.fonts.load('20px B'), document.fonts.load('20px H'), ...[...document.images].map(i => i.decode())]));
-  await g.screenshot({ path: D + '/taman-doodle-story.png' }); await b.close();
+  await g.screenshot({ path: OUT + '/taman-doodle-story.png' }); await b.close();
 })();
