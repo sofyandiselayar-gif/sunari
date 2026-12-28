@@ -14,6 +14,12 @@ Semua foto asli, sudah diputar sesuai orientasi dan diperkecil ke maks. 2400 px 
 | `standard-bungalow/06-eksterior-depan.jpg` | Tampak depan: atap rumbia, teras berpagar kisi putih, tangga batu, dua tiang hitam (plafon teritisan kiri terlihat melengkung/terkelupas) | Katalog, room tour; untuk OTA potong sisi kiri atau pakai 07 |
 | `standard-bungalow/07-eksterior-tangga-batu-kamboja.jpg` | Dari bawah tangga batu, bungalow dibingkai pohon kamboja, langit biru | Sampul Standard Bungalow, OTA/Google, story |
 
+### Eksterior Superior Bungalow (ditambahkan 28 Des 2026), tanpa orang ✅
+(1659×2212 px, potret 3:4.)
+| File | Isi | Cocok untuk |
+|---|---|---|
+| `superior-bungalow/12-eksterior-dua-a-frame-kelapa.jpg` | Dua atap A-frame rumbia di balik kamboja & palem, dua batang kelapa di depan, meja kayu di kiri (ada tali biru & hijau di batang kelapa kiri) | Feed, carousel Superior (suasana); untuk sampul/OTA potong sisi kiri atau pakai 01/02 |
+
 ## Senja: `senja/` (85 foto)
 ✅ kecuali 01–02 dan 26 ✂️ (cap tanggal). Wajah tidak terlihat (siluet), aman dipakai.
 
