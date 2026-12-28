@@ -1,6 +1,7 @@
-"""Senja 2026 versi BERSAMBUNG: hanya foto, tanpa teks. Semua 83 foto, masing-masing satu kali.
+"""Senja 2026 versi BERSAMBUNG. Semua 83 foto, masing-masing satu kali.
 
 - carousel: satu panorama 10800x1350 dipotong jadi 10 slide yang menyambung saat digeser.
+- teks: sama seperti carousel, 11 slide, dengan kartu hook di slide 1 & penutup di slide 11.
 - grid: satu gambar 3240x4320 dipotong jadi 9 postingan 3:4 untuk grid profil 3x3.
 Pakai: python3 social/build_senja_2026_bersambung.py && node social/render_senja_2026_bersambung.js
 """
@@ -17,6 +18,21 @@ F = [["P", "L"], ["L", "P"]]
 G = [["P", "P", "L", "P", ("L", "L"), "P", "P", "P"],
      [("L", "L"), "L", "P", "P", "P", "P", "P", "P"],
      ["P", "P", "L", "P", ("L", "L"), "P", "P", "P"]]
+
+
+# Slide teks: K = kartu besar, tidak menutupi foto mana pun.
+RASIO["K"] = 1.12
+BUKA = [["K", "P"], ["P", "P", "P"]]
+TUTUP = [["P", "P", "P"], ["P", "K"]]
+KARTU = {
+    "buka": '<div class="k"><i>83 senja,<br>satu pantai.</i><b>Kamu pilih yang mana?</b><span></span><em>Geser pelan-pelan &rarr;</em></div>',
+    "tutup": '<div class="k"><i>Sampai jumpa<br>di senja 2027.</i><b>Simpan, lalu kirim ke orang<br>yang ingin kamu ajak.</b><span></span><em>WhatsApp 0821-8903-3044</em></div>',
+}
+CSS_K = """
+.k{width:100%;height:100%;background:#FBF4EC;color:#5A3E31;display:flex;flex-direction:column;justify-content:center;padding:0 70px;font-family:PF}
+.k i{font-size:104px;line-height:1.08}.k b{font-size:50px;font-weight:400;line-height:1.25;margin-top:26px}
+.k span{width:90px;height:4px;background:#FF8A5C;margin:34px 0 26px}.k em{font:600 32px MS;color:#A67C64}
+"""
 
 
 def r_blok(c):
@@ -41,8 +57,11 @@ def kanvas(id_, W, H, strip, rnd):
         x0 = -25
         for blok in s:
             ft, w = next(foto), h / tinggi(blok)
-            baris = [b[::rnd.choice([1, -1])] for b in blok]
-            rnd.shuffle(baris)
+            if blok in (BUKA, TUTUP):
+                baris = blok
+            else:
+                baris = [b[::rnd.choice([1, -1])] for b in blok]
+                rnd.shuffle(baris)
             y = y0
             for b in baris:
                 rs = [r_blok(c) for c in b]
@@ -51,6 +70,11 @@ def kanvas(id_, W, H, strip, rnd):
                     cw, yy, geser = r * rh, y, rnd.uniform(-14, 14)
                     for t in (c if isinstance(c, tuple) else (c,)):
                         fh = cw / RASIO[t] * skala
+                        if t == "K":
+                            html.append(f'<div class="f" style="left:{x + 45:.0f}px;top:{yy + 45:.0f}px;width:{cw - 60:.0f}px;'
+                                        f'height:{fh - 60:.0f}px;z-index:95;transform:rotate(-2deg)">'
+                                        f'{KARTU["buka" if blok is BUKA else "tutup"]}</div>')
+                            continue
                         k = ft[t].pop()
                         jobs.append((k, t, fokus.get(k, .55)))
                         besar = t == "L" and cw > 520
@@ -74,6 +98,7 @@ def kanvas(id_, W, H, strip, rnd):
 
 rnd = random.Random(26)
 out = [kanvas("carousel", 10800, 1350, [[A, B, C, F, A, B, A, E, C, B, A]], rnd),
-       kanvas("grid", 3240, 4320, [[G], [D, A, B, C], [G]], rnd)]
+       kanvas("grid", 3240, 4320, [[G], [D, A, B, C], [G]], rnd),
+       kanvas("teks", 11880, 1350, [[BUKA, A, C, A, C, B, C, A, C, A, TUTUP]], rnd)]
 (ROOT / "social/senja_2026_bersambung.html").write_text(
-    f'<!doctype html><meta charset="utf-8"><style>{CSS} .s{{margin:0}}</style>' + "\n".join(out))
+    f'<!doctype html><meta charset="utf-8"><style>{CSS}{CSS_K} .s{{margin:0}}</style>' + "\n".join(out))
