@@ -82,7 +82,7 @@ File di folder `assets/`:
 - Di atas foto atau latar Sandy Shore, letakkan logo Driftwood di atas **kotak Shell Cream** semi-transparan (sudut membulat).
 - Jangan taruh logo Driftwood di atas Sandy Shore, Coral Glow, Golden Hour, atau Sunset Pink karena kontrasnya terlalu rendah.
 - Jangan memutar, merenggangkan, atau memberi efek bayangan.
-- **Foto profil Instagram:** `social/profile/pp-instagram-gelap.png` ("SunaRi" + daun kelapa diperbesar, terbaca di lingkaran kecil). Alternatif terang: `pp-instagram-terang.png`. Logo lengkap tidak terpotong: `pp-susun-gelap.png`/`-terang.png` ("SunaRi" dibesarkan di atas daun) atau `pp-utuh-gelap.png`/`-terang.png` (susunan logo asli). Versi simbol lama: `pp-c.png`. Alternatif: `pp-a.png` (simbol Driftwood di atas krem).
+- **Foto profil Instagram:** `social/profile/pp-utuh-gelap.png` (logo asli utuh di atas Driftwood Deep, sebesar mungkin di dalam lingkaran). Alternatif terang: `pp-utuh-terang.png`. Logo asli tidak boleh diubah: jangan memindah, memotong, atau membesarkan sebagian unsurnya. Versi simbol lama: `pp-c.png`. Alternatif: `pp-a.png` (simbol Driftwood di atas krem).
   Logo lengkap (`pp-b.png`) tidak disarankan untuk avatar karena teksnya tidak terbaca di ukuran kecil.
 
 ### 4.2 Palet Warna: *Sunset Beach*
