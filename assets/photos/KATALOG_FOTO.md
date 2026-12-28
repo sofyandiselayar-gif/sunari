@@ -140,6 +140,9 @@ Pasangan mirip (60/61, 66/67): pakai salah satu dalam satu seri, atau beda crop.
 | `taman/27-meja-taman-dari-teras.jpg` | Meja kayu dengan bunga kamboja jatuh, halaman rumput, bangunan resto di belakang (ada gerobak dorong di dekat dinding) | Slow living; potong bagian atas/tengah bila gerobak mengganggu |
 | `taman/28-family-superior-jembatan-kucing.jpg` | Family Superior Bungalow, jembatan kayu lengkung, meja putih, kucing oranye di bawah meja | Story ringan/kucing SunaRi, Family Superior |
 | `taman/29-a-frame-daun-kamboja.jpg` | Bungalow A-frame & tangga batu, daun kamboja tembus cahaya di depan | Sampul feed, konten kamar (eksterior) |
+| `taman/30-tangga-teras-meja-taman.jpg` | Dari teras kayu: tangga, jalan batu, meja kayu di taman, dibingkai palem (tangga bersih, tanpa sandal) | OTA (view dari teras), story "pagi dari teras"; versi rapi dari `taman/26` |
+| `taman/31-gerbang-jalan-batu-laut.jpg` | Dua tiang hitam mengapit jalan batu, pohon besar, laut & langit berawan (ada keran air di tiang kanan, benda biru kecil di tepi kanan) | Story/Reels "menuju pantai", latar teks di langit; potong sisi kanan bila perlu |
+| `taman/32-tangga-batu-ke-pantai.jpg` | Tangga batu turun ke halaman kelapa, meja piknik, pasir & laut | Sampul feed "taman ke pantai", OTA/Google |
 
 ## Resto: Bajoy Beach Resto
 | File | Isi | Status | Cocok untuk |
