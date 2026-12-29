@@ -22,25 +22,45 @@ ACARA = [("20.00", "Kumpul & persiapan", "Musik santai, BBQ mulai disiapkan"),
          ("21.45", "Santai & hiburan ringan", "Karaoke dan foto-foto"),
          ("23.00", "Ngobrol & refleksi", "Cerita 2026 dan harapan untuk 2027"),
          ("23.45", "Hitung mundur", "Bersama-sama menuju pukul 00.00"),
-         ("00.00", "Kembang api & doa singkat", "Kembang api dibawa sendiri oleh tamu")]
+         ("00.00", "Kembang api & doa singkat", "Bawa kembang apimu sendiri")]
 ATURAN = [("Reservasi dulu", "Lewat WhatsApp sebelum datang"),
-          ("Kembang api bawa sendiri", "Panitia tidak menyediakan kembang api"),
+          ("Kembang api", "Bawa sendiri, panitia tidak menyediakan"),
           ("Nyalakan di area khusus", "Selalu didampingi tim kami"),
           ("Dampingi anak-anak", "Terutama dekat laut dan panggangan"),
-          ("Tidak berenang malam hari", "Nikmati laut dari tepi pantai"),
-          ("Jaga pantai tetap bersih", "Buang sampah pada tempatnya")]
+          ("Tidak berenang malam", "Nikmati laut dari tepi pantai"),
+          ("Jaga kebersihan", "Buang sampah pada tempatnya")]
 
 
 def jam(angka, judul, teks):
     return "foto", f'<div class="num">{angka}</div><div class="bw"><h1>{judul}</h1><p>{teks}</p></div>'
 
 
-def daftar(judul, isi):
-    return "krem", f'<div class="kj"><h1>{judul}</h1></div><div class="ls">{isi}</div>'
+def bulan(k, r=19):
+    """Fase bulan: k = bagian yang terang (0-1)."""
+    rx, sapu = r * abs(1 - 2 * k), 0 if k < .5 else 1
+    return (f'<svg class="bl" viewBox="-24 -24 48 48"><circle r="{r}" fill="#FBF4EC" stroke="#C98A4B" stroke-width="2"/>'
+            f'<path d="M0,-{r} A{r},{r} 0 0 1 0,{r} A{rx:.2f},{r} 0 0 {sapu} 0,-{r}" fill="#F0A04B"/></svg>')
 
 
-baris = "".join(f'<div class="b"><b>{j}</b><div><h3>{a}</h3><p>{k}</p></div></div>' for j, a, k in ACARA)
-aturan = "".join(f'<div class="b r"><b>{i}</b><div><h3>{a}</h3><p>{k}</p></div></div>' for i, (a, k) in enumerate(ATURAN, 1))
+IKON = {  # ikon garis 64x64
+    "chat": '<path d="M12 14h40a5 5 0 0 1 5 5v22a5 5 0 0 1-5 5H29L17 56V46h-5a5 5 0 0 1-5-5V19a5 5 0 0 1 5-5z"/><path d="M23 30l7 7 12-13"/>',
+    "api": '<path d="M10 56L34 30"/><path d="M41 23h.1M41 6v8M41 32v8M24 23h8M50 23h8M29 11l6 6M53 11l-6 6M53 35l-6-6"/>',
+    "pin": '<path d="M32 58S14 40 14 25a18 18 0 0 1 36 0c0 15-18 33-18 33z"/><circle cx="32" cy="25" r="7"/>',
+    "anak": '<circle cx="23" cy="13" r="7"/><path d="M11 56V34a12 12 0 0 1 24 0v8"/><circle cx="46" cy="30" r="5.5"/><path d="M37 56v-7a9 9 0 0 1 18 0v7"/>',
+    "laut": '<path d="M43 8a13 13 0 1 0 11 19A11 11 0 0 1 43 8z"/><path d="M6 44q6.5-7 13 0t13 0 13 0 13 0M6 55q6.5-7 13 0t13 0 13 0 13 0"/>',
+    "daun": '<path d="M54 10C26 8 10 22 12 48c26 4 42-10 42-38z"/><path d="M8 56C18 42 28 32 42 22"/>',
+}
+ikon = lambda k: f'<svg class="ik" viewBox="0 0 64 64">{IKON[k]}</svg>'
+
+
+def kartu(kicker, judul, isi):
+    return "kartu-l", (f'<div class="kt"><div class="bk"></div><div class="kk0">{kicker}</div><h1>{judul}</h1>{isi}</div>')
+
+
+baris = '<div class="wk">' + "".join(
+    f'<div class="b"><b>{j}</b>{bulan((n + 1) / 6)}<div><h3>{a}</h3><p>{k}</p></div></div>' for n, (j, a, k) in enumerate(ACARA)) + '</div>'
+aturan = '<div class="gd">' + "".join(
+    f'<div>{ikon(i)}<h3>{a}</h3><p>{k}</p></div>' for i, (a, k) in zip(("chat", "api", "pin", "anak", "laut", "daun"), ATURAN)) + '</div>'
 
 # kunci: (foto, fokus feed, fokus story, (jenis, isi))
 SLIDE = {
@@ -56,8 +76,10 @@ SLIDE = {
               jam("23.00", "Satu cerita dari 2026,<br><em>satu harapan untuk 2027</em>", "Ngobrol santai menjelang hitung mundur.")),
     "00.00": (P / "malam/02-bangunan-utama-malam.jpg", (.5, .45), (.5, .5),
               jam("00.00", "Bawa kembang apimu,<br><em>nyalakan bersama</em>", "Kembang api tidak disediakan panitia.<br>Bawa sendiri, nyalakan di area khusus.")),
-    "acara": (P / "malam/20-gazebo-berlampu-kelapa.jpg", (.3, .5), (.3, .5), daftar("Satu malam, <em>enam momen</em>", baris)),
-    "aturan": (P / "resto/04-resto-malam-pohon-kelapa.jpg", (.5, .62), (.5, .62), daftar("Biar nyaman <em>untuk semua</em>", aturan)),
+    "acara": (M / "11des-1809-kelapa-merah-muda.jpg", (.5, .4), (.5, .5),
+              kartu("Kamis, 31 Desember 2026", "Satu malam,<br><em>enam momen</em>", baris)),
+    "aturan": (M / "07des-1807-afterglow-langit.jpg", (.5, .4), (.5, .5),
+               kartu("Sebelum datang", "Biar nyaman<br><em>untuk semua</em>", aturan)),
     "cta": (P / "malam/18-kelapa-dan-bintang.jpg", (.8, .5), (.8, .5), ("cta",
             f'<div class="c"><img src="{(A / "logo-sunari-color-dark.png").as_uri()}"><div class="num">2027</div>'
             '<h1><em>Sambut bersama kami</em></h1><div class="h">Rp 120.000 <span>per orang</span></div>'
@@ -78,17 +100,24 @@ h1{font-size:82px;line-height:1.12}h1 em{color:#E6C89B}
 .gr{position:absolute;left:0;right:0;bottom:62px;height:3px;background:rgba(251,244,236,.3)}
 .gr i{position:absolute;left:0;top:0;height:3px;background:#FDB15D}
 .gr b{position:absolute;top:-9px;width:21px;height:21px;border-radius:50%;background:#FF8A5C;margin-left:-10px}
-.krem .gr{background:rgba(90,62,49,.22)}.krem .gr i{background:#A67C64}
-/* slide daftar */
-.krem{background:#FBF4EC}
-.kj{position:absolute;left:80px;right:80px;top:0;height:var(--pita);display:flex;align-items:flex-end;padding-bottom:34px}
-.kj h1{font-size:78px}
-.ls{position:absolute;left:80px;right:80px;top:calc(var(--pita) + 44px);color:#5A3E31}
-.b{display:grid;grid-template-columns:200px 1fr;align-items:center;height:var(--br);border-top:2px solid rgba(166,124,100,.28)}
-.b:first-child{border-top:0}.b.r{grid-template-columns:104px 1fr}
-.b>b{font-family:var(--font-judul);font-weight:400;font-size:66px;line-height:1;font-variant-numeric:lining-nums;color:#A67C64}
-.b:last-child:not(.r)>b{color:#C9502A}
-h3{font-size:39px;font-weight:600;line-height:1.2}.b p{font-size:31px;line-height:1.3;margin-top:5px;text-shadow:none}
+/* kartu undangan */
+.kt{position:absolute;left:78px;right:78px;top:var(--kt);height:var(--kh);overflow:hidden;background:#FBF4EC;color:#5A3E31;text-align:center;
+  border-radius:462px 462px 26px 26px/300px 300px 26px 26px;padding-top:var(--kp);box-shadow:0 18px 60px rgba(60,20,20,.28)}
+.bk{position:absolute;inset:18px;border:2px solid #D9A978;border-radius:444px 444px 14px 14px/284px 284px 14px 14px}
+.kk0{font-size:29px;font-weight:600;color:#8A5A3C}
+.kt h1{font-size:80px;line-height:1.06;margin-top:14px;color:#5A3E31;text-shadow:none}.kt h1 em{color:#B5532C}
+.kt h3{font-weight:600;line-height:1.22}.kt p{text-shadow:none;line-height:1.3;color:#6E5041}
+.wk{position:relative;margin:var(--jl) 0 0 60px;text-align:left}
+.wk:before{content:"";position:absolute;left:226px;top:calc(var(--br)/2);bottom:calc(var(--br)/2);width:2px;background:#D9A978}
+.b{display:grid;grid-template-columns:172px 60px 1fr;column-gap:24px;align-items:center;height:var(--br);position:relative}
+.b>b{font-family:var(--font-judul);font-weight:400;font-size:62px;line-height:1;text-align:right;font-variant-numeric:lining-nums tabular-nums;color:#8A5A3C;white-space:nowrap}
+.bl{width:58px;height:58px;margin-left:2px}
+.b h3{font-size:37px}.b p{font-size:29px;margin-top:3px}
+.b:last-child>b{color:#B5532C}
+.gd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:var(--jl) 52px 0;column-gap:20px}
+.gd>div{height:var(--gh);display:flex;flex-direction:column;align-items:center}
+.ik{width:84px;height:84px;fill:none;stroke:#C8622F;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;margin-bottom:14px}
+.gd h3{font-size:32px;white-space:nowrap}.gd p{font-size:28px;margin-top:4px;max-width:360px;text-wrap:balance}
 /* ajakan */
 .c{position:absolute;left:60px;right:60px;top:var(--ct);text-align:center}.c img{width:330px;margin-bottom:40px}
 .c .num{font-size:330px}.c h1{font-size:76px;margin-top:34px}
@@ -96,24 +125,22 @@ h3{font-size:39px;font-weight:600;line-height:1.2}.b p{font-size:31px;line-heigh
 .h span{font-family:var(--font-isi);font-size:40px}.c p{font-size:34px;line-height:1.45;margin:18px 0 38px}
 .w{display:inline-block;background:#FF8A5C;color:#5A3E31;font-weight:700;font-size:42px;padding:26px 56px;border-radius:60px}
 """
-VAR = {"feed": "--atas:86px;--bawah:124px;--pita:330px;--br:144px;--ct:84px",
-       "story": "--atas:270px;--bawah:370px;--pita:560px;--br:152px;--ct:300px"}
+VAR = {"feed": "--atas:86px;--bawah:124px;--kt:62px;--kh:1176px;--kp:88px;--jl:26px;--br:126px;--gh:252px;--ct:84px",
+       "story": "--atas:270px;--bawah:370px;--kt:256px;--kh:1310px;--kp:112px;--jl:38px;--br:142px;--gh:286px;--ct:300px"}
 GELAP = {"foto": f"linear-gradient(180deg,rgba({W},.62) 0%,rgba({W},.4) 24%,rgba({W},0) 42%),"
                  f"linear-gradient(0deg,rgba({W},.9) 0%,rgba({W},.74) 26%,rgba({W},0) 52%)",
+         "kartu-l": "none",
          "cta": f"linear-gradient(rgba({W},.6),rgba({W},.6))"}
 
 
 def render(pg, tmp, fmt, keluar):
     w, h = UKURAN[fmt]
-    pita = 330 if fmt == "feed" else 560
     keluar.mkdir(parents=True, exist_ok=True)
     pg.set_viewport_size({"width": w, "height": h})
     n = len(SUSUNAN[fmt])
     for i, kunci in enumerate(SUSUNAN[fmt], 1):
         src, ff, fs, (jenis, isi) = SLIDE[kunci]
-        krem = jenis == "krem"
-        g = (f'top:0;bottom:auto;height:{pita}px;background:linear-gradient(0deg,rgba({W},.78),rgba({W},.15))' if krem
-             else f'background:{GELAP[jenis]}')
+        g = f'background:{GELAP[jenis]}'
         if kunci == "20.30":  # samarkan kotak & karung di belakang panggangan
             g = g.replace("background:", f"background:linear-gradient(180deg,rgba({W},.88) 0%,rgba({W},.72) 22%,rgba({W},0) 36%),")
         if fmt == "feed":
@@ -129,8 +156,8 @@ def render(pg, tmp, fmt, keluar):
         lapis = Image.open(io.BytesIO(pg.screenshot(omit_background=True))).convert("RGBA").resize((w, h), Image.LANCZOS)
         im = warna.buka_srgb(src)
         if fmt == "story" and kunci in POTONG_STORY: im = im.crop(POTONG_STORY[kunci])
-        foto = warna.pertajam(warna.perkecil(im, (w, pita if krem else h), ff if fmt == "feed" else fs), .6)
-        dasar = Image.new("RGBA", (w, h), "#FBF4EC"); dasar.paste(foto, (0, 0))
+        foto = warna.pertajam(warna.perkecil(im, (w, h), ff if fmt == "feed" else fs), .6)
+        dasar = foto.convert("RGBA")
         warna.simpan(Image.alpha_composite(dasar, lapis).convert("RGB"), keluar / f"{i:02d}.jpg")
 
 
