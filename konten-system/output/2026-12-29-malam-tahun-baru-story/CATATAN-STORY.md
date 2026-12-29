@@ -12,7 +12,7 @@ Dibuat bersama versi feed: `../2026-12-29-malam-tahun-baru-feed/build.py`.
 
 ## Alt text
 1. Malam Tahun Baru 2027, 31.12, dengan ilustrasi kembang api. Siluet pohon kelapa dan gazebo berlampu di tepi laut. Malam terakhir 2026, kamu di mana?
-2. 20.30. Ikan di atas panggangan arang. Makan malam prasmanan & BBQ.
+2. 20.30. Ikan di atas pemanggang. Makan malam prasmanan & BBQ.
 3. 21.45. Meja di tepi pantai di bawah lampu gantung. Karaoke dan foto-foto.
 4. 00.00. Bangunan utama SunaRi menyala di antara pohon kelapa. Bawa kembang apimu, nyalakan bersama. Tidak disediakan panitia.
 5. Susunan acara: 20.00 kumpul, 20.30 makan malam prasmanan & BBQ, 21.45 karaoke dan foto-foto, 23.00 refleksi, 23.45 hitung mundur, 00.00 kembang api bawaan tamu dan doa singkat.

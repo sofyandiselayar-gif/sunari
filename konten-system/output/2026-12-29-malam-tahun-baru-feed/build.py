@@ -129,7 +129,7 @@ SLIDE = {
     "20.00": (P / "malam/08-jalan-setapak-gazebo-2.jpg", (.5, .55), (.5, .5),
               jam("20.00", "Ikuti lampunya,<br><em>kami sudah menunggu</em>", "Musik santai, BBQ mulai disiapkan.")),
     "20.30": (B / "29des-bakar-ikan-dekat-lampu.webp", (.5, .72), (.5, .5),
-              jam("20.30", "Ikan di atas arang,<br><em>piring di tangan</em>", "Makan malam prasmanan & BBQ.")),
+              jam("20.30", "<span style=\"font-size:.94em;white-space:nowrap\">Ikan di atas pemanggang,</span><br><em>piring di tangan</em>", "Makan malam prasmanan & BBQ.")),
     "21.45": (P / "malam/17-tepi-pantai-lampu-gantung.jpg", (.6, .5), (.62, .5),
               jam("21.45", "Satu lagu lagi,<br><em>satu foto lagi</em>", "Karaoke dan foto-foto di bawah lampu.")),
     "23.00": (P / "resto/05-makan-malam-taman.jpg", (.5, .55), (.45, .5),
