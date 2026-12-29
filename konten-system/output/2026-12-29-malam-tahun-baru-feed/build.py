@@ -3,7 +3,7 @@ Konsep: satu malam, jam demi jam. Foto asli SunaRi.
 Jalankan dari konten-system/: python3 output/2026-12-29-malam-tahun-baru-feed/build.py
 Hasil: ig/ di folder ini (feed) dan di ../2026-12-29-malam-tahun-baru-story (story).
 """
-import io, os, pathlib, sys, tempfile
+import io, math, os, pathlib, random, sys, tempfile
 from PIL import Image
 from playwright.sync_api import sync_playwright
 
@@ -33,6 +33,35 @@ ATURAN = [("Reservasi dulu", "Lewat WhatsApp sebelum datang"),
 
 def jam(angka, judul, teks):
     return "foto", f'<div class="num">{angka}</div><div class="bw"><h1>{judul}</h1><p>{teks}</p></div>'
+
+
+def ledakan(x, y, r, n, warna_, id_, lapis=((1, 1), (.66, .8), (.36, .6)), tebal=3.4, dalam=.13, batas=2):
+    """Satu kembang api sebagai ilustrasi garis: garis melengkung turun, titik di ujung.
+    batas: sin sudut terbesar yang digambar (0.1 = hanya mekar ke atas)."""
+    rd, o = random.Random(id_), []
+    for l, (skala, pudar) in enumerate(lapis):
+        for i in range(n):
+            a = 2 * math.pi * (i + l / 2) / n + rd.uniform(-.035, .035)
+            if math.sin(a) > batas: continue
+            R = r * skala * rd.uniform(.88, 1.04)
+            c, d, jatuh = math.cos(a), math.sin(a), R * .11
+            x1, y1, x2, y2 = c * r * dalam, d * r * dalam, c * R, d * R + jatuh
+            o.append(f'<g opacity="{pudar}"><path d="M{x1:.1f},{y1:.1f}Q{c * R * .62:.1f},{d * R * .62:.1f} {x2:.1f},{y2:.1f}" stroke="url(#g{id_})" stroke-width="{tebal}"/>'
+                     f'<circle cx="{x2:.1f}" cy="{y2:.1f}" r="{tebal * (1.7 if i % 2 else 1.15):.1f}" fill="{warna_}"/></g>')
+    return (f'<g transform="translate({x},{y})"><defs><radialGradient id="g{id_}" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="{r}">'
+            f'<stop offset=".12" stop-color="{warna_}" stop-opacity="0"/><stop offset="1" stop-color="{warna_}"/></radialGradient></defs>{"".join(o)}</g>')
+
+
+def pembuka(y0):
+    """Slide 1: titik pada 31.12 menjadi pusat kembang api. y0 = garis dasar angka."""
+    api = (ledakan(555, y0 + 6, 500, 44, "#FDB15D", 1, batas=.08) + ledakan(140, y0 - 300, 165, 18, "#FF8A5C", 2, tebal=2.8)
+           + ledakan(955, y0 - 335, 135, 16, "#FBF4EC", 3, tebal=2.4))
+    return "buka", (f'<svg class="api" viewBox="0 0 {W0} 1920">{api}</svg><div class="num">31.12</div>'
+                    '<div class="bw"><div class="ta">Malam Tahun Baru 2027</div><h1>Malam terakhir 2026,<br><em>kamu di mana?</em></h1>'
+                    '<p>Kamis malam di tepi pantai SunaRi, Selayar.</p></div>')
+
+
+W0 = 1080
 
 
 def bulan(k, r=19):
@@ -65,7 +94,7 @@ aturan = '<div class="gd">' + "".join(
 # kunci: (foto, fokus feed, fokus story, (jenis, isi))
 SLIDE = {
     "hook": (M / "09des-1829-blue-hour-gazebo.jpg", (.62, .5), (.62, .5),
-             jam("31.12", "Malam terakhir 2026,<br><em>kamu di mana?</em>", "Kamis malam di tepi pantai SunaRi, Selayar.")),
+             {"feed": pembuka(480), "story": pembuka(690)}),
     "20.00": (P / "malam/08-jalan-setapak-gazebo-2.jpg", (.5, .55), (.5, .5),
               jam("20.00", "Ikuti lampunya,<br><em>kami sudah menunggu</em>", "Musik santai, BBQ mulai disiapkan.")),
     "20.30": (B / "29des-bakar-ikan-dekat-lampu.webp", (.5, .72), (.5, .5),
@@ -96,6 +125,10 @@ body>.num{position:absolute;left:0;right:0;top:var(--atas)}
 .bw{position:absolute;left:80px;right:80px;bottom:var(--bawah)}
 h1{font-size:82px;line-height:1.12}h1 em{color:#E6C89B}
 .bw p{font-size:37px;line-height:1.4;margin-top:22px}
+/* pembuka */
+.api{position:absolute;left:0;top:0;width:1080px;height:1920px;fill:none;stroke-linecap:round}
+.buka .num{top:var(--ab);color:#FBF4EC;text-shadow:0 0 34px rgba(16,12,14,.75),0 0 10px rgba(16,12,14,.5)}
+.ta{font-size:36px;font-weight:600;color:#FDB15D;margin-bottom:16px}
 /* garis malam: tersambung dari slide ke slide, terisi sampai slide ini */
 .gr{position:absolute;left:0;right:0;bottom:62px;height:3px;background:rgba(251,244,236,.3)}
 .gr i{position:absolute;left:0;top:0;height:3px;background:#FDB15D}
@@ -125,9 +158,11 @@ h1{font-size:82px;line-height:1.12}h1 em{color:#E6C89B}
 .h span{font-family:var(--font-isi);font-size:40px}.c p{font-size:34px;line-height:1.45;margin:18px 0 38px}
 .w{display:inline-block;background:#FF8A5C;color:#5A3E31;font-weight:700;font-size:42px;padding:26px 56px;border-radius:60px}
 """
-VAR = {"feed": "--atas:86px;--bawah:124px;--kt:62px;--kh:1176px;--kp:88px;--jl:26px;--br:126px;--gh:252px;--ct:84px",
-       "story": "--atas:270px;--bawah:370px;--kt:256px;--kh:1310px;--kp:112px;--jl:38px;--br:142px;--gh:286px;--ct:300px"}
-GELAP = {"foto": f"linear-gradient(180deg,rgba({W},.62) 0%,rgba({W},.4) 24%,rgba({W},0) 42%),"
+VAR = {"feed": "--ab:200px;--atas:86px;--bawah:124px;--kt:62px;--kh:1176px;--kp:88px;--jl:26px;--br:126px;--gh:252px;--ct:84px",
+       "story": "--ab:410px;--atas:270px;--bawah:370px;--kt:256px;--kh:1310px;--kp:112px;--jl:38px;--br:142px;--gh:286px;--ct:300px"}
+GELAP = {"buka": f"linear-gradient(180deg,rgba({W},.72) 0%,rgba({W},.5) 32%,rgba({W},0) 50%),"
+                 f"linear-gradient(0deg,rgba({W},.92) 0%,rgba({W},.76) 26%,rgba({W},0) 48%)",
+         "foto": f"linear-gradient(180deg,rgba({W},.62) 0%,rgba({W},.4) 24%,rgba({W},0) 42%),"
                  f"linear-gradient(0deg,rgba({W},.9) 0%,rgba({W},.74) 26%,rgba({W},0) 52%)",
          "kartu-l": "none",
          "cta": f"linear-gradient(rgba({W},.6),rgba({W},.6))"}
@@ -139,7 +174,9 @@ def render(pg, tmp, fmt, keluar):
     pg.set_viewport_size({"width": w, "height": h})
     n = len(SUSUNAN[fmt])
     for i, kunci in enumerate(SUSUNAN[fmt], 1):
-        src, ff, fs, (jenis, isi) = SLIDE[kunci]
+        if sys.argv[1:] and kunci not in sys.argv[1:]: continue  # mis. "build.py hook acara"
+        src, ff, fs, isi = SLIDE[kunci]
+        jenis, isi = isi[fmt] if isinstance(isi, dict) else isi
         g = f'background:{GELAP[jenis]}'
         if kunci == "20.30":  # samarkan kotak & karung di belakang panggangan
             g = g.replace("background:", f"background:linear-gradient(180deg,rgba({W},.88) 0%,rgba({W},.72) 22%,rgba({W},0) 36%),")
