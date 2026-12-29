@@ -19,8 +19,8 @@ FOTO = {1: (KS / "mentah/2026-12-senja-minggu-lalu/09des-1829-blue-hour-gazebo.j
         3: (A / "photos/resto/04-resto-malam-pohon-kelapa.jpg", (.5, .5)),
         4: (A / "photos/malam/18-kelapa-dan-bintang.jpg", (.8, .5))}
 
-ACARA = [("20.00", "Kumpul & persiapan", "Musik santai, bakaran mulai disiapkan"),
-         ("20.30", "Makan malam & bakaran", "Santap bersama sambil ngobrol bebas"),
+ACARA = [("20.00", "Kumpul & persiapan", "Musik santai, BBQ mulai disiapkan"),
+         ("20.30", "Makan malam & BBQ", "Santap bersama sambil ngobrol bebas"),
          ("21.45", "Santai & hiburan ringan", "Games, karaoke akustik, foto-foto"),
          ("23.00", "Ngobrol & refleksi", "Cerita 2026 dan harapan untuk 2027"),
          ("23.45", "Hitung mundur", "Pukul 00.00 bersama, lalu doa singkat")]
@@ -32,7 +32,7 @@ FRAME = {
      <h1>Malam terakhir<br>2026, <em>kamu di mana?</em></h1></div>'''),
  2: (f"linear-gradient(180deg,rgba({W},.86) 0%,rgba({W},.78) 30%,rgba({W},.3) 44%,rgba({W},0) 56%)",
      '''<div class="t" style="top:280px"><div class="k">Mulai 20.00 WITA</div>
-     <h1>Bakaran dulu,<br><em>lanjut ngobrol santai</em></h1></div>'''),
+     <h1>BBQ dulu,<br><em>lanjut ngobrol santai</em></h1></div>'''),
  3: (f"linear-gradient(180deg,rgba({W},.62),rgba({W},.62) 74%,rgba({W},.1))",
      f'''<div class="t" style="top:270px"><div class="k">31 Desember · WITA</div>
      <h1 style="font-size:88px">Susunan <em>acara</em></h1><div class="d">{baris}</div></div>'''),
