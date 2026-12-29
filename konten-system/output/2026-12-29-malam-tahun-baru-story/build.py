@@ -20,8 +20,8 @@ FOTO = {1: (KS / "mentah/2026-12-senja-minggu-lalu/09des-1829-blue-hour-gazebo.j
         4: (A / "photos/malam/18-kelapa-dan-bintang.jpg", (.8, .5))}
 
 ACARA = [("20.00", "Kumpul & persiapan", "Musik santai, BBQ mulai disiapkan"),
-         ("20.30", "Makan malam & BBQ", "Santap bersama sambil ngobrol bebas"),
-         ("21.45", "Santai & hiburan ringan", "Games, karaoke akustik, foto-foto"),
+         ("20.30", "Makan malam & BBQ", "Prasmanan sambil ngobrol bebas"),
+         ("21.45", "Santai & hiburan ringan", "Karaoke akustik dan foto-foto"),
          ("23.00", "Ngobrol & refleksi", "Cerita 2026 dan harapan untuk 2027"),
          ("23.45", "Hitung mundur", "Bersama-sama menuju pukul 00.00"),
          ("00.00", "Kembang api", "Selamat tahun baru, lalu doa singkat")]
