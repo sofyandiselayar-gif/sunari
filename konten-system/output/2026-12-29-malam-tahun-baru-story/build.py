@@ -23,7 +23,8 @@ ACARA = [("20.00", "Kumpul & persiapan", "Musik santai, BBQ mulai disiapkan"),
          ("20.30", "Makan malam & BBQ", "Santap bersama sambil ngobrol bebas"),
          ("21.45", "Santai & hiburan ringan", "Games, karaoke akustik, foto-foto"),
          ("23.00", "Ngobrol & refleksi", "Cerita 2026 dan harapan untuk 2027"),
-         ("23.45", "Hitung mundur", "Pukul 00.00 bersama, lalu doa singkat")]
+         ("23.45", "Hitung mundur", "Bersama-sama menuju pukul 00.00"),
+         ("00.00", "Kembang api", "Selamat tahun baru, lalu doa singkat")]
 baris = "".join(f'<div class="b"><b>{j}</b><i></i><div><h3>{a}</h3><p>{k}</p></div></div>' for j, a, k in ACARA)
 
 FRAME = {
@@ -47,10 +48,10 @@ CSS = """
 .k{font-size:32px;font-weight:600;margin-bottom:26px;color:#FDB15D;text-shadow:0 2px 10px rgba(0,0,0,.6)}
 h1{font-size:98px;line-height:1.12;text-wrap:balance}h1 em{color:#E6C89B}
 .d{margin-top:52px;position:relative}
-.b{display:grid;grid-template-columns:172px 24px 1fr;column-gap:30px;height:206px;position:relative}
+.b{display:grid;grid-template-columns:172px 24px 1fr;column-gap:30px;height:182px;position:relative}
 .b>b{font-family:var(--font-judul);font-weight:400;font-size:62px;line-height:1;font-variant-numeric:lining-nums tabular-nums;color:#E6C89B}
 .b>i{width:20px;height:20px;border-radius:50%;background:#FBF4EC;margin:22px 0 0 2px;position:relative}
-.b:not(:last-child)>i:after{content:"";position:absolute;left:9px;top:32px;width:2px;height:164px;background:rgba(251,244,236,.45)}
+.b:not(:last-child)>i:after{content:"";position:absolute;left:9px;top:32px;width:2px;height:140px;background:rgba(251,244,236,.45)}
 .b:last-child>i{background:#FF8A5C}
 h3{font-size:42px;font-weight:600;line-height:1.2;margin-top:6px}.b p{font-size:33px;margin-top:8px;opacity:.92}
 .c{text-align:center}.c img{width:430px;margin-bottom:56px}.c .s{font-size:40px;line-height:1.45;margin:40px 0 56px}
