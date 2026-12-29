@@ -15,7 +15,7 @@ A = KS.parent / "assets"
 W = "20,14,14"
 
 FOTO = {1: (KS / "mentah/2026-12-senja-minggu-lalu/09des-1829-blue-hour-gazebo.jpg", (.62, .5)),
-        2: (A / "photos/resto/02-bakar-cumi-ayam.jpg", (.5, .2)),
+        2: (A / "photos/resto/01-tamu-makan-siang.jpg", (.5, .5)),
         3: (A / "photos/resto/04-resto-malam-pohon-kelapa.jpg", (.5, .55)),
         4: (A / "photos/malam/17-tepi-pantai-lampu-gantung.jpg", (.6, .5)),
         5: (A / "photos/malam/02-bangunan-utama-malam.jpg", (.5, .62)),
@@ -42,7 +42,7 @@ ATAS = f"linear-gradient(180deg,rgba({W},.86) 0%,rgba({W},.76) 26%,rgba({W},.25)
 FRAME = {
  1: (BAWAH, '''<div class="t" style="bottom:100px"><div class="k">Kamis, 31 Desember 2026 · SunaRi Selayar</div>
      <h1>Malam terakhir<br>2026, <em>kamu di mana?</em></h1></div>'''),
- 2: (ATAS, '''<div class="t" style="top:100px"><div class="k">Mulai 20.00 WITA</div>
+ 2: (f"{BAWAH},linear-gradient(rgba({W},.18),rgba({W},.18))", '''<div class="t" style="bottom:100px"><div class="k">Mulai 20.00 WITA</div>
      <h1>BBQ dulu,<br><em>lanjut ngobrol santai</em></h1></div>'''),
  3: (f"linear-gradient(rgba({W},.62),rgba({W},.62))", f'''<div class="t" style="top:90px"><div class="k">31 Desember · WITA</div>
      <h1 style="font-size:84px">Susunan <em>acara</em></h1><div class="d">{baris}</div></div>'''),
@@ -74,6 +74,8 @@ h3{font-size:42px;font-weight:600;line-height:1.2;margin-top:6px}.b p{font-size:
 .c{text-align:center}.c img{width:430px;margin-bottom:56px}.c .s{font-size:40px;line-height:1.45;margin:40px 0 56px}
 .w{display:inline-block;background:#FF8A5C;color:#5A3E31;font-weight:700;font-size:42px;padding:28px 56px;border-radius:60px}
 """
+# slide 2: hanya bagian meja (ikan bakar); tamu di foto asli belum ada izin, jadi tidak ikut
+POTONG = {2: (0, 1384, 812, 2399)}
 gaya = (KS / "template/gaya.css").as_uri()
 (H / "ig").mkdir(exist_ok=True)
 with sync_playwright() as pw, tempfile.TemporaryDirectory() as tmp:
@@ -87,6 +89,8 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as tmp:
         pg.goto(f.as_uri()); pg.evaluate("document.fonts.ready")
         lapis = Image.open(io.BytesIO(pg.screenshot(omit_background=True))).convert("RGBA").resize((1080, 1350), Image.LANCZOS)
         src, fokus = FOTO[i]
-        dasar = warna.pertajam(warna.perkecil(warna.buka_srgb(src), (1080, 1350), fokus), .6).convert("RGBA")
+        im = warna.buka_srgb(src)
+        im = im.crop(POTONG[i]) if i in POTONG else im
+        dasar = warna.pertajam(warna.perkecil(im, (1080, 1350), fokus), .6).convert("RGBA")
         warna.simpan(Image.alpha_composite(dasar, lapis).convert("RGB"), H / "ig" / f"{i:02d}.jpg")
     br.close()
