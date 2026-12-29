@@ -49,8 +49,9 @@ FRAME = {
      f'''<div class="t" style="top:270px"><div class="k">Sebelum datang</div>
      <h1 style="font-size:88px">Biar nyaman<br><em>untuk semua</em></h1><div class="d">{aturan}</div></div>'''),
  5: (f"linear-gradient(180deg,rgba({W},.3) 0%,rgba({W},.62) 40%,rgba({W},.62) 75%,rgba({W},.35) 100%)",
-     f'''<div class="t c" style="top:480px"><img src="{(A / 'logo-sunari-color-dark.png').as_uri()}">
+     f'''<div class="t c" style="top:420px"><img src="{(A / 'logo-sunari-color-dark.png').as_uri()}">
      <h1>Sambut 2027<br><em>bersama kami</em></h1>
+     <div class="h">Rp 120.000 <span>per orang</span></div>
      <p class="s">Terbuka untuk umum, <b>wajib reservasi</b>.<br>Ajak orang yang mau kamu temani<br>sampai kembang api menyala.</p>
      <div class="w">WhatsApp 0821-8903-3044</div></div>'''),
 }
@@ -68,7 +69,8 @@ h3{font-size:42px;font-weight:600;line-height:1.2;margin-top:6px}.b p{font-size:
 .r{display:grid;grid-template-columns:100px 1fr;height:176px}
 .r>b{font-family:var(--font-judul);font-weight:400;font-size:76px;line-height:1;font-variant-numeric:lining-nums;color:#E6C89B}
 .r p{font-size:33px;margin-top:8px;opacity:.92}
-.c{text-align:center}.c img{width:430px;margin-bottom:56px}.c .s{font-size:40px;line-height:1.45;margin:40px 0 56px}
+.c{text-align:center}.c img{width:430px;margin-bottom:56px}.c .s{font-size:40px;line-height:1.45;margin:26px 0 52px}
+.h{font-family:var(--font-judul);font-size:72px;font-variant-numeric:lining-nums;margin-top:40px;text-shadow:0 2px 10px rgba(0,0,0,.5)}.h span{font-family:var(--font-isi);font-size:40px}
 .w{display:inline-block;background:#FF8A5C;color:#5A3E31;font-weight:700;font-size:42px;padding:28px 56px;border-radius:60px}
 """
 gaya = (KS / "template/gaya.css").as_uri()

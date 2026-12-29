@@ -13,4 +13,4 @@ Unggah `ig/01.jpg` sampai `ig/05.jpg` berurutan. Semua foto asli SunaRi.
 2. Ikan di atas panggangan berasap, di bawah pergola berlampu. BBQ dulu, lanjut ngobrol santai. Mulai 20.00 WITA.
 3. Susunan acara 31 Desember: 20.00 kumpul, 20.30 makan malam prasmanan & BBQ, 21.45 hiburan, 23.00 refleksi, 23.45 hitung mundur, 00.00 kembang api.
 4. Aturan acara: reservasi dulu, boleh bawa kembang api sendiri dan dinyalakan di area yang ditentukan dengan didampingi tim, dampingi anak-anak, tidak berenang malam hari, jaga pantai tetap bersih.
-5. Pohon kelapa di bawah langit malam berbintang. Sambut 2027 bersama kami. Terbuka untuk umum, wajib reservasi: WhatsApp 0821-8903-3044.
+5. Pohon kelapa di bawah langit malam berbintang. Sambut 2027 bersama kami. Rp 120.000 per orang. Terbuka untuk umum, wajib reservasi: WhatsApp 0821-8903-3044.
