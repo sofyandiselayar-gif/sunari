@@ -95,9 +95,8 @@ aturan = '<div class="gd">' + "".join(
 SLIDE = {
     "hook": (M / "09des-1829-blue-hour-gazebo.jpg", (.62, .5), (.62, .5),
              {"feed": pembuka(480), "story": pembuka(690)}),
-    "20.00": (P / "malam/20-gazebo-berlampu-kelapa.jpg", (.3, .5), (.3, .5),
-              ("buka", '<div class="num">20.00</div><div class="bw"><h1>Ikuti lampunya,<br><em>kami sudah menunggu</em></h1>'
-               '<p>Musik santai, BBQ mulai disiapkan.</p></div>')),
+    "20.00": (P / "malam/08-jalan-setapak-gazebo-2.jpg", (.5, .55), (.5, .5),
+              jam("20.00", "Ikuti lampunya,<br><em>kami sudah menunggu</em>", "Musik santai, BBQ mulai disiapkan.")),
     "20.30": (B / "29des-bakar-ikan-dekat-lampu.webp", (.5, .72), (.5, .5),
               jam("20.30", "Ikan di atas arang,<br><em>piring di tangan</em>", "Makan malam prasmanan & BBQ.")),
     "21.45": (P / "malam/17-tepi-pantai-lampu-gantung.jpg", (.6, .5), (.62, .5),
@@ -194,7 +193,6 @@ def render(pg, tmp, fmt, keluar):
         lapis = Image.open(io.BytesIO(pg.screenshot(omit_background=True))).convert("RGBA").resize((w, h), Image.LANCZOS)
         im = warna.buka_srgb(src)
         if fmt == "story" and kunci in POTONG_STORY: im = im.crop(POTONG_STORY[kunci])
-        if kunci == "20.00": im = im.point([round(255 * (v / 255) ** .82) for v in range(256)] * 3)  # angkat bayangan
         foto = warna.pertajam(warna.perkecil(im, (w, h), ff if fmt == "feed" else fs), .6)
         dasar = foto.convert("RGBA")
         warna.simpan(Image.alpha_composite(dasar, lapis).convert("RGB"), keluar / f"{i:02d}.jpg")
