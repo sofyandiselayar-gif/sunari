@@ -1,6 +1,8 @@
 """Malam tahun baru 31 Des 2026: carousel feed 9 slide (1080x1350) + story 7 frame (1080x1920).
 Konsep: satu malam, jam demi jam. Foto asli SunaRi.
 Jalankan dari konten-system/: python3 output/2026-12-29-malam-tahun-baru-feed/build.py
+Tambahkan "feed" atau "story" untuk merender satu format saja.
+Feed bersambung: foto melebur di sambungan, hiasan digambar pada satu panorama 9 x 1080 px.
 Hasil: ig/ di folder ini (feed) dan di ../2026-12-29-malam-tahun-baru-story (story).
 """
 import io, math, os, pathlib, random, sys, tempfile
@@ -32,7 +34,8 @@ ATURAN = [("Reservasi dulu", "Lewat WhatsApp sebelum datang"),
 
 
 def jam(angka, judul, teks):
-    return "foto", f'<div class="num">{angka}</div><div class="bw"><h1>{judul}</h1><p>{teks}</p></div>'
+    krim = ' krim' if angka == "00.00" else ""  # di depan kembang api emas
+    return "foto", f'<div class="num{krim}">{angka}</div><div class="bw"><h1>{judul}</h1><p>{teks}</p></div>'
 
 
 def ledakan(x, y, r, n, warna_, id_, lapis=((1, 1), (.66, .8), (.36, .6)), tebal=3.4, dalam=.13, batas=2):
@@ -52,9 +55,37 @@ def ledakan(x, y, r, n, warna_, id_, lapis=((1, 1), (.66, .8), (.36, .6)), tebal
             f'<stop offset=".12" stop-color="{warna_}" stop-opacity="0"/><stop offset="1" stop-color="{warna_}"/></radialGradient></defs>{"".join(o)}</g>')
 
 
-def pembuka(y0):
+EMAS, KORAL, KRIM = "#FDB15D", "#FF8A5C", "#FBF4EC"
+# (x panorama, y, jari-jari, jumlah garis, warna, batas): kelipatan 1080 = tepat di sambungan
+LEDAKAN = [(555, 486, 500, 44, EMAS, .08), (140, 180, 165, 18, KORAL, 2), (1080, 140, 185, 20, KRIM, 2),
+           (2160, 610, 165, 20, EMAS, 2), (3240, 120, 175, 20, KORAL, 2), (4320, 600, 160, 20, KRIM, 2),
+           (5400, 640, 170, 20, KORAL, 2), (5932, 372, 480, 44, EMAS, .08), (6480, 150, 190, 22, KRIM, 2),
+           (7560, 110, 215, 24, KRIM, 2), (8640, 150, 200, 22, KRIM, 2), (8640, 640, 150, 20, EMAS, 2), (9665, 215, 110, 16, KORAL, 2)]
+
+
+def jejak_y(x):
+    return 700 + 85 * math.sin(x / 1080 * 2.3 + .4) + 45 * math.sin(x / 1080 * 5.1)
+
+
+def panorama(i):
+    """Hiasan slide ke-i (mulai 0): potongan dari satu gambar panjang, jadi pasti menyambung."""
+    rd, x0 = random.Random(2027), i * 1080
+    api = "".join(ledakan(x, y, R, n, c, 10 + k, tebal=3.4 if R > 300 else 2.8, batas=b)
+                  for k, (x, y, R, n, c, b) in enumerate(LEDAKAN) if x + R * 1.2 > x0 and x - R * 1.2 < x0 + 1080)
+    xs = range(560, 8641, 20)
+    ujung = lambda x: min(1, (x - 560) / 500, 1)
+    titik = [(x, 486 + (jejak_y(x) - 486) * ujung(x) + (640 - jejak_y(x)) * max(0, (x - 8140) / 500)) for x in xs]
+    o = [f'<path d="M{" L".join(f"{x},{y:.1f}" for x, y in titik)}" stroke="{EMAS}" stroke-width="2.6" opacity=".85"/>']
+    for x, y in titik:  # percikan yang jatuh dari jejak
+        for _ in range(2):
+            dx, dy, k = rd.uniform(-14, 14), abs(rd.gauss(0, 26)) - 8, rd.uniform(1.3, 4.2)
+            o.append(f'<circle cx="{x + dx:.1f}" cy="{y + dy:.1f}" r="{k:.1f}" fill="{rd.choice((EMAS, EMAS, KRIM, KORAL))}" opacity="{rd.uniform(.45, 1):.2f}"/>')
+    return f'<svg class="api" viewBox="{x0} 0 1080 1920">{"".join(o)}{api}</svg>'
+
+
+def pembuka(y0, api=True):
     """Slide 1: titik pada 31.12 menjadi pusat kembang api. y0 = garis dasar angka."""
-    api = (ledakan(555, y0 + 6, 500, 44, "#FDB15D", 1, batas=.08) + ledakan(140, y0 - 300, 165, 18, "#FF8A5C", 2, tebal=2.8)
+    api = "" if not api else (ledakan(555, y0 + 6, 500, 44, "#FDB15D", 1, batas=.08) + ledakan(140, y0 - 300, 165, 18, "#FF8A5C", 2, tebal=2.8)
            + ledakan(955, y0 - 335, 135, 16, "#FBF4EC", 3, tebal=2.4))
     return "buka", (f'<svg class="api" viewBox="0 0 {W0} 1920">{api}</svg><div class="num">31.12</div>'
                     '<div class="bw"><div class="ta">Malam Tahun Baru 2027</div><h1>Malam terakhir 2026,<br><em>kamu di mana?</em></h1>'
@@ -94,7 +125,7 @@ aturan = '<div class="gd">' + "".join(
 # kunci: (foto, fokus feed, fokus story, (jenis, isi))
 SLIDE = {
     "hook": (M / "09des-1829-blue-hour-gazebo.jpg", (.62, .5), (.62, .5),
-             {"feed": pembuka(480), "story": pembuka(690)}),
+             {"feed": pembuka(480, api=False), "story": pembuka(690)}),
     "20.00": (P / "malam/08-jalan-setapak-gazebo-2.jpg", (.5, .55), (.5, .5),
               jam("20.00", "Ikuti lampunya,<br><em>kami sudah menunggu</em>", "Musik santai, BBQ mulai disiapkan.")),
     "20.30": (B / "29des-bakar-ikan-dekat-lampu.webp", (.5, .72), (.5, .5),
@@ -127,9 +158,9 @@ h1{font-size:82px;line-height:1.12}h1 em{color:#E6C89B}
 .bw p{font-size:37px;line-height:1.4;margin-top:22px}
 /* pembuka */
 .api{position:absolute;left:0;top:0;width:1080px;height:1920px;fill:none;stroke-linecap:round}
-.buka .num{top:var(--ab);color:#FBF4EC;text-shadow:0 0 34px rgba(16,12,14,.75),0 0 10px rgba(16,12,14,.5)}
+.buka .num{top:var(--ab)}.buka .num,.num.krim{color:#FBF4EC;text-shadow:0 0 34px rgba(16,12,14,.75),0 0 10px rgba(16,12,14,.5)}
 .ta{font-size:36px;font-weight:600;color:#FDB15D;margin-bottom:16px}
-/* garis malam: tersambung dari slide ke slide, terisi sampai slide ini */
+/* garis malam: tersambung dari slide ke slide, titik = posisi slide ini */
 .gr{position:absolute;left:0;right:0;bottom:62px;height:3px;background:rgba(251,244,236,.3)}
 .gr i{position:absolute;left:0;top:0;height:3px;background:#FDB15D}
 .gr b{position:absolute;top:-9px;width:21px;height:21px;border-radius:50%;background:#FF8A5C;margin-left:-10px}
@@ -168,39 +199,54 @@ GELAP = {"buka": f"linear-gradient(180deg,rgba({W},.72) 0%,rgba({W},.5) 32%,rgba
          "cta": f"linear-gradient(rgba({W},.6),rgba({W},.6))"}
 
 
+def halaman(pg, tmp, fmt, jenis, isi):
+    w, h = UKURAN[fmt]
+    f = pathlib.Path(tmp) / "s.html"
+    f.write_text(f'<!doctype html><html lang="id"><meta charset="utf-8"><link rel="stylesheet" href="{(KS / "template/gaya.css").as_uri()}">'
+                 f'<style>:root{{--w:{w}px;--h:{h}px;{VAR[fmt]}}}{CSS}html,body{{background:transparent!important}}</style>'
+                 f'<body class="{jenis}">{isi}</body></html>', encoding="utf-8")
+    pg.goto(f.as_uri()); pg.evaluate("document.fonts.ready")
+    lebih = pg.evaluate("[...document.querySelectorAll('h1,h3,p,.num,.h')].filter(e=>e.scrollWidth>e.clientWidth+1).map(e=>e.innerText)")
+    if lebih: print("MELEBAR", lebih)
+    return Image.open(io.BytesIO(pg.screenshot(omit_background=True))).convert("RGBA").resize((w, h), Image.LANCZOS)
+
+
+LEBUR = 130  # setengah lebar peleburan foto di sambungan feed
+
+
 def render(pg, tmp, fmt, keluar):
     w, h = UKURAN[fmt]
     keluar.mkdir(parents=True, exist_ok=True)
     pg.set_viewport_size({"width": w, "height": h})
-    n = len(SUSUNAN[fmt])
-    for i, kunci in enumerate(SUSUNAN[fmt], 1):
-        if sys.argv[1:] and kunci not in sys.argv[1:]: continue  # mis. "build.py hook acara"
+    n, m = len(SUSUNAN[fmt]), LEBUR if fmt == "feed" else 0
+    pano, teks = Image.new("RGB", (w * n, h)), []
+    landai = Image.linear_gradient("L").rotate(90).resize((2 * m, h)) if m else None
+    for i, kunci in enumerate(SUSUNAN[fmt]):
         src, ff, fs, isi = SLIDE[kunci]
         jenis, isi = isi[fmt] if isinstance(isi, dict) else isi
         g = f'background:{GELAP[jenis]}'
         if kunci == "20.30":  # samarkan kotak & karung di belakang panggangan
             g = g.replace("background:", f"background:linear-gradient(180deg,rgba({W},.88) 0%,rgba({W},.72) 22%,rgba({W},0) 36%),")
-        if fmt == "feed":
-            x = 540 if 1 < i < n else (80 if i == 1 else 1000)
-            isi += f'<div class="gr"><i style="width:{x}px"></i><b style="left:{x}px"></b></div>'
-        f = pathlib.Path(tmp) / f"{fmt}{i}.html"
-        f.write_text(f'<!doctype html><html lang="id"><meta charset="utf-8"><link rel="stylesheet" href="{(KS / "template/gaya.css").as_uri()}">'
-                     f'<style>:root{{--w:{w}px;--h:{h}px;{VAR[fmt]}}}{CSS}html,body{{background:transparent!important}}</style>'
-                     f'<body class="{jenis}"><div class="g" style="{g}"></div>{isi}</body></html>', encoding="utf-8")
-        pg.goto(f.as_uri()); pg.evaluate("document.fonts.ready")
-        lebih = pg.evaluate("[...document.querySelectorAll('h1,h3,p,.num,.h')].filter(e=>e.scrollWidth>e.clientWidth+1).map(e=>e.innerText)")
-        if lebih: print("MELEBAR", kunci, lebih)
-        lapis = Image.open(io.BytesIO(pg.screenshot(omit_background=True))).convert("RGBA").resize((w, h), Image.LANCZOS)
         im = warna.buka_srgb(src)
         if fmt == "story" and kunci in POTONG_STORY: im = im.crop(POTONG_STORY[kunci])
-        foto = warna.pertajam(warna.perkecil(im, (w, h), ff if fmt == "feed" else fs), .6)
-        dasar = foto.convert("RGBA")
-        warna.simpan(Image.alpha_composite(dasar, lapis).convert("RGB"), keluar / f"{i:02d}.jpg")
+        foto = warna.pertajam(warna.perkecil(im, (w + 2 * m, h), ff if fmt == "feed" else fs), .6).convert("RGBA")
+        gelap = halaman(pg, tmp, fmt, jenis, f'<div class="g" style="{g}"></div>').resize(foto.size)
+        foto = Image.alpha_composite(foto, gelap).convert("RGB")
+        topeng = Image.new("L", foto.size, 255)
+        if m and i: topeng.paste(landai, (0, 0))
+        pano.paste(foto, (i * w - m, 0), topeng)
+        if fmt == "feed":
+            x = 540 if 0 < i < n - 1 else (80 if i == 0 else 1000)
+            isi = panorama(i) + isi + f'<div class="gr"><i style="width:{x if i == n - 1 else w}px"></i><b style="left:{x}px"></b></div>'
+        teks.append(halaman(pg, tmp, fmt, jenis, isi))
+    for i, lapis in enumerate(teks):
+        dasar = pano.crop((i * w, 0, (i + 1) * w, h)).convert("RGBA")
+        warna.simpan(Image.alpha_composite(dasar, lapis).convert("RGB"), keluar / f"{i + 1:02d}.jpg")
 
 
 with sync_playwright() as pw, tempfile.TemporaryDirectory() as tmp:
     br = pw.chromium.launch(executable_path=os.environ.get("CHROMIUM_PATH") or None, args=["--force-color-profile=srgb"])
     pg = br.new_page(device_scale_factor=2)
-    render(pg, tmp, "feed", H / "ig")
-    render(pg, tmp, "story", KS / "output/2026-12-29-malam-tahun-baru-story/ig")
+    for fmt, keluar in (("feed", H / "ig"), ("story", KS / "output/2026-12-29-malam-tahun-baru-story/ig")):
+        if fmt in (sys.argv[1:] or UKURAN): render(pg, tmp, fmt, keluar)
     br.close()
