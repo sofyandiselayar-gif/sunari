@@ -61,27 +61,6 @@ def pembuka(y0):
                     '<p>Kamis malam di tepi pantai SunaRi, Selayar.</p></div>')
 
 
-def untai(x0, y0, x1, y1, turun, n, skala=1, pudar=1):
-    """Untaian lampu gantung, ilustrasi garis."""
-    cx, cy, o = (x0 + x1) / 2, (y0 + y1) / 2 + 2 * turun, []
-    for i in range(1, n):
-        t = i / n
-        x = (1 - t) ** 2 * x0 + 2 * t * (1 - t) * cx + t * t * x1
-        y = (1 - t) ** 2 * y0 + 2 * t * (1 - t) * cy + t * t * y1
-        o.append(f'<g transform="translate({x:.1f},{y:.1f}) scale({skala})"><circle cy="34" r="54" fill="url(#hl)"/>'
-                 '<path d="M0,0V10" stroke="#E6C89B" stroke-width="3"/><rect x="-7" y="9" width="14" height="11" rx="3" fill="#E6C89B"/>'
-                 '<path d="M-7,20C-20,30 -17,52 0,54C17,52 20,30 7,20Z" fill="#FFD79A" stroke="#FDB15D" stroke-width="3"/></g>')
-    return f'<g opacity="{pudar}"><path d="M{x0},{y0}Q{cx},{cy} {x1},{y1}" stroke="#E6C89B" stroke-width="3"/>{"".join(o)}</g>'
-
-
-def datang():
-    """Slide 20.00: untaian lampu gantung di belakang dan di depan angka."""
-    halo = '<defs><radialGradient id="hl"><stop offset="0" stop-color="#FFC777" stop-opacity=".45"/><stop offset="1" stop-color="#FFC777" stop-opacity="0"/></radialGradient></defs>'
-    return "buka", (f'<svg class="api" viewBox="0 0 {W0} 1920">{halo}{untai(-30, 30, 1110, 90, 70, 9, .8, .75)}</svg>'
-                    f'<div class="num">20.00</div><svg class="api" viewBox="0 0 {W0} 1920">{halo}{untai(-30, 330, 1110, 250, 190, 7, 1.2)}</svg>'
-                    '<div class="bw"><h1>Ikuti lampunya,<br><em>kami sudah menunggu</em></h1><p>Musik santai, BBQ mulai disiapkan.</p></div>')
-
-
 W0 = 1080
 
 
@@ -116,8 +95,9 @@ aturan = '<div class="gd">' + "".join(
 SLIDE = {
     "hook": (M / "09des-1829-blue-hour-gazebo.jpg", (.62, .5), (.62, .5),
              {"feed": pembuka(480), "story": pembuka(690)}),
-    "20.00": (P / "malam/08-jalan-setapak-gazebo-2.jpg", (.5, .24), (.5, .5),
-              datang()),
+    "20.00": (P / "malam/20-gazebo-berlampu-kelapa.jpg", (.3, .5), (.3, .5),
+              ("buka", '<div class="num">20.00</div><div class="bw"><h1>Ikuti lampunya,<br><em>kami sudah menunggu</em></h1>'
+               '<p>Musik santai, BBQ mulai disiapkan.</p></div>')),
     "20.30": (B / "29des-bakar-ikan-dekat-lampu.webp", (.5, .72), (.5, .5),
               jam("20.30", "Ikan di atas arang,<br><em>piring di tangan</em>", "Makan malam prasmanan & BBQ.")),
     "21.45": (P / "malam/17-tepi-pantai-lampu-gantung.jpg", (.6, .5), (.62, .5),
@@ -214,7 +194,7 @@ def render(pg, tmp, fmt, keluar):
         lapis = Image.open(io.BytesIO(pg.screenshot(omit_background=True))).convert("RGBA").resize((w, h), Image.LANCZOS)
         im = warna.buka_srgb(src)
         if fmt == "story" and kunci in POTONG_STORY: im = im.crop(POTONG_STORY[kunci])
-        if kunci == "20.00": im = im.point([round(255 * (v / 255) ** .72) for v in range(256)] * 3)  # angkat bayangan
+        if kunci == "20.00": im = im.point([round(255 * (v / 255) ** .82) for v in range(256)] * 3)  # angkat bayangan
         foto = warna.pertajam(warna.perkecil(im, (w, h), ff if fmt == "feed" else fs), .6)
         dasar = foto.convert("RGBA")
         warna.simpan(Image.alpha_composite(dasar, lapis).convert("RGB"), keluar / f"{i:02d}.jpg")
