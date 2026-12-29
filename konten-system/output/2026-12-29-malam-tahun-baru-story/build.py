@@ -29,7 +29,7 @@ ACARA = [("20.00", "Kumpul & persiapan", "Musik santai, BBQ mulai disiapkan"),
 baris = "".join(f'<div class="b"><b>{j}</b><i></i><div><h3>{a}</h3><p>{k}</p></div></div>' for j, a, k in ACARA)
 
 ATURAN = [("Reservasi dulu", "Lewat WhatsApp sebelum datang"),
-          ("Kembang api oleh tim kami", "Mohon tidak menyalakan sendiri"),
+          ("Boleh bawa kembang api sendiri", "Nyalakan di area khusus, didampingi tim"),
           ("Dampingi anak-anak", "Terutama dekat laut dan panggangan"),
           ("Tidak berenang malam hari", "Nikmati laut dari tepi pantai"),
           ("Jaga pantai tetap bersih", "Buang sampah pada tempatnya")]
