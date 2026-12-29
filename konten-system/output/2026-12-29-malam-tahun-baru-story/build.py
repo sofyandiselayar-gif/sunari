@@ -40,7 +40,7 @@ FRAME = {
  4: (f"linear-gradient(180deg,rgba({W},.3) 0%,rgba({W},.62) 40%,rgba({W},.62) 75%,rgba({W},.35) 100%)",
      f'''<div class="t c" style="top:480px"><img src="{(A / 'logo-sunari-color-dark.png').as_uri()}">
      <h1>Sambut 2027<br><em>bersama kami</em></h1>
-     <p class="s">Terbuka untuk umum.<br>Ajak orang yang mau kamu temani<br>sampai kembang api menyala.</p>
+     <p class="s">Terbuka untuk umum, <b>wajib reservasi</b>.<br>Ajak orang yang mau kamu temani<br>sampai kembang api menyala.</p>
      <div class="w">WhatsApp 0821-8903-3044</div></div>'''),
 }
 CSS = """
