@@ -1,4 +1,4 @@
-"""Story IG 4 frame (1080x1920) malam tahun baru 31 Des 2026, foto asli SunaRi.
+"""Story IG 5 frame (1080x1920) malam tahun baru 31 Des 2026, foto asli SunaRi.
 Jalankan dari konten-system/: python3 output/2026-12-29-malam-tahun-baru-story/build.py
 Zona aman: teks dijauhkan dari ±250 px atas dan ±340 px bawah.
 """
@@ -17,7 +17,8 @@ W = "20,14,14"
 FOTO = {1: (KS / "mentah/2026-12-senja-minggu-lalu/09des-1829-blue-hour-gazebo.jpg", (.62, .5)),
         2: (A / "photos/resto/02-bakar-cumi-ayam.jpg", (.5, .5)),
         3: (A / "photos/resto/04-resto-malam-pohon-kelapa.jpg", (.5, .5)),
-        4: (A / "photos/malam/18-kelapa-dan-bintang.jpg", (.8, .5))}
+        4: (A / "photos/malam/20-gazebo-berlampu-kelapa.jpg", (.3, .5)),
+        5: (A / "photos/malam/18-kelapa-dan-bintang.jpg", (.8, .5))}
 
 ACARA = [("20.00", "Kumpul & persiapan", "Musik santai, BBQ mulai disiapkan"),
          ("20.30", "Makan malam & BBQ", "Prasmanan sambil ngobrol bebas"),
@@ -26,6 +27,13 @@ ACARA = [("20.00", "Kumpul & persiapan", "Musik santai, BBQ mulai disiapkan"),
          ("23.45", "Hitung mundur", "Bersama-sama menuju pukul 00.00"),
          ("00.00", "Kembang api", "Selamat tahun baru, lalu doa singkat")]
 baris = "".join(f'<div class="b"><b>{j}</b><i></i><div><h3>{a}</h3><p>{k}</p></div></div>' for j, a, k in ACARA)
+
+ATURAN = [("Reservasi dulu", "Lewat WhatsApp sebelum datang"),
+          ("Kembang api oleh tim kami", "Mohon tidak menyalakan sendiri"),
+          ("Dampingi anak-anak", "Terutama dekat laut dan panggangan"),
+          ("Tidak berenang malam hari", "Nikmati laut dari tepi pantai"),
+          ("Jaga pantai tetap bersih", "Buang sampah pada tempatnya")]
+aturan = "".join(f'<div class="r"><b>{i}</b><div><h3>{a}</h3><p>{k}</p></div></div>' for i, (a, k) in enumerate(ATURAN, 1))
 
 FRAME = {
  1: (f"linear-gradient(0deg,rgba({W},.55) 0%,rgba({W},.35) 45%,rgba({W},0) 60%)",
@@ -37,7 +45,10 @@ FRAME = {
  3: (f"linear-gradient(180deg,rgba({W},.62),rgba({W},.62) 74%,rgba({W},.1))",
      f'''<div class="t" style="top:270px"><div class="k">31 Desember · WITA</div>
      <h1 style="font-size:88px">Susunan <em>acara</em></h1><div class="d">{baris}</div></div>'''),
- 4: (f"linear-gradient(180deg,rgba({W},.3) 0%,rgba({W},.62) 40%,rgba({W},.62) 75%,rgba({W},.35) 100%)",
+ 4: (f"linear-gradient(180deg,rgba({W},.68),rgba({W},.68) 74%,rgba({W},.15))",
+     f'''<div class="t" style="top:270px"><div class="k">Sebelum datang</div>
+     <h1 style="font-size:88px">Biar nyaman<br><em>untuk semua</em></h1><div class="d">{aturan}</div></div>'''),
+ 5: (f"linear-gradient(180deg,rgba({W},.3) 0%,rgba({W},.62) 40%,rgba({W},.62) 75%,rgba({W},.35) 100%)",
      f'''<div class="t c" style="top:480px"><img src="{(A / 'logo-sunari-color-dark.png').as_uri()}">
      <h1>Sambut 2027<br><em>bersama kami</em></h1>
      <p class="s">Terbuka untuk umum, <b>wajib reservasi</b>.<br>Ajak orang yang mau kamu temani<br>sampai kembang api menyala.</p>
@@ -54,6 +65,9 @@ h1{font-size:98px;line-height:1.12;text-wrap:balance}h1 em{color:#E6C89B}
 .b:not(:last-child)>i:after{content:"";position:absolute;left:9px;top:32px;width:2px;height:140px;background:rgba(251,244,236,.45)}
 .b:last-child>i{background:#FF8A5C}
 h3{font-size:42px;font-weight:600;line-height:1.2;margin-top:6px}.b p{font-size:33px;margin-top:8px;opacity:.92}
+.r{display:grid;grid-template-columns:100px 1fr;height:176px}
+.r>b{font-family:var(--font-judul);font-weight:400;font-size:76px;line-height:1;font-variant-numeric:lining-nums;color:#E6C89B}
+.r p{font-size:33px;margin-top:8px;opacity:.92}
 .c{text-align:center}.c img{width:430px;margin-bottom:56px}.c .s{font-size:40px;line-height:1.45;margin:40px 0 56px}
 .w{display:inline-block;background:#FF8A5C;color:#5A3E31;font-weight:700;font-size:42px;padding:28px 56px;border-radius:60px}
 """
