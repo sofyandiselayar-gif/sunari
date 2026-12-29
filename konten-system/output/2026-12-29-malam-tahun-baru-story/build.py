@@ -15,7 +15,7 @@ A = KS.parent / "assets"
 W = "20,14,14"
 
 FOTO = {1: (KS / "mentah/2026-12-senja-minggu-lalu/09des-1829-blue-hour-gazebo.jpg", (.62, .5)),
-        2: (A / "photos/resto/02-bakar-cumi-ayam.jpg", (.5, .5)),
+        2: (KS / "mentah/2026-12-bbq-ikan/29des-bakar-ikan-asap-pergola.jpg", (.5, .5)),
         3: (A / "photos/resto/04-resto-malam-pohon-kelapa.jpg", (.5, .5)),
         4: (A / "photos/malam/20-gazebo-berlampu-kelapa.jpg", (.3, .5)),
         5: (A / "photos/malam/18-kelapa-dan-bintang.jpg", (.8, .5))}
