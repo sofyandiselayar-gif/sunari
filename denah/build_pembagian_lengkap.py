@@ -57,7 +57,7 @@ for n, tamu in d['kamar'].items():
     a(f'<rect x="{kx}" y="{y-h/2}" width="{kw}" height="{h}" rx="14" fill="{b.INK}"/>')
     for i, (nama, ket) in enumerate(tamu):
         ty = y-h/2+40+40*i
-        teks(kx+16, ty, nama, 31, 700, 'start', '#fff')
+        teks(kx+16, ty, nama, 26 if ket else 31, 700, 'start', '#fff')
         if ket: teks(kx+kw-14, ty, ket, 20, 600, 'end', '#FFE2B8')
 if d.get('tidak_tersedia'):
     k = sorted(d['tidak_tersedia']); assert k == list(range(k[0], k[-1]+1)), 'keterangan hanya untuk nomor berurutan'
