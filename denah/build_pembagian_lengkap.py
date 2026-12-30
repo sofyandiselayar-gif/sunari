@@ -17,6 +17,15 @@ if '6' in d['kamar']:  # label kamar 06 pindah ke bawah rumah, sisi kanan untuk 
     o.clear(); b.nomor(6, t, x+73, y-10, 19); teks(x+56, y+30, b.TIPE[t][0], 20, anchor='start'); lama = ''.join(o)
     o.clear(); b.nomor(6, t, x-36, y-24, 18); teks(x, y+60, b.TIPE[t][0], 20); ganti(lama, ''.join(o))
     m, n = re.subn(r'<g transform="translate\(470 830\).*?</g>', '', m); assert n == 1
+for n in d.get('tidak_tersedia', []):  # rumah dipudarkan, nomor abu-abu, tanda silang
+    t, x, y, pos = b.KAMAR[n]
+    o.clear(); b.gambar_kamar(n); lama = ''.join(o)
+    cx, cy = map(float, re.search(r'<circle cx="([\d.]+)" cy="([\d.]+)"', lama).groups())
+    o.clear(); a(f'<g opacity=".5">{lama}</g><circle cx="{cx}" cy="{cy}" r="18" fill="#7D7D7D" stroke="#FFF9F1" stroke-width="3"/>')
+    teks(cx, cy+7, f'{n:02d}', 19, 700, fill='#fff')
+    X = f'M{x-15} {y-13}L{x+15} {y+17}M{x+15} {y-13}L{x-15} {y+17}'
+    a(f'<path d="{X}" stroke="#FFF9F1" stroke-width="13" stroke-linecap="round"/><path d="{X}" stroke="#B04A20" stroke-width="7" stroke-linecap="round"/>')
+    ganti(lama, ''.join(o))
 o.clear()
 a('<rect width="1117" height="2226" fill="#FBF4EC"/>')
 a('<image href="../../assets/logo-sunari-color.png" x="70" y="36" width="330" height="166.4"/>')
@@ -33,6 +42,10 @@ for n, tamu in d['kamar'].items():
         ty = y-h/2+36+34*i
         teks(kx+18, ty, nama, 26, 700, 'start')
         if ket: teks(kx+kw-14, ty, ket, 19, 500, 'end', b.DW)
+if d.get('tidak_tersedia'):
+    k = sorted(d['tidak_tersedia']); assert k == list(range(k[0], k[-1]+1)), 'keterangan hanya untuk nomor berurutan'
+    a('<rect x="712" y="1757" width="356" height="46" rx="23" fill="#FFF9F1" stroke="#B04A20" stroke-width="2.5"/><path d="M735 1772l16 16m0 -16l-16 16" stroke="#B04A20" stroke-width="5" stroke-linecap="round"/>')
+    teks(766, 1787, f'Kamar {k[0]:02d}–{k[-1]:02d} tidak tersedia', 20, 700, 'start')
 a('</svg>')
 svg = ''.join(o); bw = svg
 for i, (t, v) in enumerate(b.TIPE.items()):

@@ -85,7 +85,8 @@ tempat('musala', 620, 774, 'Musala'); tempat('baruga', 772, 1466, 'Baruga')
 for p in ((415,95,.9),(585,205,1),(596,415,1.05),(470,830,1),(500,1010,.9),(300,1330,.9),(290,1470,.8),(470,1730,1),(450,1930,1),(1070,1090,.0)):
     if p[2]: palem(*p)
 # --- kamar ---
-for n, (t, x, y, pos) in KAMAR.items():
+def gambar_kamar(n):
+    t, x, y, pos = KAMAR[n]
     s = 1 if n < 13 else (.86 if n >= 18 and n < 24 else .92)
     rumah(t, x, y, s)
     nama = TIPE[t][0]
@@ -96,6 +97,7 @@ for n, (t, x, y, pos) in KAMAR.items():
     else:
         nomor(n, t, x-36*s, y-24*s, 18)
         if pos == 'b': teks(x, y+60, nama, 20)
+for n in KAMAR: gambar_kamar(n)
 teks(986, 1290, 'Standard 18–23', 20)
 # --- judul ---
 a('<image href="../assets/logo-sunari-color.png" x="712" y="40" width="330" height="166.4"/>')
