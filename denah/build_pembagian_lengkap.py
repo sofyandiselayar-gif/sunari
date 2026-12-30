@@ -41,8 +41,11 @@ for n in d.get('tidak_tersedia', []):  # rumah dipudarkan, nomor abu-abu, tanda 
 o.clear()
 a('<rect width="1117" height="2226" fill="#FBF4EC"/>')
 a('<image href="../../assets/logo-sunari-color.png" x="70" y="36" width="330" height="166.4"/>')
-teks(1047, 108, 'Pembagian Kamar', 62, 400, 'end', extra='class="pf"')
-teks(1047, 160, d['grup'], 31, 700, 'end', '#B04A20')
+teks(1047, 94, 'Pembagian Kamar', 60, 400, 'end', extra='class="pf"')
+teks(1047, 148, d['grup'], 31, 700, 'end', '#B04A20')
+# nomor WhatsApp di kepala denah
+a(f'<rect x="667" y="180" width="380" height="50" rx="25" fill="{b.INK}"/><g transform="translate(700 205)"><path d="M-17 17L-13.500 6A15.500 15.500 0 1 1 -6 13.800Z" fill="#fff"/><path transform="translate(-9.200 -10.200) scale(.8)" fill="{b.INK}" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></g>')
+teks(1025, 215, '+62 821-8903-3044', 29, 700, 'end', '#fff')
 a('<svg y="240" width="1117" height="1986" viewBox="0 0 1117 1986">' + m)
 for n, tamu in d['kamar'].items():
     t, x, y, _ = b.KAMAR[int(n)]; assert int(n) <= 6, 'baru mendukung kamar 01-06'
