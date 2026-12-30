@@ -118,7 +118,7 @@ def kartu(kicker, judul, isi):
 
 
 baris = '<div class="wk">' + "".join(
-    f'<div class="b"><b>{j}</b>{bulan((n + 1) / 6)}<div><h3>{a}</h3><p>{k}</p></div></div>' for n, (j, a, k) in enumerate(ACARA)) + '</div>'
+    f'<div class="b"><b>{j}</b>{bulan((n + 1) / 6)}<div><h3>{a}</h3><p>{k}</p></div></div>' for n, (j, a, k) in enumerate(ACARA)) + '</div><p class="aw">Boleh datang lebih awal untuk <b>sunset, sekitar 18.15</b></p>'
 aturan = '<div class="gd">' + "".join(
     f'<div>{ikon(i)}<h3>{a}</h3><p>{k}</p></div>' for i, (a, k) in zip(("chat", "api", "pin", "anak", "laut", "daun"), ATURAN)) + '</div>'
 
@@ -178,6 +178,7 @@ h1{font-size:82px;line-height:1.12}h1 em{color:#E6C89B}
 .bl{width:58px;height:58px;margin-left:2px}
 .b h3{font-size:37px}.b p{font-size:29px;margin-top:3px}
 .b:last-child>b{color:#B5532C}
+.kt .aw{font-size:30px;margin-top:var(--aw);color:#8A5A3C}.aw b{color:#B5532C}
 .gd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:var(--jl) 52px 0;column-gap:20px}
 .gd>div{height:var(--gh);display:flex;flex-direction:column;align-items:center}
 .ik{width:84px;height:84px;fill:none;stroke:#C8622F;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;margin-bottom:14px}
@@ -189,8 +190,8 @@ h1{font-size:82px;line-height:1.12}h1 em{color:#E6C89B}
 .h span{font-family:var(--font-isi);font-size:40px}.c p{font-size:34px;line-height:1.45;margin:18px 0 38px}
 .w{display:inline-block;background:#FF8A5C;color:#5A3E31;font-weight:700;font-size:42px;padding:26px 56px;border-radius:60px}
 """
-VAR = {"feed": "--ab:200px;--atas:86px;--bawah:124px;--kt:62px;--kh:1176px;--kp:88px;--jl:26px;--br:126px;--gh:252px;--ct:84px",
-       "story": "--ab:410px;--atas:270px;--bawah:370px;--kt:256px;--kh:1310px;--kp:112px;--jl:38px;--br:142px;--gh:286px;--ct:300px"}
+VAR = {"feed": "--ab:200px;--atas:86px;--bawah:124px;--kt:62px;--kh:1176px;--kp:80px;--jl:14px;--br:122px;--aw:12px;--gh:252px;--ct:84px",
+       "story": "--ab:410px;--atas:270px;--bawah:370px;--kt:256px;--kh:1310px;--kp:112px;--aw:14px;--jl:38px;--br:134px;--gh:286px;--ct:300px"}
 GELAP = {"buka": f"linear-gradient(180deg,rgba({W},.72) 0%,rgba({W},.5) 32%,rgba({W},0) 50%),"
                  f"linear-gradient(0deg,rgba({W},.92) 0%,rgba({W},.76) 26%,rgba({W},0) 48%)",
          "foto": f"linear-gradient(180deg,rgba({W},.62) 0%,rgba({W},.4) 24%,rgba({W},0) 42%),"
