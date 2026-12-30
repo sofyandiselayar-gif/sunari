@@ -119,4 +119,16 @@ teks(890, 1918, 'Denah ilustrasi, tidak berskala', 20, 500, fill=DW)
 
 f = ''.join(f"@font-face{{font-family:{n};font-weight:{w};font-style:{s};src:url(../konten-system/brand/fonts/{p}-latin-{w}-{s}.woff2)}}"
   for n, p, w, s in [('Mont','montserrat',500,'normal'),('Mont','montserrat',600,'normal'),('Mont','montserrat',700,'normal'),('Play','playfair-display',400,'normal'),('Play','playfair-display',400,'italic')])
-open(f'{D}/denah.html', 'w').write(f'<!doctype html><html lang="id"><meta charset="utf-8"><title>Denah Kamar SunaRi</title><style>{f}@page{{size:1080px 1920px;margin:0}}*{{margin:0}}svg{{display:block;width:1080px;height:1920px}}text{{font-family:Mont,sans-serif;font-variant-numeric:lining-nums}}.pf{{font-family:Play,serif}}.it{{font-style:italic}}</style><svg viewBox="0 0 1117 1986" preserveAspectRatio="none">{"".join(o)}</svg></html>')
+def simpan(nama, isi): open(f'{D}/{nama}', 'w').write(f'<!doctype html><html lang="id"><meta charset="utf-8"><title>Denah Kamar SunaRi</title><style>{f}@page{{size:1080px 1920px;margin:0}}*{{margin:0}}svg{{display:block;width:1080px;height:1920px}}text{{font-family:Mont,sans-serif;font-variant-numeric:lining-nums}}.pf{{font-family:Play,serif}}.it{{font-style:italic}}</style><svg viewBox="0 0 1117 1986" preserveAspectRatio="none">{isi}</svg></html>')
+svg = "".join(o)
+simpan('denah.html', svg)
+# --- versi hitam putih: VIP hitam, tipe biasa abu-abu; keterangan memakai bentuk rumah, bukan titik warna ---
+for i, (t, v) in enumerate(TIPE.items()):
+    o.clear(); rumah(t, 763, 912+i*35, .32)
+    svg = svg.replace(f'<circle cx="763" cy="{912+i*35}" r="11" fill="{v[1]}"/>', o[0]+''.join(o[1:]))
+BW = {'stroke="#FF8A5C"': 'stroke="#111111"', '#FF8A5C': '#FFFFFF', '#FBF4EC': '#FFFFFF', '#FFF9F1': '#FFFFFF', '#F6E6CC': '#F3F3F3', '#EFD6AE': '#E4E4E4',
+ '#A9CAD3': '#C6C6C6', '#7BA7B6': '#8E8E8E', '#5F90A1': '#5C5C5C', '#D9BE96': '#BDBDBD', '#EADBC6': '#E2E2E2', '#E6C89B': '#8A8A8A',
+ '#5A3E31': '#111111', '#7A5039': '#333333', '#B04A20': '#111111', '#C0592C': '#111111', '#A67C64': '#707070', '#4B7C8D': '#707070',
+ '#FDB15D': '#CFCFCF', '#BFD8DF': '#D6D6D6', '#8FA57C': '#A3A3A3', '#D8B48A': '#BBBBBB', '<image ': '<image style="filter:brightness(0)" '}
+for k, v in BW.items(): svg = svg.replace(k, v)
+simpan('denah_hitam_putih.html', svg)
