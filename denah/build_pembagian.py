@@ -4,6 +4,7 @@ import json, sys
 import build_denah as b
 src = sys.argv[1]; d = json.load(open(src)); o, a, teks = b.o, b.o.append, b.teks
 o.clear()
+assert all(int(n) <= 5 for n in d['kamar']), 'hanya kamar 01-05; pakai build_pembagian_lengkap.py'
 a('<rect width="1117" height="1396" fill="#FBF4EC"/>')
 a('<image href="../../assets/logo-sunari-color.png" x="70" y="52" width="330" height="166.4"/>')
 teks(1047, 122, 'Pembagian Kamar', 62, 400, 'end', extra='class="pf"')

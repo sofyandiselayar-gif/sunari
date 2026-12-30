@@ -1,4 +1,4 @@
-"""Denah LENGKAP (24 kamar) + nama tamu kamar 01-05. Data tamu di denah/tamu/*.json, tidak masuk git.
+"""Denah LENGKAP (24 kamar) + nama tamu kamar 01-06. Data tamu di denah/tamu/*.json, tidak masuk git.
 Jalankan: python3 denah/build_pembagian_lengkap.py denah/tamu/<grup>.json && node denah/render_pembagian.js denah/tamu/<grup>_lengkap 2152"""
 import json, re, sys
 import build_denah as b
@@ -12,6 +12,11 @@ i, j = m.index('<image '), m.index('<g transform="translate(877 422)">'); m = m[
 ganti('translate(877 422)', 'translate(1010 130)')
 for p in ('415 95', '585 205', '596 415'): m, n = re.subn(rf'<g transform="translate\({p}\).*?</g>', '', m); assert n == 1
 ganti('cx="770" cy="548"', 'cx="940" cy="548"'); ganti('translate(770 548)', 'translate(940 548)'); ganti('x="814" y="555"', 'x="984" y="555"')
+if '6' in d['kamar']:  # label kamar 06 pindah ke bawah rumah, sisi kanan untuk nama tamu
+    t, x, y, _ = b.KAMAR[6]
+    o.clear(); b.nomor(6, t, x+73, y-10, 19); teks(x+56, y+30, b.TIPE[t][0], 20, anchor='start'); lama = ''.join(o)
+    o.clear(); b.nomor(6, t, x-36, y-24, 18); teks(x, y+60, b.TIPE[t][0], 20); ganti(lama, ''.join(o))
+    m, n = re.subn(r'<g transform="translate\(470 830\).*?</g>', '', m); assert n == 1
 o.clear()
 a('<rect width="1117" height="2226" fill="#FBF4EC"/>')
 a('<image href="../../assets/logo-sunari-color.png" x="70" y="36" width="330" height="166.4"/>')
@@ -19,14 +24,15 @@ teks(1047, 108, 'Pembagian Kamar', 62, 400, 'end', extra='class="pf"')
 teks(1047, 160, d['grup'], 31, 700, 'end', '#B04A20')
 a('<svg y="240" width="1117" height="1986" viewBox="0 0 1117 1986">' + m)
 for n, tamu in d['kamar'].items():
-    t, x, y, _ = b.KAMAR[int(n)]; assert int(n) <= 5, 'baru mendukung kamar 01-05'
+    t, x, y, _ = b.KAMAR[int(n)]; assert int(n) <= 6, 'baru mendukung kamar 01-06'
     h = 34*len(tamu)+20; c = b.TIPE[t][1]
-    a(f'<path d="M{x+58} {y}H586" stroke="{c}" stroke-width="2.5" stroke-dasharray="2 7" stroke-linecap="round"/>')
-    a(f'<rect x="590" y="{y-h/2}" width="296" height="{h}" rx="12" fill="#FFF9F1" stroke="{c}" stroke-width="2.5"/>')
+    kx, kw = (346, 220) if n == '6' else (590, 296)
+    a(f'<path d="M{x+58} {y}H{kx-4}" stroke="{c}" stroke-width="2.5" stroke-dasharray="2 7" stroke-linecap="round"/>')
+    a(f'<rect x="{kx}" y="{y-h/2}" width="{kw}" height="{h}" rx="12" fill="#FFF9F1" stroke="{c}" stroke-width="2.5"/>')
     for i, (nama, ket) in enumerate(tamu):
         ty = y-h/2+36+34*i
-        teks(608, ty, nama, 26, 700, 'start')
-        if ket: teks(872, ty, ket, 19, 500, 'end', b.DW)
+        teks(kx+18, ty, nama, 26, 700, 'start')
+        if ket: teks(kx+kw-14, ty, ket, 19, 500, 'end', b.DW)
 a('</svg>')
 svg = ''.join(o); bw = svg
 for i, (t, v) in enumerate(b.TIPE.items()):
