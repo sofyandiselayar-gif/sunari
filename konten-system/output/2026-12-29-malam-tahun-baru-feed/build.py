@@ -34,7 +34,7 @@ ATURAN = [("Reservasi dulu", "Lewat WhatsApp sebelum datang"),
 
 
 def jam(angka, judul, teks):
-    krim = ' krim' if angka == "00.00" else ""  # di depan kembang api emas
+    krim = ' krim' if angka in ("00.00", "18.15") else ""  # di depan kembang api emas
     return "foto", f'<div class="num{krim}">{angka}</div><div class="bw"><h1>{judul}</h1><p>{teks}</p></div>'
 
 
@@ -57,24 +57,29 @@ def ledakan(x, y, r, n, warna_, id_, lapis=((1, 1), (.66, .8), (.36, .6)), tebal
 
 EMAS, KORAL, KRIM = "#FDB15D", "#FF8A5C", "#FBF4EC"
 # (x panorama, y, jari-jari, jumlah garis, warna, batas): kelipatan 1080 = tepat di sambungan
-LEDAKAN = [(555, 486, 500, 44, EMAS, .08), (140, 180, 165, 18, KORAL, 2), (1080, 140, 185, 20, KRIM, 2),
+LEDAKAN = {"feed": [(555, 486, 500, 44, EMAS, .08), (140, 180, 165, 18, KORAL, 2), (1080, 140, 185, 20, KRIM, 2),
            (2160, 610, 165, 20, EMAS, 2), (3240, 120, 175, 20, KORAL, 2), (4320, 600, 160, 20, KRIM, 2),
            (5400, 640, 170, 20, KORAL, 2), (5932, 372, 480, 44, EMAS, .08), (6480, 150, 190, 22, KRIM, 2),
-           (7560, 110, 215, 24, KRIM, 2), (8640, 150, 200, 22, KRIM, 2), (8640, 640, 150, 20, EMAS, 2), (9665, 215, 110, 16, KORAL, 2)]
+           (7560, 110, 215, 24, KRIM, 2), (8640, 150, 200, 22, KRIM, 2), (8640, 640, 150, 20, EMAS, 2), (9665, 215, 110, 16, KORAL, 2)],
+           "story": [(555, 696, 500, 44, EMAS, .08), (140, 390, 165, 18, KORAL, 2), (1080, 350, 175, 20, KRIM, 2),
+           (2160, 860, 170, 20, EMAS, 2), (3240, 300, 175, 20, KORAL, 2), (4320, 880, 165, 20, KRIM, 2),
+           (5400, 300, 175, 20, EMAS, 2), (6480, 850, 175, 20, KORAL, 2), (7012, 556, 480, 44, EMAS, .08), (7560, 330, 190, 22, KRIM, 2),
+           (8640, 320, 215, 24, KRIM, 2), (9720, 340, 190, 22, KRIM, 2), (9720, 860, 150, 20, EMAS, 2), (10700, 420, 120, 16, KORAL, 2)]}
 
 
 def jejak_y(x):
     return 700 + 85 * math.sin(x / 1080 * 2.3 + .4) + 45 * math.sin(x / 1080 * 5.1)
 
 
-def panorama(i):
+def panorama(i, fmt="feed"):
     """Hiasan slide ke-i (mulai 0): potongan dari satu gambar panjang, jadi pasti menyambung."""
     rd, x0 = random.Random(2027), i * 1080
     api = "".join(ledakan(x, y, R, n, c, 10 + k, tebal=3.4 if R > 300 else 2.8, batas=b)
-                  for k, (x, y, R, n, c, b) in enumerate(LEDAKAN) if x + R * 1.2 > x0 and x - R * 1.2 < x0 + 1080)
-    xs = range(560, 8641, 20)
+                  for k, (x, y, R, n, c, b) in enumerate(LEDAKAN[fmt]) if x + R * 1.2 > x0 and x - R * 1.2 < x0 + 1080)
+    g, akhir = (0, 8640) if fmt == "feed" else (210, 9720)  # g = geser ke bawah, akhir = ujung jejak
+    xs = range(560, akhir + 1, 20)
     ujung = lambda x: min(1, (x - 560) / 500, 1)
-    titik = [(x, 486 + (jejak_y(x) - 486) * ujung(x) + (640 - jejak_y(x)) * max(0, (x - 8140) / 500)) for x in xs]
+    titik = [(x, g + 486 + (jejak_y(x) - 486) * ujung(x) + (640 - jejak_y(x)) * max(0, (x - akhir + 500) / 500)) for x in xs]
     o = [f'<path d="M{" L".join(f"{x},{y:.1f}" for x, y in titik)}" stroke="{EMAS}" stroke-width="2.6" opacity=".85"/>']
     for x, y in titik:  # percikan yang jatuh dari jejak
         for _ in range(2):
@@ -125,7 +130,9 @@ aturan = '<div class="gd">' + "".join(
 # kunci: (foto, fokus feed, fokus story, (jenis, isi))
 SLIDE = {
     "hook": (M / "09des-1829-blue-hour-gazebo.jpg", (.62, .5), (.62, .5),
-             {"feed": pembuka(480, api=False), "story": pembuka(690)}),
+             {"feed": pembuka(480, api=False), "story": pembuka(690, api=False)}),
+    "18.15": (M / "09des-1802-matahari-besar.jpg", (.5, .5), (.5, .5),
+              jam("18.15", "Boleh datang lebih awal,<br><em>sunset terakhir 2026</em>", "Nikmati senjanya dulu di Pantai Sunari.")),
     "20.00": (P / "malam/08-jalan-setapak-gazebo-2.jpg", (.5, .55), (.5, .5),
               jam("20.00", "Ikuti lampunya,<br><em>kami sudah menunggu</em>", "Musik santai, BBQ mulai disiapkan.")),
     "20.30": (B / "29des-bakar-ikan-dekat-lampu.webp", (.5, .72), (.5, .5),
@@ -147,7 +154,8 @@ SLIDE = {
             '<div class="w">WhatsApp 0821-8903-3044</div></div>')),
 }
 POTONG_STORY = {"20.30": (100, 1280, 1900, 4480)}  # potongan khusus story: fokus ke ikan
-SUSUNAN = {"feed": list(SLIDE), "story": ["hook", "20.30", "21.45", "00.00", "acara", "aturan", "cta"]}
+SUSUNAN = {"feed": [k for k in SLIDE if k != "18.15"], "story": list(SLIDE)}
+HIASAN = True  # kembang api & jejak percikan; dimatikan oleh build lain yang memakai modul ini
 
 CSS = """
 .g{position:absolute;inset:0}
@@ -236,9 +244,10 @@ def render(pg, tmp, fmt, keluar):
         topeng = Image.new("L", foto.size, 255)
         if m and i: topeng.paste(landai, (0, 0))
         pano.paste(foto, (i * w - m, 0), topeng)
+        if HIASAN: isi = panorama(i, fmt) + isi
         if fmt == "feed":
             x = 540 if 0 < i < n - 1 else (80 if i == 0 else 1000)
-            isi = panorama(i) + isi + f'<div class="gr"><i style="width:{x if i == n - 1 else w}px"></i><b style="left:{x}px"></b></div>'
+            isi += f'<div class="gr"><i style="width:{x if i == n - 1 else w}px"></i><b style="left:{x}px"></b></div>'
         teks.append(halaman(pg, tmp, fmt, jenis, isi))
     for i, lapis in enumerate(teks):
         dasar = pano.crop((i * w, 0, (i + 1) * w, h)).convert("RGBA")

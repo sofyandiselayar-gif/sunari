@@ -7,7 +7,7 @@ from playwright.sync_api import sync_playwright
 
 H = pathlib.Path(__file__).resolve().parent
 sp = importlib.util.spec_from_file_location("mtb", H.parent / "2026-12-29-malam-tahun-baru-feed/build.py")
-b = importlib.util.module_from_spec(sp); sp.loader.exec_module(b)
+b = importlib.util.module_from_spec(sp); sp.loader.exec_module(b); b.HIASAN = False
 P, M, B, W, E, K, C = b.P, b.M, b.B, b.W, b.EMAS, b.KORAL, b.KRIM
 
 svg = lambda isi: f'<svg class="api" viewBox="0 0 1080 1920">{isi}</svg>'
