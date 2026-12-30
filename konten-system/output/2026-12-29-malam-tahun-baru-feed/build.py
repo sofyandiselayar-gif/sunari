@@ -244,9 +244,10 @@ def render(pg, tmp, fmt, keluar):
         warna.simpan(Image.alpha_composite(dasar, lapis).convert("RGB"), keluar / f"{i + 1:02d}.jpg")
 
 
-with sync_playwright() as pw, tempfile.TemporaryDirectory() as tmp:
-    br = pw.chromium.launch(executable_path=os.environ.get("CHROMIUM_PATH") or None, args=["--force-color-profile=srgb"])
-    pg = br.new_page(device_scale_factor=2)
-    for fmt, keluar in (("feed", H / "ig"), ("story", KS / "output/2026-12-29-malam-tahun-baru-story/ig")):
-        if fmt in (sys.argv[1:] or UKURAN): render(pg, tmp, fmt, keluar)
-    br.close()
+if __name__ == "__main__":
+    with sync_playwright() as pw, tempfile.TemporaryDirectory() as tmp:
+        br = pw.chromium.launch(executable_path=os.environ.get("CHROMIUM_PATH") or None, args=["--force-color-profile=srgb"])
+        pg = br.new_page(device_scale_factor=2)
+        for fmt, keluar in (("feed", H / "ig"), ("story", KS / "output/2026-12-29-malam-tahun-baru-story/ig")):
+            if fmt in (sys.argv[1:] or UKURAN): render(pg, tmp, fmt, keluar)
+        br.close()
