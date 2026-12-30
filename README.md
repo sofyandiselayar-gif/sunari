@@ -10,6 +10,7 @@ Aset brand untuk resort tepi pantai di Kepulauan Selayar dengan pemandangan mata
 | `whatsapp/TEMPLATE_WHATSAPP_BUSINESS.md` | Profil, pesan otomatis, 17 balasan cepat, label & katalog WhatsApp Business |
 | `ota/DESKRIPSI_OTA_GOOGLE.md` | Deskripsi properti & 5 tipe kamar (ID/EN) untuk OTA dan Google Business Profile |
 | `resto/MENU_BAJOY.md` | Menu & jam buka Bajoy Beach Resto + desain menu A4 dan story |
+| `denah/` | Denah 24 kamar & fasilitas (PNG 9:16 dan PDF). Ubah di `build_denah.py`, lalu `python3 denah/build_denah.py && node denah/render.js`; denah lama di `denah-asli.jpg` |
 | `social/SLOW_LIVING.md` | Seri "Jeda" (storytelling & slow living): carousel 8 slide, 6 post "Catatan Jeda", 3 story interaktif, 2 skrip Reels & caption (`social/slow-living/`) |
 | `assets/maps/` | 7 peta rute Makassar → SunaRi (Indonesia, Sulawesi, 3 rute, rute 1–3, Pulau Selayar), format story 1080×1920 |
 | `social/STORY_RUTE.md` | Story "Rute ke SunaRi": 7 story di atas peta (Indonesia → Sulawesi → 3 rute → Pulau Selayar) (`social/story-rute/`) |
