@@ -85,6 +85,12 @@ tempat('musala', 620, 774, 'Musala'); tempat('baruga', 772, 1466, 'Baruga')
 for p in ((415,95,.9),(585,205,1),(596,415,1.05),(470,830,1),(500,1010,.9),(300,1330,.9),(290,1470,.8),(470,1730,1),(450,1930,1),(1070,1090,.0)):
     if p[2]: palem(*p)
 # --- kamar ---
+def rentang(ns):  # [6,7,9,10] -> '06–07, 09–10'
+    g = []
+    for n in sorted(ns):
+        if g and n == g[-1][1]+1: g[-1][1] = n
+        else: g.append([n, n])
+    return ', '.join(f'{p:02d}' if p == q else f'{p:02d}–{q:02d}' for p, q in g)
 def gambar_kamar(n):
     t, x, y, pos = KAMAR[n]
     s = 1 if n < 13 else (.86 if n >= 18 and n < 24 else .92)

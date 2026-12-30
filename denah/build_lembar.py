@@ -68,7 +68,7 @@ a(f'<rect x="717" y="{y-12}" width="23" height="15" fill="url(#p)" stroke="#000"
 kosong = [n for n in POS if n not in isi]
 if kosong:
     silang(588.5, y+18.5, 23, 15); t(608, y+24, 'Tidak tersedia', 13, 500, 'start')
-    r = f'{kosong[0]:02d}–{kosong[-1]:02d}' if kosong == list(range(kosong[0], kosong[-1]+1)) else ', '.join(f'{n:02d}' for n in kosong)
+    r = b.rentang(kosong)
     t(577, y+52, f'<tspan font-weight="700">Tidak tersedia:</tspan> kamar {r}', 13, 500, 'start')
 # kaki
 a('<path d="M57 1202H848" stroke="#000"/>')

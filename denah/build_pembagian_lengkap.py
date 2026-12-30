@@ -12,11 +12,11 @@ i, j = m.index('<image '), m.index('<g transform="translate(877 422)">'); m = m[
 ganti('translate(877 422)', 'translate(1010 130)')
 for p in ('415 95', '585 205', '596 415'): m, n = re.subn(rf'<g transform="translate\({p}\).*?</g>', '', m); assert n == 1
 ganti('cx="770" cy="548"', 'cx="962" cy="548"'); ganti('translate(770 548)', 'translate(962 548)'); ganti('x="814" y="555"', 'x="1006" y="555"')
-if '6' in d['kamar']:  # label kamar 06 pindah ke bawah rumah, sisi kanan untuk nama tamu
-    t, x, y, _ = b.KAMAR[6]
-    o.clear(); b.nomor(6, t, x+73, y-10, 19); teks(x+56, y+30, b.TIPE[t][0], 20, anchor='start'); lama = ''.join(o)
-    o.clear(); b.nomor(6, t, x-36, y-24, 18); teks(x, y+60, b.TIPE[t][0], 20); ganti(lama, ''.join(o))
-    m, n = re.subn(r'<g transform="translate\(470 830\).*?</g>', '', m); assert n == 1
+for n in {6, 8} & set(map(int, d['kamar'])):  # label pindah ke bawah rumah, sisi kanan untuk nama tamu
+    t, x, y, _ = b.KAMAR[n]
+    o.clear(); b.nomor(n, t, x+73, y-10, 19); teks(x+56, y+30, b.TIPE[t][0], 20, anchor='start'); lama = ''.join(o)
+    o.clear(); b.nomor(n, t, x-36, y-24, 18); teks(x, y+60, b.TIPE[t][0], 20); ganti(lama, ''.join(o))
+    if n == 6: m, q = re.subn(r'<g transform="translate\(470 830\).*?</g>', '', m); assert q == 1
 isi = {}
 for n in map(int, d['kamar']):  # kamar terisi: bingkai sorot di belakang rumah
     t, x, y, _ = b.KAMAR[n]
@@ -24,7 +24,7 @@ for n in map(int, d['kamar']):  # kamar terisi: bingkai sorot di belakang rumah
     if t == 'F': o.clear(); b.rumah(t, x, y+2, .88); r0, r = r, ''.join(o)
     else: r0 = r
     ganti(r0, f'<rect x="{x-49}" y="{y-49}" width="98" height="91" rx="16" fill="#FFD79A" stroke="#FF8A5C" stroke-width="3.5"/>' + r)
-    if b.KAMAR[n][3] == 'b' or n == 6:
+    if b.KAMAR[n][3] == 'b' or n in (6, 8):
         L = f'<text x="{x}" y="{y+60}"'; ganti(L, L.replace(f'y="{y+60}"', f'y="{y+64}"'))
     if t == 'F':
         o.clear(); b.nomor(n, t, x-71, y-10, 19); isi[r] = r.replace('#FDB15D', '#4A4A4A'); k = ''.join(o)
@@ -50,19 +50,18 @@ teks(668, 215, 'Info', 27, 600, 'start', '#FFE2B8')
 teks(1025, 215, '+62 821-8903-3044', 29, 700, 'end', '#fff')
 a('<svg y="240" width="1117" height="1986" viewBox="0 0 1117 1986">' + m)
 for n, tamu in d['kamar'].items():
-    t, x, y, _ = b.KAMAR[int(n)]; assert int(n) <= 6, 'baru mendukung kamar 01-06'
+    t, x, y, _ = b.KAMAR[int(n)]; assert int(n) in (1, 2, 3, 4, 5, 6, 8), 'baru mendukung kamar 01-06 dan 08'
     h = 40*len(tamu)+18
-    kx, kw = (346, 230) if n == '6' else (590, 316)
+    kx, kw = {'6': (346, 230), '8': (388, 172)}.get(n, (590, 316)); uk = 24 if n == '8' else 31
     a(f'<path d="M{x+49} {y}H{kx-4}" stroke="{b.INK}" stroke-width="4" stroke-linecap="round"/>')
     a(f'<rect x="{kx}" y="{y-h/2}" width="{kw}" height="{h}" rx="14" fill="{b.INK}"/>')
     for i, (nama, ket) in enumerate(tamu):
         ty = y-h/2+40+40*i
-        teks(kx+16, ty, nama, 26 if ket else 31, 700, 'start', '#fff')
+        teks(kx+(10 if n == '8' else 16), ty-(3 if n == '8' else 0), nama, 26 if ket else uk, 700, 'start', '#fff')
         if ket: teks(kx+kw-14, ty, ket, 20, 600, 'end', '#FFE2B8')
 if d.get('tidak_tersedia'):
-    k = sorted(d['tidak_tersedia']); assert k == list(range(k[0], k[-1]+1)), 'keterangan hanya untuk nomor berurutan'
-    a('<rect x="712" y="1757" width="356" height="46" rx="23" fill="#FFF9F1" stroke="#A8A8A8" stroke-width="2"/><path d="M735 1772l16 16m0 -16l-16 16" stroke="#9A9A9A" stroke-width="5" stroke-linecap="round"/>')
-    teks(766, 1787, f'Kamar {k[0]:02d}–{k[-1]:02d} tidak tersedia', 20, 600, 'start', '#666666')
+    a('<rect x="700" y="1757" width="392" height="46" rx="23" fill="#FFF9F1" stroke="#A8A8A8" stroke-width="2"/><path d="M720 1772l16 16m0 -16l-16 16" stroke="#9A9A9A" stroke-width="5" stroke-linecap="round"/>')
+    teks(748, 1786, f'Kamar {b.rentang(d["tidak_tersedia"])} tidak tersedia', 18, 600, 'start', '#666666')
 a('</svg>')
 svg = ''.join(o); bw = svg
 for i, (t, v) in enumerate(b.TIPE.items()):
