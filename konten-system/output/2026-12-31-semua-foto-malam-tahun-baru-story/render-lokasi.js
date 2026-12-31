@@ -1,4 +1,4 @@
-// Versi lokasi + nuansa tahun baru dari semua story suasana -> <folder>/ig-lokasi/NN.jpg
+// Versi lokasi + nuansa tahun baru dari semua story suasana -> <folder>/ig-lokasi/NN.jpg (jalankan tajamkan.py dulu)
 // Alamat dari data/fakta.md. Kembang api dan konfeti hanya ilustrasi grafis.
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path');
 const O = path.resolve(__dirname, '..');
@@ -28,6 +28,7 @@ const LOK = `<div class="n" style="position:absolute;left:0;right:0;bottom:0;hei
     await p.goto('file://' + f + '/story.html');
     await p.addStyleTag({ content: `@font-face{font-family:M5;src:url(file://${path.resolve(O, '../brand/fonts/montserrat-latin-500-normal.woff2')})}.t,svg.a{display:none!important}.v{background:linear-gradient(180deg,rgba(18,10,20,.62),rgba(18,10,20,.4) 12%,rgba(18,10,20,0) 24%)!important}` });
     await p.evaluate(async ([biasa, oranye, lok]) => {
+      for (const i of document.querySelectorAll('img.bg')) i.src = i.getAttribute('src').replace('edit/', 'edit-tajam/'); // dari tajamkan.py
       for (const s of document.querySelectorAll('.s'))
         s.insertAdjacentHTML('beforeend', lok + (s.querySelector('svg.a').style.transform ? oranye : biasa));
       await Promise.all(['700 38px MS', '500 28px M5', '150px PO'].map(x => document.fonts.load(x)));
@@ -35,7 +36,7 @@ const LOK = `<div class="n" style="position:absolute;left:0;right:0;bottom:0;hei
     }, [BIASA, ORANYE, LOK]);
     fs.mkdirSync(f + '/ig-lokasi', { recursive: true });
     for (const s of await p.$$('.s'))
-      await s.screenshot({ path: `${f}/ig-lokasi/${(await s.getAttribute('id')).slice(1)}.jpg`, type: 'jpeg', quality: 95 });
+      await s.screenshot({ path: `${f}/ig-lokasi/${(await s.getAttribute('id')).slice(1)}.jpg`, type: 'jpeg', quality: 97 });
     await p.close();
   };
   for (let i = 0; i < F.length; i += 3) await Promise.all(F.slice(i, i + 3).map(kerja));
