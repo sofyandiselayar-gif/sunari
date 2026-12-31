@@ -300,3 +300,5 @@ Pasangan mirip (60/61, 66/67): pakai salah satu dalam satu seri, atau beda crop.
 | `taman/24-jalan-batu-kamboja-merah.jpg` | Jalan setapak batu kerikil berliku, bunga kamboja merah, palem di kiri-kanan (diunggah 26 Des 2026, tanpa EXIF) | Siap pakai 9:16 & 4:5 |
 | `taman/25-kelapa-dari-bawah-langit-biru.jpg` | Pucuk-pucuk kelapa dari bawah, langit biru bersih (diunggah 26 Des 2026, tanpa EXIF) | Siap pakai 9:16 & 4:5 |
 | `pantai/20-daun-ketapang-laut-pulau.jpg` | Daun ketapang di atas, laut tenang & pulau di cakrawala (diunggah 26 Des 2026, tanpa EXIF) | Siap pakai 9:16 & 4:5 |
+| `senja/126-ketapang-matahari-tamu-siluet-kursi.jpg` | Matahari senja menembus daun ketapang, tiga tamu siluet dari belakang di kursi menghadap laut (diunggah 31 Des 2026, tanpa EXIF) | Siap pakai 9:16 & 4:5 |
+| `senja/127-ketapang-matahari-siluet-tamu-dekat.jpg` | Sunburst di balik ketapang, siluet tamu dekat kamera di kanan, laut berkilau (diunggah 31 Des 2026, tanpa EXIF) | Siap pakai 9:16 & 4:5 |
