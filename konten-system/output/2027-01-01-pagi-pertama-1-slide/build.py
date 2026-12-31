@@ -14,7 +14,8 @@ s1 = s1.replace('src="edit/', f'src="../{A.name}/edit/')
 s1 = re.sub(r'<div class="txt sh".*?</h2></div>', """<img class="logo" style="left:64px;top:240px;width:300px" src="../../../assets/logo-sunari-color-dark.png" alt="">
 <div class="txt sh" style="top:412px"><div class="kick">1 Januari · Pantai Sunari</div>
 <h1 style="font-size:152px;margin:6px 0 0 -6px;white-space:nowrap">Pagi pertama</h1><h2 style="font-size:88px;margin-top:4px">di tahun 2027</h2></div>""", s1, flags=re.S)
-s1 = s1.replace("Kursinya masih kosong,<br>buat kamu", "Duduk dulu,<br>rencananya nanti")
+s1 = re.sub(r'<div class="note sh".*?</svg>', "", s1, flags=re.S)  # tanpa catatan & panah
+s1 = re.sub(r"rgba\(25,13,6,\.05\) 43%.*?64%\)", "rgba(25,13,6,0) 44%)", s1)  # laut tidak digelapkan
 (H / "story.html").write_text(kepala + s1 + "\n</body></html>")
 (H / "render.js").write_text((A / "render.js").read_text().replace(A.name, H.name))
 subprocess.run(["node", str(H / "render.js"), "2"], check=True)
