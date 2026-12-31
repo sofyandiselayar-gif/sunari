@@ -2,10 +2,10 @@
 python3 <folder>/build.py && node <folder>/render.js"""
 from pathlib import Path
 H = Path(__file__).resolve().parent; A = H.parent / "2026-12-31-malam-tahun-baru-kamar-countdown"
-# Dari pemilik, kecuali 23.55 (usulan)
+# Dari pemilik (final 2026-12-31)
 ACARA = [("20.00", "Pilih tempat", "Bebas, cari yang paling nyaman"),
          ("20.30", "Dinner BBQ", "Hangat dari panggangan"),
-         ("21.00", "Api unggun dinyalakan", "Acara tambahan: musik / karaoke"),
+         ("21.00", "Api unggun dinyalakan", "Musik / karaoke, ngobrol santai"),
          ("23.55", "Hitung mundur bersama", "Berdiri menghadap laut"),
          ("00.00", "Nyalakan kembang api", "Di area yang disediakan panitia")]
 src = (A / "build.py").read_text(); ns = {}
