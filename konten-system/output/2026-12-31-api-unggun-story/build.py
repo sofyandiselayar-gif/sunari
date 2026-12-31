@@ -14,7 +14,7 @@ ns = {}
 q = q[q.index("R = random"):q.index("WA = ")]; a, b = q.index("kembang(1,"), q.index("svg = f")
 exec("import math, random\n" + q[:a] + '''kembang(1, 120, 104, 118, "#FF8552"); kembang(2, 940, 210, 165, "#FFC04D"); kembang(3, 500, 105, 80, "#FFA04A", .9)
 for _ in range(120):
-    X, Y = R.uniform(0, 1080), R.choice((R.uniform(0, 235), R.uniform(1630, 1920)))
+    X, Y = R.uniform(0, 1080), R.choice((R.uniform(0, 235), R.uniform(1665, 1920)))
     w = R.choice(["#FFD36E", "#FFB347", "#FF8A5C", "#FF6F4E", "#FFE3B0"]); z = R.uniform(9, 16)
     if R.random() < .55: art.append(f'<rect x="{X:.0f}" y="{Y:.0f}" width="{z:.0f}" height="{z*.5:.0f}" rx="2" fill="{w}" opacity=".85" transform="rotate({R.uniform(0,180):.0f} {X:.0f} {Y:.0f})"/>')
 ''' + q[b:], ns)
@@ -27,15 +27,15 @@ css = "".join(f"@font-face{{font-family:MS;font-weight:{w};src:url({f}{w}-normal
 .t{position:absolute;left:72px;white-space:nowrap;text-shadow:0 2px 14px rgba(25,10,10,.7),0 0 3px rgba(25,10,10,.4)}
 .po{font-family:PO;line-height:1.08;-webkit-text-stroke:2.6px currentColor}
 """
-x = f'''<img class="bg" src="edit/foto.jpg"><div class="v" style="background:radial-gradient(ellipse 760px 560px at 180px 420px,rgba(38,16,24,.74) 0%,rgba(38,16,24,.6) 45%,rgba(38,16,24,0) 100%),linear-gradient(180deg,rgba(30,14,34,.82) 0%,rgba(36,16,32,.58) 14%,rgba(0,0,0,0) 32%,rgba(0,0,0,0) 62%,rgba(12,6,10,.6) 74%,rgba(12,6,10,.75) 100%)"></div>{ns["svg"]}
+x = f'''<img class="bg" src="edit/foto.jpg"><div class="v" style="background:radial-gradient(ellipse 760px 560px at 180px 420px,rgba(38,16,24,.74) 0%,rgba(38,16,24,.6) 45%,rgba(38,16,24,0) 100%),linear-gradient(180deg,rgba(30,14,34,.82) 0%,rgba(36,16,32,.58) 14%,rgba(0,0,0,0) 32%,rgba(0,0,0,0) 60%,rgba(12,6,10,.6) 71%,rgba(12,6,10,.75) 100%)"></div>{ns["svg"]}
 <div class="t" style="top:262px;font-weight:700;font-size:28px;letter-spacing:.1em;color:#FFD36E">MALAM TAHUN BARU DI SUNARI</div>
 <div class="t po" style="top:312px;font-size:104px">Tinggal</div>
 <div class="t po" style="top:420px;font-size:104px;color:#FFC65C">dinyalakan</div>
 <div class="t" style="top:556px;font-size:32px;line-height:1.4">Hangatnya sampai 2027.</div>
-<div class="t" style="top:1356px;font-weight:700;font-size:28px;letter-spacing:.16em;color:#FFD36E">API UNGGUN</div>
-<div class="t po" style="top:1398px;font-size:92px">21.00 WITA</div>
-<div class="t" style="top:1510px;font-size:31px">Musik / karaoke, ngobrol santai</div>
-<div class="t" style="top:1558px;font-weight:600;font-size:29px">Info: 0821-8903-3044</div>
-<div class="t" style="left:auto;right:72px;top:1356px;font-weight:700;font-size:28px;letter-spacing:.16em;color:#FFD36E">MENUJU</div>
-<div class="t po" style="left:auto;right:66px;top:1386px;font-size:150px;line-height:1;text-shadow:none;-webkit-text-stroke:4px transparent;background:linear-gradient(180deg,#FFD36E 20%,#FFA24A 52%,#FF7A66 82%);-webkit-background-clip:text;color:transparent">2027</div>'''
+<div class="t" style="top:1312px;font-weight:700;font-size:28px;letter-spacing:.16em;color:#FFD36E">API UNGGUN</div>
+<div class="t po" style="top:1354px;font-size:92px">21.00 WITA</div>
+<div class="t" style="top:1466px;font-size:31px">Musik / karaoke, ngobrol santai</div>
+<div class="t" style="top:1526px;height:62px;border-radius:31px;padding:0 30px;display:flex;align-items:center;gap:16px;background:#F5B23F;color:#2A1608;text-shadow:none;font-weight:700;font-size:30px">Wajib reservasi <span style="font-weight:600">WA 0821-8903-3044</span></div>
+<div class="t" style="left:auto;right:72px;top:1312px;font-weight:700;font-size:28px;letter-spacing:.16em;color:#FFD36E">MENUJU</div>
+<div class="t po" style="left:auto;right:66px;top:1342px;font-size:150px;line-height:1;text-shadow:none;-webkit-text-stroke:4px transparent;background:linear-gradient(180deg,#FFD36E 20%,#FFA24A 52%,#FF7A66 82%);-webkit-background-clip:text;color:transparent">2027</div>'''
 (H / "story.html").write_text(f'<!doctype html><html lang="id"><meta charset="utf-8"><style>{css}</style><body><div class="s" id="s01">{x}</div></body></html>')
