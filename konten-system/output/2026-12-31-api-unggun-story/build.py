@@ -11,10 +11,10 @@ simpan(koreksi(ImageOps.fit(im, (2160, 3840), Image.LANCZOS), PRESET["sunset"], 
 # Kembang api & konfeti: ilustrasi grafis, fungsi sama dengan story countdown
 A = H.parent / "2026-12-31-malam-tahun-baru-kamar-countdown"; q = (A / "build.py").read_text(); ns = {}
 q = q[q.index("R = random"):q.index("WA = ")]; a, b = q.index("kembang(1,"), q.index("svg = f")
-exec("import math, random\n" + q[:a] + '''kembang(1, 120, 120, 125, "#FF9E97"); kembang(2, 940, 210, 165, "#FFD36E"); kembang(3, 500, 105, 80, "#9CD3E6", .9)
+exec("import math, random\n" + q[:a] + '''kembang(1, 120, 120, 125, "#FF8552"); kembang(2, 940, 210, 165, "#FFC04D"); kembang(3, 500, 105, 80, "#FFA04A", .9)
 for _ in range(120):
     X, Y = R.uniform(0, 1080), R.choice((R.uniform(0, 235), R.uniform(1630, 1920)))
-    w = R.choice(["#FFD36E", "#FF8A5C", "#F7A7A1", "#9CD3E6", "#FFF3E2"]); z = R.uniform(9, 16)
+    w = R.choice(["#FFD36E", "#FFB347", "#FF8A5C", "#FF6F4E", "#FFE3B0"]); z = R.uniform(9, 16)
     if R.random() < .55: art.append(f'<rect x="{X:.0f}" y="{Y:.0f}" width="{z:.0f}" height="{z*.5:.0f}" rx="2" fill="{w}" opacity=".85" transform="rotate({R.uniform(0,180):.0f} {X:.0f} {Y:.0f})"/>')
 ''' + q[b:], ns)
 f = "../../brand/fonts/montserrat-latin-"
@@ -30,7 +30,7 @@ x = f'''<img class="bg" src="edit/foto.jpg"><div class="v" style="background:rad
 <div class="t" style="top:262px;font-weight:700;font-size:28px;letter-spacing:.1em;color:#FFD36E">MALAM TAHUN BARU DI SUNARI</div>
 <div class="t po" style="top:312px;font-size:104px">Tinggal</div>
 <div class="t po" style="top:420px;font-size:104px;color:#FFC65C">dinyalakan</div>
-<div class="t" style="top:556px;font-size:32px;line-height:1.4">Api terakhir 2026,<br>hangatnya sampai 2027.</div>
+<div class="t" style="top:556px;font-size:32px;line-height:1.4">Hangatnya sampai 2027.</div>
 <div class="t" style="top:1356px;font-weight:700;font-size:28px;letter-spacing:.16em;color:#FFD36E">API UNGGUN</div>
 <div class="t po" style="top:1398px;font-size:92px">21.00 WITA</div>
 <div class="t" style="top:1510px;font-size:31px">Musik / karaoke, ngobrol santai</div>
