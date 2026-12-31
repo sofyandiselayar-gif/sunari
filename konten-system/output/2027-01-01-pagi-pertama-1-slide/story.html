@@ -1,0 +1,69 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><style>@font-face{font-family:Playfair;src:url(../../brand/fonts/playfair-display-latin-400-normal.woff2)}
+@font-face{font-family:Playfair;font-style:italic;src:url(../../brand/fonts/playfair-display-latin-400-italic.woff2)}
+@font-face{font-family:Montserrat;font-weight:400;src:url(../../brand/fonts/montserrat-latin-400-normal.woff2)}
+@font-face{font-family:Montserrat;font-weight:600;src:url(../../brand/fonts/montserrat-latin-600-normal.woff2)}
+@font-face{font-family:Montserrat;font-weight:700;src:url(../../brand/fonts/montserrat-latin-700-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#222}
+.s{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Montserrat;color:#FBF4EC;margin-bottom:20px}
+.bg{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover}
+.veil{position:absolute;inset:0}
+.sh{text-shadow:0 2px 14px rgba(0,0,0,.5),0 1px 3px rgba(0,0,0,.35)}
+.logo{position:absolute;left:64px;top:250px;width:290px}
+.txt{position:absolute;left:72px;right:72px}
+.kick{font-weight:600;font-size:24px;letter-spacing:.3em;text-transform:uppercase;color:#FDB15D}
+.kick.dk{color:#A67C64;text-shadow:none}
+h1{font-family:Playfair;font-weight:400;font-size:104px;line-height:1.02;margin-top:16px}
+h2{font-family:Playfair;font-style:italic;font-weight:400;font-size:68px;line-height:1.08}
+h1.xl{font-size:132px;margin-top:24px}h2.xl{font-size:74px}
+.txt p{margin-top:24px;font-size:34px;line-height:1.4}
+.dash{position:absolute;left:-30px;top:150px;width:46px;height:5px;border-radius:3px;background:#FDB15D}
+.note{position:absolute;font-family:Playfair;font-style:italic;font-size:40px;line-height:1.15;color:#FBF4EC}
+svg.art{position:absolute;inset:0;width:1080px;height:1920px;pointer-events:none}
+.brand{position:absolute;left:72px;bottom:360px;font-weight:600;font-size:20px;letter-spacing:.32em;text-transform:uppercase}
+.cream{background:#FBF4EC;color:#5A3E31}
+.ctxt{position:absolute;left:72px;right:72px;top:270px}
+h1.dk,h2.dk{color:#5A3E31}
+.cream h1{font-size:88px}.cream h2{font-size:56px;color:#A67C64}
+.frame{position:absolute;left:72px;top:610px;width:936px;height:750px;object-fit:cover}
+.rows{position:absolute;left:72px;right:72px;top:1380px}
+.row{display:flex;align-items:center;gap:28px;padding:10px 0;border-bottom:1px solid rgba(166,124,100,.45)}
+.row:last-child{border-bottom:none}
+.row b{font-family:Playfair;font-weight:400;font-size:54px;width:170px;flex:none;line-height:1}
+.row.hi b{color:#C0592C}
+.row span{font-size:24px;line-height:1.3;color:#6B4C3B}
+.row em{display:block;font-style:normal;font-weight:700;font-size:30px;color:#5A3E31}
+.card{position:absolute;left:48px;right:48px;bottom:380px;background:rgba(251,244,236,.95);border-radius:28px;padding:34px 36px 32px;color:#5A3E31;text-shadow:none}
+.svc{display:flex;justify-content:space-between;align-items:center}
+.svc div{font-weight:600;font-size:24px;letter-spacing:.06em;text-transform:uppercase;line-height:1.3;text-align:center}
+.sep{width:1px;height:50px;background:rgba(166,124,100,.45)}
+.cfoot{display:flex;align-items:center;justify-content:space-between;margin-top:30px}
+.tag{font-family:Playfair;font-style:italic;font-size:36px;position:relative}
+.tag:after{content:"";position:absolute;left:0;bottom:-8px;width:100%;height:4px;border-radius:3px;background:#FF8A5C}
+.btn{display:flex;align-items:center;gap:12px;background:#FF8A5C;color:#5A3E31;font-weight:700;font-size:26px;padding:16px 26px;border-radius:999px}
+.btn svg{width:32px;height:32px}
+.th{font-family:Playfair;font-size:330px;line-height:.95;font-feature-settings:"lnum";margin:14px 0 0 -10px}
+.th,.jam b{font-variant-numeric:lining-nums}
+h2.o{font-size:84px;margin-top:22px}
+.dua{position:absolute;left:72px;right:72px;top:1010px;display:grid;grid-template-columns:1fr 1fr;gap:0 56px}
+.dua h3{font-family:Playfair;font-style:italic;font-weight:400;font-size:56px;padding-bottom:18px;border-bottom:3px solid #FF8A5C}
+.dua p{font-size:34px;line-height:1.3;padding:24px 0;border-bottom:1px solid rgba(166,124,100,.45)}
+.jam{position:absolute;left:72px;right:72px;top:930px;display:grid;grid-template-columns:repeat(3,1fr);gap:0 36px}
+.jam div{border-bottom:1px solid rgba(166,124,100,.45);padding:14px 0 16px}
+.jam span{display:block;font-size:28px;font-weight:600;color:#7A5643}
+.jam b{font-family:Playfair;font-weight:400;font-size:66px;line-height:1.1}
+.ket{position:absolute;left:72px;right:72px;top:1485px;font-size:28px;line-height:1.4}
+.cream .brand{color:#7A5643}
+h1,h2{font-variant-numeric:lining-nums}
+.th{font-size:300px;margin-top:4px}
+h2.o{font-size:82px;margin-top:4px}
+.cream .brand{text-shadow:none}
+.ket{top:1505px}
+.jam{top:920px}
+.card{bottom:345px}
+</style></head><body>
+<div class="s " id="s01"><img class="bg" src="../2027-01-01-halo-2027-story/edit/01jan-tanpajam-dua-kursi-ketapang.jpg" alt=""><div class="veil" style="background:linear-gradient(180deg,rgba(25,13,6,.4) 0%,rgba(25,13,6,.45) 34%,rgba(25,13,6,0) 44%)"></div><img class="logo" style="left:64px;top:240px;width:300px" src="../../../assets/logo-sunari-color-dark.png" alt="">
+<div class="txt sh" style="top:412px"><div class="kick">1 Januari · Pantai Sunari</div>
+<h1 style="font-size:152px;margin:6px 0 0 -6px;white-space:nowrap">Pagi pertama</h1><h2 style="font-size:88px;margin-top:4px">di tahun 2027</h2></div>
+</div>
+</body></html>
