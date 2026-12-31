@@ -1,0 +1,7 @@
+01: Bungalow A-frame berlampu di taman pada malam hari. Teks: Hitung mundur, mau dari kamar mana?
+02: Angka 5. Kamar Standard Bungalow berdinding kayu dengan queen bed.
+03: Angka 4. Kamar VIP Standard Bungalow beratap kayu melengkung dengan king bed.
+04: Angka 3. Kamar Superior Bungalow beratap A-frame dengan king bed dan tangga loteng.
+05: Angka 2. Lantai atas Family Superior Bungalow dengan empat kasur berjajar.
+06: Angka 1. Kamar VIP Superior Bungalow dan bathtub di bawah atap kaca.
+07: Gazebo berlampu di bawah pohon kelapa malam hari. Teks: Selamat tahun baru 2027, WhatsApp 0821-8903-3044.
