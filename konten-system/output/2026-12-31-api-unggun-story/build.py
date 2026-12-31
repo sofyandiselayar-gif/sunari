@@ -28,10 +28,10 @@ css = "".join(f"@font-face{{font-family:MS;font-weight:{w};src:url({f}{w}-normal
 .po{font-family:PO;line-height:1.08;-webkit-text-stroke:2.6px currentColor}
 """
 x = f'''<img class="bg" src="edit/foto.jpg"><div class="v" style="background:radial-gradient(ellipse 760px 560px at 180px 420px,rgba(38,16,24,.74) 0%,rgba(38,16,24,.6) 45%,rgba(38,16,24,0) 100%),linear-gradient(180deg,rgba(30,14,34,.82) 0%,rgba(36,16,32,.58) 14%,rgba(0,0,0,0) 32%,rgba(0,0,0,0) 60%,rgba(12,6,10,.6) 71%,rgba(12,6,10,.75) 100%)"></div>{ns["svg"]}
-<div class="t" style="top:262px;font-weight:700;font-size:28px;letter-spacing:.1em;color:#FFD36E">MALAM TAHUN BARU DI SUNARI</div>
-<div class="t po" style="top:312px;font-size:104px">Tinggal</div>
-<div class="t po" style="top:420px;font-size:104px;color:#FFC65C">dinyalakan</div>
-<div class="t" style="top:556px;font-size:32px;line-height:1.4">Hangatnya sampai 2027.</div>
+<div class="t" style="top:254px;font-weight:700;font-size:30px;line-height:1.35;letter-spacing:.1em;color:#FFD36E">RANGKAIAN ACARA<br>NEW YEAR’S EVE DI SUNARI</div>
+<div class="t po" style="top:346px;font-size:104px">Tinggal</div>
+<div class="t po" style="top:454px;font-size:104px;color:#FFC65C">dinyalakan</div>
+<div class="t" style="top:588px;font-size:32px;line-height:1.4">Hangatnya sampai 2027.</div>
 <div class="t" style="top:1312px;font-weight:700;font-size:28px;letter-spacing:.16em;color:#FFD36E">API UNGGUN</div>
 <div class="t po" style="top:1354px;font-size:92px">21.00 WITA</div>
 <div class="t" style="top:1466px;font-size:31px">Musik / karaoke, ngobrol santai</div>
