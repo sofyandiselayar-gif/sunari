@@ -302,3 +302,4 @@ Pasangan mirip (60/61, 66/67): pakai salah satu dalam satu seri, atau beda crop.
 | `pantai/20-daun-ketapang-laut-pulau.jpg` | Daun ketapang di atas, laut tenang & pulau di cakrawala (diunggah 26 Des 2026, tanpa EXIF) | Siap pakai 9:16 & 4:5 |
 | `senja/126-ketapang-matahari-tamu-siluet-kursi.jpg` | Matahari senja menembus daun ketapang, tiga tamu siluet dari belakang di kursi menghadap laut (diunggah 31 Des 2026, tanpa EXIF) | Siap pakai 9:16 & 4:5 |
 | `senja/127-ketapang-matahari-siluet-tamu-dekat.jpg` | Sunburst di balik ketapang, siluet tamu dekat kamera di kanan, laut berkilau (diunggah 31 Des 2026, tanpa EXIF) | Siap pakai 9:16 & 4:5 |
+| `senja/128-ketapang-matahari-terbenam-tamu-pantai-kursi-31des-1809.jpg` | Matahari di cakrawala di bawah daun ketapang, tamu berdiri di bibir pantai, dua kursi santai kayu di depan (31 Des 2026, 18.09 WITA dari nama file; tanpa EXIF) | Siap pakai 9:16 & 4:5 |
