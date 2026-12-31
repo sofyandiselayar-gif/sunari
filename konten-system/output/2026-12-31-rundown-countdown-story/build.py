@@ -13,10 +13,8 @@ src = (A / "build.py").read_text(); ns = {}
 kode = src[src.index("R = random"):src.index("x = f'''")]
 a, b = kode.index("kembang(1,"), kode.index("svg = f")
 kode = kode[:a] + '''kembang(1, 110, 150, 165, "#FF9E97"); kembang(2, 965, 140, 170, "#FFD36E"); kembang(3, 540, 95, 105, "#9CD3E6", .9)
-kembang(4, 32, 490, 138, "#FFD36E"); kembang(5, 1050, 488, 138, "#FF9A66");
-kembang(8, 140, 1750, 135, "#FF9A66", .6); kembang(9, 940, 1760, 140, "#FFD36E", .6); kembang(10, 540, 1790, 115, "#FF9E97", .5)
 W = ["#FFD36E", "#FF8A5C", "#F7A7A1", "#9CD3E6", "#FFF3E2"]; konf = []
-for _ in range(260):
+for _ in range(170):
     X, Y = R.uniform(0, 1080), R.uniform(0, 1920)
     if 60 < X < 1020 and (240 < Y < 345 or 385 < Y < 1610): continue  # jauh dari teks
     z = R.uniform(9, 17); g = R.uniform(0, 180); w = R.choice(W)
