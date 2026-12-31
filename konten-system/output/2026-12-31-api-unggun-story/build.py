@@ -9,9 +9,10 @@ im = Image.open(K / "mentah/2026-12-api-unggun-tahun-baru/31des-1821-kayu-api-un
 im = ke_srgb(ImageOps.exif_transpose(im).convert("RGB"), im.info.get("icc_profile"))
 simpan(koreksi(ImageOps.fit(im, (2160, 3840), Image.LANCZOS), PRESET["sunset"], .5), H / "edit/foto.jpg")
 # Kembang api & konfeti: ilustrasi grafis, fungsi sama dengan story countdown
-A = H.parent / "2026-12-31-malam-tahun-baru-kamar-countdown"; q = (A / "build.py").read_text(); ns = {}
+A = H.parent / "2026-12-31-malam-tahun-baru-kamar-countdown"; q = (A / "build.py").read_text().replace("((44, 1), (26, .62))", "((20, 1), (10, .58))")  # garis renggang
+ns = {}
 q = q[q.index("R = random"):q.index("WA = ")]; a, b = q.index("kembang(1,"), q.index("svg = f")
-exec("import math, random\n" + q[:a] + '''kembang(1, 120, 120, 125, "#FF8552"); kembang(2, 940, 210, 165, "#FFC04D"); kembang(3, 500, 105, 80, "#FFA04A", .9)
+exec("import math, random\n" + q[:a] + '''kembang(1, 120, 104, 118, "#FF8552"); kembang(2, 940, 210, 165, "#FFC04D"); kembang(3, 500, 105, 80, "#FFA04A", .9)
 for _ in range(120):
     X, Y = R.uniform(0, 1080), R.choice((R.uniform(0, 235), R.uniform(1630, 1920)))
     w = R.choice(["#FFD36E", "#FFB347", "#FF8A5C", "#FF6F4E", "#FFE3B0"]); z = R.uniform(9, 16)
