@@ -21,19 +21,22 @@ const LOK = `<div class="n" style="position:absolute;left:0;right:0;bottom:0;hei
 <svg class="n" viewBox="0 0 24 24" style="position:absolute;left:68px;top:1488px;width:66px;height:66px"><path fill="#FFC65C" fill-rule="evenodd" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.800 7-13a7 7 0 0 0-7-7zm0 9.600a2.600 2.600 0 1 1 0-5.200 2.600 2.600 0 0 1 0 5.200z"/></svg>
 <div class="n" style="position:absolute;left:150px;top:1480px;white-space:nowrap;text-shadow:0 2px 10px rgba(18,10,20,.8);font:700 38px/1.2 MS;color:#FFF3E2">SunaRi Beach Resort<div style="font:500 28px/1.45 M5;color:#FFE3B0">Desa Patikarya, Kepulauan Selayar</div></div>
 <div class="n" style="position:absolute;right:66px;top:1468px;font:112px/1 PO;-webkit-text-stroke:3.4px transparent;background:linear-gradient(180deg,#FFD36E 20%,#FFA24A 52%,#FF7A66 82%);-webkit-background-clip:text;color:transparent">2027</div>`;
+// Judul: di bawah kembang api; pada foto "oranye" wajah ada di atas, jadi judul turun ke atas lokasi
+const JUDUL = y => `<div class="n" style="position:absolute;left:0;right:0;top:${y}px;text-align:center;white-space:nowrap;font:124px/1.1 PO;color:#FFD071;-webkit-text-stroke:3.2px #FFD071;text-shadow:0 3px 22px rgba(18,10,20,.95),0 0 7px rgba(18,10,20,.75)">New Year’s Eve</div>`;
 (async () => {
   const b = await chromium.launch();
   const kerja = async f => {
     const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
     await p.goto('file://' + f + '/story.html');
-    await p.addStyleTag({ content: `@font-face{font-family:M5;src:url(file://${path.resolve(O, '../brand/fonts/montserrat-latin-500-normal.woff2')})}.t,svg.a{display:none!important}.v{background:linear-gradient(180deg,rgba(18,10,20,.62),rgba(18,10,20,.4) 12%,rgba(18,10,20,0) 24%)!important}` });
-    await p.evaluate(async ([biasa, oranye, lok]) => {
+    await p.addStyleTag({ content: `@font-face{font-family:M5;src:url(file://${path.resolve(O, '../brand/fonts/montserrat-latin-500-normal.woff2')})}.t,svg.a{display:none!important}.v{background:linear-gradient(180deg,rgba(18,10,20,.62),rgba(18,10,20,.5) 24%,rgba(18,10,20,0) 34%)!important}` });
+    await p.evaluate(async ([biasa, oranye, lok, atas, bawah]) => {
       for (const i of document.querySelectorAll('img.bg')) i.src = i.getAttribute('src').replace('edit/', 'edit-tajam/'); // dari tajamkan.py
+      for (const v of document.querySelectorAll('.v')) if (v.parentNode.querySelector('svg.a').style.transform) v.remove(); // wajah di atas tetap terang
       for (const s of document.querySelectorAll('.s'))
-        s.insertAdjacentHTML('beforeend', lok + (s.querySelector('svg.a').style.transform ? oranye : biasa));
+        s.insertAdjacentHTML('beforeend', lok + (s.querySelector('svg.a').style.transform ? oranye + bawah : biasa + atas));
       await Promise.all(['700 38px MS', '500 28px M5', '150px PO'].map(x => document.fonts.load(x)));
       await Promise.all([...document.images].map(i => i.decode()));
-    }, [BIASA, ORANYE, LOK]);
+    }, [BIASA, ORANYE, LOK, JUDUL(352), JUDUL(1318)]);
     fs.mkdirSync(f + '/ig-lokasi', { recursive: true });
     for (const s of await p.$$('.s'))
       await s.screenshot({ path: `${f}/ig-lokasi/${(await s.getAttribute('id')).slice(1)}.jpg`, type: 'jpeg', quality: 97 });
