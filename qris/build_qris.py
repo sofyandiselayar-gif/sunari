@@ -15,17 +15,17 @@ FONTS = "".join([face("Playfair Display", "playfair-display", 400), face("Playfa
 HTML = f"""<!doctype html><html lang="id"><meta charset="utf-8"><title>QRIS SunaRi</title><style>{FONTS}
 @page{{size:148mm 210mm;margin:0}}*{{box-sizing:border-box;margin:0}}
 body{{width:148mm;height:210mm;background:#3A2415;color:#FBF4EC;font-family:Montserrat;text-align:center;position:relative;overflow:hidden;-webkit-print-color-adjust:exact}}
-.photo{{position:absolute;inset:0;background:url(../assets/photos/senja/57-matahari-cakrawala-emas-1753.jpg) 50% 100%/cover}}
+.photo{{position:absolute;inset:0;background:url(../assets/photos/senja/16-perahu-nelayan.jpg) 0% 100%/auto 248mm}}
 .logo{{position:absolute;top:11mm;left:50%;width:58mm;transform:translateX(-50%)}}
 .card{{position:absolute;top:86mm;left:50%;transform:translateX(-50%);width:77mm;padding:3.8mm 0 3.2mm;background:#FBF4EC;border-radius:4mm;color:#5A3E31}}
 .card svg{{display:block;width:69mm;height:69mm;margin:0 auto}}
 .q{{font-weight:700;font-size:15pt;letter-spacing:.16em;margin-right:-.16em;color:#5A3E31;line-height:1}}
 .name{{font-weight:700;font-size:12.5pt;letter-spacing:.06em;color:#2B1B14}}
 .id{{font-size:8.5pt;font-weight:500;margin-top:1.2mm}}
-h1{{position:absolute;top:49mm;left:0;right:0;font:400 23pt/1.1 'Playfair Display'}}
-ol{{position:absolute;top:181.5mm;left:11mm;right:11mm;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);font-size:8pt;line-height:1.4;font-weight:600}}
+h1{{position:absolute;top:49mm;left:0;right:0;font:400 23pt/1.1 'Playfair Display';text-shadow:0 0 2.5mm rgba(90,40,5,.55)}}
+ol{{position:absolute;top:181.5mm;left:11mm;right:11mm;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);font-size:8pt;line-height:1.4;font-weight:700;text-shadow:0 0 .5mm #2B1B14,0 0 1.5mm #2B1B14,0 0 3mm #2B1B14}}
 li{{padding:0 3mm}}li+li{{border-left:.25mm solid #E6C89B}}
-.ft{{position:absolute;bottom:5.5mm;left:11mm;right:11mm;border-top:.25mm solid #E6C89B;padding-top:2mm;display:flex;justify-content:space-between;font-size:7pt;font-weight:600}}
+.ft{{position:absolute;bottom:5.5mm;left:11mm;right:11mm;border-top:.25mm solid #E6C89B;padding-top:2mm;display:flex;justify-content:space-between;font-size:7pt;font-weight:700;text-shadow:0 0 .5mm #2B1B14,0 0 1.5mm #2B1B14,0 0 3mm #2B1B14}}
 </style><body><div class="photo"></div><img class="logo" src="../assets/logo-sunari-cream.png" alt="SunaRi Beach Resort Selayar">
 <div class="card"><div class="q">QRIS</div>{QR}<div class="name">SUNARI RESORT</div><div class="id">NMID: ID1020048861055 &nbsp;·&nbsp; A01</div></div>
 <h1>Pindai untuk <i>membayar</i></h1>
