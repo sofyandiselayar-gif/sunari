@@ -15,7 +15,7 @@ FONTS = "".join([face("Playfair Display", "playfair-display", 400), face("Playfa
 HTML = f"""<!doctype html><html lang="id"><meta charset="utf-8"><title>QRIS SunaRi</title><style>{FONTS}
 @page{{size:148mm 210mm;margin:0}}*{{box-sizing:border-box;margin:0}}
 body{{width:148mm;height:210mm;background:#3A2415;color:#FBF4EC;font-family:Montserrat;text-align:center;position:relative;overflow:hidden;-webkit-print-color-adjust:exact}}
-.photo{{position:absolute;inset:0;background:url(../assets/photos/senja/16-perahu-nelayan.jpg) 0% 100%/auto 248mm}}
+.photo{{position:absolute;inset:0;background:url(../assets/photos/senja/16-perahu-nelayan.jpg) 0% 100%/auto 260.5mm}}
 .logo{{position:absolute;top:9mm;left:50%;width:68mm;transform:translateX(-50%);filter:drop-shadow(0 0 1mm #3A1C0C) drop-shadow(0 0 2.5mm #3A1C0C)}}
 .card{{position:absolute;top:86mm;left:50%;transform:translateX(-50%);width:77mm;padding:3.8mm 0 3.2mm;background:#FBF4EC;border-radius:4mm;color:#5A3E31}}
 .card svg{{display:block;width:69mm;height:69mm;margin:0 auto}}
