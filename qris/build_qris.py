@@ -7,7 +7,7 @@ PAYLOAD = ("00020101021126580013ID.CO.BRI.WWW01189360000200102366530208102366530
            "51440014ID.CO.QRIS.WWW0215ID10200488610550303UMI5204703253033605802ID"
            "5913SUNARI RESORT6009BULUKUMBA61059251162070703A0163041877")
 assert "%04X" % binascii.crc_hqx(PAYLOAD[:-4].encode(), 0xFFFF) == PAYLOAD[-4:], "CRC QRIS salah"
-QR = segno.make(PAYLOAD, error="q", micro=False, boost_error=False).svg_inline(border=4, dark="#2B1B14", light="#fff", omitsize=True)
+QR = segno.make(PAYLOAD, error="q", micro=False, boost_error=False).svg_inline(border=4, dark="#2B1B14", light=None, omitsize=True)
 F = "../konten-system/brand/fonts/"
 face = lambda fam, f, w, s="normal": f"@font-face{{font-family:'{fam}';src:url('{F}{f}-latin-{w}-{s}.woff2');font-weight:{w};font-style:{s}}}"
 FONTS = "".join([face("Playfair Display", "playfair-display", 400), face("Playfair Display", "playfair-display", 400, "italic"),
@@ -15,9 +15,9 @@ FONTS = "".join([face("Playfair Display", "playfair-display", 400), face("Playfa
 HTML = f"""<!doctype html><html lang="id"><meta charset="utf-8"><title>QRIS SunaRi</title><style>{FONTS}
 @page{{size:148mm 210mm;margin:0}}*{{box-sizing:border-box;margin:0}}
 body{{width:148mm;height:210mm;background:#FBF4EC;color:#5A3E31;font-family:Montserrat;text-align:center;position:relative;overflow:hidden;-webkit-print-color-adjust:exact}}
-.photo{{position:absolute;left:7mm;right:7mm;top:7mm;height:78mm;border-radius:67mm 67mm 0 0;background:url(../assets/photos/senja/57-matahari-cakrawala-emas-1753.jpg) 50% 67.5%/cover}}
+.photo{{position:absolute;left:7mm;right:7mm;top:7mm;height:51mm;border-radius:67mm 67mm 0 0/46mm 46mm 0 0;background:url(../assets/photos/senja/57-matahari-cakrawala-emas-1753.jpg) 50% 57.7%/cover}}
 .logo{{position:absolute;top:25.5mm;left:50%;width:50mm;transform:translateX(-50%)}}
-.card{{position:absolute;top:55mm;left:50%;transform:translateX(-50%);width:92mm;padding:5mm 5mm 4.5mm;background:#fff;border:.3mm solid #E6C89B;border-radius:4mm}}
+.card{{position:absolute;top:60mm;left:50%;transform:translateX(-50%);width:92mm;padding:5mm 5mm 4.5mm;}}
 .card svg{{display:block;width:76mm;height:76mm;margin:0 auto}}
 .q{{font-weight:700;font-size:15pt;letter-spacing:.16em;margin-right:-.16em;color:#5A3E31;line-height:1}}
 .name{{font-weight:700;font-size:12.5pt;letter-spacing:.06em;color:#2B1B14}}
