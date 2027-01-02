@@ -14,18 +14,18 @@ FONTS = "".join([face("Playfair Display", "playfair-display", 400), face("Playfa
                  *[face("Montserrat", "montserrat", w) for w in (400, 500, 600, 700)]])
 HTML = f"""<!doctype html><html lang="id"><meta charset="utf-8"><title>QRIS SunaRi</title><style>{FONTS}
 @page{{size:148mm 210mm;margin:0}}*{{box-sizing:border-box;margin:0}}
-body{{width:148mm;height:210mm;background:#FBF4EC;color:#5A3E31;font-family:Montserrat;text-align:center;position:relative;overflow:hidden;-webkit-print-color-adjust:exact}}
-.photo{{position:absolute;left:7mm;right:7mm;top:7mm;height:51mm;border-radius:67mm 67mm 0 0/46mm 46mm 0 0;background:url(../assets/photos/senja/57-matahari-cakrawala-emas-1753.jpg) 50% 57.7%/cover}}
-.logo{{position:absolute;top:25.5mm;left:50%;width:50mm;transform:translateX(-50%)}}
-.card{{position:absolute;top:60mm;left:50%;transform:translateX(-50%);width:92mm;padding:5mm 5mm 4.5mm;}}
-.card svg{{display:block;width:76mm;height:76mm;margin:0 auto}}
+body{{width:148mm;height:210mm;background:#3A2415;color:#FBF4EC;font-family:Montserrat;text-align:center;position:relative;overflow:hidden;-webkit-print-color-adjust:exact}}
+.photo{{position:absolute;inset:0;background:url(../assets/photos/senja/57-matahari-cakrawala-emas-1753.jpg) 50% 100%/cover}}
+.logo{{position:absolute;top:11mm;left:50%;width:58mm;transform:translateX(-50%)}}
+.card{{position:absolute;top:86mm;left:50%;transform:translateX(-50%);width:77mm;padding:3.8mm 0 3.2mm;background:#FBF4EC;border-radius:4mm;color:#5A3E31}}
+.card svg{{display:block;width:69mm;height:69mm;margin:0 auto}}
 .q{{font-weight:700;font-size:15pt;letter-spacing:.16em;margin-right:-.16em;color:#5A3E31;line-height:1}}
 .name{{font-weight:700;font-size:12.5pt;letter-spacing:.06em;color:#2B1B14}}
 .id{{font-size:8.5pt;font-weight:500;margin-top:1.2mm}}
-h1{{position:absolute;top:167.5mm;left:0;right:0;font:400 21pt/1.1 'Playfair Display'}}h1 i{{color:#A67C64}}
-ol{{position:absolute;top:180mm;left:11mm;right:11mm;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);font-size:8pt;line-height:1.4;font-weight:500}}
+h1{{position:absolute;top:49mm;left:0;right:0;font:400 23pt/1.1 'Playfair Display'}}
+ol{{position:absolute;top:181.5mm;left:11mm;right:11mm;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);font-size:8pt;line-height:1.4;font-weight:600}}
 li{{padding:0 3mm}}li+li{{border-left:.25mm solid #E6C89B}}
-.ft{{position:absolute;bottom:7.5mm;left:11mm;right:11mm;border-top:.25mm solid #E6C89B;padding-top:2.6mm;display:flex;justify-content:space-between;font-size:7pt;font-weight:500}}
+.ft{{position:absolute;bottom:5.5mm;left:11mm;right:11mm;border-top:.25mm solid #E6C89B;padding-top:2mm;display:flex;justify-content:space-between;font-size:7pt;font-weight:600}}
 </style><body><div class="photo"></div><img class="logo" src="../assets/logo-sunari-cream.png" alt="SunaRi Beach Resort Selayar">
 <div class="card"><div class="q">QRIS</div>{QR}<div class="name">SUNARI RESORT</div><div class="id">NMID: ID1020048861055 &nbsp;·&nbsp; A01</div></div>
 <h1>Pindai untuk <i>membayar</i></h1>
